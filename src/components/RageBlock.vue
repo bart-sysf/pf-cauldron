@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { endState, spendUse, spentUseCount, startState, stateBlocked } from '../engine/session';
 import { icons } from '../icons';
+import ExplainNumber from './ExplainNumber.vue';
 import { useTable, type TableProps } from './useTable';
 import { useTableUndo } from './useTableUndo';
 
@@ -24,8 +25,7 @@ const blocks = computed(() => props.result.features.flatMap((feature) => {
   const hint = owner.state.after ? effectHint(feature.id) : '';
   return [{
     id: feature.id, name: feature.name.replace(/ \(.*/, ''), max, left: max - spent, active, raged, blocked, state: feature.state, hint,
-    line: !tracked.value ? `${max - spent} of ${max} rounds left today`
-      : active ? `${max - spent} of ${max} rounds left · raging ${raged} ${raged === 1 ? 'round' : 'rounds'}` : `${max - spent} of ${max} rounds left today`,
+    tail: tracked.value && active ? `rounds left · raging ${raged} ${raged === 1 ? 'round' : 'rounds'}` : 'rounds left today',
   }];
 }));
 function effectHint(featureId: string) {
@@ -61,7 +61,7 @@ function stepRounds(block: typeof blocks.value[number], direction: 1 | -1) {
   <div v-for="block in blocks" :key="block.id" class="rage-block" :class="{ on: block.active }">
     <div class="rage-text">
       <strong>{{ block.name }}</strong>
-      <span class="section-note">{{ block.line }}</span>
+      <span class="section-note">{{ block.left }} of <ExplainNumber :k="`feature:${block.id}`" :label="`${block.name} rounds`">{{ block.max }}</ExplainNumber> {{ block.tail }}</span>
       <span v-if="block.active && block.hint" class="section-note">{{ block.hint }}</span>
       <span v-else-if="block.blocked" class="section-note">{{ block.blocked }}</span>
     </div>

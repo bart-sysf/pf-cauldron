@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ExplainNumber from './ExplainNumber.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, nextTick, ref } from 'vue';
 import { turnedOffExpansionSpell } from '../catalog/character-catalog';
@@ -149,7 +150,7 @@ const status = computed(() => props.api.basedOnName.value
           <span class="choice-count-pill" :class="{ 'is-full': group.used >= group.total && (!group.hasDomain || group.domainFilled) && (!group.hasSchool || group.schoolFilled) }">
             {{ group.used }} of {{ group.total }}<template v-if="group.hasDomain"> · domain <template v-if="group.domainFilled">✓</template><template v-else>open</template></template><template v-if="group.hasSchool"> · school <template v-if="group.schoolFilled">✓</template><template v-else>open</template></template>
           </span>
-          <span v-if="group.capacity?.dc !== null && group.capacity" class="board-dc">Save DC {{ group.capacity.dc }}</span>
+          <span v-if="group.capacity?.dc !== null && group.capacity" class="board-dc">Save DC <ExplainNumber :k="`slots:${ctx.characterClass.id}:${group.level}`" :label="`Level ${group.level} save DC`">{{ group.capacity.dc }}</ExplainNumber></span>
         </li>
         <li v-for="row in group.rows" :id="`slot-${row.key}`" :key="row.key" class="slot-row" :class="{ 'is-empty': !row.entry, 'is-active': isActive(row) }"
           :tabindex="flat[rovingIndex]?.key === row.key ? 0 : -1" :aria-current="isActive(row) ? 'true' : undefined"

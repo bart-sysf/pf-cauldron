@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import type { WeaponLine } from '../engine/equipment';
 import { tone } from './useCombat';
+import { useExplainTrigger } from './useExplain';
 import { signed } from './useTable';
 
 const props = defineProps<{
@@ -16,6 +17,12 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ draw: []; broken: [on: boolean, cause?: 'misfire']; 'poison-used': [key: string]; 'poison-wiped': [key: string]; 'edge-used': [] }>();
 const open = ref(false);
+const { active: explains, open: explain } = useExplainTrigger();
+function press() {
+  if (explains.value) explain(`weapon:${props.line.key}`);
+  else open.value = !open.value;
+}
+const mark = computed(() => ({ 'explain-mark': explains.value }));
 
 const categoryNames = { unarmed: 'Unarmed', light: 'Light', 'one-handed': 'One-handed', 'two-handed': 'Two-handed', ranged: 'Ranged' } as const;
 const attackText = computed(() => props.line.attacks.map(signed).join('/'));
@@ -36,17 +43,17 @@ const f = computed(() => props.line.firearm);
 
 <template>
   <li class="weapon" :class="{ 'weapon-carried': carried, 'weapon-hand': !carried, blocked: unavailable }">
-    <button type="button" class="weapon-main" :aria-expanded="open" @click="open = !open">
+    <button type="button" class="weapon-main" :aria-expanded="explains ? undefined : open" :aria-haspopup="explains ? 'dialog' : undefined" @click="press">
       <span class="weapon-name">{{ line.name }}<small>{{ sub }}</small></span>
       <template v-if="carried">
         <span class="weapon-quiet">
-          <span :class="attackTone">{{ unavailable ? 'Unavailable' : signed(line.hit) }}</span> · <span :class="damageTone">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template>
+          <span :class="[attackTone, unavailable ? undefined : mark]">{{ unavailable ? 'Unavailable' : signed(line.hit) }}</span> · <span :class="[damageTone, mark]">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template>
         </span>
         <small class="weapon-sub-line">{{ details }}</small>
       </template>
       <template v-else>
-        <span class="weapon-attack" :class="attackTone">{{ unavailable ? 'Unavailable' : attackText }}</span>
-        <span class="weapon-damage"><span :class="damageTone">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template> · {{ details }}</span>
+        <span class="weapon-attack" :class="[attackTone, unavailable ? undefined : mark]">{{ unavailable ? 'Unavailable' : attackText }}</span>
+        <span class="weapon-damage"><span :class="[damageTone, mark]">{{ line.damage }}</span><template v-if="line.multiplier"> ×{{ line.multiplier }}</template> · {{ details }}</span>
       </template>
     </button>
     <button v-if="carried" type="button" class="button button-secondary draw-button" :aria-label="`Draw ${line.name}`" @click="emit('draw')">Draw</button>
@@ -86,7 +93,7 @@ const f = computed(() => props.line.firearm);
     </div>
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>
     <ul v-if="line.notes.length && !carried" class="weapon-note-list"><li v-for="note in line.notes" :key="note">{{ note }}</li></ul>
-    <div v-if="open" class="weapon-breakdown">
+    <div v-if="open && !explains" class="weapon-breakdown">
       <h4>Attack</h4>
       <ul>
         <li v-for="part in line.breakdown.attack" :key="part.label" :class="{ ignored: part.ignored }">

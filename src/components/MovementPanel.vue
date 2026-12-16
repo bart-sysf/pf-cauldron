@@ -4,6 +4,7 @@ import { movement } from '../engine/combat';
 import { mountInfo, rideableMounts, terrains, travelPace, travelPaths, type MountInfo, type TravelPath } from '../engine/mounts';
 import { canRide, evaluateCompanion } from '../engine/companion';
 import type { TableSession } from '../engine/character';
+import ExplainNumber from './ExplainNumber.vue';
 import { signed, useTable, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -73,15 +74,6 @@ function setMove(move: 'double' | 'run' | undefined) {
   setMounted(move ? { ...rest, move } : rest);
 }
 
-const basis = computed(() => {
-  if (mounted.value) return riding.value;
-  const info = props.result.progression.speedInfo;
-  if (info.base === null) return '';
-  const parts = [`Base ${info.base} ft`, ...info.parts.map(({ source, value }) => `${source} ${signed(value)}`)];
-  if (info.slowed) parts.push(`${info.slowed.source} ${signed(info.slowed.amount)}`);
-  if (flags.value.has('half-speed')) parts.push('half speed');
-  return parts.join(' · ');
-});
 const cells = computed(() => {
   const m = moves.value;
   const feet = (value: number, note?: string) => ({ value: value > 0 ? `${value} ft` : 'Not now', note: value > 0 ? note : undefined });
@@ -114,7 +106,8 @@ function toggleTerrain() {
   <section class="table-panel movement-panel" aria-labelledby="movement-heading">
     <div class="panel-heading">
       <h2 id="movement-heading">Movement</h2>
-      <span v-if="basis" class="section-note">{{ basis }}</span>
+      <span v-if="mounted" class="section-note">{{ riding }}</span>
+      <span v-else-if="result.stats.speed !== null" class="section-note">Speed <ExplainNumber k="speed" label="Speed">{{ result.stats.speed }} ft</ExplainNumber></span>
     </div>
     <p v-if="moves.noMove" class="section-note movement-note">You can't move while grappled.</p>
     <p v-else-if="moves.prone" class="section-note movement-note">Prone: crawl 5 ft as a move action, or stand up as a move action</p>

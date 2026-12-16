@@ -12,6 +12,7 @@ import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/
 import { spellLevelFor } from '../engine/spell-progression';
 import { extractClassIds, isExtractCaster } from '../engine/extracts';
 import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
+import ExplainNumber from './ExplainNumber.vue';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
@@ -275,13 +276,13 @@ function applyRest() {
                 :aria-pressed="index - 1 >= entry.left" :aria-label="index - 1 < entry.left ? `Spend one use of ${entry.name}` : `Give back one use of ${entry.name}`"
                 @click="pip(entry, index - 1)" />
             </span>
-            <span class="use-count">{{ entry.left }} of {{ entry.max }} left</span>
+            <span class="use-count">{{ entry.left }} of <ExplainNumber :k="`feature:${entry.id}`" :label="`${entry.name} uses`">{{ entry.max }}</ExplainNumber> left</span>
           </template>
           <template v-else>
             <span class="stepper" role="group" :aria-label="entry.name">
               <button type="button" class="button button-secondary stepper-button" :disabled="entry.left <= 0" :aria-label="`Spend ${entry.step}${entry.unit} of ${entry.name}`"
                 @click="step(entry, -1)"><FontAwesomeIcon :icon="icons.minus" /></button>
-              <span class="use-count">{{ entry.left }} of {{ entry.max }}{{ entry.unit }}</span>
+              <span class="use-count">{{ entry.left }} of <ExplainNumber :k="`feature:${entry.id}`" :label="`${entry.name} uses`">{{ entry.max }}</ExplainNumber>{{ entry.unit }}</span>
               <button type="button" class="button button-secondary stepper-button" :disabled="entry.left >= entry.max" :aria-label="`Give back ${entry.step}${entry.unit} of ${entry.name}`"
                 @click="step(entry, 1)"><FontAwesomeIcon :icon="icons.plus" /></button>
             </span>
@@ -317,11 +318,11 @@ function applyRest() {
                   :aria-pressed="index - 1 >= slot.left" :aria-label="index - 1 < slot.left ? `Use a level ${slot.level} slot` : `Restore a level ${slot.level} slot`"
                   @click="slotPip(caster.id, slot.level, slot.total, index - 1, slot.left)" />
               </span>
-              <span class="use-count">{{ slot.left }} of {{ slot.total }} left</span>
+              <span class="use-count">{{ slot.left }} of <ExplainNumber :k="`slots:${caster.id}:${slot.level}`" :label="`${caster.name} level ${slot.level} slots`">{{ slot.total }}</ExplainNumber> left</span>
             </div>
             <ul class="cast-list">
               <li v-for="spell in slot.spells" :key="spell.id">
-                <span>{{ spell.name }}<span v-if="casts.lineFor(spell.id, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.id, caster.id)!.missing }">{{ casts.lineFor(spell.id, caster.id)!.text }}</span></span>
+                <span>{{ spell.name }}</span>
                 <button type="button" class="button button-secondary" :disabled="slot.left < 1"
                   :aria-label="`Cast ${spell.name}${casts.lineFor(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
                   @click="cast(caster.id, slot.level, slot.total, spell.id, spell.name)">{{ casts.lineFor(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
@@ -337,7 +338,7 @@ function applyRest() {
                 <label class="check-row">
                   <input type="checkbox" :checked="Boolean(spell.cast)" :disabled="checksPreparation(caster.id) && !spell.cast && !validClassCast(caster.id, index)"
                     @change="setCast(caster.id, index, ($event.target as HTMLInputElement).checked, $event.target as HTMLInputElement)" />
-                  <span>{{ spellName(spell.spellId) }}<span v-if="!spell.cast && casts.lineFor(spell.spellId, caster.id)" class="component-line" :class="{ error: casts.lineFor(spell.spellId, caster.id)!.missing }">{{ casts.lineFor(spell.spellId, caster.id)!.text }}</span></span>
+                  <span>{{ spellName(spell.spellId) }}</span>
                 </label>
                 <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
                   :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>

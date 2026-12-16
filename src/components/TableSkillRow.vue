@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import type { evaluateCharacter } from '../engine/character';
 import { conditionalAmount } from '../engine/features';
 import HeartIcon from './HeartIcon.vue';
+import { useExplainTrigger } from './useExplain';
 import { signed } from './useTable';
 
 type Result = ReturnType<typeof evaluateCharacter>;
@@ -17,7 +18,14 @@ const props = defineProps<{
   /** Inspiration die when inspiration costs nothing on this skill, such as `1d6`. */
   inspiration?: string;
 }>();
-defineEmits<{ heart: []; toggle: [] }>();
+const emit = defineEmits<{ heart: []; toggle: [] }>();
+const { active, open: explain } = useExplainTrigger();
+/** The row opens the calculation instead of its breakdown. A blocked or untrained skill keeps the breakdown. */
+const explains = computed(() => active.value && !props.skill.blocked && props.skill.total !== null);
+function press() {
+  if (explains.value) explain(`skill:${props.skill.id}`);
+  else emit('toggle');
+}
 
 const tone = computed(() => {
   const { total } = props.skill;
@@ -56,17 +64,18 @@ const panel = computed(() => `breakdown-${props.skill.id}`);
       :aria-label="favorite ? `Remove ${skill.name} from favorites` : `Add ${skill.name} to favorites`" @click="$emit('heart')">
       <HeartIcon :filled="favorite" />
     </button>
-    <button type="button" class="skill-button" :aria-expanded="open" :aria-controls="panel" @click="$emit('toggle')">
+    <button type="button" class="skill-button" :aria-expanded="explains ? undefined : open" :aria-controls="explains ? undefined : panel"
+      :aria-haspopup="explains ? 'dialog' : undefined" @click="press">
       <span class="skill-name">{{ label }}</span>
       <span v-if="inspiration" class="skill-inspiration" title="Inspiration without spending a use">+{{ inspiration }}</span>
       <span v-if="skill.blocked" class="skill-total blocked">{{ skill.blocked }}</span>
-      <span v-else class="skill-total" :class="tone">{{ signed(skill.total) }}</span>
+      <span v-else class="skill-total" :class="[tone, { 'explain-mark': explains }]">{{ signed(skill.total) }}</span>
     </button>
     <p v-if="tone && baseline !== null && baseline !== undefined" class="skill-without">{{ signed(baseline) }} without effects</p>
     <ul v-if="lines.length" class="skill-situational">
       <li v-for="line in lines" :key="line">{{ line }}</li>
     </ul>
-    <div v-if="open" :id="panel" class="skill-breakdown">
+    <div v-if="open && !explains" :id="panel" class="skill-breakdown">
       <ul>
         <li v-for="row in detail" :key="row.text" :class="{ session: row.session, ignored: row.ignored }">{{ row.text }}</li>
       </ul>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { abilityAbbr } from '../engine/ability-substitution';
 import { conditionalAmount, vsText } from '../engine/features';
+import ExplainNumber from './ExplainNumber.vue';
 import { signed, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -10,16 +10,9 @@ const saveNames = { fort: 'Fortitude', ref: 'Reflex', will: 'Will' } as const;
 const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
   const total = props.result.stats[id];
   const before = props.result.baseline.stats[id];
-  const { ability, source } = props.result.saveAbilities[id];
-  const sources = [...new Set([...(source ? [source] : []), ...props.result.abilityEffects[ability].map((effect) => effect.source)])];
-  const modifier = props.result.currentAbilities[ability].modifier;
-  const parts = [
-    `Base ${signed(props.result.baseSaves[id])}`,
-    ...(modifier === null ? [] : [`${abilityAbbr(ability)} ${signed(modifier)}${sources.length ? ` (${sources.join(', ')})` : ''}`]),
-    ...props.result.saveParts[id].filter(({ ignored }) => !ignored).map(({ source, value }) => `${source} ${signed(value)}`),
-  ];
+  const { ability } = props.result.saveAbilities[id];
   const tone = total === null || before === null || total === before ? undefined : total < before ? 'lower' : 'higher';
-  return { id, name: `${saveNames[id]} (${ability.toUpperCase()})`, total, tone, parts: parts.join(' · ') };
+  return { id, name: `${saveNames[id]} (${ability.toUpperCase()})`, total, tone };
 }));
 const situational = computed(() => props.result.conditionals
   .filter(({ target }) => ['fort', 'ref', 'will', 'saves'].includes(target))
@@ -36,8 +29,7 @@ const evasion = computed(() => props.result.features.some(({ id }) => id === 'ro
     <ul class="save-list">
       <li v-for="save in saves" :key="save.id">
         <span class="save-name">{{ save.name }}</span>
-        <strong class="save-total" :class="save.tone">{{ signed(save.total) }}</strong>
-        <span class="save-parts">{{ save.parts }}</span>
+        <strong class="save-total" :class="save.tone"><ExplainNumber :k="save.id" :label="save.name" :none="save.total === null">{{ signed(save.total) }}</ExplainNumber></strong>
       </li>
     </ul>
     <template v-if="situational.length || evasion">

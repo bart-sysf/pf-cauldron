@@ -6,6 +6,7 @@ import type { FeatureView } from '../engine/features';
 import { ninjaKiFeature } from '../engine/ki';
 import { spendUse } from '../engine/session';
 import { icons } from '../icons';
+import ExplainNumber from './ExplainNumber.vue';
 import type { CombatProps } from './useCombat';
 import { signed, useTable } from './useTable';
 import { useTableUndo } from './useTableUndo';
@@ -47,12 +48,10 @@ const powers = computed(() => props.result.features.flatMap((view) => {
     action: owner.combat ? actionLine(owner.combat) : '',
     effect: owner.combat?.effect ? fill(owner.combat.effect, view) : owner.summary,
     // Without a combat line, the power's own values (damage, penalty) and save DC carry the numbers the table needs.
-    details: owner.combat?.effect ? [] : [
-      ...view.values.map(({ label, text }) => `${label} ${text}`),
-      ...(view.dc === undefined || view.dc === null ? [] : [`DC ${view.dc}`]),
-    ],
+    details: owner.combat?.effect ? [] : view.values.map(({ label, text }) => `${label} ${text}`),
+    dc: owner.combat?.effect || view.dc === null ? undefined : view.dc,
     alternatives,
-    perText: view.usesPer === 'day' ? `${view.usesMax - spent} of ${view.usesMax} today` : `${view.usesMax - spent} of ${view.usesMax} ${unit[view.usesPer]}`,
+    perWord: unit[view.usesPer],
   }];
 }));
 
@@ -81,11 +80,11 @@ function step(power: typeof powers.value[number], direction: 1 | -1) {
       <li v-for="power in powers" :key="power.id" class="power">
         <div class="power-head">
           <strong>{{ power.name }}<span v-if="power.source" class="section-note"> · {{ power.source }}</span></strong>
-          <span class="section-note power-count">{{ power.perText }}</span>
+          <span class="section-note power-count">{{ power.left }} of <ExplainNumber :k="`feature:${power.id}`" :label="`${power.name} uses`">{{ power.max }}</ExplainNumber> {{ power.perWord }}</span>
         </div>
         <p v-if="power.action" class="power-action">{{ power.action }}</p>
         <p class="power-effect">{{ power.effect }}</p>
-        <p v-if="power.details.length" class="power-action">{{ power.details.join(' · ') }}</p>
+        <p v-if="power.details.length || power.dc !== undefined" class="power-action">{{ power.details.join(' · ') }}<template v-if="power.dc !== undefined"><template v-if="power.details.length"> · </template>DC <ExplainNumber :k="`feature:${power.id}`" :label="`${power.name} save DC`">{{ power.dc }}</ExplainNumber></template></p>
         <div class="power-use">
           <span v-if="power.per === 'day'" class="pips" role="group" :aria-label="`${power.name} uses`">
             <button v-for="index in power.max" :key="index" type="button" class="pip" :class="{ spent: index - 1 >= power.left }"

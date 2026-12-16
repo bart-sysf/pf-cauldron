@@ -5,6 +5,7 @@ import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } fro
 import { conditionalAmount } from '../engine/features';
 import { classLevelRows, levelRows } from '../engine/level-edit';
 import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
+import ExplainNumber from './ExplainNumber.vue';
 import CharacterFeatures from './CharacterFeatures.vue';
 import HeartIcon from './HeartIcon.vue';
 import type { Catalog } from '../catalog/types';
@@ -225,7 +226,7 @@ function choiceEntries(group: Group) {
                     {{ skill.name }} <span class="skill-ability">{{ skill.ability.toUpperCase() }}</span></th>
                   <td>{{ result.characterClass ? skill.classSkill ? 'Yes' : 'No' : '—' }}</td>
                   <td>{{ skill.rank }}</td>
-                  <td :class="{ emphasis: !skill.unavailable && !skill.blocked }">{{ skill.blocked ?? (skill.unavailable ? 'Untrained' : signed(skill.total)) }}
+                  <td :class="{ emphasis: !skill.unavailable && !skill.blocked }"><template v-if="skill.blocked || skill.unavailable">{{ skill.blocked ?? 'Untrained' }}</template><ExplainNumber v-else :k="`skill:${skill.id}`" :label="`${skill.name} total`" :none="only !== undefined || skill.total === null">{{ signed(skill.total) }}</ExplainNumber>
                     <small v-for="alternative in skill.alternatives" :key="alternative.name" class="section-note">
                       {{ signed(alternative.total) }} via {{ alternative.name }}
                     </small>

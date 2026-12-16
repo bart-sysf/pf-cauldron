@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, provide } from 'vue';
 import { extractClassIds } from '../engine/extracts';
 import { combatSummary } from '../engine/progression';
 import ActivatedItems from './ActivatedItems.vue';
@@ -22,11 +22,13 @@ import AlchemistPowers from './AlchemistPowers.vue';
 import AlchemistExtracts from './AlchemistExtracts.vue';
 import TableStatus from './TableStatus.vue';
 import AfflictionsPanel from './AfflictionsPanel.vue';
+import { explainSourceKey } from './useExplain';
 import type { TableProps } from './useTable';
 
 const props = defineProps<TableProps & { wide: boolean }>();
 // The Combat view needs carried weapons, option damage and a no-effects comparison, which the shared sheet leaves out.
 const combat = computed(() => combatSummary(props.catalog, props.choices, props.result.progression));
+provide(explainSourceKey, { sheet: combat, combat: true });
 const shared = computed(() => ({ catalog: props.catalog, choices: props.choices, result: props.result, session: props.session }));
 const full = computed(() => ({ ...shared.value, combat: combat.value }));
 const extractIds = computed(() => extractClassIds(props.result.progression.classHistory, props.choices.spells?.classes));

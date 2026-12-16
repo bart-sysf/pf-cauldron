@@ -447,7 +447,7 @@ export const ageCategories = [
 export type AgeCategory = typeof ageCategories[number]['id'];
 const physicalAbilities: ReadonlySet<AbilityId> = new Set(['str', 'dex', 'con']);
 
-function ageAdjustment(choices: CharacterChoices, ability: AbilityId) {
+export function ageAdjustment(choices: CharacterChoices, ability: AbilityId) {
   const age = ageCategories.find(({ id }) => id === choices.ageCategory);
   if (!age) return 0;
   if (!physicalAbilities.has(ability)) return age.mental;

@@ -8,6 +8,7 @@ import {
 } from '../engine/session';
 import type { AbilityId, BonusType } from '../catalog/types';
 import { addAbilityLoss, clearAbilityLoss, lowerAbilityLoss } from '../engine/afflictions';
+import ExplainNumber from './ExplainNumber.vue';
 import EncounterRow from './EncounterRow.vue';
 import SheetDialog from './SheetDialog.vue';
 import { saveNames, useTable, type TableProps } from './useTable';
@@ -215,7 +216,7 @@ const tagClass = computed(() => tag.value === 'dead' || tag.value === 'dying' ? 
       <h2 id="status-heading" class="visually-hidden">Status</h2>
       <p class="hp-line">
         <span class="hp-label">HP</span>
-        <strong class="hp-value" aria-label="Hit points">{{ current ?? '—' }} / {{ maxHp ?? '—' }}</strong>
+        <strong class="hp-value" role="group" aria-label="Hit points">{{ current ?? '—' }} / <ExplainNumber k="hp" label="Maximum hit points" :none="maxHp === null">{{ maxHp ?? '—' }}</ExplainNumber></strong>
         <span v-if="state.nonlethal" class="hp-extra nonlethal">Nonlethal {{ state.nonlethal }}</span>
         <span v-if="state.temp" class="hp-extra temp">Temp {{ state.temp }}</span>
         <span v-if="tag" class="state-tag" :class="tagClass">{{ hpStateNames[tag] }}</span>
