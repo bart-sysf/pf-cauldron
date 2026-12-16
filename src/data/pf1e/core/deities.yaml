@@ -15,6 +15,7 @@ entries:
     allowedAlignments: [Lawful Neutral, Lawful Evil, Neutral Evil]
     domains: [evil, fire, law, magic, trickery]
     favoredWeapon: mace
+    groups: [archdevil]
   - id: calistria
     name: Calistria
     description: Goddess of desire, deception and retribution.
@@ -22,6 +23,7 @@ entries:
     allowedAlignments: [Chaotic Good, Neutral, Chaotic Neutral, Chaotic Evil]
     domains: [chaos, charm, knowledge, luck, trickery]
     favoredWeapon: whip
+    groups: [elven]
   - id: cayden-cailean
     name: Cayden Cailean
     description: Patron of freedom, courage and good drink.
@@ -36,6 +38,7 @@ entries:
     allowedAlignments: [Neutral Good, Chaotic Good, Chaotic Neutral]
     domains: [chaos, good, liberation, luck, travel]
     favoredWeapon: starknife
+    groups: [elven]
   - id: erastil
     name: Erastil
     description: Guardian of families and rural communities, revered by farmers and hunters.
@@ -78,6 +81,7 @@ entries:
     allowedAlignments: [Chaotic Neutral, Neutral Evil, Chaotic Evil]
     domains: [chaos, evil, madness, strength, trickery]
     favoredWeapon: falchion
+    groups: [demon-lord]
   - id: nethys
     name: Nethys
     description: God of magic in its protective and destructive forms.
@@ -85,6 +89,7 @@ entries:
     allowedAlignments: [Neutral Good, Lawful Neutral, Neutral, Chaotic Neutral, Neutral Evil]
     domains: [destruction, knowledge, magic, protection, rune]
     favoredWeapon: quarterstaff
+    groups: [elven]
   - id: norgorber
     name: Norgorber
     description: Patron of secrets, poison, murder and greed.
@@ -127,6 +132,7 @@ entries:
     allowedAlignments: [Lawful Good, Neutral Good, Lawful Neutral]
     domains: [artifice, earth, good, law, protection]
     favoredWeapon: warhammer
+    groups: [dwarven]
   - id: urgathoa
     name: Urgathoa
     description: Goddess of unrestrained appetite, disease and undeath.

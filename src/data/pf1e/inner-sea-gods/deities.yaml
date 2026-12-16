@@ -1,0 +1,2306 @@
+# Paizo deity references are used under the Community Use Policy. See PROVENANCE.md.
+kind: deities
+entries:
+  - id: abraxas
+    name: Abraxas
+    description: "Areas of concern: forbidden lore, magic, snakes."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - knowledge
+      - magic
+    favoredWeapon: whip
+    groups:
+      - demon-lord
+  - id: achaekek
+    name: Achaekek
+    description: "Areas of concern: assassinations, divine punishment, the red mantis."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - death
+      - evil
+      - law
+      - trickery
+      - war
+    favoredWeapon: sawtooth-sabre
+  - id: aldinach
+    name: Aldinach
+    description: "Areas of concern: sand, scorpions, thirst."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - sun
+    favoredWeapon: kukri
+    groups:
+      - demon-lord
+  - id: alseta
+    name: Alseta
+    description: "Areas of concern: doors, transitions, years."
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Good
+      - Lawful Neutral
+      - Neutral
+      - Lawful Evil
+    domains:
+      - community
+      - law
+      - magic
+      - protection
+    favoredWeapon: dagger
+  - id: andirifkhu
+    name: Andirifkhu
+    description: "Areas of concern: knives, illusions, traps."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - luck
+      - trickery
+    favoredWeapon: kukri
+    groups:
+      - demon-lord
+  - id: angazhan
+    name: Angazhan
+    description: "Areas of concern: apes, jungles, tyrants."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - plant
+    favoredWeapon: spear
+    groups:
+      - demon-lord
+  - id: apollyon
+    name: Apollyon
+    description: "Areas of concern: pestilence."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - air
+      - darkness
+      - destruction
+      - evil
+    favoredWeapon: scythe
+    groups:
+      - horseman
+  - id: apsu
+    name: Apsu
+    description: "Areas of concern: good dragons, leadership, peace."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - artifice
+      - good
+      - law
+      - travel
+    favoredWeapon: quarterstaff
+  - id: areshkagal
+    name: Areshkagal
+    description: "Areas of concern: greed, portals, riddles."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - air
+      - chaos
+      - evil
+      - trickery
+    favoredWeapon: sickle
+    groups:
+      - demon-lord
+  - id: arshea
+    name: Arshea
+    description: "Areas of concern: freedom, physical beauty, sexuality."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - charm
+      - good
+      - liberation
+      - strength
+    favoredWeapon: flail
+    groups:
+      - empyreal-lord
+  - id: ashava
+    name: Ashava
+    description: "Areas of concern: dancers, lonely spirits, moonlight."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - darkness
+      - good
+      - repose
+    favoredWeapon: bladed-scarf
+    groups:
+      - empyreal-lord
+  - id: ayrzul
+    name: Ayrzul
+    description: "Areas of concern: buried secrets, earth, metal."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - destruction
+      - earth
+      - evil
+      - strength
+    favoredWeapon: morningstar
+    groups:
+      - elemental-lord
+  - id: azathoth
+    name: Azathoth
+    description: "Areas of concern: entropy, madness, mindless destruction."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - madness
+      - sun
+    favoredWeapon: warhammer
+    groups:
+      - outer-god
+  - id: baalzebul
+    name: Baalzebul
+    description: "Areas of concern: arrogance, flies, lies."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - air
+      - death
+      - evil
+      - law
+    favoredWeapon: spear
+    groups:
+      - archdevil
+  - id: baphomet
+    name: Baphomet
+    description: "Areas of concern: beasts, labyrinths, minotaurs."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - strength
+    favoredWeapon: glaive
+    groups:
+      - demon-lord
+  - id: barbatos
+    name: Barbatos
+    description: "Areas of concern: animals, corruption, gateways."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - evil
+      - law
+      - magic
+      - travel
+    favoredWeapon: quarterstaff
+    groups:
+      - archdevil
+  - id: belial
+    name: Belial
+    description: "Areas of concern: adultery, deception, desire."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - charm
+      - destruction
+      - evil
+      - law
+    favoredWeapon: ranseur
+    groups:
+      - archdevil
+  - id: benorus
+    name: Benorus
+    description: "Areas of concern: hidden wonders, mines, subterranean creatures."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - darkness
+      - earth
+      - good
+      - rune
+    favoredWeapon: heavy-mace
+    groups:
+      - empyreal-lord
+  - id: besmara
+    name: Besmara
+    description: "Areas of concern: piracy, sea monsters, strife."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - trickery
+      - war
+      - water
+      - weather
+    favoredWeapon: rapier
+  - id: bharnarol
+    name: Bharnarol
+    description: "Areas of concern: creativity, invention, persistence."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - artifice
+      - community
+      - good
+      - knowledge
+    favoredWeapon: sickle
+    groups:
+      - empyreal-lord
+  - id: black-butterfly
+    name: Black Butterfly
+    description: "Areas of concern: distance, silence, space."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - liberation
+    favoredWeapon: starknife
+    groups:
+      - empyreal-lord
+  - id: bokrug
+    name: Bokrug
+    description: "Areas of concern: revenge, storms, water."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - water
+      - weather
+    favoredWeapon: ranseur
+    groups:
+      - great-old-one
+  - id: bolka
+    name: Bolka
+    description: "Areas of concern: beauty, desire, love."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - charm
+      - community
+      - good
+      - healing
+    favoredWeapon: heavy-mace
+    groups:
+      - dwarven
+  - id: brigh
+    name: Brigh
+    description: "Areas of concern: clockwork, invention, time."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - artifice
+      - earth
+      - fire
+      - knowledge
+    favoredWeapon: light-hammer
+  - id: cernunnos
+    name: Cernunnos
+    description: "Areas of concern: fertility, seasons, wild animals."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - animal
+      - chaos
+      - good
+      - plant
+    favoredWeapon: longbow
+    groups:
+      - empyreal-lord
+  - id: chadali
+    name: Chadali
+    description: "Areas of concern: fate, safety, serendipity."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - luck
+      - protection
+    favoredWeapon: net
+    groups:
+      - empyreal-lord
+  - id: charon
+    name: Charon
+    description: "Areas of concern: death."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - death
+      - evil
+      - knowledge
+      - water
+    favoredWeapon: quarterstaff
+    groups:
+      - horseman
+  - id: chucaro
+    name: Chucaro
+    description: "Areas of concern: dreams, hallucinations, mists."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - madness
+      - magic
+    favoredWeapon: morningstar
+    groups:
+      - empyreal-lord
+  - id: count-ranalc
+    name: Count Ranalc
+    description: "Areas of concern: betrayal, exiles, shadows."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - darkness
+      - nobility
+      - travel
+    favoredWeapon: rapier
+    groups:
+      - eldest
+  - id: cthulhu
+    name: Cthulhu
+    description: "Areas of concern: cataclysms, dreams, the stars."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - madness
+    favoredWeapon: dagger
+    groups:
+      - great-old-one
+  - id: cyth-vsug
+    name: Cyth-V'sug
+    description: "Areas of concern: disease, fungus, parasites."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - earth
+      - evil
+      - plant
+    favoredWeapon: scimitar
+    groups:
+      - demon-lord
+  - id: dagon
+    name: Dagon
+    description: "Areas of concern: deformity, sea monsters, the sea."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - water
+    favoredWeapon: trident
+    groups:
+      - demon-lord
+  - id: dahak
+    name: Dahak
+    description: "Areas of concern: destruction, evil dragons, greed."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - trickery
+    favoredWeapon: whip
+  - id: dalenydra
+    name: Dalenydra
+    description: "Areas of concern: battlefield healing, caregiving, sanctuaries."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - healing
+      - protection
+      - repose
+    favoredWeapon: light-mace
+    groups:
+      - empyreal-lord
+  - id: damerrich
+    name: Damerrich
+    description: "Areas of concern: executions, judiciousness, responsibility."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - death
+      - glory
+      - good
+      - law
+    favoredWeapon: greataxe
+    groups:
+      - empyreal-lord
+  - id: deskari
+    name: Deskari
+    description: "Areas of concern: chasms, infestations, locusts."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - war
+    favoredWeapon: scythe
+    groups:
+      - demon-lord
+  - id: dispater
+    name: Dispater
+    description: "Areas of concern: cities, prisons, rulership."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - evil
+      - law
+      - nobility
+      - trickery
+    favoredWeapon: heavy-mace
+    groups:
+      - archdevil
+  - id: dranngvit
+    name: Dranngvit
+    description: "Areas of concern: debt, pursuit, vengeance."
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Good
+      - Lawful Neutral
+      - Neutral
+      - Lawful Evil
+    domains:
+      - knowledge
+      - law
+      - strength
+      - travel
+    favoredWeapon: light-pick
+    groups:
+      - dwarven
+  - id: droskar
+    name: Droskar
+    description: "Areas of concern: cheating, slavery, toil."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - artifice
+      - charm
+      - darkness
+      - evil
+      - trickery
+    favoredWeapon: light-hammer
+    groups:
+      - dwarven
+  - id: eldas
+    name: Eldas
+    description: "Areas of concern: architecture, masonry, planning."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - artifice
+      - earth
+      - good
+      - law
+    favoredWeapon: light-pick
+    groups:
+      - empyreal-lord
+  - id: eritrice
+    name: Eritrice
+    description: "Areas of concern: debate, opinions, truth."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - charm
+      - good
+      - knowledge
+      - nobility
+    favoredWeapon: dagger
+    groups:
+      - empyreal-lord
+  - id: falayna
+    name: Falayna
+    description: "Areas of concern: femininity, martial training, rings."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - law
+      - liberation
+      - strength
+    favoredWeapon: longsword
+    groups:
+      - empyreal-lord
+  - id: findeladlara
+    name: Findeladlara
+    description: "Areas of concern: architecture, art, twilight."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - air
+      - artifice
+      - chaos
+      - community
+      - good
+    favoredWeapon: quarterstaff
+    groups:
+      - elven
+  - id: flauros
+    name: Flauros
+    description: "Areas of concern: fire, salamanders, volcanoes."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - fire
+      - war
+    favoredWeapon: spear
+    groups:
+      - demon-lord
+  - id: geryon
+    name: Geryon
+    description: "Areas of concern: forbidden knowledge, heresy, snakes."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - evil
+      - law
+      - strength
+      - water
+    favoredWeapon: heavy-flail
+    groups:
+      - archdevil
+  - id: ghenshau
+    name: Ghenshau
+    description: "Areas of concern: ignorance, placidity, simplicity."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - community
+      - good
+      - law
+      - repose
+    favoredWeapon: handaxe
+    groups:
+      - empyreal-lord
+  - id: ghlaunder
+    name: Ghlaunder
+    description: "Areas of concern: infection, parasites, stagnation."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - air
+      - animal
+      - chaos
+      - destruction
+      - evil
+    favoredWeapon: spear
+  - id: gogunta
+    name: Gogunta
+    description: "Areas of concern: amphibians, boggards, swamps."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - evil
+      - water
+    favoredWeapon: whip
+    groups:
+      - demon-lord
+  - id: groetus
+    name: Groetus
+    description: "Areas of concern: empty places, oblivion, ruins."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - darkness
+      - destruction
+      - madness
+    favoredWeapon: heavy-flail
+  - id: grundinnar
+    name: Grundinnar
+    description: "Areas of concern: friendship, loyalty, peace."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - community
+      - good
+      - law
+      - protection
+    favoredWeapon: warhammer
+    groups:
+      - dwarven
+  - id: gyronna
+    name: Gyronna
+    description: "Areas of concern: extortion, hatred, spite."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - madness
+    favoredWeapon: dagger
+  - id: haagenti
+    name: Haagenti
+    description: "Areas of concern: alchemy, invention, transformation."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - artifice
+      - chaos
+      - evil
+      - strength
+    favoredWeapon: battleaxe
+    groups:
+      - demon-lord
+  - id: halcamora
+    name: Halcamora
+    description: "Areas of concern: gardens, orchards, wine."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - luck
+      - plant
+      - weather
+    favoredWeapon: club
+    groups:
+      - empyreal-lord
+  - id: hanspur
+    name: Hanspur
+    description: "Areas of concern: river travel, rivers, smugglers."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - travel
+      - water
+    favoredWeapon: trident
+  - id: hastur
+    name: Hastur
+    description: "Areas of concern: decadence, disorder, nihilism."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - rune
+    favoredWeapon: rapier
+    groups:
+      - great-old-one
+  - id: hembad
+    name: Hembad
+    description: "Areas of concern: connections, matchmaking, synergy."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - charm
+      - good
+      - luck
+    favoredWeapon: spiked-chain
+    groups:
+      - empyreal-lord
+  - id: hshurha
+    name: Hshurha
+    description: "Areas of concern: air, last breaths, windstorms."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - air
+      - destruction
+      - evil
+      - weather
+    favoredWeapon: longbow
+    groups:
+      - elemental-lord
+  - id: imbrex
+    name: Imbrex
+    description: "Areas of concern: endings, statues, twins."
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Good
+      - Lawful Neutral
+      - Neutral
+      - Lawful Evil
+    domains:
+      - community
+      - earth
+      - law
+      - strength
+    favoredWeapon: dire-flail
+    groups:
+      - eldest
+  - id: immonhiel
+    name: Immonhiel
+    description: "Areas of concern: herbs, medicine, toads."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - healing
+      - plant
+    favoredWeapon: handaxe
+    groups:
+      - empyreal-lord
+  - id: irez
+    name: Irez
+    description: "Areas of concern: cards, scribes, spells."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - luck
+      - magic
+      - rune
+    favoredWeapon: dart
+    groups:
+      - empyreal-lord
+  - id: jaidz
+    name: Jaidz
+    description: "Areas of concern: cowards, the untested, youths."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - glory
+      - good
+      - protection
+      - travel
+    favoredWeapon: short-sword
+    groups:
+      - empyreal-lord
+  - id: jalaijatali
+    name: Jalaijatali
+    description: "Areas of concern: natural music, rapids, waterfalls."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - water
+    favoredWeapon: whip
+    groups:
+      - empyreal-lord
+  - id: jezelda
+    name: Jezelda
+    description: "Areas of concern: desolation, the moon, werewolves."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - trickery
+    favoredWeapon: scimitar
+    groups:
+      - demon-lord
+  - id: jubilex
+    name: Jubilex
+    description: "Areas of concern: ooze, poison, sloth."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - water
+    favoredWeapon: heavy-mace
+    groups:
+      - demon-lord
+  - id: kabriri
+    name: Kabriri
+    description: "Areas of concern: ghouls, graves, secrets kept by the dead."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - evil
+      - knowledge
+    favoredWeapon: flail
+    groups:
+      - demon-lord
+  - id: kelinahat
+    name: Kelinahat
+    description: "Areas of concern: intelligence, spies, stealth."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - darkness
+      - good
+      - knowledge
+      - law
+    favoredWeapon: short-sword
+    groups:
+      - empyreal-lord
+  - id: kelizandri
+    name: Kelizandri
+    description: "Areas of concern: drowning, water, waves."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - destruction
+      - evil
+      - travel
+      - water
+    favoredWeapon: trident
+    groups:
+      - elemental-lord
+  - id: keltheald
+    name: Keltheald
+    description: "Areas of concern: natural formations, sunsets, vistas."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - sun
+      - travel
+    favoredWeapon: halberd
+    groups:
+      - empyreal-lord
+  - id: ketephys
+    name: Ketephys
+    description: "Areas of concern: forestry, hunting, the moon."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - animal
+      - chaos
+      - good
+      - plant
+      - weather
+    favoredWeapon: longbow
+    groups:
+      - elven
+  - id: korada
+    name: Korada
+    description: "Areas of concern: foresight, forgiveness, peace."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - healing
+      - magic
+      - protection
+    favoredWeapon: unarmed-strike
+    groups:
+      - empyreal-lord
+  - id: kostchtchie
+    name: Kostchtchie
+    description: "Areas of concern: cold, giants, revenge."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - strength
+      - war
+    favoredWeapon: warhammer
+    groups:
+      - demon-lord
+  - id: kroina
+    name: Kroina
+    description: "Areas of concern: divination, eyes, instincts."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - knowledge
+      - law
+      - magic
+    favoredWeapon: longbow
+    groups:
+      - empyreal-lord
+  - id: kurgess
+    name: Kurgess
+    description: "Areas of concern: bravery, competition, sport."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - community
+      - good
+      - luck
+      - strength
+      - travel
+    favoredWeapon: javelin
+  - id: lalaci
+    name: Lalaci
+    description: "Areas of concern: rainbows, relaxation, shade."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - luck
+      - sun
+    favoredWeapon: sling
+    groups:
+      - empyreal-lord
+  - id: lorris
+    name: Lorris
+    description: "Areas of concern: charity, the disadvantaged, volunteering."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - community
+      - good
+      - liberation
+      - protection
+    favoredWeapon: short-spear
+    groups:
+      - empyreal-lord
+  - id: lymnieris
+    name: Lymnieris
+    description: "Areas of concern: prostitution, rites of passage, virginity."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - community
+      - good
+      - law
+      - protection
+    favoredWeapon: longsword
+    groups:
+      - empyreal-lord
+  - id: lythertida
+    name: Lythertida
+    description: "Areas of concern: idealism, potential, young death."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - community
+      - death
+      - good
+      - healing
+    favoredWeapon: unarmed-strike
+    groups:
+      - empyreal-lord
+  - id: magdh
+    name: Magdh
+    description: "Areas of concern: complexity, fate, triplets."
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Good
+      - Lawful Neutral
+      - Neutral
+      - Lawful Evil
+    domains:
+      - knowledge
+      - law
+      - luck
+      - rune
+    favoredWeapon: scythe
+    groups:
+      - eldest
+  - id: magrim
+    name: Magrim
+    description: "Areas of concern: death, fate, underworld."
+    alignment: Lawful Neutral
+    allowedAlignments:
+      - Lawful Good
+      - Lawful Neutral
+      - Neutral
+      - Lawful Evil
+    domains:
+      - earth
+      - law
+      - repose
+      - rune
+    favoredWeapon: warhammer
+    groups:
+      - dwarven
+  - id: mammon
+    name: Mammon
+    description: "Areas of concern: avarice, watchfulness, wealth."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - artifice
+      - earth
+      - evil
+      - law
+    favoredWeapon: short-spear
+    groups:
+      - archdevil
+  - id: marishi
+    name: Marishi
+    description: "Areas of concern: athletics, contests, sports."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - healing
+      - strength
+    favoredWeapon: spiked-gauntlet
+    groups:
+      - empyreal-lord
+  - id: mazmezz
+    name: Mazmezz
+    description: "Areas of concern: bindings, driders, vermin."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - destruction
+      - evil
+    favoredWeapon: net
+    groups:
+      - demon-lord
+  - id: mephistopheles
+    name: Mephistopheles
+    description: "Areas of concern: contracts, devils, secrets."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - evil
+      - knowledge
+      - law
+      - rune
+    favoredWeapon: trident
+    groups:
+      - archdevil
+  - id: mestama
+    name: Mestama
+    description: "Areas of concern: cruelty, deception, hags."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - charm
+      - evil
+      - trickery
+    favoredWeapon: punching-dagger
+    groups:
+      - demon-lord
+  - id: mhar
+    name: Mhar
+    description: "Areas of concern: caverns, mountains, volcanoes."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - earth
+      - fire
+    favoredWeapon: heavy-pick
+    groups:
+      - great-old-one
+  - id: milani
+    name: Milani
+    description: "Areas of concern: devotion, hope, uprisings."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - healing
+      - liberation
+      - protection
+    favoredWeapon: morningstar
+  - id: moloch
+    name: Moloch
+    description: "Areas of concern: fire, obedience, war."
+    alignment: Lawful Evil
+    allowedAlignments:
+      - Lawful Neutral
+      - Lawful Evil
+      - Neutral Evil
+    domains:
+      - evil
+      - fire
+      - law
+      - war
+    favoredWeapon: whip
+    groups:
+      - archdevil
+  - id: naderi
+    name: Naderi
+    description: "Areas of concern: drowning, romantic tragedy, suicide."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - charm
+      - nobility
+      - repose
+      - water
+    favoredWeapon: dagger
+  - id: neshen
+    name: Neshen
+    description: "Areas of concern: penitence, repentance, suffering."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - law
+      - liberation
+      - strength
+    favoredWeapon: ranseur
+    groups:
+      - empyreal-lord
+  - id: ng
+    name: Ng
+    description: "Areas of concern: seasons, secrets, wanderers."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - knowledge
+      - magic
+      - travel
+      - weather
+    favoredWeapon: gauntlet
+    groups:
+      - eldest
+  - id: nivi-rhombodazzle
+    name: Nivi Rhombodazzle
+    description: "Areas of concern: gems, stealth, gambling."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - community
+      - earth
+      - luck
+      - trickery
+    favoredWeapon: light-hammer
+  - id: nocticula
+    name: Nocticula
+    description: "Areas of concern: assassins, darkness, lust."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - charm
+      - darkness
+      - evil
+    favoredWeapon: hand-crossbow
+    groups:
+      - demon-lord
+  - id: nurgal
+    name: Nurgal
+    description: "Areas of concern: deserts, senseless warfare, the sun."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - fire
+      - sun
+    favoredWeapon: heavy-mace
+    groups:
+      - demon-lord
+  - id: nyarlathotep-black-pharaoh
+    name: Nyarlathotep (Black Pharaoh)
+    description: "Areas of concern: conspiracies, dangerous secrets, forbidden magic."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - knowledge
+      - magic
+      - trickery
+    favoredWeapon: quarterstaff
+    groups:
+      - outer-god
+  - id: nyarlathotep-haunter-of-the-dark
+    name: Nyarlathotep (Haunter of the Dark)
+    description: "Areas of concern: conspiracies, dangerous secrets, forbidden magic."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - darkness
+      - evil
+      - knowledge
+      - magic
+    favoredWeapon: dagger
+    groups:
+      - outer-god
+  - id: olheon
+    name: Olheon
+    description: "Areas of concern: deservedness, nobility, rulership."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - law
+      - nobility
+      - protection
+    favoredWeapon: halberd
+    groups:
+      - empyreal-lord
+  - id: ondisso
+    name: Ondisso
+    description: "Areas of concern: elevation, incorruptibility, resisting temptation."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - good
+      - liberation
+      - protection
+      - strength
+    favoredWeapon: light-crossbow
+    groups:
+      - empyreal-lord
+  - id: orcus
+    name: Orcus
+    description: "Areas of concern: death, necromancy, wrath."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - evil
+      - magic
+    favoredWeapon: heavy-mace
+    groups:
+      - demon-lord
+  - id: orgesh
+    name: Orgesh
+    description: "Areas of concern: alchemy, hunger, subterranean waterways."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - earth
+      - evil
+      - water
+    favoredWeapon: spear
+    groups:
+      - great-old-one
+  - id: pazuzu
+    name: Pazuzu
+    description: "Areas of concern: the sky, temptation, winged creatures."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - air
+      - chaos
+      - evil
+      - trickery
+    favoredWeapon: longsword
+    groups:
+      - demon-lord
+  - id: picoperi
+    name: Picoperi
+    description: "Areas of concern: jokes, pranks, surprises."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - charm
+      - good
+      - trickery
+    favoredWeapon: blowgun
+    groups:
+      - empyreal-lord
+  - id: pulura
+    name: Pulura
+    description: "Areas of concern: constellations, homesickness, northern lights."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - air
+      - chaos
+      - good
+      - weather
+    favoredWeapon: sling
+    groups:
+      - empyreal-lord
+  - id: ragadahn
+    name: Ragadahn
+    description: "Areas of concern: linnorms, oceans, spirals."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - water
+    favoredWeapon: whip
+    groups:
+      - eldest
+  - id: reymenda
+    name: Reymenda
+    description: "Areas of concern: childlessness, endings, responsibility."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - destruction
+      - good
+      - healing
+    favoredWeapon: falchion
+    groups:
+      - empyreal-lord
+  - id: rowdrosh
+    name: Rowdrosh
+    description: "Areas of concern: herd animals, husbandry, shepherds."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - animal
+      - good
+      - protection
+      - travel
+    favoredWeapon: quarterstaff
+    groups:
+      - empyreal-lord
+  - id: seramaydiel
+    name: Seramaydiel
+    description: "Areas of concern: communication, inspiration, music."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - air
+      - charm
+      - good
+      - nobility
+    favoredWeapon: blowgun
+    groups:
+      - empyreal-lord
+  - id: shax
+    name: Shax
+    description: "Areas of concern: envy, lies, murder."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - destruction
+      - evil
+      - nobility
+    favoredWeapon: dagger
+    groups:
+      - demon-lord
+  - id: shei
+    name: Shei
+    description: "Areas of concern: age, life, self-actualization."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - community
+      - good
+      - healing
+      - liberation
+    favoredWeapon: sickle
+    groups:
+      - empyreal-lord
+  - id: shivaska
+    name: Shivaska
+    description: "Areas of concern: aberrations, clocks, prisons."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - darkness
+      - evil
+      - madness
+    favoredWeapon: heavy-flail
+    groups:
+      - demon-lord
+  - id: shub-niggurath
+    name: Shub-Niggurath
+    description: "Areas of concern: fertility, forests, monsters."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - plant
+    favoredWeapon: dagger
+    groups:
+      - outer-god
+  - id: shyka
+    name: Shyka
+    description: "Areas of concern: entropy, reincarnation, time."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - death
+      - destruction
+      - madness
+      - magic
+    favoredWeapon: light-mace
+    groups:
+      - eldest
+  - id: sifkesh
+    name: Sifkesh
+    description: "Areas of concern: despair, heresy, suicide."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - madness
+      - trickery
+    favoredWeapon: war-razor
+    groups:
+      - demon-lord
+  - id: sinashakti
+    name: Sinashakti
+    description: "Areas of concern: journeys, joy, messengers."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - luck
+      - travel
+    favoredWeapon: shortbow
+    groups:
+      - empyreal-lord
+  - id: sivanah
+    name: Sivanah
+    description: "Areas of concern: illusions, mystery, reflections."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - knowledge
+      - madness
+      - magic
+      - rune
+      - trickery
+    favoredWeapon: bladed-scarf
+  - id: smiad
+    name: Smiad
+    description: "Areas of concern: dragon-hunting, honor, renown."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - law
+      - nobility
+      - war
+    favoredWeapon: greatsword
+    groups:
+      - empyreal-lord
+  - id: socothbenoth
+    name: Socothbenoth
+    description: "Areas of concern: perversion, pride, taboos."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - charm
+      - evil
+      - travel
+    favoredWeapon: quarterstaff
+    groups:
+      - demon-lord
+  - id: soralyon
+    name: Soralyon
+    description: "Areas of concern: guardians, magic, monuments."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - artifice
+      - earth
+      - good
+      - protection
+    favoredWeapon: heavy-pick
+    groups:
+      - empyreal-lord
+  - id: svarozic
+    name: Svarozic
+    description: "Areas of concern: ingenuity, parenthood, refinement."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - community
+      - fire
+      - good
+      - law
+    favoredWeapon: scythe
+    groups:
+      - empyreal-lord
+  - id: szuriel
+    name: Szuriel
+    description: "Areas of concern: war."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - evil
+      - fire
+      - strength
+      - war
+    favoredWeapon: greatsword
+    groups:
+      - horseman
+  - id: tanagaar
+    name: Tanagaar
+    description: "Areas of concern: night, owls, watchfulness."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - animal
+      - darkness
+      - good
+      - law
+    favoredWeapon: kukri
+    groups:
+      - empyreal-lord
+  - id: thamir-gixx
+    name: Thamir Gixx
+    description: "Areas of concern: greed, opportunity, thievery."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - nobility
+      - trickery
+    favoredWeapon: dagger
+  - id: the-green-mother
+    name: The Green Mother
+    description: "Areas of concern: carnivorous plants, intrigue, seduction."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - charm
+      - earth
+      - evil
+      - plant
+    favoredWeapon: sickle
+    groups:
+      - eldest
+  - id: the-lantern-king
+    name: The Lantern King
+    description: "Areas of concern: laughter, mischief, transformation."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - charm
+      - madness
+      - trickery
+    favoredWeapon: dagger
+    groups:
+      - eldest
+  - id: the-lost-prince
+    name: The Lost Prince
+    description: "Areas of concern: forgotten things, sadness, solitude."
+    alignment: Neutral
+    allowedAlignments:
+      - Neutral Good
+      - Lawful Neutral
+      - Neutral
+      - Chaotic Neutral
+      - Neutral Evil
+    domains:
+      - knowledge
+      - madness
+      - nobility
+      - repose
+    favoredWeapon: quarterstaff
+    groups:
+      - eldest
+  - id: thisamet
+    name: Thisamet
+    description: "Areas of concern: celebrations, feasts, holidays."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - community
+      - fire
+      - good
+    favoredWeapon: short-sword
+    groups:
+      - empyreal-lord
+  - id: tolc
+    name: Tolc
+    description: "Areas of concern: cold, frozen wilds, survival."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - good
+      - travel
+      - water
+    favoredWeapon: javelin
+    groups:
+      - empyreal-lord
+  - id: trelmarixian
+    name: Trelmarixian
+    description: "Areas of concern: famine."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - earth
+      - evil
+      - madness
+      - weather
+    favoredWeapon: spiked-gauntlet
+    groups:
+      - horseman
+  - id: urxehl
+    name: Urxehl
+    description: "Areas of concern: natural disasters, storms, trolls."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - fire
+      - weather
+    favoredWeapon: greatclub
+    groups:
+      - demon-lord
+  - id: uskyeria
+    name: Uskyeria
+    description: "Areas of concern: hunting, prudence, slumber."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - animal
+      - good
+      - repose
+      - strength
+    favoredWeapon: scimitar
+    groups:
+      - empyreal-lord
+  - id: valani
+    name: Valani
+    description: "Areas of concern: change, growth, primal forces."
+    alignment: Chaotic Good
+    allowedAlignments:
+      - Neutral Good
+      - Chaotic Good
+      - Chaotic Neutral
+    domains:
+      - chaos
+      - earth
+      - good
+      - weather
+    favoredWeapon: club
+    groups:
+      - empyreal-lord
+  - id: winlas
+    name: Winlas
+    description: "Areas of concern: ceremonies, religiousness, service."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - knowledge
+      - law
+      - protection
+    favoredWeapon: heavy-mace
+    groups:
+      - empyreal-lord
+  - id: xhamen-dor
+    name: Xhamen-Dor
+    description: "Areas of concern: decay, parasites, transformation."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - death
+      - evil
+      - plant
+      - trickery
+    favoredWeapon: spear
+    groups:
+      - great-old-one
+  - id: xoveron
+    name: Xoveron
+    description: "Areas of concern: gargoyles, gluttony, ruins."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - earth
+      - evil
+      - strength
+    favoredWeapon: ranseur
+    groups:
+      - demon-lord
+  - id: ydersius
+    name: Ydersius
+    description: "Areas of concern: serpentfolk, immortality, poison."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - evil
+      - nobility
+      - war
+    favoredWeapon: dagger
+  - id: yhidothrus
+    name: Yhidothrus
+    description: "Areas of concern: age, time, worms."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - evil
+      - repose
+    favoredWeapon: spiked-chain
+    groups:
+      - demon-lord
+  - id: ylimancha
+    name: Ylimancha
+    description: "Areas of concern: coastal waters, fisherfolk, flying creatures."
+    alignment: Neutral Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Chaotic Good
+      - Neutral
+    domains:
+      - air
+      - animal
+      - good
+      - water
+    favoredWeapon: longbow
+    groups:
+      - empyreal-lord
+  - id: ymeri
+    name: Ymeri
+    description: "Areas of concern: deserts, fire, volcanoes."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - destruction
+      - evil
+      - fire
+      - war
+    favoredWeapon: longsword
+    groups:
+      - elemental-lord
+  - id: yog-sothoth
+    name: Yog-Sothoth
+    description: "Areas of concern: gates, space, time."
+    alignment: Chaotic Neutral
+    allowedAlignments:
+      - Chaotic Good
+      - Neutral
+      - Chaotic Neutral
+      - Chaotic Evil
+    domains:
+      - chaos
+      - darkness
+      - knowledge
+      - travel
+    favoredWeapon: dagger
+    groups:
+      - outer-god
+  - id: zevgavizeb
+    name: Zevgavizeb
+    description: "Areas of concern: caverns, reptiles, troglodytes."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - animal
+      - chaos
+      - evil
+      - strength
+    favoredWeapon: spiked-gauntlet
+    groups:
+      - demon-lord
+  - id: zohls
+    name: Zohls
+    description: "Areas of concern: determination, investigation, truth."
+    alignment: Lawful Good
+    allowedAlignments:
+      - Lawful Good
+      - Neutral Good
+      - Lawful Neutral
+    domains:
+      - good
+      - knowledge
+      - law
+      - travel
+    favoredWeapon: heavy-crossbow
+    groups:
+      - empyreal-lord
+  - id: zura
+    name: Zura
+    description: "Areas of concern: blood, cannibalism, vampires."
+    alignment: Chaotic Evil
+    allowedAlignments:
+      - Chaotic Neutral
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - chaos
+      - death
+      - evil
+      - madness
+    favoredWeapon: rapier
+    groups:
+      - demon-lord
+  - id: zyphus
+    name: Zyphus
+    description: "Areas of concern: accidental death, graveyards, tragedy."
+    alignment: Neutral Evil
+    allowedAlignments:
+      - Neutral
+      - Lawful Evil
+      - Neutral Evil
+      - Chaotic Evil
+    domains:
+      - death
+      - destruction
+      - evil
+      - plant
+      - war
+    favoredWeapon: heavy-pick

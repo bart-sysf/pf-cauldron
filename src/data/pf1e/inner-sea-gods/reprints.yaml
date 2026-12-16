@@ -1,0 +1,20 @@
+kind: reprints
+entries:
+  - kind: deities
+    ids:
+      - andoletta
+      - angradd
+      - arqueros
+      - chaldira
+      - folgrit
+      - kols
+      - ragathiel
+      - trudd
+      - vildeis
+      - yuelral
+  - kind: choice-options
+    ids:
+      - apg-trait-child-of-nature
+  - kind: features
+    ids:
+      - trait-child-of-nature

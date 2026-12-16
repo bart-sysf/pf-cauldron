@@ -1,0 +1,1221 @@
+kind: choice-options
+entries:
+  - id: isg-trait-a-shining-beacon
+    name: A Shining Beacon
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: iomedae
+    effects: []
+    traitList: religion
+    note: A critical hit with a weapon against a demon deals extra damage equal to
+      the weapon's critical multiplier, added after the total and not
+      multiplied.
+  - id: isg-trait-accident-resistant
+    name: Accident Resistant
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: zyphus
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Reflex saves while denied your Dexterity bonus or during
+      a surprise round.
+  - id: isg-trait-adventurous-imbiber
+    name: Adventurous Imbiber
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against poison.
+  - id: isg-trait-affinity-for-the-elements
+    name: Affinity for the Elements
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - elemental-lord
+        label: an elemental lord
+    effects: []
+    traitList: religion
+    note: Choose the element of your elemental lord. The save DC of your spells with
+      that descriptor increases by 1.
+  - id: isg-trait-agent-of-chance
+    name: Agent of Chance
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: nivi-rhombodazzle
+    effects: []
+    traitList: religion
+    note: Once per day as an immediate action, let an adjacent ally reroll a skill
+      check before the result is known. The ally must take the second roll.
+  - id: isg-trait-always-threatening
+    name: Always Threatening
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: thamir-gixx
+    effects: []
+    traitList: religion
+    note: Draw a concealed light weapon you have Weapon Focus with as a move action,
+      or as a free action with Quick Draw.
+  - id: isg-trait-arcane-depth
+    name: Arcane Depth
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: nethys
+    effects: []
+    traitList: religion
+    note: Choose +1 on Spellcraft checks or +2 on Knowledge (arcana) checks.
+  - id: isg-trait-battlefield-surgeon
+    name: Battlefield Surgeon
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: zon-kuthon
+    effects: []
+    traitList: religion
+    note: Heal is a class skill. You can treat a creature's deadly wounds one
+      additional time per day.
+  - id: isg-trait-besmaras-name
+    name: Besmara's Name
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: besmara
+    effects: []
+    traitList: religion
+    note: Once per day when you cast a divine spell, speak Besmara's name in place
+      of using a divine focus.
+  - id: isg-trait-bestial-wrath
+    name: Bestial Wrath
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: rovagug
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on rolls to confirm critical hits.
+  - id: isg-trait-blessed-orphan
+    name: Blessed Orphan
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: folgrit
+    effects: []
+    traitList: religion
+    note: Once per day, gain a +1 trait bonus on a saving throw, after the roll and
+      before the result is known.
+  - id: isg-trait-broken-mind
+    name: Broken Mind
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: groetus
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against madness and confusion effects.
+  - id: isg-trait-centered
+    name: Centered
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: irori
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against charm and compulsion effects. The DC to
+      use Intimidate on you increases by 1.
+  - id: isg-trait-cleansing-light
+    name: Cleansing Light
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: sarenrae
+    effects: []
+    traitList: religion
+    note: When you damage undead with channel energy, reroll any damage die that
+      shows a natural 1.
+  - id: isg-trait-contract-master
+    name: Contract Master
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: asmodeus
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Linguistics checks, and Linguistics is a class skill.
+  - id: isg-trait-corpse-hunter
+    name: Corpse Hunter
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: pharasma
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attack rolls against undead.
+  - id: isg-trait-covenant-of-abaddon
+    name: Covenant of Abaddon
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - horseman
+        label: one of the Four Horsemen
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Fortitude saves against level-draining effects.
+  - id: isg-trait-deadeye-bowman
+    name: Deadeye Bowman
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: erastil
+    effects: []
+    traitList: religion
+    note: With a longbow, the target gets no AC bonus from soft cover that only a
+      single creature provides.
+  - id: isg-trait-deathspeaker
+    name: Deathspeaker
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: urgathoa
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Diplomacy checks with undead and on Charisma checks to
+      influence undead, such as with command undead.
+  - id: isg-trait-deck-fighter
+    name: Deck Fighter
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: besmara
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attacks of opportunity while fighting aboard a ship.
+  - id: isg-trait-deep-wounding
+    name: Deep Wounding
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: achaekek
+    effects: []
+    traitList: religion
+    note: Stopping bleed damage you deal with a melee weapon takes a DC 20 Heal
+      check. Magical healing works as normal.
+  - id: isg-trait-defensive-strategist
+    name: Defensive Strategist
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: torag
+    effects: []
+    traitList: religion
+    note: You aren't flat-footed in a surprise round you can't act in, or before you
+      act at the start of a battle.
+  - id: isg-trait-deformed
+    name: Deformed
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: lamashtu
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Intimidate checks, and Intimidate is a class skill.
+  - id: isg-trait-demonic-persuasion
+    name: Demonic Persuasion
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - demon-lord
+        label: a demon lord
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Diplomacy and Intimidate checks with creatures of the
+      demon subtype.
+  - id: isg-trait-demoralizing-presence
+    name: Demoralizing Presence
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: zon-kuthon
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Intimidate checks to demoralize opponents.
+  - id: isg-trait-denial-of-fate
+    name: Denial of Fate
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: urgathoa
+    effects: []
+    traitList: religion
+    note: Once per day while below 0 hit points, stabilize at the start of your turn
+      without a Constitution check.
+  - id: isg-trait-destructive-blows
+    name: Destructive Blows
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: rovagug
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Strength checks to break objects and on combat maneuver
+      checks to sunder.
+  - id: isg-trait-diseased-heart
+    name: Diseased Heart
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ghlaunder
+    effects: []
+    traitList: religion
+    note: A creature that uses blood drain or swallow whole on you must succeed at a
+      Fortitude save (DC 10 + your character level + your Constitution modifier)
+      or contract filth fever. This is a poison effect.
+  - id: isg-trait-dragon-tracker
+    name: Dragon Tracker
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: dahak
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Survival checks to track dragons. You can track a dragon
+      untrained if the DC is 15 or lower.
+  - id: isg-trait-dragonslayer
+    name: Dragonslayer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: dahak
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attack rolls against dragons.
+  - id: isg-trait-elemental-resilience
+    name: Elemental Resilience
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - elemental-lord
+        label: an elemental lord
+    effects: []
+    traitList: religion
+    note: Choose acid, cold, electricity or fire. +1 trait bonus on saves against
+      spells with that descriptor.
+  - id: isg-trait-elven-polytheist
+    name: Elven Polytheist
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - elven
+        label: an elven deity
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Knowledge (religion) checks, and Knowledge (religion) is
+      a class skill.
+  - id: isg-trait-empty-heart-full-heart
+    name: Empty Heart, Full Heart
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: naderi
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against charm effects. Targets of your charm
+      spells take a –1 penalty on their saves.
+  - id: isg-trait-empyreal-focus
+    name: Empyreal Focus
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - empyreal-lord
+        label: an empyreal lord
+    effects: []
+    traitList: religion
+    note: Once per day before you attempt a skill check, gain a +2 trait bonus on it.
+  - id: isg-trait-enchanting-conniver
+    name: Enchanting Conniver
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: calistria
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Bluff and Diplomacy checks against creatures affected by
+      one of your charm or compulsion effects.
+  - id: isg-trait-erastils-speaker
+    name: Erastil's Speaker
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: erastil
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Diplomacy checks, and Diplomacy is a class skill.
+  - id: isg-trait-eternal-understanding
+    name: Eternal Understanding
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: irori
+    effects: []
+    traitList: religion
+    note: You can attempt Knowledge checks with a DC of 15 or lower untrained.
+  - id: isg-trait-extended-toil
+    name: Extended Toil
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: droskar
+    effects: []
+    traitList: religion
+    note: When a spell of yours creates a loyal servant, such as unseen servant,
+      mount or spiritual weapon but not summon monster, you can increase its
+      duration by 50%. This doesn't stack with Extend Spell, and dispel checks
+      against the spell gain +4.
+  - id: isg-trait-eye-for-quality
+    name: Eye for Quality
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: abadar
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Appraise checks, and Appraise is a class skill. You
+      don't suffer the effects of failing by 5 or more.
+  - id: isg-trait-eye-of-the-father
+    name: Eye of the Father
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: torag
+    effects: []
+    traitList: religion
+    note: Choose one Craft skill. +1 trait bonus on checks with it.
+  - id: isg-trait-faithful-artist
+    name: Faithful Artist
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: desna
+    effects: []
+    traitList: religion
+    note: Choose one Perform skill. +1 trait bonus on checks with it, and Perform is
+      a class skill.
+  - id: isg-trait-fatal-trapper
+    name: Fatal Trapper
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: zyphus
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Craft (traps) checks and on Disable Device checks to
+      disable traps.
+  - id: isg-trait-favored-prey
+    name: Favored Prey
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ketephys
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on damage rolls with bow attacks against a creature whose
+      tracks you followed in the last hour.
+  - id: isg-trait-fiendish-confidence
+    name: Fiendish Confidence
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: asmodeus
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Intimidate checks, and Intimidate is a class skill.
+  - id: isg-trait-flames-of-hell
+    name: Flames of Hell
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - archdevil
+        label: an archdevil
+    effects: []
+    traitList: religion
+    note: The save DC of your channel energy increases by 1.
+  - id: isg-trait-frightening-speed
+    name: Frightening Speed
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: achaekek
+    effects: []
+    traitList: religion
+    note: Once per day during combat, move an additional 5 feet as part of a move
+      action.
+  - id: isg-trait-furious-vengeance
+    name: Furious Vengeance
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: dranngvit
+    effects: []
+    traitList: religion
+    note: Once per day as an immediate action before an attack roll, gain a +1 trait
+      bonus on it. If the target damaged you within the last round, a hit deals
+      1 additional damage.
+  - id: isg-trait-gifted-medium
+    name: Gifted Medium
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: magrim
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on your caster level for divinations that contact other
+      entities, such as commune or speak with dead.
+  - id: isg-trait-good-natured
+    name: Good-Natured
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against fear effects.
+  - id: isg-trait-hatred-of-the-gods
+    name: Hatred of the Gods
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: rovagug
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against divine spells.
+  - id: isg-trait-holy-schemer
+    name: Holy Schemer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: calistria
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Sense Motive checks, and Sense Motive is a class skill.
+  - id: isg-trait-honey-tongued
+    name: Honey-Tongued
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: abadar
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Diplomacy and Bluff checks with agents of the law, such
+      as judges, guards and paladins.
+  - id: isg-trait-illuminator
+    name: Illuminator
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: sarenrae
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Diplomacy checks, and Diplomacy is a class skill.
+  - id: isg-trait-inner-beauty
+    name: Inner Beauty
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: shelyn
+    effects: []
+    traitList: religion
+    note: Once per day, gain a +4 trait bonus on a Bluff, Craft, Diplomacy or
+      Perform check, after the roll and before the result is known.
+  - id: isg-trait-inoculated
+    name: Inoculated
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: urgathoa
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against disease effects.
+  - id: isg-trait-inspiring-leader
+    name: Inspiring Leader
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: apsu
+    effects: []
+    traitList: religion
+    note: Cast spells that grant allies a morale bonus at +1 caster level.
+  - id: isg-trait-intense-artist
+    name: Intense Artist
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: shelyn
+    effects: []
+    traitList: religion
+    note: Choose two Perform skills. +1 trait bonus on checks with them, and Perform
+      is a class skill.
+  - id: isg-trait-iron-grip
+    name: Iron Grip
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gorum
+    effects: []
+    traitList: religion
+    note: +2 trait bonus to CMD against disarm attempts.
+  - id: isg-trait-kuthite-caster
+    name: Kuthite Caster
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: zon-kuthon
+    effects: []
+    traitList: religion
+    note: +4 trait bonus on concentration checks to cast spells with the darkness,
+      pain or shadow descriptor.
+  - id: isg-trait-lessons-of-chaldira
+    name: Lessons of Chaldira
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: chaldira
+    effects: []
+    traitList: religion
+    note: Once per day before the result is known, reroll a saving throw. You must
+      take the second result.
+  - id: isg-trait-liars-tongue
+    name: Liar's Tongue
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: asmodeus
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Bluff checks, and Bluff is a class skill.
+  - id: isg-trait-light-bringer
+    name: Light-Bringer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: sarenrae
+    effects: []
+    traitList: religion
+    note: Once per day, cast light as a spell-like ability. Your caster level equals
+      your character level.
+  - id: isg-trait-light-sleeper
+    name: Light Sleeper
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: hanspur
+    effects: []
+    traitList: religion
+    note: Sleeping adds +5 instead of +10 to your Perception DCs.
+  - id: isg-trait-lover-of-the-law
+    name: Lover of the Law
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: abadar
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against charm and compulsion effects. If you are
+      directed to break the law, you can attempt a new save with an additional
+      +1 bonus.
+  - id: isg-trait-loyal-bond
+    name: Loyal Bond
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: grundinnar
+    effects: []
+    traitList: religion
+    note: Cast spells that protect an ally at your expense, such as shield other, or
+      that divide their duration among targets, such as communal spells, at +1
+      caster level.
+  - id: isg-trait-magics-might
+    name: Magic's Might
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: yuelral
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on caster level checks to overcome spell resistance.
+  - id: isg-trait-natural-philosopher
+    name: Natural Philosopher
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gozreh
+    effects: []
+    traitList: religion
+    note: You can attempt Knowledge (geography) and Knowledge (nature) checks as if
+      trained.
+  - id: isg-trait-nimble-fingers-keen-mind
+    name: Nimble Fingers, Keen Mind
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: brigh
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Disable Device checks, and Disable Device is a class
+      skill.
+  - id: isg-trait-opener-of-doors
+    name: Opener of Doors
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: alseta
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Perception checks to find secret doors.
+  - id: isg-trait-opportune-slayer
+    name: Opportune Slayer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: lamashtu
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on damage rolls when you hit with an attack of opportunity.
+  - id: isg-trait-opportunistic
+    name: Opportunistic
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: calistria
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attacks of opportunity with a dagger, sword or whip.
+  - id: isg-trait-poisonous-slayer
+    name: Poisonous Slayer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: norgorber
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attack rolls with a poisoned weapon.
+  - id: isg-trait-potent-concoctions
+    name: Potent Concoctions
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ghlaunder
+    effects: []
+    traitList: religion
+    note: Choose two poisons from the Core Rulebook's poison table. The save DC
+      increases by 1 when you use either on an enemy.
+  - id: isg-trait-practiced-deception
+    name: Practiced Deception
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: norgorber
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Disguise checks. You apply and remove a disguise in half
+      the normal time.
+  - id: isg-trait-propitiation
+    name: Propitiation
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - dwarven
+        label: a dwarven deity
+    effects: []
+    traitList: religion
+    note: At the start of each day choose Appraise, Bluff, one Craft skill,
+      Diplomacy, Intimidate or Knowledge (local). +2 trait bonus on that skill
+      until the next day.
+  - id: isg-trait-protective-faith
+    name: Protective Faith
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: torag
+    effects: []
+    traitList: religion
+    note: When you aid another to improve an ally's AC, the bonus is +3 instead of
+      +2.
+  - id: isg-trait-purity-of-faith
+    name: Purity of Faith
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: iomedae
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Will saves, and +1 trait bonus on saves against spells
+      and effects from evil outsiders.
+  - id: isg-trait-reckless-luck
+    name: Reckless Luck
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: chaldira
+    effects: []
+    traitList: religion
+    note: When you charge in the surprise round or first round of combat, gain a +2
+      trait bonus to AC for 1 round.
+  - id: isg-trait-regal-presence
+    name: Regal Presence
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: iomedae
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Diplomacy checks, and Diplomacy is a class skill.
+  - id: isg-trait-river-freedom
+    name: River Freedom
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: hanspur
+    effects: []
+    traitList: religion
+    note: While touching flowing water, +2 trait bonus on saves against effects that
+      hamper your movement.
+  - id: isg-trait-scaly-ally
+    name: Scaly Ally
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: apsu
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Diplomacy checks involving reptiles or those of draconic
+      blood.
+  - id: isg-trait-secret-knowledge
+    name: Secret Knowledge
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: norgorber
+    effects: []
+    traitList: religion
+    note: Choose one Knowledge skill. +2 trait bonus on checks with it, and it is a
+      class skill.
+  - id: isg-trait-seer-of-reality
+    name: Seer of Reality
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: irori
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against illusion magic.
+  - id: isg-trait-serpentine-squeeze
+    name: Serpentine Squeeze
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: ydersius
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on combat maneuver checks to grapple, and to CMD against
+      grapples.
+  - id: isg-trait-shaper-of-reality
+    name: Shaper of Reality
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - eldest
+        label: one of the Eldest
+    effects: []
+    traitList: religion
+    note: Once per day, cast a conjuration or transmutation spell at +1 caster level.
+  - id: isg-trait-shield-trained
+    name: Shield-Trained
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gorum
+    effects: []
+    traitList: religion
+    note: Heavy and light shields are simple weapons for you, and heavy shields are
+      light weapons.
+  - id: isg-trait-spirit-guide
+    name: Spirit Guide
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: pharasma
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Knowledge (religion) checks, and Knowledge (religion) is
+      a class skill.
+  - id: isg-trait-split-second-defense
+    name: Split-Second Defense
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: milani
+    effects: []
+    traitList: religion
+    note: Once per day as an immediate action when a flanking opponent attacks you,
+      that attack gains no benefit from flanking.
+  - id: isg-trait-stabilizing-touch
+    name: Stabilizing Touch
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: pharasma
+    effects: []
+    traitList: religion
+    note: Once per day, use stabilize as a spell-like ability with a range of touch.
+  - id: isg-trait-steady-strength
+    name: Steady Strength
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: trudd
+    effects: []
+    traitList: religion
+    note: In medium or heavy armor, your armor check penalty on Strength-based
+      skills is reduced by 2.
+  - id: isg-trait-stoic-optimism
+    name: Stoic Optimism
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: desna
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against fear effects.
+  - id: isg-trait-strengths-fanfare
+    name: Strength's Fanfare
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: kurgess
+    effects: []
+    traitList: religion
+    note: While a sonic effect grants you a morale bonus on attack or damage rolls,
+      +1 trait bonus on Strength-based skill checks, and on combat maneuver
+      checks to bull rush, grapple and reposition and to CMD against them.
+  - id: isg-trait-strict-judgment
+    name: Strict Judgment
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: kols
+    effects: []
+    traitList: religion
+    note: The save DC of your spells that prescribe behavior and punish breaking it,
+      such as mark of justice or geas, increases by 1.
+  - id: isg-trait-strip-the-veils
+    name: Strip the Veils
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: sivanah
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Sense Motive checks, and Sense Motive is a class skill.
+  - id: isg-trait-strong-heart
+    name: Strong Heart
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gorum
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on saves against fear effects. The DC of Intimidate checks
+      against you increases by 2.
+  - id: isg-trait-strong-swimmer
+    name: Strong Swimmer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gozreh
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Swim checks. You can hold your breath for 2 extra rounds.
+  - id: isg-trait-strong-willed
+    name: Strong-Willed
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: cayden-cailean
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against charm and compulsion effects.
+  - id: isg-trait-structural-knowledge
+    name: Structural Knowledge
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: findeladlara
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Knowledge (engineering) checks, and Knowledge
+      (engineering) is a class skill.
+  - id: isg-trait-talented-organizer
+    name: Talented Organizer
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: milani
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Sense Motive checks, and Sense Motive is a class skill.
+  - id: isg-trait-the-flexing-arm
+    name: The Flexing Arm
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: kurgess
+    effects: []
+    traitList: religion
+    note: On Escape Artist checks to free yourself from bondage, you can use
+      Strength instead of Dexterity and gain a +1 trait bonus.
+  - id: isg-trait-thirst-for-knowledge
+    name: Thirst for Knowledge
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: nethys
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Linguistics checks, and Linguistics is a class skill.
+  - id: isg-trait-thrill-seeker
+    name: Thrill-Seeker
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: desna
+    effects: []
+    traitList: religion
+    note: Once per day, before an Acrobatics check, choose to roll twice and take
+      the better result.
+  - id: isg-trait-underlying-principles
+    name: Underlying Principles
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: nethys
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on Use Magic Device checks, and Use Magic Device is a class
+      skill.
+  - id: isg-trait-unhinged-mentality
+    name: Unhinged Mentality
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: lamashtu
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against confusion, insanity and fear effects.
+  - id: isg-trait-unspeakable-bond
+    name: Unspeakable Bond
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - great-old-one
+          - outer-god
+        label: a Great Old One or Outer God
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Diplomacy checks with aberrations.
+  - id: isg-trait-unswaying-love
+    name: Unswaying Love
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: shelyn
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against charm and compulsion effects.
+  - id: isg-trait-veils-upon-veils
+    name: Veils upon Veils
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: sivanah
+    effects: []
+    traitList: religion
+    note: Once per day, cast an illusion spell at +1 caster level.
+  - id: isg-trait-wedded-bliss
+    name: Wedded Bliss
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: bolka
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on saves against charm and compulsion effects.
+  - id: isg-trait-well-prepared
+    name: Well-Prepared
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: angradd
+    effects: []
+    traitList: religion
+    note: +1 trait bonus on attack rolls made as part of a readied action, and on
+      caster level checks when you cast a spell as a readied action.
+  - id: isg-trait-wise-teacher
+    name: Wise Teacher
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: erastil
+    effects: []
+    traitList: religion
+    note: With 4 or more ranks in Knowledge (nature) or Survival, aiding another
+      with that skill grants +4 instead of +2.
+  - id: isg-trait-worthless-pawn
+    name: Worthless Pawn
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity-group
+        groups:
+          - great-old-one
+        label: a Great Old One
+    effects: []
+    traitList: religion
+    note: You can prepare and cast spells whose alignment opposes your patron's.
+      Each one deals you 1 point of Wisdom damage per spell level. This doesn't
+      extend to spell trigger or spell completion items.
+  - id: isg-trait-wronged
+    name: Wronged
+    grantId: character-traits
+    groupId: character-traits
+    prerequisites:
+      - kind: deity
+        id: gyronna
+    effects: []
+    traitList: religion
+    note: +2 trait bonus on Sense Motive checks against male creatures of your race.
+      The DC for men to intimidate you increases by 2.
