@@ -22,7 +22,16 @@ first-to-second printing errata v1.0, dated 2012-03-30.
 - `texts/spells.yaml` contains the available spell stat lines, Cauldron's
   short effect summaries, and individual PRD links. It loads separately
   when the Spells tab needs it.
-- `feats.yaml` covers 51 feats with prerequisites for supported classes.
+- `feats.yaml` covers 97 feats with prerequisites for supported classes.
+  The feats added on 2026-12-16 have original summaries; the sheet applies
+  Extra Arcana, Extra Arcane Pool, Oracular Intuition and Warrior Priest,
+  and the rest are used at the table. Accursed Critical checks bestow curse
+  only, since major curse is not in the spell catalog. Left out because no
+  supported character can meet the prerequisite: the six eidolon and
+  summoner feats, Sense Link, Advanced and Extra Ranger Trap, Die for Your
+  Master, Planar Preservationist, Painful Anchor and Sin Seer. Spontaneous Metafocus counts
+  Core, APG and Ultimate Magic metamagic feats; those from Ultimate Intrigue
+  and Ultimate Wilderness don't meet its prerequisite yet.
   The sheet applies Extended Bane, Pure Faith and Uncanny Alertness.
   Piercing Spell adjusts prepared slots. The other metamagic feats display
   their slot adjustments and rules for use at the table. Toppling Spell
