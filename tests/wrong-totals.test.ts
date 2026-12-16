@@ -135,7 +135,7 @@ describe('skills and always-on bonuses', () => {
     for (const [feat, id] of [['master-alchemist', 'craft-alchemy'], ['aquatic-combatant', 'swim']] as const) {
       // Master Alchemist needs 5 ranks, so the feat is taken at level 5.
       const result = sheet(character('fighter', 5, { skillRanks: { [id]: 1 }, advancement: Array.from({ length: 4 }, (_, index) =>
-        ({ ...level('fighter', { [id]: 1 }), picks: index === 3 ? { 'level-feat:character:5': [feat] } : {} })) }));
+        ({ ...level('fighter', { [id]: 1 }), picks: (index === 3 ? { 'level-feat:character:5': [feat] } : {}) as Record<string, string[]> })) }));
       expect(skill(result, id).parts.map(({ value }) => value)).toContain(2);
     }
   });
