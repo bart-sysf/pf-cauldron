@@ -200,8 +200,8 @@ export interface SheetInput {
   };
 }
 
-interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true }
-const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
+interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true; item?: true }
+export const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
 const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
 export const conditionalAmount = ({ value, bonusType }: Conditional) =>
   `${signed(value)}${bonusType ? ` ${bonusType.replaceAll('-', ' ')}` : ''}`;
@@ -213,7 +213,7 @@ function pickRow<T>(table: readonly [number, T][], level: number) {
   return best?.[1];
 }
 
-function matchesSkill(target: string, skill: string) {
+export function matchesSkill(target: string, skill: string) {
   return target === skill || target === 'all'
     || ((target === 'knowledge' || target === 'craft' || target === 'perform') && skill.startsWith(`${target}-`));
 }
@@ -275,8 +275,14 @@ function renderUses(feature: Feature, level: number, modifiers: Modifiers, total
   }
 }
 
+/** A modifier with where it came from, kept for the explanations. */
+export interface TraceModifier extends TypedValue { source: string; session?: true; effect?: Effect; item?: true }
+
+/** What the sheet used to reach its numbers. `explain.ts` reads it; nothing else does. */
+export type SheetTrace = ReturnType<typeof evaluateSheet>['trace'];
+
 /** Lists modifiers with the ones that stacking ignores marked. Mirrors `stack`. */
-function partsOf(items: readonly (TypedValue & { source: string; session?: true })[]): ModifierPart[] {
+export function partsOf(items: readonly (TypedValue & { source: string; session?: true })[]): ModifierPart[] {
   const best = new Map<BonusType, number>();
   const stacking = new Set<BonusType>(['untyped', 'dodge']);
   for (const { value, bonusType = 'untyped' } of items) {
@@ -373,23 +379,24 @@ export function evaluateSheet(input: SheetInput) {
   };
   const equipment = input.equipment;
   const inventory = equipment?.inventory;
-  const itemEffects: Entry[] = inventoryEffects(inventory, catalog, equipment?.wielder).map(({ effect, source }) => ({ effect, source, level: totalLevel }));
+  const itemEffects: Entry[] = inventoryEffects(inventory, catalog, equipment?.wielder).map(({ effect, source }) => ({ effect, source, level: totalLevel, item: true as const }));
   // Ability bonuses never depend on equipment, so they settle the scores the load needs.
   const abilityEntries = [...raw.filter(gatesFor(activeStates)), ...itemEffects.filter(({ effect }) => effect.kind === 'ability-bonus')];
 
-  const abilityBonuses = new Map<AbilityId, TypedValue[]>();
+  const abilityBonuses = new Map<AbilityId, TraceModifier[]>();
   const abilityEffects = Object.fromEntries(abilityIds.map((id) => [id, [] as { source: string; value: number }[]])) as
     Record<AbilityId, { source: string; value: number }[]>;
   // Every bonus on top of the built score, permanent items and features included, for the dashboard's score line.
   const abilitySources = Object.fromEntries(abilityIds.map((id) => [id, [] as { source: string; value: number }[]])) as
     Record<AbilityId, { source: string; value: number }[]>;
-  for (const { effect, level, pickLevel, session, source } of abilityEntries) {
+  for (const { effect, level, pickLevel, session, source, item } of abilityEntries) {
     if (effect.kind !== 'ability-bonus') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers: baseModifiers });
     // Table effects and state-gated bonuses (Rage) are named on the sheet; permanent bonuses are part of the built score.
     if (value && (session || effect.when !== undefined)) abilityEffects[effect.ability].push({ source, value });
     if (value) abilitySources[effect.ability].push({ source, value });
-    if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [], { value, bonusType: effect.bonusType }]);
+    if (value) abilityBonuses.set(effect.ability, [...abilityBonuses.get(effect.ability) ?? [],
+      { value, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(item ? { item } : {}) }]);
   }
   const current = {} as Scores;
   for (const id of abilityIds) {
@@ -430,7 +437,7 @@ export function evaluateSheet(input: SheetInput) {
     effect: { kind: 'skill-modifier', skill: 'disguise', value: 10 }, source: 'No Name', level: gunslingerLevel, session: true,
   });
 
-  interface Modifier extends TypedValue { source: string; session?: true }
+  type Modifier = TraceModifier;
   const byStat = new Map<string, Modifier[]>();
   const bySkill = new Map<string, Modifier[]>();
   const conditionalGroups = new Map<string, { target: string; vs: string; items: Modifier[] }>();
@@ -441,11 +448,11 @@ export function evaluateSheet(input: SheetInput) {
     conditionalGroups.set(key, group);
   };
   const weaponEffects: WeaponEffect[] = [];
-  for (const { effect, level, pickLevel, source, session } of entries) {
+  for (const { effect, level, pickLevel, source, session, item: fromItem } of entries) {
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (!value) continue;
-    const item: Modifier = { value, bonusType: effect.bonusType, source, ...(session ? { session } : {}) };
+    const item: Modifier = { value, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) };
     if (effect.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup)) {
       // Weapon-bound bonuses never join the general totals; weapon lines apply them.
       const label = effect.weapon ? `with ${itemName(catalog, effect.weapon) ?? effect.weapon}`
@@ -467,8 +474,8 @@ export function evaluateSheet(input: SheetInput) {
       bySkill.set(effect.skill, [...bySkill.get(effect.skill) ?? [], item]);
     }
   }
-  if (gear.armor) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.armor.bonus, bonusType: 'armor', source: gear.armor.name }]);
-  const wornShield: Modifier | undefined = gear.shield && { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name };
+  if (gear.armor) byStat.set('ac', [...byStat.get('ac') ?? [], { value: gear.armor.bonus, bonusType: 'armor', source: gear.armor.name, item: true }]);
+  const wornShield: Modifier | undefined = gear.shield && { value: gear.shield.bonus, bonusType: 'shield', source: gear.shield.name, item: true };
   if (wornShield) byStat.set('ac', [wornShield, ...byStat.get('ac') ?? []]);
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
@@ -743,6 +750,7 @@ export function evaluateSheet(input: SheetInput) {
   const openStories = active.filter(({ feature }) => feature.state?.story && !activeStates.has(feature.state.id)).length;
   const sharedRageLevel = active.some(({ feature }) => feature.id === 'barbarian-rage')
     ? active.find(({ feature }) => feature.id === subdomainRageId)?.level : undefined;
+  const featureTrace = new Map<string, { level: number; modifiers: Modifiers; uses: TraceModifier[]; dc: TraceModifier[]; sharedRage: number }>();
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
     const alternate = source.kind === 'option' && source.optionIds.some((id) =>
@@ -772,17 +780,21 @@ export function evaluateSheet(input: SheetInput) {
     const adjustedValues: Record<string, number> = {};
     const adjustedDice: Record<string, number> = {};
     const notes: { label: string; text: string }[] = [];
+    const usesTrace: TraceModifier[] = [];
+    const dcTrace: TraceModifier[] = [];
     const atWill = feature.uses?.atWillFrom !== undefined && level >= feature.uses.atWillFrom;
     for (const entry of mine) {
       const { effect, source } = entry;
       if (effect.uses !== undefined && feature.uses && !atWill) {
         const amount = amountOf(effect.uses, entry);
         extraUses += amount;
+        if (amount) usesTrace.push({ value: amount, source, effect, ...(entry.session ? { session: entry.session } : {}), ...(entry.item ? { item: entry.item } : {}) });
         if (amount) adjustments.push(`${source} ${signed(amount)}${usesUnit[feature.uses.per]}`);
       }
       if (effect.dc !== undefined && feature.dc !== undefined) {
         const amount = amountOf(effect.dc, entry);
         extraDc += amount;
+        if (amount) dcTrace.push({ value: amount, source, effect, ...(entry.session ? { session: entry.session } : {}), ...(entry.item ? { item: entry.item } : {}) });
         if (amount) adjustments.push(`${source} ${signed(amount)} DC`);
       }
       if (effect.value && effect.amount !== undefined) {
@@ -811,6 +823,7 @@ export function evaluateSheet(input: SheetInput) {
       return renderValue(adjusted, level, featureMods, size, totalLevel) ?? [];
     });
     const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
+    featureTrace.set(feature.id, { level, modifiers: featureMods, uses: usesTrace, dc: dcTrace, sharedRage });
     const minimum = feature.minimumAbility;
     const score = minimum ? input.scores[minimum.ability].score : null;
     const unavailable = minimum && (score === null || score < minimum.value)
@@ -854,7 +867,22 @@ export function evaluateSheet(input: SheetInput) {
     .map(({ view }) => view), classSources, [...classLevels].map(([id, level]) => ({
     id, level, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id,
   })));
-  return { stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, abilitySources, saveAbilities, saveParts,
+  const trace = {
+    modifiers, scores: current, abilityDamage: input.abilityDamage ?? {}, abilityDrain: input.abilityDrain ?? {}, abilityBonuses,
+    byStat, bySkill, hitDice: input.hitDice, favoredHp: input.favoredHp,
+    choices: { ac: acChoice, cmd: cmdChoice, cmb: choice('str', 'cmb'), initiative: choice('dex', 'initiative'), ...saveChoices },
+    dexToAc, cmdAbility, deniedDex, flatFootedKept, sizeModifier, specialSize, cmbAdjustment, attackPenalty,
+    raceSpeed: race?.speed ?? null, racialSpeed,
+    slowDelta: afterSlowing === null || baseSpeed === null ? 0 : afterSlowing - baseSpeed,
+    slowSource: speedInfo.slowed?.source,
+    conditionals: [...conditionalGroups.values()],
+    features: featureTrace, ki,
+    kiModifiers: kiModifiers.flatMap(({ effect, level, pickLevel, source, session, item }): TraceModifier[] => effect.uses === undefined ? [] : [{
+      value: evaluateScale(effect.uses, { level, pickLevel, totalLevel, modifiers: baseModifiers }) ?? 0, source, effect,
+      ...(session ? { session } : {}), ...(item ? { item } : {}),
+    }]),
+  };
+  return { trace, stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, abilitySources, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
     skills, conditionals, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };

@@ -658,6 +658,8 @@ interface ProgressState {
   castingAdvances: Map<string, number>;
   /** The classes each spellcasting prestige class can advance, fixed at its first level. */
   castingTargets: Map<string, string[]>;
+  /** Level ability increases in order, for the explanations. */
+  abilityIncreases: { ability: AbilityId; level: number }[];
 }
 function detachedState(initial: ProgressState): ProgressState {
   return {
@@ -677,6 +679,7 @@ function detachedState(initial: ProgressState): ProgressState {
     extraApplied: new Set(initial.extraApplied),
     castingAdvances: new Map(initial.castingAdvances),
     castingTargets: new Map(initial.castingTargets),
+    abilityIncreases: [...initial.abilityIncreases],
   };
 }
 
@@ -712,6 +715,7 @@ function startingState(catalog: Catalog, choices: CharacterChoices, starting: St
     gnomeOracleRewards: Number(grants.favored === gnomeOracleReward),
     humanOracleRewards: grants.selected.filter(({ grant }) => grant.id === 'spells:oracle:1:favored').length,
     oracleWeapons, castingAdvances: new Map<string, number>(), castingTargets: new Map<string, string[]>(),
+    abilityIncreases: [] as ProgressState['abilityIncreases'],
   } satisfies ProgressState;
 }
 
@@ -864,7 +868,10 @@ function applyEntry(catalog: Catalog, choices: CharacterChoices, previous: Progr
         targetIds.length ? 'Choose the spellcasting class this level advances.' : 'Requires a spellcasting class taken before this class.');
     }
   }
-  if (abilityDue && draft.abilityIncrease && abilities.includes(draft.abilityIncrease)) updateAbility(next, draft.abilityIncrease);
+  if (abilityDue && draft.abilityIncrease && abilities.includes(draft.abilityIncrease)) {
+    if (next.scores[draft.abilityIncrease].score !== null) next.abilityIncreases.push({ ability: draft.abilityIncrease, level: totalLevel });
+    updateAbility(next, draft.abilityIncrease);
+  }
   else if (abilityDue || draft.abilityIncrease) add('ability-increase', abilityDue ? 'Choose one ability to increase.' : 'This level has no ability increase.');
 
   const favoredDue = !entry.prestige && favoredClasses(choices).includes(entry.id);
@@ -1152,7 +1159,17 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   };
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement, context.owned ?? []);
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
+  const trace = {
+    ...sheet.trace, built: state.scores, abilityIncreases: state.abilityIncreases,
+    classes: [...state.classes].flatMap(([id, level]) => {
+      const entry = catalog.classes.find((candidate) => candidate.id === id);
+      if (!entry) return [];
+      const { bab, fort, ref, will } = baseProgression(entry, level);
+      return [{ id, name: entry.name, level, bab, fort, ref, will }];
+    }),
+  };
   return {
+    trace,
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures, grit: sheet.grit, ki: sheet.ki,
     conditionals: sheet.conditionals, defenses: sheet.defenses, features: [
       ...sheet.features, ...favoredViews(catalog, choices, {
