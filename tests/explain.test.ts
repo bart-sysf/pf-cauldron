@@ -195,17 +195,13 @@ describe('worked examples: barbarian and sorcerer', () => {
     expect(rage.parts.find(({ label }) => label === 'CON')!.opens).toBeUndefined();
   });
 
-  it('explains both spell save DCs of the sorcerer', () => {
-    const explained = explainer(sorcerer());
-    const [slots, dc] = explained('slots:sorcerer:1:built')!.sections;
-    expect(slots).toMatchObject({ title: 'Slots per day', total: 4, adds: true });
-    expect(counted(slots!)).toEqual([['Sorcerer 1', 3], ['Bonus spells from CHA', 1]]);
-    expect(dc).toMatchObject({ title: 'Save DC', total: 15, adds: true });
-    expect(counted(dc!)).toEqual([['Base', 10], ['Spell level', 1], ['CHA', 4]]);
-    expect(dc!.parts[2]!.note).toBe('score 18, without items and effects');
-    const current = explained('slots:sorcerer:1:current')!.sections[1]!;
-    expect(current).toMatchObject({ total: 16, adds: true });
-    expect(current.parts[2]!.note).toBe('current score 20');
+  it('explains the spell slots and save DC of the sorcerer', () => {
+    const [slots, dc] = explainer(sorcerer())('slots:sorcerer:1')!.sections;
+    expect(slots).toMatchObject({ title: 'Slots per day', total: 5, adds: true });
+    expect(counted(slots!)).toEqual([['Sorcerer 1', 3], ['Bonus spells from CHA', 2]]);
+    expect(dc).toMatchObject({ title: 'Save DC', total: 16, adds: true });
+    expect(counted(dc!)).toEqual([['Base', 10], ['Spell level', 1], ['CHA', 5]]);
+    expect(dc!.parts[2]!.note).toBe('current score 20');
   });
 });
 
@@ -216,17 +212,20 @@ function check(choices: CharacterChoices) {
   const keys: [ExplainKey, boolean][] = [
     ...statKeys.map((key): [ExplainKey, boolean] => [key, false]),
     ...abilityKeys.map((key): [ExplainKey, boolean] => [`ability:${key}`, false]),
-    ...sheet.skills.filter(({ total }) => total !== null).map(({ id }): [ExplainKey, boolean] => [`skill:${id}`, false]),
+    ...sheet.skills.filter(({ total, blocked }) => total !== null && !blocked).map(({ id }): [ExplainKey, boolean] => [`skill:${id}`, false]),
     ...combat.equipment.weapons.map(({ key }): [ExplainKey, boolean] => [`weapon:${key}`, true]),
     ...sheet.features.filter(({ usesMax, dc }) => usesMax !== undefined || (dc !== undefined && dc !== null))
       .map(({ id }): [ExplainKey, boolean] => [`feature:${id}`, false]),
     ...sheet.classHistory.flatMap(({ id, casting }) => (casting?.slots ?? []).filter(({ accessible }) => accessible)
-      .flatMap(({ level }): [ExplainKey, boolean][] => [[`slots:${id}:${level}:built`, false], [`slots:${id}:${level}:current`, false]])),
+      .map(({ level }): [ExplainKey, boolean] => [`slots:${id}:${level}`, false])),
   ];
   const wrong: string[] = [];
   for (const [key, inCombat] of keys) {
     const explanation = explainer(choices, inCombat, inCombat ? combat : sheet)(key);
-    if (!explanation) continue;
+    if (!explanation) {
+      wrong.push(`${key}: no explanation`);
+      continue;
+    }
     for (const section of explanation.sections) {
       const sum = section.parts.filter((part) => !part.dropped).reduce((total, part) => total + part.value, 0);
       if (!section.adds || sum !== section.total) wrong.push(`${key} ${section.title}: parts ${sum}, sheet ${section.total}`);
@@ -293,7 +292,7 @@ describe('adds up', () => {
 
   it('covers slots, features, weapons and the ki minimum', () => {
     const sorc = check(sorcerer()).map(([key]) => key);
-    expect(sorc).toContain('slots:sorcerer:1:current');
+    expect(sorc).toContain('slots:sorcerer:1');
     const monk = explainer(fixtures['monk with a low Wisdom']!())('feature:monk-ki-pool')!.sections[0]!;
     expect(monk).toMatchObject({ total: 0, adds: true });
     expect(monk.parts.map(({ label }) => label)).toContain('Minimum 0');

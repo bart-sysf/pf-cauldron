@@ -35,3 +35,36 @@ export function evaluateScale(amount: Amount, context: ScaleContext): number | n
   if (amount.max !== undefined) total = Math.min(amount.max, total);
   return total;
 }
+
+export interface ScalePart { label: string; value: number }
+
+/** The terms of `evaluateScale` with their names, for the explanations. Empty when a required ability score is unresolved. */
+export function scaleParts(amount: Amount, context: ScaleContext): ScalePart[] {
+  if (typeof amount === 'number') return [{ label: 'Base', value: amount }];
+  if (amount.ability && context.modifiers[amount.ability] === null) return [];
+  const totalLevel = context.totalLevel ?? context.level;
+  const level = amount.levelBasis === 'since-pick' ? context.level - (context.pickLevel ?? 0)
+    : amount.levelBasis === 'character' ? totalLevel : context.level;
+  const parts: ScalePart[] = [];
+  const add = (label: string, value: number) => parts.push({ label, value });
+  if (amount.base) add('Base', amount.base);
+  if (amount.otherLevels) add('Other class levels', Math.floor(Math.max(0, totalLevel - context.level) / amount.otherLevels.divisor));
+  if (amount.level) {
+    const { multiplier = 1, divisor = 1, offset = 0 } = amount.level;
+    add(`Level ${level}`, Math.max(0, Math.floor((level + offset) * multiplier / divisor)));
+  }
+  if (amount.table) {
+    let best: [number, number] | undefined;
+    for (const row of amount.table) if (row[0] <= level && (!best || row[0] > best[0])) best = row;
+    add(`Level ${level}`, best?.[1] ?? 0);
+  }
+  if (amount.ability) {
+    const modifier = context.modifiers[amount.ability]!;
+    add(amount.ability.toUpperCase(), amount.abilityPositive ? Math.max(0, modifier) : modifier);
+  }
+  const sum = parts.reduce((total, part) => total + part.value, 0);
+  if (amount.min !== undefined && sum < amount.min) add('Minimum', amount.min - sum);
+  const limited = Math.max(amount.min ?? sum, sum);
+  if (amount.max !== undefined && limited > amount.max) add('Maximum', amount.max - limited);
+  return parts;
+}
