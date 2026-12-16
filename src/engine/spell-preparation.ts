@@ -1,9 +1,9 @@
 import { turnedOffExpansionSpell, turnedOffMessage } from '../catalog/character-catalog';
-import { abilityNames, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
+import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
-import { spellLevelFor, type classCasting } from './spell-progression';
+import { castingModifier, spellLevelFor, type classCasting } from './spell-progression';
 import { domainSpellGrants } from './domains';
 import { isExtractCaster } from './extracts';
 
@@ -16,7 +16,10 @@ export interface PrepContext {
   characterClass: CharacterClass;
   casting: NonNullable<ReturnType<typeof classCasting>>;
   classLevel: number;
+  /** The score that decides spell levels and bonus spells. */
   abilityScore: number | null;
+  /** The current modifier for save DCs, with temporary boosts and damage; follows `abilityScore` when absent. */
+  saveModifier?: number | null;
   /** Owned feature ids (cleric-domain-*, druid-bond-*, wizard-school-*, wizard-opposition-*, cleric-channel-*). */
   features: ReadonlySet<string>;
   /** Owned feat ids. */
@@ -83,8 +86,11 @@ function domainPreparation(spellId: string, ctx: PrepContext, slotLevel: number,
 }
 const modifier = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
 
+/** The ability modifier in a class's spell save DCs. */
+export const dcModifier = (ctx: PrepContext) => ctx.saveModifier === undefined ? modifier(ctx.abilityScore) : ctx.saveModifier;
+
 export function preparationSlots(ctx: PrepContext): LevelSlots[] {
-  const mod = modifier(ctx.abilityScore);
+  const mod = dcModifier(ctx);
   const domains = heldDomains(ctx).length > 0;
   const school = wizardSchool(ctx);
   return ctx.casting.slots.filter((slot) => slot.accessible).map((slot) => ({
@@ -504,7 +510,9 @@ export const isPreparedCaster = (characterClass: CharacterClass) => characterCla
 interface ProgressionView {
   classHistory: { id: string; casting?: PrepContext['casting'] }[];
   state: { scores: Record<string, { score: number | null }> };
-  currentAbilities?: Record<string, { score: number | null }>;
+  currentAbilities?: Record<AbilityId, { score: number | null; modifier: number | null }>;
+  /** The sheet without table effects; its scores count worn items. */
+  baseline?: { scores: Record<string, { score: number | null }> };
   ownedFeatureIds: ReadonlySet<string>;
   ownedFeatIds: ReadonlySet<string>;
 }
@@ -514,11 +522,14 @@ export function prepContext(catalog: Catalog, choices: CharacterChoices, progres
   const characterClass = catalog.classes.find(({ id }) => id === classId);
   if (!entry?.casting || !characterClass) return undefined;
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
+  const current = progression.currentAbilities;
+  const scores: Record<string, { score: number | null }> = ((classId === 'witch' || isExtractCaster(classId)) && current)
+    || progression.baseline?.scores || progression.state.scores;
   const level = (choices.advancement.filter((advance) => advance.classId === classId).length) + (choices.classId === classId ? 1 : 0);
   return {
     catalog, characterClass, casting: entry.casting, classLevel: level,
-    abilityScore: withScoreBonus(((classId === 'witch' || isExtractCaster(classId)) && progression.currentAbilities ? progression.currentAbilities : progression.state.scores)[entry.casting.ability]?.score ?? null,
-      entry.casting.scoreBonus),
+    abilityScore: withScoreBonus(scores[entry.casting.ability]?.score ?? null, entry.casting.scoreBonus),
+    ...(current ? { saveModifier: current[entry.casting.ability].score === null ? null : castingModifier(current, entry.casting) } : {}),
     features: progression.ownedFeatureIds, feats: progression.ownedFeatIds, alignment: choices.alignment,
     deityName: deity?.name, deityAlignment: deity?.alignment,
     ...(classId === 'wizard' || classId === 'magus' || classId === 'witch' || isExtractCaster(classId) ? { spellbook: spellbookIds(choices, catalog, entry.casting, classId) } : {}),

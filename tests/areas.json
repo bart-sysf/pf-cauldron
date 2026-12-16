@@ -116,6 +116,7 @@
         "tests/spell-casting.test.ts",
         "tests/spell-progression.test.ts",
         "tests/spell-preparation.test.ts",
+        "tests/spell-ability-boosts.test.ts",
         "tests/spell-components.test.ts",
         "tests/spell-subschool.test.ts",
         "tests/spell-items.test.ts",

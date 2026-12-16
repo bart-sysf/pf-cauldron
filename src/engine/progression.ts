@@ -1064,8 +1064,15 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     },
   };
   const sheet = evaluateSheet(sheetInput);
+  // Only a session with effects needs a second pass to show what the effects change.
+  const baseline = hasSessionEffects(session)
+    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects,
+        tableGrit: session.grit && { points: session.grit.points } })
+    : sheet;
   const scoreBonus = (classId: string) => castingScoreBonus(context.owned ?? [], classId,
     (held) => state.selected.has(held) || (context.features?.has(held) ?? false));
+  // Worn items count for spell levels and bonus spells; a temporary boost at the table raises only the save DC.
+  const slotScores = (classId: string) => classId === 'witch' || isExtractCaster(classId) ? sheet.scores : baseline.scores;
   const boosted = (score: number | null, bonus: number) => score === null ? null : score + bonus;
   const classHistory = classBreakdown.flatMap(({ id, name }) => {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
@@ -1085,17 +1092,12 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       detail: adjustedFlurry && detail ? { ...detail, 'Flurry of blows': adjustedFlurry } : detail,
       restriction: classEligibility(catalog, entry, choices.alignment, choices.deityId, choices.divineConcept)?.message,
       casting: casting && classCasting(catalog, entry, castingLevel(level, state.castingAdvances.get(id) ?? 0),
-        boosted((id === 'witch' || isExtractCaster(id) ? sheet.scores : state.scores)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
+        boosted(slotScores(id)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
         id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id),
         listAdditions(context.owned ?? [], id, state.listAdditions.get(id)), level),
     }];
   });
-  // Only a session with effects needs a second pass to show what the effects change.
-  const baseline = hasSessionEffects(session)
-    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects,
-        tableGrit: session.grit && { points: session.grit.points } })
-    : sheet;
   // The Combat view compares against the character with no states and no table effects at all.
   const plain = combat && (hasSessionEffects(session) || session.magus?.enhancement || (choices.activeStates ?? []).length)
     ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects,
