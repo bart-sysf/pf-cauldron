@@ -15,9 +15,10 @@ const groups = computed(() => {
   }
   return result;
 });
+interface MetaItem { before: string; number?: number; label?: string; after?: string }
 /** The meta line in pieces, so a number can be tapped. */
-function meta(feature: typeof props.features[number]) {
-  const items: { before: string; number?: number; label?: string; after?: string }[] = [];
+function meta(feature: typeof props.features[number]): MetaItem[] {
+  const items: MetaItem[] = [];
   if (feature.uses) {
     const max = feature.usesMax;
     items.push(max === undefined ? { before: feature.uses } : { before: '', number: max, label: `${feature.name} uses`, after: feature.uses.slice(String(max).length) });
