@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { componentLine } from '../engine/spell-components';
-import type { PrepContext } from '../engine/spell-preparation';
+import { dcModifier, type PrepContext } from '../engine/spell-preparation';
 import { spellLevelFor } from '../engine/spell-progression';
 import { icons } from '../icons';
 import type { SpellsApi } from './useSpells';
@@ -12,7 +12,7 @@ import type { SpellsApi } from './useSpells';
 const props = defineProps<{ catalog: Catalog; api: SpellsApi; inspected: string; inventory?: Inventory }>();
 const emit = defineEmits<{ inspect: [id: string] }>();
 const ctx = computed(() => props.api.ctx.value as PrepContext);
-const modifier = computed(() => ctx.value.abilityScore === null ? null : Math.floor((ctx.value.abilityScore - 10) / 2));
+const modifier = computed(() => dcModifier(ctx.value));
 const abbreviation = computed(() => ctx.value.casting.ability.charAt(0).toUpperCase() + ctx.value.casting.ability.slice(1));
 function grantLabel(spell: Spell) {
   const { casting, characterClass } = ctx.value;
