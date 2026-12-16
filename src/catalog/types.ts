@@ -134,6 +134,7 @@ type BasePrerequisite =
   | { kind: 'deity-alignment' }
   | { kind: 'deity-domain'; id: string; subdomain?: string }
   | { kind: 'deity'; id: string }
+  | { kind: 'deity-group'; groups: DeityGroup[]; label: string }
   | { kind: 'alignment-domain'; component: 'Lawful' | 'Chaotic' | 'Good' | 'Evil' }
   | { kind: 'special'; note: string }
   | { kind: 'castable-spell-level'; value: number; prepared?: true; arcane?: true }
@@ -357,12 +358,17 @@ export interface Feature extends Entity {
   effects: Effect[];
 }
 
+export const deityGroups = ['archdevil', 'demon-lord', 'dwarven', 'eldest', 'elemental-lord', 'elven', 'empyreal-lord',
+  'great-old-one', 'horseman', 'outer-god'] as const;
+export type DeityGroup = typeof deityGroups[number];
+
 export interface Deity extends Entity {
   description: string;
   alignment: Alignment;
   allowedAlignments: Alignment[];
   domains?: string[];
   favoredWeapon?: string;
+  groups?: DeityGroup[];
 }
 
 export interface Manifest extends Entity {
