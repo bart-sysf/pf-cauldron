@@ -143,7 +143,7 @@ const status = computed(() => props.api.basedOnName.value
     <p v-if="kind === 'unchosen'" class="section-note">
       <a :href="channelHref">Choose positive or negative energy</a> to see spontaneous spells.
     </p>
-    <p v-for="line in api.dcNotes.value" :key="line" class="section-note">{{ line }}</p>
+    <p v-for="line in api.dcNotes.value" :key="line" class="section-note board-dc-note">{{ line }}</p>
     <ul class="board" aria-label="Spell slots">
       <template v-for="group in levels" :key="group.level">
         <li class="board-level" role="presentation">
