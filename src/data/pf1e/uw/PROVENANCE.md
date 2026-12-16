@@ -128,3 +128,9 @@ Collected on 2026-12-03 from the Archives of Nethys poison, equipment and feat e
 - `items-poisons.yaml` adds 14 poisons (`section: poison`). Each `poison` block holds the type, save DC, onset, save frequency, number of saves, consecutive saves to cure, the effect and its ability or hit point damage. Jackalroot essence keeps its `1d6` rounds as dice text; the player enters the roll.
 - `items-gear.yaml` adds Antivenom (`antivenom: true`). Its price is half the poison it is made for, chosen when it is bought. `conditions.yaml` adds its buff, `item-antivenom`.
 - `feats.yaml` adds Natural Poison Harvester, Improved Natural Poison Harvester and Natural Poison Antitoxin. The harvest helper on the Inventory page applies the harvesting rules and the first two feats.
+
+## Full spell descriptions
+
+On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
+that lacked damage and rules were replaced with the Open Game Content
+description from each entry's `source` page. Longer text was left as it was.

@@ -28,7 +28,7 @@ entries:
     target: you
     source: https://aonprd.com/SpellDisplay.aspx?ItemName=Medusa's%20Bane
     description:
-      - You are immune to gaze attacks and can reflect one gaze back on its user as an immediate action, ending the spell.
+      - "This spell causes your eyes to take on a silvery mirror-like quality, transforming your eyes into metallic-looking orbs that reflect the world you see. Your vision is in no way impaired while this spell is in effect, but you are granted immunity to gaze attacks for the spell’s duration. As an immediate action, you can reflect a creature’s gaze back on itself, forcing the target of the gaze attack to save against its own gaze weapon or be affected by it. This reflection bypasses the typical immunity creatures with gaze attacks have to their own race’s gaze attack, but does not bypass any other resistances or immunities the creature might have. Once you choose to reflect a gaze attack in this manner, the effect of medusa’s bane immediately ends."
   - id: rite-of-bodily-purity
     castingTime: 1 hour
     components: V, M (soothing incense worth 100 gp)
@@ -77,7 +77,11 @@ entries:
     target: you
     source: https://aonprd.com/SpellDisplay.aspx?ItemName=Visualization%20of%20the%20Body
     description:
-      - You gain a bonus tied to one physical ability score and can discharge the spell for a one-time larger boost to it.
+      - "You focus your mind on one aspect of your body, aligning the energies within your body to enhance that element. Choose a single physical ability score (Constitution, Dexterity, or Strength). If you choose Strength or Dexterity, you gain a +5 bonus on skill checks associated with that ability score. If you choose Constitution, your maximum and current hit points increase by an amount equal to your Hit Dice."
+      - "At any time during the spell’s duration, you can expend the spell’s remaining duration as an immediate action in order to gain a one-time physical enhancement associated with the ability score you chose to visualize, as detailed below. After you do so, the spell ends."
+      - "Constitution: You immediately regain a number of hit points equal to 1d8 + your total character level."
+      - "Dexterity: You gain a +4 dodge bonus to your Armor Class for 3 rounds."
+      - "Strength: You gain a +6 bonus on all Strength checks to break objects and on checks to escape or establish grapples for 1 minute."
       - "Meditative spell: cast during the hour of contemplation that refreshes your spells."
   - id: visualization-of-the-mind
     castingTime: 1 hour
@@ -87,5 +91,9 @@ entries:
     target: you
     source: https://aonprd.com/SpellDisplay.aspx?ItemName=Visualization%20of%20the%20Mind
     description:
-      - +5 on checks tied to one mental ability score; discharge the spell for a one-time larger boost to it.
+      - "You enhance a single aspect of your mind, nurturing and empowering it. Choose a single mental ability score (Charisma, Intelligence, or Wisdom). You gain a +5 bonus on ability checks and skill checks associated with that ability score."
+      - "At any time during the spell’s duration, you can expend the spell’s remaining duration as an immediate action in order to gain a one-time mental enhancement associated with the ability score you chose to visualize, as detailed below. After you do so, the spell ends."
+      - "Charisma: You are immediately infused with a wave of supernatural luck, and gain a +2 luck bonus on all d20 rolls for 1 minute."
+      - "Intelligence: You immediately gain a flash of insight, and gain a number of ranks equal to your Hit Dice in any skill in which you have no ranks. These ranks last for 1 minute, during which time you can also treat that skill as a class skill."
+      - "Wisdom: When you fail a Will save, you can immediately attempt that saving throw again, gaining a +4 bonus on the new saving throw to resist the effect."
       - "Meditative spell: cast during the hour of contemplation that refreshes your spells."

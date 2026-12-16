@@ -2617,7 +2617,8 @@ entries:
     spellResistance: "yes (object)"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/putrefyFoodAndDrink.html"
     description:
-      - "Spoil provisions or a potion."
+      - "This spell causes otherwise edible food to rot and spoil instantly, and water and other liquids to become brackish and undrinkable. Holy water and similar food and drink of significance are spoiled by putrefy food and drink, but the spell has no effect on creatures of any type, nor upon unholy water. Water weighs about 8 pounds per gallon. One cubic foot of water contains roughly 8 gallons and weighs about 60 pounds."
+      - "Although potions and elixirs are unaffected by the normal use of the spell, you can instead choose to target a single such object with this spell, destroying it if it fails a saving throw."
   - id: ill-omen
     castingTime: "1 standard action"
     components: "V, S, M (hair from a black cat)"
@@ -2639,7 +2640,7 @@ entries:
     spellResistance: "no"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/maskDweomer.html"
     description:
-      - "Conceal a spell aura from detection. Apply the interacting spell’s disbelief rule when relevant."
+      - "You mask and manipulate a spell's magic aura to make it harder to detect. Select one spell effect on the target creature or object. You must have either cast this spell yourself or have perceived it by means such as detect magic or arcane sight. Both the desired spell effect and mask dweomer are hidden from detect magic, although more powerful spells (such as arcane sight) pierce the deception if the caster succeeds on a Will save. Analyze dweomer automatically detects both mask dweomer and any masked spell effects."
   - id: vomit-swarm
     castingTime: "1 standard action"
     components: "S"
@@ -2650,7 +2651,7 @@ entries:
     spellResistance: "no"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/vomitSwarm.html"
     description:
-      - "Summon a swarm in an adjacent square and direct it as a standard action. Choose spiders, wasps from caster level 7 or army ants from caster level 13."
+      - "You vomit forth a swarm of spiders that attacks all other creatures within its area. The swarm begins adjacent to you, but if no living creatures are within its area, it moves in one direction of your choosing at its normal speed. You can move the swarm or change the swarm's direction by spending a standard action to concentrate on the swarm, otherwise it continues moving in its current direction. If your caster level is at least 7th, you can vomit forth a swarm of wasps instead. Finally, if your caster level is at least 13th, you can vomit forth a swarm of army ants."
   - id: screech
     castingTime: "1 standard action"
     components: "V"
@@ -2661,7 +2662,7 @@ entries:
     spellResistance: "yes"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/screech.html"
     description:
-      - "Enemies that fail the save immediately provoke attacks of opportunity from creatures threatening them."
+      - "You emit a shrill, piercing shriek, startling those around you into dropping their guard. Enemies in the area must make a successful saving throw or immediately provoke attacks of opportunity from foes that threaten them. You and your allies are unaffected by your own screech."
   - id: spite
     castingTime: "1 round"
     components: "V, S, M (rare inks worth 250 gp)"
@@ -2680,7 +2681,8 @@ entries:
     target: you
     duration: "1 round/level"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/bomberSEye.html"
-    description: ["Increase thrown weapon range increments by 10 ft. and gain +1 insight on thrown attack rolls."]
+    description:
+      - "This extract allows you to throw weapons farther and more accurately. While this extract is in effect, increase the range of any thrown weapon by 10 feet. In addition, you receive a +1 insight bonus on attack rolls made with thrown weapons."
   - id: alchemical-allocation
     castingTime: "1 standard action"
     components: "S"
@@ -2688,7 +2690,8 @@ entries:
     target: you
     duration: "1 round"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/alchemicalAllocation.html"
-    description: ["Drink one potion or elixir next round, then return it to its container as a free action while retaining its effect. Resolve the item manually."]
+    description:
+      - "This extract causes a pale aura to emanate from your mouth. If you consume a potion or elixir on the round following the consumption of this extract, you can spit it back into its container as a free action. You gain all the benefits of the potion or elixir, but it is not consumed. You can only gain the benefits of one potion or elixir in this way per use of this extract."
   - id: transmute-potion-to-poison
     castingTime: "1 standard action"
     components: "S"
@@ -2704,7 +2707,9 @@ entries:
     target: object touched
     duration: "1 day/level (D)"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/absorbingTouch.html"
-    description: ["Absorb one nonmagical, nonliving object of up to 1 lb. per level into a hand. Its weight still counts. One item per hand; dismiss to retrieve. An object held by another creature gets a Fortitude save."]
+    description:
+      - "You absorb the next object your hand touches into your body. If you are already holding an object, you can attempt to absorb it; otherwise, you may touch an object as a standard action separate from casting the spell. You can absorb any nonmagical, nonliving object weighing no more than 1 pound per caster level. A container and its contents count as a single object. Objects in the possession of another creature receive a Fortitude saving throw to prevent absorption. You may continue to attempt to absorb objects until one is absorbed."
+      - "An absorbed object melds with your hand and cannot be targeted, but the object's weight still counts against your carrying capacity. If you dismiss the spell, the item appears in the hand that absorbed it, or falls to the ground if that hand is full. Multiple castings let you absorb additional items, but you can only store a single item per hand."
     save: "Fortitude negates (object)"
     spellResistance: "no"
   - id: amplify-elixir
@@ -2722,7 +2727,8 @@ entries:
     target: you
     duration: "instantaneous"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/universalFormula.html"
-    description: ["Choose a known mixable formula of level 1\u20133 when drinking. Supply its costly materials as well as these reagents. Infusion is unavailable."]
+    description:
+      - "As you ingest this extract, it transforms into the appropriate extract for any formula you know of 3rd level or lower and takes effect immediately. If the chosen formula has an expensive material component, it must be provided along with the component for this formula. You may not create an infused extract with this formula."
   - id: delayed-consumption
     castingTime: "1 standard action"
     components: "S"
@@ -2738,7 +2744,8 @@ entries:
     target: you
     duration: "up to 1 minute/level"
     source: "https://legacy.aonprd.com/advancedPlayersGuide/spells/eludeTime.html"
-    description: ["Choose the end time when drinking. Your bodily functions and time stop; you cannot be harmed until the stasis expires or is removed, including by Dispel Magic."]
+    description:
+      - "You place yourself in a state of suspended animation, similar to temporal stasis. At the time of casting, you choose when the stasis will expire, up to the maximum duration of the spell. Until the duration ends, time ceases to flow for you, and all bodily functions cease. No force or effect can harm you until the spell expires or is removed, such as by a successful dispel magic spell."
   - id: resurgent-transformation
     castingTime: "1 standard action"
     components: "V, S, M (meteoric iron worth 100 gp)"

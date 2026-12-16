@@ -21,3 +21,9 @@ with the parent domain. Advanced technique requirements and preparation
 ritual boons appear as text.
 
 Divine Anthology is off for new characters. Turn it on per character in Sources.
+
+## Full spell descriptions
+
+On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
+that lacked damage and rules were replaced with the Open Game Content
+description from each entry's `source` page. Longer text was left as it was.

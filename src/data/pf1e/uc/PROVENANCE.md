@@ -99,3 +99,9 @@ Other archetypes join with the class options wave.
 ## Item activations, batch 1
 
 Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `items-specific-weapons.yaml` adds the hit and miss powers of the lesser and greater burrowing bullets.
+
+## Full spell descriptions
+
+On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
+that lacked damage and rules were replaced with the Open Game Content
+description from each entry's `source` page. Longer text was left as it was.

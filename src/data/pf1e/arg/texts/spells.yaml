@@ -11,7 +11,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Aboleth's%20Lung"
     description:
-      - "Touched creatures breathe water but not air; the hours are divided among them."
+      - "The targets are able to breathe water, freely. However, they can no longer breathe air. Divide the duration evenly among all the creatures you touch. This spell has no effect on creatures that can already breathe water."
       - "Advanced Race Guide spell associated with gillman."
   - id: absorbing-inhalation
     castingTime: "1 standard action"
@@ -23,7 +23,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Absorbing%20Inhalation"
     description:
-      - "Inhale a cloud effect harmlessly and exhale it later as a 60-ft. cone breath weapon (standard action)."
+      - "You grant your lungs inhuman strength and capacity, allowing you to harmlessly and completely inhale one gas, fog, smoke, mist, or similar cloud-like effect. If the targeted cloud is a magical effect, you must succeed at a caster level check (DC 11 + the effect’s caster level) to inhale it. Inhaling the cloud removes it from the area, leaving normal air in its place. If the cloud is too large for you to affect with a single casting of this spell, you may instead inhale a portion of the cloud, but you must inhale the portion of the cloud closest to you. This spell has no effect on gaseous creatures. It can only affect an instantaneous-duration cloud (such as a breath weapon) if you ready an action to cast the spell in response."
+      - "While inhaled, the cloud does not harm you. You may keep the cloud harmlessly contained within you for up to 1 round per level, but you must hold your breath to do so (even if you do not normally have to breathe). If the cloud has a duration, the time the cloud is contained within you counts toward that duration. As a standard action, you may release the stored cloud as a breath weapon, filling a 60-foot cone (or the cloud’s original area, if smaller than a 60-foot cone). Any creature in the breath’s area is subject to its normal effects, making saving throws and spell resistance checks as appropriate against the cloud’s original DC. The exhaled cloud resumes its duration, if any. Exhaling the stored cloud ends this spell. If you do not exhale the cloud before this spell’s duration expires, you suffer the cloud’s effects and automatically fail any saving throw to resist it."
       - "Advanced Race Guide spell associated with sylph."
   - id: agonizing-rebuke
     castingTime: "1 standard action"
@@ -35,7 +36,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Agonizing%20Rebuke"
     description:
-      - "Each time the target acts to harm you, it takes 2d6 nonlethal damage."
+      - "With a word and a gesture, you instill such apprehension about attacking you in your target that doing so causes it mental distress and pain. Each time the target makes an attack against you, targets you with a harmful spell, or otherwise takes and action that would harm you, it takes 2d6 points of nonlethal damage."
       - "Advanced Race Guide spell associated with hobgoblin."
   - id: alchemical-tinkering
     castingTime: "1 standard action"
@@ -47,7 +48,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Alchemical%20Tinkering"
     description:
-      - "Turns an alchemical item or firearm into another of equal or lower cost; used items are destroyed at the end."
+      - "You transform one alchemical item or firearm into another alchemical item or firearm of the same or lesser cost. Magic items are unaffected by this spell. At the end of the spell’s duration, alchemical items used while transformed are destroyed and do not return to a usable state and firearms transformed revert back to their original type."
       - "Advanced Race Guide spell associated with ratfolk."
   - id: ancestral-regression
     castingTime: "1 standard action"
@@ -59,7 +60,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Ancestral%20Regression"
     description:
-      - "A drow becomes a surface elf: low-light vision instead of darkvision and light blindness, +10 Disguise to pass as an elf."
+      - "The target drow transforms into a surface elf. The drow loses her darkvision and light-blindness racial traits and gains the low-light vision racial trait in their place. The alignment and personality of the drow are not affected by the transformation, but the spell conceals her alignment as an undetectable alignment spell. The spell grants the target a +10 bonus on Disguise checks to pass as an elf, though she appears to be an elven analog of herself and can be recognized as such by other drow who know her."
       - "Advanced Race Guide spell associated with drow."
   - id: battle-trance
     castingTime: "1 standard action"
@@ -81,7 +82,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Bestow%20Insight"
     description:
-      - "+2 insight (+1 per 4 levels, max +6) on one skill the target has ranks in, and one roll-twice use."
+      - "When casting this spell, choose a single skill that you have at least one rank in. The target gains a +2 insight bonus on skill checks with this skill and is considered trained in that skill. The insight bonus increases by 1 for every four levels of the caster (maximum +6). Furthermore, once before the spell’s duration, the target can choose to roll two checks and take the greater result. Doing so ends the spell’s other effects."
       - "Advanced Race Guide spell associated with human."
   - id: binding-earth
     castingTime: "1 standard action"
@@ -93,7 +94,9 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Binding%20Earth"
     description:
-      - "Earth and stone are difficult terrain for the target, dealing 1d6 per 5 ft. moved."
+      - "If the target of this spell fails its Fortitude save, areas of earth and stone floor act as a snapping quagmire that pulls the target down and damages it if it attempts to move through such terrain."
+      - "If the target is a creature, it treats all areas of earth and stone it moves through as difficult terrain. Furthermore, for each 5 feet a creature moves through such areas, it takes 1d6 points of damage. Creatures with a burrow speed or the earth glide ability are unaffected by binding earth."
+      - "If cast on an unattended object resting on an area of stone or earth, the stone or earth warps and wraps around it, pulling it firmly to the ground. A DC 15 Strength check is required to pull the object free from snapping earth or stone."
       - "Advanced Race Guide spell associated with oread."
   - id: binding-earth-mass
     castingTime: "1 standard action"
@@ -105,7 +108,9 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Binding%20Earth%2C%20Mass"
     description:
-      - "As binding earth, one target per level."
+      - "If the target of this spell fails its Fortitude save, areas of earth and stone floor act as a snapping quagmire that pulls the target down and damages it if it attempts to move through such terrain."
+      - "If the target is a creature, it treats all areas of earth and stone it moves through as difficult terrain. Furthermore, for each 5 feet a creature moves through such areas, it takes 1d6 points of damage. Creatures with a burrow speed or the earth glide ability are unaffected by binding earth."
+      - "If cast on an unattended object resting on an area of stone or earth, the stone or earth warps and wraps around it, pulling it firmly to the ground. A DC 15 Strength check is required to pull the object free from snapping earth or stone."
       - "Advanced Race Guide spell associated with oread."
   - id: black-mark
     castingTime: "1 standard action"
@@ -117,7 +122,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Black%20Mark"
     description:
-      - "The target is shaken at sea, suffers nature's exile on the water, and aquatic creatures turn hostile."
+      - "You mark the target with a black marking on its skin; the mark’s exact appearance determined by you, but can be no larger than your hand. The black mark functions as a mark of justice, and when the mark is activated, the target becomes shaken anytime it is on or in the water more than a 5 feet from shore. In addition, as long as the black mark is active, the target is affected as if subject to nature’s exile, but all creatures with the aquatic or water subtype or with a swim speed are made hostile, even those not of the animal type, though non-aquatic animals are not."
       - "Advanced Race Guide spell associated with human."
   - id: blend
     castingTime: "1 standard action"
@@ -127,7 +132,7 @@ entries:
     duration: "10 minutes/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blend"
     description:
-      - "+4 circumstance on Stealth, and Stealth without cover while moving at half speed; ends if you attack."
+      - "You draw upon your elven link to the wilderness to change the coloration of yourself and your equipment to match that of your surroundings. This grants you a +4 circumstance bonus on Stealth checks and allows you to make Stealth checks without cover or concealment, but only while you move no more than half your base speed or less. If you move more than half your base speed on your turn, you gain no benefit from this spell until the start of your next turn. If you make an attack, this spell ends (as invisibility)."
       - "Advanced Race Guide spell associated with elf."
   - id: blessing-of-luck-and-resolve
     castingTime: "1 standard action"
@@ -139,7 +144,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blessing%20of%20Luck%20and%20Resolve"
     description:
-      - "+2 morale on saves against fear; end it to reroll a failed fear save at +4."
+      - "A favored blessing of halfling clerics, this spell grants its target a +2 morale bonus on saving throws against fear effects. If the target has the fearless racial trait, it is immune to fear instead. If the target fails a saving throw against fear, it can end the spell as an immediate action to reroll the save with a +4 morale bonus, and must take the new result, even if it is worse."
       - "Advanced Race Guide spell associated with halfling."
   - id: blessing-of-luck-and-resolve-mass
     castingTime: "1 standard action"
@@ -151,7 +156,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blessing%20of%20Luck%20and%20Resolve%2C%20Mass"
     description:
-      - "As blessing of luck and resolve, one creature per level."
+      - "A favored blessing of halfling clerics, this spell grants its target a +2 morale bonus on saving throws against fear effects. If the target has the fearless racial trait, it is immune to fear instead. If the target fails a saving throw against fear, it can end the spell as an immediate action to reroll the save with a +4 morale bonus, and must take the new result, even if it is worse."
       - "Advanced Race Guide spell associated with halfling."
   - id: blinding-ray
     castingTime: "1 standard action"
@@ -163,7 +168,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blinding%20Ray"
     description:
-      - "One ray (+1 per 4 levels above 3rd, max 3) blinds for 1 round; light-vulnerable targets 1d4 rounds and 1d4 damage per 2 levels."
+      - "You blast your enemies with blinding rays of sunlight. You may fire one ray, plus one additional ray for every four levels beyond 3rd (to a maximum of three rays at 11th level). Each ray requires a ranged touch attack to hit. If a ray hits, it explodes into powerful motes of light, and the target must save or be blinded for 1 round. If the target has light blindness, light sensitivity, or is otherwise vulnerable to bright light, it instead must save or be blinded for 1d4 rounds and take 1d4 points of damage per two caster levels (maximum 5d4). Any creature blinded by a ray sheds light as a sunrod for the duration of its blindness. The rays may be fired at the same or different targets, but all rays must be aimed at targets within 30 feet of each other and fired simultaneously."
       - "Advanced Race Guide spell associated with dhampir."
   - id: blood-blaze
     castingTime: "1 standard action"
@@ -175,7 +180,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blood%20Blaze"
     description:
-      - "When the target takes 5+ piercing, slashing or bleed damage, its blood sprays 1d6 fire plus 1 splash."
+      - "The target gains a 5-foot-radius aura that causes the blood of creatures in that area to ignite upon contact with air. Any creature (including the spell’s target) within the aura that takes at least 5 points of piercing, slashing, or bleed damage from a single attack automatically creates a spray of burning blood. The spray strikes a creature in a randomly determined square adjacent to the injured creature. The spray deals 1d6 points of fire damage to any creature in that square, and 1 point of splash damage to all creatures within 5 feet of the spray’s target, including the target of this spell. A creature can only create one spray of burning blood per round. Creatures that do not have blood (including oozes and most constructs and undead) do not create blood sprays when attacked."
       - "Advanced Race Guide spell associated with orc."
   - id: blood-scent
     castingTime: "1 standard action"
@@ -187,7 +192,8 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Blood%20Scent"
     description:
-      - "Scent for injured creatures; orcs and ragers get +2 morale on attack and damage against them (+4 if badly hurt)."
+      - "You greatly magnify the target’s ability to smell the presence of blood. The target is considered to have the scent universal monster ability, but only for purposes of detecting and pinpointing injured creatures (below full hit points). Creatures below half their full hit points or suffering bleed damage are considered strong scents for this ability."
+      - "Orcs and any creature under the effects of rage gain a +2 morale bonus on attack and damage rolls against creatures they can smell with this spell, or a +4 morale bonus if the target’s blood counts as a strong scent."
       - "Advanced Race Guide spell associated with orc."
   - id: chains-of-fire
     castingTime: "1 standard action"
@@ -199,7 +205,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Chains%20of%20Fire"
     description:
-      - "As chain lightning, but fire."
+      - "This spell functions like chain lightning, except as noted above, and the spell deals fire damage instead of electricity damage."
       - "Advanced Race Guide spell associated with ifrit."
   - id: cloud-shape
     castingTime: "1 standard action"
@@ -210,7 +216,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Cloud%20Shape"
     description:
-      - "As gaseous form, but a Colossal cloud with a 30-ft. fly speed."
+      - "This spell functions like gaseous form, except you assume the shape of a Colossal cloud with a space of 30 feet. You choose the general appearance of the cloud (white, stormy, fluffy, flat, and so on), after which your appearance cannot be changed. Even the closest inspection cannot reveal that the cloud in question is actually a magically concealed creature. To all normal tests you are, in fact, a cloud, although a detect magic spell reveals a moderate transmutation aura on the cloud. Your fly speed in cloud form is 30 feet."
       - "Advanced Race Guide spell associated with sylph."
   - id: commune-with-birds
     castingTime: "1 standard action"
@@ -220,7 +226,8 @@ entries:
     duration: "10 minutes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Commune%20with%20Birds"
     description:
-      - "Birds within a mile answer a question with their general consensus."
+      - "You utter a question in the form of a low-pitched bird call that can be heard up to a mile away, and can understand the responses given by birds in the area. Over the next 10 minutes, the birds reply as if you had asked them the question using speak with animals, giving you a general consensus answer to the question based on their knowledge. For example, you could ask if there is drinkable water in the area, the location of predators or other creatures, directions to a mountaintop or other natural feature, and so on, and the local bird communities would answer to the best of their ability."
+      - "If there are no birds in range, the spell has no effect and you do not get a response. Any creature using speak with animals (or a similar ability) who hears this bird call can understand your question, though it may not be able to reply in a way you can hear."
       - "Advanced Race Guide spell associated with tengu."
   - id: damnation-stride
     castingTime: "1 standard action"
@@ -232,7 +239,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Damnation%20Stride"
     description:
-      - "As dimension door; a 10-ft. burst of flame at your starting point deals 4d6 fire."
+      - "This spell functions like dimension door, except you leave behind a burst of fire. Choose one corner of your starting square. A 10-foot-radius burst of flame explodes from that corner the moment you leave, dealing 4d6 points of fire damage."
       - "Advanced Race Guide spell associated with tiefling."
   - id: death-candle
     castingTime: "1 round"
@@ -244,7 +251,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Death%20Candle"
     description:
-      - "As death knell, but you summon a Small fire elemental for rounds equal to the victim's HD."
+      - "This spell functions like death knell, except instead of using the slain target’s life energy to enhance yourself, you use it to summon a Small fire elemental resembling a burning, howling version of the slain creature. The elemental acts immediately on your turn and otherwise behaves as if you had summoned it with summon monster II. The elemental remains for a number of rounds equal to the Hit Dice of the slain creature."
       - "Advanced Race Guide spell associated with ifrit."
   - id: death-from-below
     castingTime: "1 standard action"
@@ -254,7 +261,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Death%20from%20Below"
     description:
-      - "Dodge bonus to AC against larger attackers, +1 per size step (max +1 per 3 levels; per 2 for gnomes)."
+      - "You grant the target a dodge bonus to its Armor Class against attacks from larger creatures. The bonus is equal to +1 for every size category the attacker is larger than the target of the spell, to a maximum of +1 per 3 caster levels. If the spell’s target is a gnome, the maximum bonus is equal to +1 per 2 caster levels."
       - "Advanced Race Guide spell associated with gnome."
   - id: delay-disease
     castingTime: "1 standard action"
@@ -266,7 +273,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Delay%20Disease"
     description:
-      - "Immune to disease for a day; a current disease is suspended on a caster level check against its DC."
+      - "The target becomes temporarily immune to disease. Any disease to which it is exposed during the spell’s duration does not affect the target until the spell’s duration has expired. If the target is currently infected with a disease, you must make a caster level check against the disease’s DC to suspend it for the duration of the spell; otherwise, that disease affects the target normally. Delay disease does not cure any damage a disease may have already done."
       - "Advanced Race Guide spell associated with ratfolk."
   - id: earth-glide
     castingTime: "1 standard action"
@@ -278,7 +285,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Earth%20Glide"
     description:
-      - "Move through earth and stone (not metal) at 5 ft. a round."
+      - "The target can pass through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water, traveling at a speed of 5 feet. If protected against fire damage, it can move through lava. This movement leaves behind no tunnel or hole, nor does it create any ripple or other sign of its presence. It requires as much concentration as walking, so the subject can attack or cast spells normally, but cannot charge or run. Casting move earth on an area containing the target flings the target back 30 feet, stunning it for 1 round (DC 15 Fortitude negates). This spell does not give the target the ability to breathe underground, so when passing through solid material, the creature must hold its breath."
       - "Advanced Race Guide spell associated with svirfneblin."
   - id: enemy-s-heart
     castingTime: "1 full-round action"
@@ -290,7 +297,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Enemy's%20Heart"
     description:
-      - "A coup de grace on a helpless foe; if it dies you eat its heart for death knell benefits and 1d8 + 1/HD temporary hp."
+      - "You cut out an enemy’s heart and consume it, absorbing that enemy’s power as your own. As part of casting this spell, you perform a coup de grace with a slashing weapon on a helpless, living adjacent target. If the target dies, you eat its heart to gain the spell’s benefits. If the target survives, the spell is not wasted and you can try again as long as you continue concentrating on the spell. When you consume the heart, you gain the benefits of a death knell spell, except you gain 1d8 temporary hit points +1 per Hit Die of the target, and the bonus to Strength is a profane bonus."
       - "Advanced Race Guide spell associated with orc."
   - id: escaping-ward
     castingTime: "1 standard action"
@@ -300,7 +307,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Escaping%20Ward"
     description:
-      - "When a larger creature misses you, step 5 ft. (+5 ft. per 5 levels) without provoking."
+      - "This ward grants you extra maneuverability when you avoid attacks against larger foes. While affected by this spell, when you are attacked and missed by a creature that is at least one size category larger than you, you can, as an immediate action, move up to 5 feet away from the attacking creature. You can increase this movement by 5 feet for every 5 caster levels. This movement does not provoke attacks of opportunity."
       - "Advanced Race Guide spell associated with halfling."
   - id: fearsome-duplicate
     castingTime: "1 standard action"
@@ -312,7 +319,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Fearsome%20Duplicate"
     description:
-      - "A larger, frightening duplicate gives +2 Intimidate; you take −4 Perception."
+      - "You create a larger and far more menacing version of yourself that you can send forth, manipulate like a puppet, and use to interact with others. You can make the duplicate up to two size categories larger than you are and determine a theme as to how it alters your original appearance. However, this duplicate always retains some vestiges of your actual appearance. Creatures who already know you gain a +2 bonus on saving throws made to disbelieve this spell. Your duplicate has no actual substance, and you cannot use it to alter its surroundings or to attack or otherwise harm creatures it encounters. You can use the duplicate to speak, and interact verbally with creatures using the Bluff, Diplomacy, and Intimidate skills, and you gain a +2 competence bonus on Intimidate checks when using that skill through the duplicate."
+      - "You can see, hear, taste, and smell your duplicate’s surroundings as if you are actually present using your Perception skill. While you also remain aware of your own immediate surroundings when controlling your duplicate, controlling it does take a toll on your senses. You take a –4 penalty on Perception checks while you control your duplicate."
+      - "The duplicate moves under your mental command, and while you need not act out its movements, you must take a standard action to control your duplicate for 1 round (concentrating on the spell) or it winks out of existence. You can maintain control of your duplicate even if you have no line of sight or line of effect to it."
+      - "The duplicate immediately winks out of existence if it is hit by an attack or in the area of a damaging effect, or if it moves beyond the maximum range of the spell."
       - "Advanced Race Guide spell associated with halfling."
   - id: fins-to-feet
     castingTime: "1 standard action"
@@ -322,7 +332,8 @@ entries:
     duration: "1 hour/level (D)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Fins%20to%20Feet"
     description:
-      - "An aquatic creature's tail becomes legs: land speed 30 ft. (20 ft. Small)."
+      - "You transform the target’s fins, flippers, or tail into legs and feet, allowing it to walk on land. The target loses its swim speed but gains a base speed appropriate for a humanoid of its size (speed 30 if a Medium or larger creature, speed 20 if Small). If the creature is immersed in water for 1 round, the transformation reverts, allowing it to swim normally. One round after leaving the water, the transformation occurs again, allowing it to walk."
+      - "This spell only works on merfolk, tritons, seals, fish, and other creatures whose bodies or limbs are used mainly for swimming and are not suitable for walking. It does not give the target the ability to breathe air."
       - "Advanced Race Guide spell associated with merfolk."
   - id: fire-trail
     castingTime: "1 standard action"
@@ -334,7 +345,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Fire%20Trail"
     description:
-      - "Squares you leave burn for 1 round: 1d6 to adjacent creatures, 1d6 + level (max +10) to those inside."
+      - "When you cast this spell, flammable liquid oozes from your pores, dripping onto the ground and spontaneously combusting. The flame does not harm you. During this spell’s duration, each time you leave your space, you create a trail of fire that burns within the spaces you move through for 1 round before it burns out. You can leave up to 60 feet of flame trail each round, assuming you are Small or Medium. If you are larger than Medium, the maximum trail length is reduced based on your size. If you are Large, you can leave a trail up to 30 feet long (and 10 feet wide), and if you are Huge, you can leave a trail up to 15 feet long (and 15 feet wide); even larger casters can only leave a trail up to 10 feet long (and as wide as your space) each round. You choose where to leave a flame trail."
+      - "Creatures that start their turn adjacent to the flame trail take 1d6 points of fire damage. Creatures that start their turn within the flame trail or that enter an area of flame take a number of points of fire damage equal to 1d6 + 1 per caster level (maximum +10). If a creature moves into an area of the flame trail multiple times in a round, it takes this damage each time it enters the area of the flame trail. Flammable objects in or adjacent to the fire trail catch fire."
       - "Advanced Race Guide spell associated with goblin."
   - id: firestream
     castingTime: "1 standard action"
@@ -346,7 +358,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Firestream"
     description:
-      - "A 20-ft. line of fire deals 2d6 each round you concentrate."
+      - "A rushing stream of fire sprays from your outstretched hand, dealing 2d6 points of fire damage to every creature in the area. Each round you continue to concentrate on the spell, you can select a new area for it to affect."
+      - "Firestream sets fire to combustibles and damages objects in the area. It can melt metals with low melting points, such as lead, gold, copper, silver, and bronze. If the damage caused to an interposing barrier shatters or breaks through it, the firestream may continue beyond the barrier if the area permits; otherwise it stops at the barrier just as any other spell effect does."
       - "Advanced Race Guide spell associated with ifrit."
   - id: forgetful-slumber
     castingTime: "1 round"
@@ -358,7 +371,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Forgetful%20Slumber"
     description:
-      - "As deep slumber on one creature of 10 HD or fewer; it forgets the 5 minutes before."
+      - "This spell acts as the deeper slumber spell, but only affects one creature of 10 Hit Dice or fewer. In addition, a creature affected by this spell awakens with no knowledge of the events that led to the spell’s casting. The target loses all memory from the 5 minutes prior to falling asleep. No effect short of a miracle or wish can restore memories lost by this spell."
       - "Advanced Race Guide spell associated with half-elf."
   - id: fury-of-the-sun
     castingTime: "1 standard action"
@@ -370,7 +383,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Fury%20of%20the%20Sun"
     description:
-      - "1d4 nonlethal and fatigued by heatstroke; saves every 10 minutes as severe heat."
+      - "You curse the target to suffer unbearable heat. On a failed saving throw, the target is immediately subjected to severe heat , takes 1d4 points of nonlethal damage, and is suffering from heatstroke (fatigued). The target must save every 10 minutes as normal for severe heat (starting at DC 15 rather than the DC of this spell). Because this heat is internal, the target cannot avoid it using the normal methods for escaping heat dangers such as Survival checks or finding shade."
       - "Advanced Race Guide spell associated with ifrit."
   - id: ghost-wolf
     castingTime: "10 minutes"
@@ -382,7 +395,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Ghost%20Wolf"
     description:
-      - "A smoke wolf steed (as phantom steed) whose aura frightens; it can bite (+10, 1d8+6), then lasts 1 round/level."
+      - "This spell conjures a Large, quasi-real, wolflike creature made of roiling black smoke. It functions as phantom steed, except as noted above. In addition, the creature radiates an aura of fear. Any creature with fewer than 6 Hit Dice within 30 feet (except the ghost wolf‘s rider) must make a Will save or become shaken for 1d4 rounds (this is a mind-affecting fear effect). A creature that makes its Will save is unaffected by the steed’s fear aura for 24 hours."
+      - "The ghost wolf may also be used in combat. Once per round, the rider may direct the ghost wolf to attack in battle as a free action (bite +10, 1d8+6 points of damage); unlike an animal mount, this does not require a Ride check or any training. Once the ghost wolf attacks, it lasts for only 1 round per level thereafter."
       - "Advanced Race Guide spell associated with half-orc."
   - id: gloomblind-bolts
     castingTime: "1 standard action"
@@ -394,7 +408,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Gloomblind%20Bolts"
     description:
-      - "1 bolt (+1 per 4 levels above 5th, max 3): 4d6 damage (heals undead), Reflex or blinded 1 round."
+      - "You create one or more bolts of negative energy infused with shadow pulled from the Shadow Plane. You can fire one bolt, plus one for every four levels beyond 5th (to a maximum of three bolts at 13th level) at the same or different targets, but all bolts must be aimed at targets within 30 feet of each other and require a ranged touch attack to hit. Each bolt deals 4d6 points of damage to a living creature or heals 4d6 points of damage to an undead creature. Furthermore, the bolt’s energy spreads over the skin of creature, possibly blinding it for a short time. Any creature struck by a bolt must succeed at a Reflex saving throw or become blinded for 1 round."
       - "Advanced Race Guide spell associated with fetchling."
   - id: groundswell
     castingTime: "1 standard action"
@@ -404,7 +418,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Groundswell"
     description:
-      - "As a swift action, raise the ground beneath you 5 ft."
+      - "This spell allows the target to cause the ground to rise up beneath him. As a swift action, the target can cause the ground to rise 5 feet, while all adjacent squares are treated as steep slopes. The groundswell precludes flanking from creatures standing at lower elevations than the target. If the target moves after creating a groundswell, the ground returns to its normal elevation at the end of his turn; otherwise, it remains in place until the target moves or uses a swift action to return the ground to normal. A groundswell cannot increase elevation of the ground beyond 5 feet."
       - "Advanced Race Guide spell associated with dwarf."
   - id: gusting-sphere
     castingTime: "1 standard action"
@@ -416,7 +430,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Gusting%20Sphere"
     description:
-      - "A moving sphere of severe wind that bull rushes and deals 1d6 nonlethal."
+      - "A swirling ball of wind rolls in whichever direction you point, hurling those it strikes with great force. The sphere is treated in all ways as an area of severe wind , applying a –4 penalty on ranged weapon attacks that pass through it. The sphere moves 30 feet per round. As part of this movement, it can ascend or jump up to 30 feet to strike a target. If it enters a space containing a Medium or smaller creature, it stops moving for that round and generates a sharp thrust of wind to bull rush the creature. The sphere’s CMB for bull rush combat maneuvers uses your caster level in place of its base attack bonus, with a +2 bonus for its Strength score (14). Whether or not the bull rush is successful, the creature takes 1d6 points of nonlethal bludgeoning damage from the attack. If the bull rush fails, the creature is still subject to the severe winds from the sphere as long as they remain in the same square as it. A gusting sphere rolls over objects or barriers that are less than 4 feet tall."
+      - "The sphere moves as long as you actively direct it (a move action for you); otherwise, it merely stays at rest. A gusting sphere immediately dissipates if it exceeds the spell’s range."
       - "Advanced Race Guide spell associated with sylph."
   - id: half-blood-extraction
     castingTime: "1 hour"
@@ -428,7 +443,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Half-Blood%20Extraction"
     description:
-      - "A half-orc permanently becomes an orc."
+      - "You transform the target half-orc into a full-blooded orc. The target loses all of its half-orc racial traits and gains the orc racial traits."
       - "Advanced Race Guide spell associated with half-orc."
   - id: healing-warmth
     castingTime: "1 standard action"
@@ -440,7 +455,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Healing%20Warmth"
     description:
-      - "Fire protection (12 per level, max 120); spend 12 to heal a touched creature 1d8."
+      - "This spell grants you temporary immunity to fire damage as protection from energy. As a standard action, you may sacrifice 12 points of remaining energy absorption from the spell to heal a touched creature of 1d8 points of damage. Healing a creature provokes an attack of opportunity. When the spell has absorbed 12 points of fire damage per caster level (to a maximum of 120 points at 10th level), it is discharged."
       - "Advanced Race Guide spell associated with ifrit."
   - id: hellmouth-lash
     castingTime: "1 standard action"
@@ -450,7 +465,9 @@ entries:
     duration: "1 round/level (D)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Hellmouth%20Lash"
     description:
-      - "Your tongue lashes as an energy whip: touch attacks for 1d8 per 2 levels (max 5d8); you can't speak."
+      - "Upon casting this spell, your tongue transforms into an energy whip weapon that can deal acid, electricity, or fire damage. You choose what type of energy damage the spell deals when you cast it. You attack with your tongue as if it were a whip, except you make touch attacks with it and it can harm creatures with armor or natural armor bonuses. You are considered proficient with this weapon. A successful touch attack with the tongue deals 1d8 points of energy damage per two caster levels (maximum of 5d8 points of damage at 10th level)."
+      - "While the spell is in effect, you cannot speak, cast spells requiring verbal components, or activate items requiring command words."
+      - "The spell has the acid, electricity, or fire descriptor, depending on what type of energy damage you chose when you cast it."
       - "Advanced Race Guide spell associated with tiefling."
   - id: imbue-with-elemental-might
     castingTime: "10 minutes"
@@ -462,7 +479,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Imbue%20with%20Elemental%20Might"
     description:
-      - "Transfer your elemental assault to a creature with Int 5 or more."
+      - "This spell functions like imbue with spell ability, except you transfer the use of your elemental assault ability to the target. The target must have an Intelligence score of at least 5 to use the ability. The imbued elemental assault functions exactly like yours, except the ability’s duration is based on the target’s level or Hit Dice. Once you cast this spell, you cannot use your elemental assault ability until the duration of the spell is over."
   - id: improve-trap
     castingTime: "1 minute"
     components: "V, S"
@@ -473,7 +490,11 @@ entries:
     spellResistance: "yes (object)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Improve%20Trap"
     description:
-      - "Raise a trap's CR by 1: +5 Perception or Disable Device DC, or +2 attack or save DC."
+      - "When this spell is cast upon a trap, it improves one specific element of the trap chosen at the time of casting. The caster can improve the trap in any of the following ways (each one raises the trap’s CR by +1)."
+      - "Increase DC of the Perception check required to locate the trap by +5."
+      - "Increase DC of the Disable Device check required to disarm trap by +5."
+      - "Increase the trap’s attack bonus or saving throw by +2."
+      - "To cast this on a trap, you must know that the trap exists and its precise location. A trap can only have one improvement from this spell at a time. A second casting changes the improvement on the trap, but does not add another improvement."
       - "Advanced Race Guide spell associated with kobold."
   - id: ironbeard
     castingTime: "1 standard action"
@@ -483,7 +504,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Ironbeard"
     description:
-      - "An iron beard: +1 armor bonus (stacks with armor), a cold iron armor-spike attack, 20% verbal spell failure."
+      - "This spell causes a brushy beard of stiff iron to erupt from the face of a willing target. The ironbeard grants a +1 armor bonus to AC, and this bonus stacks with any armor worn by the creature. The ironbeard may also be used as a weapon equivalent to cold iron armor spikes. The ironbeard makes it difficult to speak, so any spellcasting with a verbal component has a 20% spell failure chance."
       - "Advanced Race Guide spell associated with dwarf."
   - id: jitterbugs
     castingTime: "1 standard action"
@@ -493,7 +514,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Jitterbugs"
     description:
-      - "−4 on Dex checks and Dex-based skills; no delay, ready or total defense."
+      - "You cause the target to perceive itself as being covered in creeping, crawling, stinging bugs. This causes the target to become jittery and unable to stay still, forcing it to constantly move and twitch. The target takes a –4 penalty on all Dexterity checks and Dexterity-based skill checks, and cannot take the delay, ready, or total defense actions."
       - "Advanced Race Guide spell associated with gnome."
   - id: karmic-blessing
     castingTime: "1 standard action"
@@ -503,7 +524,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Karmic%20Blessing"
     description:
-      - "One skill you choose is a class skill for the target."
+      - "The target treats one skill of your choice as a class skill."
       - "Advanced Race Guide spell associated with samsaran."
   - id: life-channel
     castingTime: "1 standard action"
@@ -515,7 +536,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Life%20Channel"
     description:
-      - "Positive-energy healing gives the target half as temporary hp."
+      - "When cast on a creature with negative energy affinity, the target is able to convert channeled positive energy into temporary hit points. When subject to an effect that heals hit points only to living creatures (such as cure light wounds or channel positive energy), the target gains a number of temporary hit points equal to half the number of hit points that the positive energy would normally heal. These temporary hit points go away at the end of this spell’s duration."
       - "Advanced Race Guide spell associated with dhampir."
   - id: linebreaker
     castingTime: "1 standard action"
@@ -525,7 +546,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Linebreaker"
     description:
-      - "+20 ft. speed when charging, +2 on bull rush and overrun."
+      - "You gain a +20 foot bonus to your base speed when charging and a +2 bonus on combat maneuver checks made to bull rush or overrun."
       - "Advanced Race Guide spell associated with half-orc."
   - id: major-phantom-object
     castingTime: "10 minutes"
@@ -536,7 +557,7 @@ entries:
     save: "Will disbelief"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Major%20Phantom%20Object"
     description:
-      - "As major creation, a semi-real object that a Will save dispels on interaction."
+      - "This spell functions as the major creation spell, except as noted above and the object created is a semi-real illusion. Any creature that interacts with the object may make a Will save, with success causing the object to cease to exist. A gnome casting this spell may make a Spellcraft check in place of any Craft check required to make a complex item."
       - "Advanced Race Guide spell associated with gnome."
   - id: marid-s-mastery
     castingTime: "1 standard action"
@@ -548,7 +569,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Marid's%20Mastery"
     description:
-      - "+1 attack and damage when both combatants touch water; −4 if either touches the ground."
+      - "The target gains a +1 bonus on attack and damage rolls if it and its opponent are touching water. If the opponent or the target is touching the ground, the target takes a –4 penalty on attack and damage rolls."
       - "Advanced Race Guide spell associated with undine."
   - id: miasmatic-form
     castingTime: "1 standard action"
@@ -560,7 +581,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Miasmatic%20Form"
     description:
-      - "As gaseous form; touching creatures are nauseated or take 1d2 Con (Fortitude DC 14 + Int)."
+      - "This spell functions like gaseous form, except the target’s vaporous body is dangerous to creatures that touch it. A creature can make a Fortitude save (DC 14 + your Intelligence modifier) on its turn to resist the vapors. When you cast this spell, you select one of the following options."
+      - "Stinking cloud: The target’s body nauseates creatures that fail their saving throws, as stinking cloud (Fortitude negates, see text). This form of the spell does not require a material component."
+      - "Poisonous cloud: The target’s body is deadly poison, dealing 1d2 points of Constitution damage to creatures that fail their saves (Fortitude halves). This form of the spell requires a material component."
       - "Advanced Race Guide spell associated with sylph."
   - id: mighty-fist-of-the-earth
     castingTime: "1 standard action"
@@ -572,7 +595,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Mighty%20Fist%20of%20the%20Earth"
     description:
-      - "A rock hits as your unarmed strike at range."
+      - "You create a fist-sized rock that flies toward one enemy. Make an unarmed strike attack roll against the target as if it were in your threatened area. If the attack is successful, the rock deals bludgeoning damage to the target as if you had hit the target with your unarmed strike. If you have a ki pool, as long as you have at least 1 point in your ki pool, the rock counts as a ki strike."
+      - "At 4th level, a qinggong monk may select this spell as a ki power costing 1 ki point to activate (if the monk has 0 ki points after activating this ki power, the rock does not count as a ki strike)."
       - "Advanced Race Guide spell associated with oread."
   - id: minor-dream
     castingTime: "1 minute"
@@ -582,7 +606,7 @@ entries:
     duration: "see text"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Minor%20Dream"
     description:
-      - "As dream, a message of 20 words to a sleeping recipient."
+      - "This spell functions as the dream spell, except as follows. The messenger must be yourself or a gnome touched. The message can be no longer than 20 words. If the recipient of the message is not asleep when the spell is cast, the spell automatically fails."
       - "Advanced Race Guide spell associated with gnome."
   - id: minor-phantom-object
     castingTime: "1 minute"
@@ -593,7 +617,7 @@ entries:
     save: "Will disbelief"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Minor%20Phantom%20Object"
     description:
-      - "As minor creation, a semi-real object that a Will save dispels on interaction."
+      - "This spell functions as the minor creation spell, except the object created is a semi-real illusion. Any creature that interacts with the object may make a Will save, with success causing the object to cease to exist. A gnome casting this spell may make a Spellcraft check in place of any Craft check required to make a complex item."
       - "Advanced Race Guide spell associated with gnome."
   - id: mudball
     castingTime: "1 standard action"
@@ -605,7 +629,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Mudball"
     description:
-      - "A ranged touch blinds the target until it saves at the start of its turn or someone wipes it off."
+      - "When you cast this spell, you conjure a single ball of sticky mud and launch it at an enemy’s face as a ranged touch attack. If the mudball hits, the target is blinded. Each round at the beginning of its turn, a creature blinded by this spell can attempt a Reflex saving throw to shake off the mud, ending the effect. The mudball can also be wiped off by the creature affected by it or by a creature adjacent to the creature affected by it as a standard action."
       - "Advanced Race Guide spell associated with goblin."
   - id: nereid-s-grace
     castingTime: "1 standard action"
@@ -615,7 +639,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Nereid's%20Grace"
     description:
-      - "Without armor, add your Cha bonus (max +3, +1 per 6 levels) as deflection to AC and CMD."
+      - "You radiate the unearthly grace of a nereid. If you’re not wearing armor, you gain a deflection bonus to your AC and CMD equal to your Charisma bonus (maximum +3). The maximum increases by 1 for every 6 levels you possess (maximum +6 at 18th level)."
       - "Advanced Race Guide spell associated with undine."
   - id: nine-lives
     castingTime: "1 standard action"
@@ -627,7 +651,13 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Nine%20Lives"
     description:
-      - "Up to nine immediate-action protections: reroll a save, negate a crit, heal 3d6 at 0 hp, shake a condition, escape a grapple, stay standing."
+      - "Despite its name, this powerful ward does not grant the target multiple lives, but rather gives the target the ability to get out of trouble and relieves harmful effects and conditions. For the spell’s duration, the target can use any of the following abilities as an immediate action, but only up to a total of nine times, at which point the spell ends."
+      - "Cat’s Luck: The target can use this ability when it fails a saving throw. The target can reroll the failed saving throw, but must take the new result even if it is worse."
+      - "Fortitude: The target uses this ability when a critical hit or sneak attack is scored against it. The critical hit or sneak attack is negated and the damage is instead rolled normally."
+      - "Rejuvenate: The target uses this ability when it is reduced to 0 or fewer hit points. The target is instantly healed 3d6 points of damage. If enough hit points are regained to bring the target to positive hit points, it does not fall unconscious. If it is not enough to leave the target with positive hit points, the target automatically stabilizes. Both of these effects work even if the damage was originally enough to kill the target."
+      - "Shake Off: The target uses this ability when it is under the effects of any of the following conditions: blinded, confused, cowering, dazed, dazzled, entangled, exhausted, fatigued, frightened, nauseated, panicked, shaken, sickened, or staggered. Using this ability ends one of those conditions."
+      - "Shimmy Out: The target uses this ability when it is grappled or pinned. The target automatically escapes the grapple as if it had succeeded at an Escape Artist check to escape the grapple."
+      - "Stay Up: The target uses this ability when it is tripped or otherwise knocked prone. The target steadies itself and stays upright."
       - "Advanced Race Guide spell associated with catfolk."
   - id: nixie-s-lure
     castingTime: "1 standard action"
@@ -639,7 +669,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Nixie's%20Lure"
     description:
-      - "Up to 24 HD of creatures are drawn to you and fascinated once adjacent."
+      - "This spell creates an unearthly and infectious song that seductively summons all who hear it. Nixie’s lure affects a maximum of 24 Hit Dice of creatures. Creatures in the area who fail their saves are lured by the song and move toward you using the most direct means available. If the path leads them into a dangerous area such as through fire or off a cliff, the creatures each receive a second saving throw to end the effect before moving into peril. Creatures lured by the spell’s song can take no actions other than to defend themselves. A victim within 5 feet of you simply stands still and for the duration of the spell remains fascinated."
       - "Advanced Race Guide spell associated with undine."
   - id: old-salt-s-curse
     castingTime: "1 standard action"
@@ -651,7 +681,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Old%20Salt's%20Curse"
     description:
-      - "Permanently sickened, and staggered on water more than a mile from shore."
+      - "You inflict a curse of the roiling sea upon the target, making it permanently sickened. Anytime the target is on or in the water more than a mile from shore, it also becomes staggered with seasickness. This curse cannot be dispelled, though remove curse or break enchantment can negate it."
       - "Advanced Race Guide spell associated with human."
   - id: paragon-surge
     castingTime: "1 standard action"
@@ -661,7 +691,8 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Paragon%20Surge"
     description:
-      - "+2 enhancement to Dex and Int and one feat you qualify for, fixed for the day by the first casting."
+      - "You surge with ancestral power, temporarily embodying all the strengths of both elvenkind and humankind simultaneously, and transforming into a paragon of both races, something greater than elf or human alone. Unlike with most polymorph effects, your basic form does not change, so you keep all extraordinary and supernatural abilities of your half-elven form as well as all of your gear."
+      - "For the duration of the spell, you receive a +2 enhancement bonus to Dexterity and Intelligence and are treated as if you possessed any one feat for which you meet the prerequisites, chosen when you cast this spell. The first time each day that you cast this spell, you must select a feat and make all the associated choices that come with it. Once that choice is made, it is set for the day and additional castings must make the exact same decisions."
       - "Advanced Race Guide spell associated with half-elf."
   - id: path-of-the-winds
     castingTime: "1 standard action"
@@ -673,7 +704,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Path%20of%20the%20Winds"
     description:
-      - "A windstorm line that clears small creatures, then acts as a wind wall you can move."
+      - "With a sweeping gesture, you call forth mighty winds to clear a path ahead of you. The winds are the equivalent of a windstorm. During the first round of the spell, the winds sweep the designated area clear of anything of Small or smaller size, blowing it outward to the sides of the spell’s effect (50% chance of landing on either side). You may move within the effect without penalty, though all other creatures are subject to the wind’s effects. On the second and all later rounds of the spell, the edges of the effect are treated as a wind wall. If the effect includes a body of water or other liquid, the winds create a channel up to 40 feet deep into the surface of the liquid. On your turn as a move action, you can move the effect of this spell, either rotating it at one of its ends up to 45 degrees, or moving it up to 50 feet in line with its current orientation (toward you or away from you)."
       - "Advanced Race Guide spell associated with sylph."
   - id: prehensile-pilfer
     castingTime: "1 standard action"
@@ -685,7 +716,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Prehensile%20Pilfer"
     description:
-      - "In a full attack, a prehensile tail makes a swift dirty trick or steal attempt."
+      - "The target’s tail moves and acts more quickly, almost with a mind of its own. When making a full-attack action, the target may use its tail to make a dirty trick or steal combat maneuver as a swift action. For the purpose of this attack, the target’s tail is a natural weapon with a reach of 5 feet. This spell has no effect on creatures lacking a prehensile tail. If the target already has an extra attack from haste or a similar effect, this spell only allows the tail to make dirty trick and steal combat maneuvers, but does not grant an extra attack."
       - "Advanced Race Guide spell associated with vanara."
   - id: raging-rubble
     castingTime: "1 round"
@@ -697,7 +728,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Raging%20Rubble"
     description:
-      - "A rubble swarm deals 1d6 and distracts (DC 12), moving 10 ft. per move action."
+      - "You animate an area of rubble, gravel, or other small stones, creating a dangerous, rolling area of debris. The animated rubble has a space of 10 feet and acts like a swarm, damaging (1d6 hit points) and distracting (DC 12) anything within it. As a move action, you can direct the rubble to move up to 10 feet. If the rubble is attacked, treat it as a Medium animated object with the young creature simple template and the swarm subtype."
       - "Advanced Race Guide spell associated with oread."
   - id: recharge-innate-magic
     castingTime: "1 standard action"
@@ -707,7 +738,7 @@ entries:
     duration: "instantaneous"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Recharge%20Innate%20Magic"
     description:
-      - "Regain one use of each 0- and 1st-level racial spell-like ability."
+      - "You channel magic energy into your own aura, recharging your innate magic abilities. You regain one use of all 0-level and 1st-level spell-like abilities you can use as a result of a racial trait."
       - "Advanced Race Guide spell associated with gnome."
   - id: resilient-reservoir
     castingTime: "1 standard action"
@@ -719,7 +750,9 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Resilient%20Reservoir"
     description:
-      - "Store 1 point per damaging hit (max caster level) to spend as an insight bonus; it bursts as force if you drop below 0 hp."
+      - "Upon casting this spell, damage from melee attacks and touch spells gets transferred into a special pool that you then redirect before the spell’s duration expires."
+      - "Each time you are struck by a melee attack or touch spell that deals hit point damage, 1 point of damage is negated and transferred into the reservoir created by this spell. The total number of points in the reservoir cannot exceed your caster level (to a maximum of 20 points at 20th level). As an immediate action, anytime before the spell’s duration expires, you can expend a number of points of energy from the reservoir, granting yourself an insight bonus on one skill check, attack roll, damage roll, or combat maneuver check, but you must do so before the roll is made. This bonus is equal to the number of points spent. For every five caster levels, you may call upon the reservoir one additional time (maximum of four times at 15th level)."
+      - "If you are reduced to negative hit points while you are under the effect of this spell, the spell automatically release the remaining magic of the reservoir in a concussive blast of force. All creatures within a 15-foot radius take 1d6 points of force damage per 2 points remaining in the reserve (maximum of 10d6). A successful Reflex save halves this damage, and spell resistance applies to this effect."
       - "Advanced Race Guide spell associated with half-elf."
   - id: sacred-space
     castingTime: "1 standard action"
@@ -731,7 +764,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sacred%20Space"
     description:
-      - "Good spells and channeling against evil outsiders get +2 DC; evil outsiders take −1 and can't be summoned there."
+      - "This spell sanctifies an area with heavenly power. The DC to resist spells or spell-like abilities with the good descriptor or channeled energy that damages evil outsiders (as when using Alignment Channel) increases by +2. In addition, evil outsiders take a –1 penalty on attack rolls, damage rolls, and saving throws, and they cannot be called or summoned into a sacred space. If the sacred space contains an altar, shrine, or other permanent fixture dedicated to your deity, pantheon, or good-aligned higher power, the modifiers given above are doubled. You cannot cast sacred space in an area with a permanent fixture dedicated to a deity other than yours."
       - "Advanced Race Guide spell associated with aasimar."
   - id: savage-maw
     castingTime: "1 standard action"
@@ -741,7 +774,8 @@ entries:
     duration: "1 minute/level (D)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Savage%20Maw"
     description:
-      - "A bite (1d4 + Str, bleed on a crit); end it with a roar to demoralize foes within 30 ft."
+      - "Your teeth extend and sharpen, transforming your mouth into a maw of razor-sharp fangs. You gain a bite attack that deals 1d4 points of damage plus your Strength modifier. If you confirm a critical hit with this attack, it also deals 1 point of bleed damage. If you already have a bite attack, your bite deals 2 points of bleed damage on a critical hit. You are considered proficient with this attack. If used as part of a full-attack action, the bite is considered a secondary attack, is made at your full base attack bonus –5, and adds half your Strength modifier to its damage."
+      - "You can end this spell before its normal duration by making a bestial roar as a swift action. When you do, you can make an Intimidate check to demoralize all foes within a 30-foot radius that can hear the roar."
       - "Advanced Race Guide spell associated with half-orc."
   - id: scorching-ash-form
     castingTime: "1 standard action"
@@ -753,7 +787,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Scorching%20Ash%20Form"
     description:
-      - "As gaseous form, hot ash dealing 2d6 fire to creatures sharing the space."
+      - "This spell functions like gaseous form, except the target becomes a visible swirl of hot ash and smoke instead of harmless translucent gas. The target gains the fire subtype. Any creature that begins its turn sharing a space with the target takes 2d6 points of fire damage and must make a Fortitude save (DC 15, + 1 per previous check) or suffer the effects of smoke inhalation."
       - "Advanced Race Guide spell associated with ifrit."
   - id: sentry-skull
     castingTime: "1 hour"
@@ -765,7 +799,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sentry%20Skull"
     description:
-      - "A severed head watches (darkvision, +5 Perception); swap senses with it within 30 ft."
+      - "You restore the senses to the severed head of a humanoid or monstrous humanoid killed within the past 24 hours, creating a grisly sentinel. The head must be affixed to a pole, spear, tree branch, or other stable object, and the spell ends if the head or its object is moved. The head has darkvision 60 feet and low-light vision, can swivel in place to look in any direction, and has a +5 bonus on Perception checks."
+      - "If you are within 30 feet of the head, as a standard action you can shift your senses to it, seeing and hearing from its location and gaining the benefit of its darkvision and low-light vision, and you may use its Perception skill instead of your own. While your senses are in the severed head, your body is blind and deaf until you spend a free action to shift your senses back to your own body."
+      - "When you create the head, you can imprint it with a single triggering condition, similar to magic mouth. Once this triggering condition is set, it can never be changed. If you are within 30 feet of the head, you immediately know if it is triggered (if you have multiple active sentry skulls, you also know which one was triggered). This wakens you from normal sleep but does not otherwise disturb your concentration. For example, you could have a sentry skull alert you if any humanoid comes into view, if a particular rival approaches, if your guard animal is killed, and so on, as long as it occurs where the severed head can see it."
+      - "This spell does not give the head any ability to speak, think, or take any kind of action other than to turn itself, though it is a suitable target for other spells such as magic mouth."
       - "Advanced Race Guide spell associated with orc."
   - id: shadow-anchor
     castingTime: "1 standard action"
@@ -777,7 +814,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Shadow%20Anchor"
     description:
-      - "The target's shadow is tethered; moving beyond 5 ft. needs a bull rush against it."
+      - "The target’s shadow becomes a flexible tether to its current square. The creature can move up to 5 feet from that square without penalty. Moving farther than 5 feet from the tether point requires the target to make a bull rush combat maneuver check against a CMB of 10 + 1/2 your caster level + your Intelligence modifier (if a witch or wizard) or Charisma modifier (if a bard or sorcerer). The target takes a –1 penalty for every 5 feet of distance between it and its tethered square. Failing this check means the target’s move is wasted and it cannot move farther away. If it fails this check by 10 or more, it is pulled 5 feet toward the tether square and is knocked prone. If it beats the check by 10 or more, the spell ends. This spell does not work on creatures that do not cast shadows or reflections. If the target uses a teleportation effect or leaves the current plane, the spell ends."
       - "Advanced Race Guide spell associated with wayang."
   - id: shadowy-haven
     castingTime: "1 standard action"
@@ -789,7 +826,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Shadowy%20Haven"
     description:
-      - "As rope trick, a space for 10 creatures next to the Plane of Shadow."
+      - "This spell functions like rope trick, except the point of entry is through a 5-foot-square instead of a rope. The space holds as many as 10 creatures of any size."
+      - "When this spell is cast upon a 5-foot-square part of a wall, it creates an extradimensional space adjacent to the Plane of Shadow. Creatures in the extradimensional space are hidden beyond the reach of spells (including divinations) unless those spells work across planes. The space holds as many as 10 creatures (of any size). The entrance to the extradimensional space remains visible as an area that is darker than the ambient illumination."
+      - "Spells cannot be cast across the extradimensional interface, nor can area effects cross it. Those in the extradimensional space can see out of it as if a 5-foot-by-5-foot door or window were centered on the affected surface. The window is invisible (though it is within the shadowed entrance to the spell, which is visible), and even creatures that can see the window from the outside can’t see through it. Anything inside the extradimensional space is ejected when the spell ends. Only one creature may enter or exit the extradimensional space at a time."
+      - "The entrance is only open when the area around it is in dim light. Any other level of light (brighter or darker) closes the entrance, trapping creatures inside the extradimensional space. If the entrance is closed when the spell expires, there is a 50% chance that creatures in it are ejected into the Shadow Plane instead of the location of the entrance. If this occurs, the creatures appear on the Shadow Plane 1d10 miles in a random direction from their corresponding location on the Material Plane. The spell has no effect if cast on a plane that is not adjacent to the Shadow Plane."
+      - "Because the extradimensional space is adjacent to the Shadow Plane, any shadow walk spell or similar effect that allows travel to the Shadow Plane is more accurate, reducing the distance creatures arrive off-target by half."
       - "Advanced Race Guide spell associated with fetchling."
   - id: sickening-strikes
     castingTime: "1 standard action"
@@ -801,7 +842,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sickening%20Strikes"
     description:
-      - "Creatures you hit in melee are sickened for 1 minute unless they save."
+      - "You are imbued with disease, and any creature you strike with a melee attack must make a Fortitude save or be sickened for 1 minute. Creatures that are immune to disease are immune to this sickened effect."
       - "Advanced Race Guide spell associated with ratfolk."
   - id: sow-thought
     castingTime: "1 standard action"
@@ -813,7 +854,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sow%20Thought"
     description:
-      - "Plant a one- or two-sentence idea the target believes is its own."
+      - "You plant an idea, concept, or suspicion in the mind of the subject. The target genuinely believes that the idea is his own, but is not required to act upon it. If the idea is contrary to the target’s normal thoughts (such as making a paladin think, \"I should murder my friends\") the target may suspect mind-altering magic is at play. The idea must be fairly clear, enough so that it can be conveyed in one or two sentences. You do not need to share a common language for the spell to succeed, but without a common language you can only sow the most basic rudimentary ideas."
       - "Advanced Race Guide spell associated with changeling."
   - id: spawn-ward
     castingTime: "1 standard action"
@@ -823,7 +864,8 @@ entries:
     duration: "10 minutes/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Spawn%20Ward"
     description:
-      - "Resist energy and blood drain, and don't rise as spawn if killed."
+      - "The target becomes resistant to the effects of energy drain and blood drain attacks made by undead creatures, and cannot be made into undead spawn if killed while the spell is in effect."
+      - "If the attacking undead’s Hit Dice is less than or equal to your caster level, the blood drain or energy drain has no effect. If the attacking undead’s Hit Dice are greater than your caster level, the undead must make a Fortitude save (against the DC of the spell) with each attack for those special abilities to have any effect. The spell only prevents the Constitution damage from blood drain and negative levels from energy drain, but not any other effects of these attacks."
       - "Advanced Race Guide spell associated with dhampir."
   - id: squeeze
     castingTime: "1 standard action"
@@ -835,7 +877,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Squeeze"
     description:
-      - "Squeeze through narrow spaces with reduced penalties."
+      - "The target becomes flexible regardless of its actual size and mass. It can move through areas at least half its size with no penalty for squeezing. It can move through a space at least one-quarter its width using the penalties for squeezing through a space at least half its width."
       - "Advanced Race Guide spell associated with vishkanya."
   - id: steal-breath
     castingTime: "1 standard action"
@@ -847,7 +889,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Steal%20Breath"
     description:
-      - "2d6 damage and the target can't speak or use breath for a round."
+      - "You pull the breath from a creature’s lungs, dealing damage and leaving it unable to speak, use breath weapons, or cast spells with verbal components. If the target fails its saving throw, it takes 2d6 points of damage, and it cannot speak, use breath weapons, or anything else requiring breathing, and a visible line of swirling air leaves the target’s mouth and enters your mouth."
+      - "If, during the duration, the target moves out of range or line of effect to you, the spell immediately ends. This spell has no effect on creatures that do not need to breathe air."
       - "Advanced Race Guide spell associated with catfolk."
   - id: stone-shield
     castingTime: "1 immediate action"
@@ -859,7 +902,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Stone%20Shield"
     description:
-      - "+4 AC and +2 Reflex against one foe until your next turn; near misses hit the slab."
+      - "A 1-inch-thick slab of stone springs up from the ground, interposing itself between you and an opponent of your choice. The stone shield provides you with cover from that enemy until the beginning of your next turn, granting you a +4 bonus to Armor Class and a +2 bonus on Reflex saving throws. If the opponent’s attack misses you by 4 or less, the attack strikes the shield instead. The stone shield has hardness 8 and 15 hit points. If the shield is destroyed, the spell ends and the shield crumbles away into nothingness. Spells and effects that damage an area deal damage to the shield."
+      - "You cannot use this spell if you are not adjacent to a large area of earth or stone such as the ground or a wall. At 4th level, a quinggong monk (Ultimate Magic) may select this spell as a ki power costing 1 ki point to activate."
       - "Advanced Race Guide spell associated with oread."
   - id: strong-wings
     castingTime: "1 standard action"
@@ -871,7 +915,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Strong%20Wings"
     description:
-      - "+10 ft. fly speed and one better maneuverability (max good)."
+      - "The target’s wings grow more powerful, causing its fly speed to increase by +10 feet and its maneuverability to improve by one category (to a maximum of good). This increase counts as an enhancement bonus. This spell has no effect on wingless creatures or winged creatures that cannot fly."
       - "Advanced Race Guide spell associated with strix."
   - id: theft-ward
     castingTime: "1 standard action"
@@ -883,7 +927,7 @@ entries:
     spellResistance: "yes (harmless, object)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Theft%20Ward"
     description:
-      - "+10 Perception to notice someone taking the warded object."
+      - "You ward a single object in your possession against theft. You gain a +10 bonus on Perception checks to notice someone trying to take the object from you."
       - "Advanced Race Guide spell associated with tengu."
   - id: toilsome-chant
     castingTime: "see text"
@@ -895,7 +939,7 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Toilsome%20Chant"
     description:
-      - "Cast while starting inspire competence; the bonus applies to the target's next check with that skill, up to 1 hour/level."
+      - "You can cast this spell as part of the action to begin an inspire competence bardic performance. The benefit of inspire competence persists for as long as is necessary to complete the target’s next skill check using the chosen skill (up to a maximum of 1 hour per caster level), even if you cease your bardic performance."
       - "Advanced Race Guide spell associated with dwarf."
   - id: touch-of-combustion
     castingTime: "1 standard action"
@@ -907,7 +951,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Touch%20of%20Combustion"
     description:
-      - "Melee touch for 1d6 fire; on a failed save the target catches fire."
+      - "Your successful melee touch attack causes the target to ignite in a violent burst of flame, dealing 1d6 points of fire damage. If it fails its saving throw, the target also catches on fire . If the target catches fire, on the first round thereafter, creatures adjacent to it (including you) must each succeed at a Reflex save or take 1d4 points of fire damage."
       - "Advanced Race Guide spell associated with ifrit."
   - id: truespeak
     castingTime: "1 standard action"
@@ -917,7 +961,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Truespeak"
     description:
-      - "Understand and be understood by any creature with a mind."
+      - "You can communicate with any creature that is not mindless. As long as you can be heard, your speech is understandable to all creatures, each of which hears you as though you were conversing in its language or other natural mode of communication, and you hear their responses as though in your own native language. You may ask questions and receive answers, though this spell does not make creatures more friendly or cooperative than normal, and non-sentient creatures may give limited responses. While using truespeak, your language-dependent effects can affect any creature that is not mindless."
       - "Advanced Race Guide spell associated with aasimar."
   - id: undine-s-curse
     castingTime: "1 standard action"
@@ -929,7 +973,7 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Undine's%20Curse"
     description:
-      - "The target stops breathing while unconscious or helpless."
+      - "The target loses its body’s natural ability to breathe automatically. As long as it remains conscious and is able to take physical actions, it keeps breathing and is able to function normally. If it is ever unconscious (including sleeping) or unable to take physical actions, it stops breathing, must hold its breath, and might begin to suffocate. Creatures that do not have to breathe are immune to this spell."
       - "Advanced Race Guide spell associated with undine."
   - id: urban-grace
     castingTime: "1 standard action"
@@ -939,7 +983,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Urban%20Grace"
     description:
-      - "+10 ft. speed, crowds don't slow you, +4 on urban Acrobatics and Climb."
+      - "You become one with the city around you, allowing you to move more easily through its crowds and buildings. For the duration of this spell, your base land speed increases by 10 feet. In addition, it does not cost you 2 squares of movement to enter a square with crowds, though the crowd still provides cover to you. This ability does not allow you to enter the space of enemy creatures without making the appropriate Acrobatics check. In addition, you receive a +4 circumstance bonus on Acrobatics checks made to move across uneven urban surfaces, such as roofs and broken pavement, and on Climb checks made to scale walls and other artificial surfaces. Whenever you make an Acrobatics check to make a long jump between two buildings or artificial structures, you are always treated as if you had a running start, regardless of the actual distance traveled."
       - "Advanced Race Guide spell associated with half-elf."
   - id: veil-of-heaven
     castingTime: "1 standard action"
@@ -951,7 +995,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Veil%20of%20Heaven"
     description:
-      - "+2 sacred to AC and saves against evil outsiders; dismiss to burst them for 1d8 + paladin level."
+      - "You surround yourself with a veil of positive energy, making it harder for evil outsiders to harm you. For the duration of this spell, you gain a +2 sacred bonus to AC and on saves. Both of these bonuses apply only against attacks or effects created by outsiders with the evil subtype. You can dismiss this spell as a swift action to deal 1d8 points of damage + 1 point per paladin level to all such outsiders within 5 feet. A Will save halves this damage."
       - "Advanced Race Guide spell associated with aasimar."
   - id: village-veil
     castingTime: "1 standard action"
@@ -963,7 +1007,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Village%20Veil"
     description:
-      - "Make an area look ruined so travelers pass it by."
+      - "You throw an illusion over an area to make creatures that view or interact with it believe it has suffered some great catastrophe or calamity that renders it utterly worthless for their needs. You must set a few general guidelines when casting the spell as to the nature of this disaster (fire, tornado, bandit raid, plague, etc.), after which the illusion fills in the remaining details to make it seem realistic. When casting the spell, you can grant creatures with particular, clearly identifiable physical traits (race, gender, age category, etc.) immunity to this spell. This allows all such eligible creatures to perceive the true nature of the affected area instead of its illusory appearance. Creatures without this immunity that fail their saving throws always perceive the affected area as having absolutely nothing of interest or worth to them. Unless they have reason for suspicion, they always move on without closely investigating the area. Creatures with sufficient reasons for suspicion who do choose to investigate the area gain another saving throw, this one with a +2 bonus, as they enter the village and directly interact with the illusion."
+      - "You can expand the area of this spell by casting it multiple times. Each time you do, you must effectively \"attach\" the spell to the existing area by using the same disaster and granting the same sorts of creatures immunity to its effects. If you fail to do this, the entire illusion, no matter how large, disappears."
       - "Advanced Race Guide spell associated with halfling."
   - id: vomit-twin
     castingTime: "1 standard action"
@@ -973,7 +1018,8 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Vomit%20Twin"
     description:
-      - "Vomit an ooze twin you can swap places with at the start of your turn."
+      - "Upon casting this spell, you vomit forth a disgusting ooze copy of yourself into a single adjacent square. As long as the twin exists, whenever you take a move action to move, the twin can move as well, although it does not need to follow you and cannot take any other actions. On subsequent rounds, at the start of your turn, you can instantaneously exchange places with your twin, as if using teleport. This is not an action and does not provoke an attack of opportunity."
+      - "The twin has a speed of 30 feet and provokes attacks of opportunity from movement as normal. It has an AC equal to 10 + 1/2 your caster level and a number of hit points equal to your caster level. If the twin is reduced to 0 hit points, it is destroyed, although you can create a new one on your turn as a standard action as long as the duration persists. You cannot have more than one vomit twin at a time."
       - "Advanced Race Guide spell associated with goblin."
   - id: ward-of-the-season
     castingTime: "1 standard action"
@@ -985,7 +1031,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Ward%20of%20the%20Season"
     description:
-      - "One seasonal protection (bleed immunity, speed, saves or footing), switched by spending duration."
+      - "This spell harnesses the power of the seasons to protect the target and grant a number of bonuses. This spell has one of four different effects. The caster of the spell can select any one of the following four effects, but can change the effect as a standard action that reduces the total remaining duration by 1 hour."
+      - "Spring: The target is wrapped in light vines, culminating in a crown of bright, beautiful flowers. While the spell remains in effect, the target is immune to bleed effects and regains 1 hit point per round whenever below 0 hit points, as long as the target is still alive. This stabilizes the target. For each hit point restored in this way, the spell’s total remaining duration is reduced by 1 hour."
+      - "Summer: The target is surrounded by tiny motes of light. While the spell remains in effect, the target’s base speed increases 10 feet. The target may instead increase its base speed by 30 feet for 1 round by reducing the spell’s total remaining duration by 1 hour."
+      - "Fall: A cloak of autumn leaves appears on the target. While the spell remains in effect, the target gains a +2 morale bonus on Fortitude saves. The target can decide to roll twice on any saving throw against disease or poison and take the higher result by reducing the spell’s total remaining duration by 1 hour."
+      - "Winter: A flutter of snow and crisp air surrounds the target. While this spell remains in effect, the target automatically succeeds at Acrobatics skill checks made to avoid falling while moving across slick or narrow surfaces. The target can move freely through difficult terrain for 1 round by reducing the spell’s remaining duration by 1 hour. Difficult terrain created by magic affects the target normally."
       - "Advanced Race Guide spell associated with elf."
   - id: web-bolt
     castingTime: "1 standard action"
@@ -997,7 +1047,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Web%20Bolt"
     description:
-      - "A webbing ball acts as web on the target's space."
+      - "You launch a ball of webbing at a target, which must make a save or be affected as if by a web spell occupying only the creature’s space. If the creature saves or breaks free of the webbing, the remaining webs dissolve and the square is not considered difficult terrain. The spell has no effect if the target is not on or adjacent to a solid surface that can support the webbing."
       - "Advanced Race Guide spell associated with drow."
   - id: web-cloud
     castingTime: "1 standard action"
@@ -1009,7 +1059,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Web%20Cloud"
     description:
-      - "A drifting cloud of webbing that entangles creatures starting their turn in it."
+      - "You create a cloud of flame-resistant strands of adhesive webbing that billows and flows much like a cloudkill spell. The cloud moves away from you at a rate of 10 feet per round, rolling along the surface of the ground."
+      - "Figure out the cloud’s new spread each round based on its new point of origin, which is 10 feet farther away from the point of origin where the caster cast the spell. Creatures trapped in the webbing remain trapped even after the cloud passes, but the area the cloud leaves behind does not count as difficult terrain."
+      - "Because the webbing is heavier than air, it sinks to the lowest level of the land, even pouring down den or sinkhole openings. The cloud of webbing cannot penetrate liquids, nor can it be cast underwater."
+      - "The cloud otherwise acts like a web spell. A creature in the cloud at the start of its turn must save against the cloud or be affected. The webbing of this spell is flammable (see the web spell), but has fire resistance 5."
       - "Advanced Race Guide spell associated with drow."
   - id: whispering-lore
     castingTime: "1 full-round action"
@@ -1019,7 +1072,7 @@ entries:
     duration: "10 minutes/level (D)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Whispering%20Lore"
     description:
-      - "+4 insight on the Knowledge skill that fits the terrain."
+      - "Upon casting this spell, you are able to gain knowledge from the land itself. As you walk through the terrain, it whisper information in a language you understand, though the whispering is so rambling it is hard to distinguish useful information. This whispering grants you a +4 insight bonus on a single Knowledge skill type appropriate to the type of terrain you are in. If you are within a cold, desert, forest, jungle, mountain, plains, swamp, or water environment, you gain the bonus on Knowledge (nature) checks. If you are within an underground environment, you gain the bonus on Knowledge (dungeoneering) checks. If you are within an urban environment, you gain the bonus on Knowledge (local) checks. If you are on a plane other than the Material Plane, you gain the bonus on Knowledge (planes) checks. If you enter a new terrain, you lose the previous terrain’s skill bonus and gain the new bonus."
       - "Advanced Race Guide spell associated with elf."
   - id: wind-blades
     castingTime: "1 standard action"
@@ -1031,7 +1084,8 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Wind%20Blades"
     description:
-      - "Moving through the air cuts the target: 1d6 slashing, more for distance or strong wind."
+      - "You harden the air around the target into jagged invisible blades that deal damage based on how fast the target moves. On its turn, the target takes 1d6 points of slashing damage if it moves at least 5 feet, plus 1d6 points of slashing damage for each additional 10 feet of movement. Movement that doesn’t pass through air (such as burrowing, swimming, or teleportation) doesn’t cause this damage."
+      - "In areas of strong wind , the target takes damage on its turn, even if it doesn’t move. The wind deals 1d8 points of slashing damage for strong wind, plus 1d8 for every wind category above strong. This extra damage does not occur from instantaneous wind effects (such as gust of wind), only from wind effects that last at least 1 round."
       - "Advanced Race Guide spell associated with sylph."
   - id: windy-escape
     castingTime: "1 immediate action"
@@ -1041,7 +1095,8 @@ entries:
     duration: "instantaneous"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Windy%20Escape"
     description:
-      - "Against one attack, DR 10/magic and immunity to its poison, sneak attack and critical hit."
+      - "You respond to an attack by briefly becoming vaporous and insubstantial, allowing the attack to pass harmlessly through you. You gain DR 10/magic against this attack and are immune to any poison, sneak attacks, or critical hit effect from that attack."
+      - "You cannot use windy escape against an attack of opportunity you provoked by casting a spell, using a spell-like ability, or using any other magical ability that provokes an attack of opportunity when used."
       - "Advanced Race Guide spell associated with sylph."
   - id: winter-feathers
     castingTime: "1 standard action"
@@ -1053,5 +1108,6 @@ entries:
     spellResistance: "yes (harmless)"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Winter%20Feathers"
     description:
-      - "Protection from cold down to −50 °F, and white feathers for +4 Stealth in snow."
+      - "The target’s feathers thicken and fluff up to ward against winter’s chill. The target suffers no harm from being in a cold environment, and can exist comfortably in conditions as low as –50 degrees Fahrenheit without having to make Fortitude saves. The creature’s equipment is likewise protected. This spell doesn’t provide any protection from cold damage, nor does it protect against other environmental hazards associated with cold weather (such as slipping on ice, blindness from snow, and so on)."
+      - "When you cast this spell, you may have the target’s feathers turn white for the duration, granting it a +4 circumstance bonus on Stealth checks to hide in ice and snow."
       - "Advanced Race Guide spell associated with tengu."

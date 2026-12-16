@@ -251,3 +251,7 @@ it('adds two arcane pool points with Extra Arcane Pool', () => {
     .find(({ id }) => id === 'magus-arcane-pool')?.usesMax ?? 0;
   expect(pool({ 'level-one': ['extra-arcane-pool'] })).toBe(pool({}) + 2);
 });
+
+it('gives spell texts their damage and rules', () => {
+  expect(allSpellTexts().get('spear-of-purity')?.description.join(' ')).toContain('1d8 points of damage per two caster levels');
+});
