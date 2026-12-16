@@ -1,3 +1,17 @@
+# [1.69.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.68.0...v1.69.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* give short spell texts their full damage and rules ([bf42f8b](https://github.com/bart-sysf/pf-cauldron/commit/bf42f8bb816f88725d2ebd3448b1e8a1e17bdb8f))
+* replace a snapshot saved under an existing name ([9087085](https://github.com/bart-sysf/pf-cauldron/commit/908708590019acd2d9c62be347440da526744452))
+
+
+### Features
+
+* add the missing Ultimate Magic feats ([1ee5538](https://github.com/bart-sysf/pf-cauldron/commit/1ee5538cb08216052f1268038c111519f423a15c))
+* apply age category ability modifiers ([a9da7f6](https://github.com/bart-sysf/pf-cauldron/commit/a9da7f6f9e3aa6eb6403b112468d94d31a62aa8b))
+
 # [1.68.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.67.0...v1.68.0) (2026-12-14)
 
 
