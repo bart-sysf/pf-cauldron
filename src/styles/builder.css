@@ -1255,7 +1255,7 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .explain-number { all: unset; position: relative; display: inline-block; padding: 4px 8px; margin: -4px -8px; cursor: pointer; }
 .explain-number, .explain-mark { text-decoration: underline wavy var(--buff) 1px; text-underline-offset: .25em; text-decoration-skip-ink: none; }
 .explain-number:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
-.explain-body { display: grid; gap: 1rem; }
+.explain-body { display: grid; gap: 1rem; padding: 1rem; }
 .explain-back { justify-self: start; }
 .explain-section h3, .explain-section h4 { margin: 0 0 .35rem; }
 .explain-section h4 { margin-block-start: .75rem; }
