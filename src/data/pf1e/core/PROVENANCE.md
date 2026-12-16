@@ -13,7 +13,8 @@ designation too. Deity names and references are not Open Game Content. They are
 used under Paizo's Community Use Policy wherever they appear: the deity records
 in `deities.yaml`, deity prerequisites on traits and feats, the deity lists of
 the APG subdomains (`../apg/subdomains.yaml`), and the Harrow deck in
-`../ue/items-gear.yaml`. The twenty existing deity records
+`../ue/items-gear.yaml`, and the Inner Sea Gods deity records in
+`../inner-sea-gods/deities.yaml`. The twenty existing deity records
 were cross-checked for alignment, portfolio, domains and favored weapon against
 Archives of Nethys. Cleric eligibility and choices use the one-step alignment
 rule, the deity's domains and the character's alignment. The class also allows

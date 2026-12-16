@@ -1,0 +1,72 @@
+kind: choice-grants
+entries:
+  - id: isg-trait-affinity-for-the-elements-choice
+    name: Affinity for the Elements element
+    groupId: character-trait-choices
+    requiresOption: isg-trait-affinity-for-the-elements
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-arcane-depth-choice
+    name: Arcane Depth bonus
+    groupId: character-trait-choices
+    requiresOption: isg-trait-arcane-depth
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-elemental-resilience-choice
+    name: Elemental Resilience energy type
+    groupId: character-trait-choices
+    requiresOption: isg-trait-elemental-resilience
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-eye-of-the-father-choice
+    name: Eye of the Father Craft skill
+    groupId: character-trait-choices
+    requiresOption: isg-trait-eye-of-the-father
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-faithful-artist-choice
+    name: Faithful Artist Perform skill
+    groupId: character-trait-choices
+    requiresOption: isg-trait-faithful-artist
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-intense-artist-choice
+    name: Intense Artist Perform skills
+    groupId: character-trait-choices
+    requiresOption: isg-trait-intense-artist
+    allowance:
+      kind: fixed
+      count: 2
+    pool:
+      kind: options
+    required: true
+  - id: isg-trait-secret-knowledge-choice
+    name: Secret Knowledge Knowledge skill
+    groupId: character-trait-choices
+    requiresOption: isg-trait-secret-knowledge
+    allowance:
+      kind: fixed
+      count: 1
+    pool:
+      kind: options
+    required: false

@@ -1,0 +1,600 @@
+kind: choice-options
+entries:
+  - id: isg-trait-affinity-for-the-elements-air
+    name: Air
+    grantId: isg-trait-affinity-for-the-elements-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects: []
+  - id: isg-trait-affinity-for-the-elements-earth
+    name: Earth
+    grantId: isg-trait-affinity-for-the-elements-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects: []
+  - id: isg-trait-affinity-for-the-elements-fire
+    name: Fire
+    grantId: isg-trait-affinity-for-the-elements-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects: []
+  - id: isg-trait-affinity-for-the-elements-water
+    name: Water
+    grantId: isg-trait-affinity-for-the-elements-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects: []
+  - id: isg-trait-arcane-depth-spellcraft-1
+    name: Spellcraft +1
+    grantId: isg-trait-arcane-depth-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: spellcraft
+        value: 1
+        bonusType: trait
+  - id: isg-trait-arcane-depth-knowledge-arcana-2
+    name: Knowledge (arcana) +2
+    grantId: isg-trait-arcane-depth-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-arcana
+        value: 2
+        bonusType: trait
+  - id: isg-trait-elemental-resilience-acid
+    name: Acid
+    grantId: isg-trait-elemental-resilience-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value: 1
+        bonusType: trait
+        vs: spells with the acid descriptor
+  - id: isg-trait-elemental-resilience-cold
+    name: Cold
+    grantId: isg-trait-elemental-resilience-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value: 1
+        bonusType: trait
+        vs: spells with the cold descriptor
+  - id: isg-trait-elemental-resilience-electricity
+    name: Electricity
+    grantId: isg-trait-elemental-resilience-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value: 1
+        bonusType: trait
+        vs: spells with the electricity descriptor
+  - id: isg-trait-elemental-resilience-fire
+    name: Fire
+    grantId: isg-trait-elemental-resilience-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: stat-modifier
+        stat: saves
+        value: 1
+        bonusType: trait
+        vs: spells with the fire descriptor
+  - id: isg-trait-eye-of-the-father-craft-alchemy
+    name: Craft (alchemy)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-alchemy
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-armor
+    name: Craft (armor)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-armor
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-baskets
+    name: Craft (baskets)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-baskets
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-books
+    name: Craft (books)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-books
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-bows
+    name: Craft (bows)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-bows
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-calligraphy
+    name: Craft (calligraphy)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-calligraphy
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-carpentry
+    name: Craft (carpentry)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-carpentry
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-cloth
+    name: Craft (cloth)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-cloth
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-clothing
+    name: Craft (clothing)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-clothing
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-glass
+    name: Craft (glass)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-glass
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-jewelry
+    name: Craft (jewelry)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-jewelry
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-leather
+    name: Craft (leather)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-leather
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-locks
+    name: Craft (locks)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-locks
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-paintings
+    name: Craft (paintings)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-paintings
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-pottery
+    name: Craft (pottery)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-pottery
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-sculptures
+    name: Craft (sculptures)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-sculptures
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-ships
+    name: Craft (ships)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-ships
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-shoes
+    name: Craft (shoes)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-shoes
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-stonemasonry
+    name: Craft (stonemasonry)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-stonemasonry
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-traps
+    name: Craft (traps)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-traps
+        value: 1
+        bonusType: trait
+  - id: isg-trait-eye-of-the-father-craft-weapons
+    name: Craft (weapons)
+    grantId: isg-trait-eye-of-the-father-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: craft-weapons
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-act
+    name: Perform (act)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-act
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-comedy
+    name: Perform (comedy)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-comedy
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-dance
+    name: Perform (dance)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-dance
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-keyboard-instruments
+    name: Perform (keyboard instruments)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-keyboard-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-oratory
+    name: Perform (oratory)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-oratory
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-percussion-instruments
+    name: Perform (percussion instruments)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-percussion-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-sing
+    name: Perform (sing)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-sing
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-string-instruments
+    name: Perform (string instruments)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-string-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-faithful-artist-perform-wind-instruments
+    name: Perform (wind instruments)
+    grantId: isg-trait-faithful-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-wind-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-act
+    name: Perform (act)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-act
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-comedy
+    name: Perform (comedy)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-comedy
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-dance
+    name: Perform (dance)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-dance
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-keyboard-instruments
+    name: Perform (keyboard instruments)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-keyboard-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-oratory
+    name: Perform (oratory)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-oratory
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-percussion-instruments
+    name: Perform (percussion instruments)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-percussion-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-sing
+    name: Perform (sing)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-sing
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-string-instruments
+    name: Perform (string instruments)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-string-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-intense-artist-perform-wind-instruments
+    name: Perform (wind instruments)
+    grantId: isg-trait-intense-artist-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: perform-wind-instruments
+        value: 1
+        bonusType: trait
+  - id: isg-trait-secret-knowledge-knowledge-arcana
+    name: Knowledge (arcana)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-arcana
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-arcana
+  - id: isg-trait-secret-knowledge-knowledge-dungeoneering
+    name: Knowledge (dungeoneering)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-dungeoneering
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-dungeoneering
+  - id: isg-trait-secret-knowledge-knowledge-engineering
+    name: Knowledge (engineering)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-engineering
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-engineering
+  - id: isg-trait-secret-knowledge-knowledge-geography
+    name: Knowledge (geography)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-geography
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-geography
+  - id: isg-trait-secret-knowledge-knowledge-history
+    name: Knowledge (history)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-history
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-history
+  - id: isg-trait-secret-knowledge-knowledge-local
+    name: Knowledge (local)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-local
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-local
+  - id: isg-trait-secret-knowledge-knowledge-nature
+    name: Knowledge (nature)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-nature
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-nature
+  - id: isg-trait-secret-knowledge-knowledge-nobility
+    name: Knowledge (nobility)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-nobility
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-nobility
+  - id: isg-trait-secret-knowledge-knowledge-planes
+    name: Knowledge (planes)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-planes
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-planes
+  - id: isg-trait-secret-knowledge-knowledge-religion
+    name: Knowledge (religion)
+    grantId: isg-trait-secret-knowledge-choice
+    groupId: character-trait-choices
+    prerequisites: []
+    effects:
+      - kind: skill-modifier
+        skill: knowledge-religion
+        value: 2
+        bonusType: trait
+      - kind: class-skill
+        skill: knowledge-religion

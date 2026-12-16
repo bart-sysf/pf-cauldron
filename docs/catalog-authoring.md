@@ -36,6 +36,8 @@ Oracle uses the enabled cleric list for ordinary spell choices. APG's `spell-gra
 
 An `any-of` prerequisite passes when one of its `rules` passes. Crane Style uses `{ kind: any-of, rules: [{ kind: minimum-bab, value: 2 }, { kind: minimum-class-level, id: monk, value: 1 }] }`.
 
+A `deity-group` prerequisite (`groups` and a `label`) passes when the character's deity carries one of those `groups`, and its message reads "Requires <label> as your deity." Deities list their groups in their optional `groups` field: `archdevil`, `demon-lord`, `dwarven`, `eldest`, `elemental-lord`, `elven`, `empyreal-lord`, `great-old-one`, `horseman` or `outer-god`. The loader rejects a rule whose groups no deity has.
+
 A `feat-count` prerequisite checks whether the character has at least `count` of the listed feat `ids`. The `label` names the group of feats in the requirement message.
 
 A stat or skill modifier with a `when` list applies while every listed gate is on. Crane Style's extra dodge AC while fighting defensively uses `when: [crane-style, fighting-defensively]`.

@@ -28,6 +28,7 @@ export const armoryRoot = new URL('../src/data/pf1e/adventurers-armory/', import
 export const armory2Root = new URL('../src/data/pf1e/adventurers-armory-2/', import.meta.url);
 export const arcaneAnthologyRoot = new URL('../src/data/pf1e/arcane-anthology/', import.meta.url);
 export const divineAnthologyRoot = new URL('../src/data/pf1e/divine-anthology/', import.meta.url);
+export const innerSeaGodsRoot = new URL('../src/data/pf1e/inner-sea-gods/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 export const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
 export const ui = () => ({

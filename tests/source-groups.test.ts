@@ -17,8 +17,9 @@ function getGroupSources() {
 it('groups bundled sources by category', () => {
   const groupSources = getGroupSources();
   const groups = groupSources(manifests, [], disabled, '');
-  const [rulebooks, companion, adventurePath, homebrew] = groups;
-  expect(groups.map(({ id }) => id)).toEqual(['rulebook', 'player-companion', 'adventure-path', 'homebrew']);
+  const [rulebooks, campaignSetting, companion, adventurePath, homebrew] = groups;
+  expect(groups.map(({ id }) => id)).toEqual(['rulebook', 'campaign-setting', 'player-companion', 'adventure-path', 'homebrew']);
+  expect(campaignSetting).toMatchObject({ label: 'Campaign Setting', on: 1, total: 1, rows: [{ id: 'inner-sea-gods' }] });
   expect(rulebooks).toMatchObject({ label: 'Rulebooks', on: 11, total: 12 });
   expect(rulebooks.rows.map(({ id, on }) => [id, on])).toEqual([
     ['acg', true], ['apg', true], ['arg', true], ['bestiary', true], ['bestiary-2', true], ['bestiary-6', true], ['uca', true], ['uc', true], ['ue', true], ['ui', true], ['um', true], ['uw', false],

@@ -663,6 +663,9 @@ const raceOptions = computed(() => catalogOptions(catalog.value.races, choices.v
     ? [`${effect.value > 0 ? '+' : ''}${effect.value} ${abilityAbbr(effect.ability)}`] : []);
   return { ...option, title, group: 'Advanced Race Guide', detail: [adjustments.join(', '), title].filter(Boolean).join(' · ') };
 }));
+// Computed so an edit elsewhere keeps the same array, and the open list keeps its highlighted option.
+const deityOptions = computed(() => catalogOptions(
+  [...catalog.value.deities].sort((a, b) => a.name.localeCompare(b.name)), choices.value.deityId ?? ''));
 function catalogOptions(entries: { id: string; name: string }[], selected: string) {
   const options = entries.map(({ id, name }) => ({ value: id, label: name }));
   if (selected && !entries.some(({ id }) => id === selected)) options.unshift({ value: selected, label: `${selected} (unavailable)` });
@@ -875,7 +878,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                 <SearchableSelect id="character-deity" v-model="deityId" search-label="Search deities"
                   placeholder="No deity" :aria-invalid="issue('deity') ? true : undefined"
                   :aria-describedby="issue('deity') ? 'deity-error' : undefined"
-                  :options="catalogOptions(catalog.deities, deityId)" />
+                  :options="deityOptions" />
                 <p v-if="issue('deity')" id="deity-error" class="error">{{ issue('deity') }}</p>
               </div>
               <div class="field">

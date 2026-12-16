@@ -14,6 +14,7 @@ entries:
       - law
       - protection
     favoredWeapon: quarterstaff
+    groups: [empyreal-lord]
   - id: angradd
     name: Angradd
     description: Dwarven god of fire, tradition and war.
@@ -28,6 +29,7 @@ entries:
       - law
       - war
     favoredWeapon: greataxe
+    groups: [dwarven]
   - id: arqueros
     name: Arqueros
     description: Empyreal lord of bodyguards, protection and watchfulness.
@@ -42,6 +44,7 @@ entries:
       - protection
       - war
     favoredWeapon: long-spear
+    groups: [empyreal-lord]
   - id: chaldira
     name: Chaldira
     description: Halfling goddess of battle, luck and mischief.
@@ -71,6 +74,7 @@ entries:
       - law
       - nobility
     favoredWeapon: quarterstaff
+    groups: [dwarven]
   - id: kols
     name: Kols
     description: Dwarven god of duty, honor and promises.
@@ -86,6 +90,7 @@ entries:
       - nobility
       - strength
     favoredWeapon: warhammer
+    groups: [dwarven]
   - id: ragathiel
     name: Ragathiel
     description: Empyreal lord of chivalry, duty and vengeance.
@@ -100,6 +105,7 @@ entries:
       - law
       - nobility
     favoredWeapon: bastard-sword
+    groups: [empyreal-lord]
   - id: shizuru
     name: Shizuru
     description: Goddess of ancestors, honor, the sun and swordplay.
@@ -130,6 +136,7 @@ entries:
       - protection
       - strength
     favoredWeapon: warhammer
+    groups: [dwarven]
   - id: vildeis
     name: Vildeis
     description: Empyreal lord of devotion, sacrifice and scars.
@@ -144,6 +151,7 @@ entries:
       - healing
       - law
     favoredWeapon: dagger
+    groups: [empyreal-lord]
   - id: yuelral
     name: Yuelral
     description: Elven goddess of crystals, jewelers and magic.
@@ -160,3 +168,4 @@ entries:
       - knowledge
       - magic
     favoredWeapon: dagger
+    groups: [elven]

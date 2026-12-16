@@ -101,6 +101,11 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
     case 'deity':
       if (context.deityId !== rule.id) return `Requires ${catalog.deities.find(({ id }) => id === rule.id)?.name ?? rule.id} as your deity.`;
       break;
+    case 'deity-group': {
+      const deity = catalog.deities.find(({ id }) => id === context.deityId);
+      if (!deity?.groups?.some((group) => rule.groups.includes(group))) return `Requires ${rule.label} as your deity.`;
+      break;
+    }
     case 'races':
       if (!context.raceId || !rule.ids.includes(context.raceId)) {
         const names = rule.ids.map((id) => catalog.races.find((race) => race.id === id)?.name ?? id);

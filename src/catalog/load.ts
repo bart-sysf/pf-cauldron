@@ -329,6 +329,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   function checkOwner(location: string, predicate: GrantOwner | Prerequisite) {
     if (predicate.kind === 'race') references(location, [predicate.id], races);
     if (predicate.kind === 'deity') references(location, [predicate.id], deities);
+    if (predicate.kind === 'deity-group' && !catalog.deities.some(({ groups }) => groups?.some((group) => predicate.groups.includes(group)))) {
+      fail(location, `unknown deity group ${predicate.groups.join(', ')}`);
+    }
     if (predicate.kind === 'class' || predicate.kind === 'minimum-class-level') references(location, [predicate.id], classes);
     if (predicate.kind === 'skill-ranks') references(location, [predicate.id], skills);
     if (predicate.kind === 'feat') references(location, [predicate.id], feats);

@@ -2,7 +2,7 @@
 export const prerender = true;
 import '@fontsource-variable/bitter';
 import '../styles/builder.css';
-import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, arcaneAnthologyProvenance, argProvenance, bestiaryProvenance, bestiary2Provenance, bestiary6Provenance, carrionCrownProvenance, divineAnthologyProvenance, dungeoneersHandbookProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
+import { acgProvenance, adventurersArmory2Provenance, adventurersArmoryProvenance, apgProvenance, arcaneAnthologyProvenance, argProvenance, bestiaryProvenance, bestiary2Provenance, bestiary6Provenance, carrionCrownProvenance, divineAnthologyProvenance, dungeoneersHandbookProvenance, innerSeaGodsProvenance, openGameLicense, provenance, ucProvenance, ucaProvenance, ueProvenance, uiProvenance, umProvenance, uwProvenance } from '../catalog/notices';
 import AppIcons from '../components/AppIcons.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -25,7 +25,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     </header>
     <main class="app-shell sources-page">
       <h1>Rules sources and license</h1>
-      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, the Bestiary, Bestiary 2 and Bestiary 6 languages, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties, Adventurer's Armory 1 and 2 equipment, and Arcane Anthology and Divine Anthology rules.</p>
+      <p>Core Rulebook, Advanced Player's Guide, Ultimate Equipment, Ultimate Combat, Ultimate Magic, Ultimate Campaign, Ultimate Intrigue and Ultimate Wilderness catalogs for Pathfinder First Edition, the Bestiary, Bestiary 2 and Bestiary 6 languages, and the optional Carrion Crown campaign traits, Dungeoneer's Handbook weapon properties, Adventurer's Armory 1 and 2 equipment, Arcane Anthology and Divine Anthology rules, and Inner Sea Gods traits and deities.</p>
       <section class="community-use-notice" aria-labelledby="community-use-heading">
         <h2 id="community-use-heading">Paizo Community Use Policy</h2>
         <p>
@@ -80,6 +80,8 @@ import SiteFooter from '../components/SiteFooter.astro';
         <pre>{arcaneAnthologyProvenance}</pre>
         <h3>Divine Anthology</h3>
         <pre>{divineAnthologyProvenance}</pre>
+        <h3>Inner Sea Gods</h3>
+        <pre>{innerSeaGodsProvenance}</pre>
         <details>
           <summary>Open Game License Version 1.0a</summary>
           <pre>{openGameLicense}</pre>

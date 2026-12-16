@@ -50,6 +50,9 @@
         "tests/combat.test.ts",
         "tests/class-features.test.ts",
         "tests/class-powers.test.ts",
+        "tests/class-powers-bloodlines.test.ts",
+        "tests/class-powers-domains-a-f.test.ts",
+        "tests/class-powers-domains-g-z.test.ts",
         "tests/feature-modifiers.test.ts",
         "tests/ability-substitution.test.ts",
         "tests/advancement.test.ts",
@@ -139,6 +142,9 @@
         "tests/arcane-trickster.test.ts",
         "tests/class-features.test.ts",
         "tests/class-powers.test.ts",
+        "tests/class-powers-bloodlines.test.ts",
+        "tests/class-powers-domains-a-f.test.ts",
+        "tests/class-powers-domains-g-z.test.ts",
         "tests/class-preview.test.ts",
         "tests/archetypes.test.ts",
         "tests/advancement.test.ts",
@@ -188,7 +194,8 @@
         "tests/sheet-stats.test.ts",
         "tests/spell-lists.test.ts",
         "tests/uca.test.ts",
-        "tests/uw.test.ts"
+        "tests/uw.test.ts",
+        "tests/inner-sea-gods.test.ts"
       ]
     },
     {
@@ -233,7 +240,8 @@
         "tests/source-groups.test.ts",
         "tests/source-search.test.ts",
         "tests/catalog-extensions.test.ts",
-        "tests/extension.test.ts"
+        "tests/extension.test.ts",
+        "tests/inner-sea-gods.test.ts"
       ]
     }
   ]

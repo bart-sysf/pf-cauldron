@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames, creatureTypes, spellSubschools } from './types';
+import { alignmentNames, creatureTypes, deityGroups, spellSubschools } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -193,6 +193,7 @@ const basePrerequisites = [
   z.strictObject({ kind: z.literal('deity-alignment') }),
   z.strictObject({ kind: z.literal('deity-domain'), id, subdomain: id.optional() }),
   z.strictObject({ kind: z.literal('deity'), id }),
+  z.strictObject({ kind: z.literal('deity-group'), groups: z.array(z.enum(deityGroups)).min(1), label: z.string().trim().min(1) }),
   z.strictObject({ kind: z.literal('alignment-domain'), component: z.enum(['Lawful', 'Chaotic', 'Good', 'Evil']) }),
   z.strictObject({
     kind: z.literal('castable-spell-level'), value: z.number().int().min(1).max(9),
@@ -943,6 +944,7 @@ const deity = z.strictObject({
   alignment,
   domains: z.array(id).optional(),
   favoredWeapon: id.optional(),
+  groups: z.array(z.enum(deityGroups)).min(1).optional(),
   allowedAlignments: z.array(alignment).min(1)
     .refine((entries) => new Set(entries).size === entries.length, 'Alignments must be unique.'),
 });
@@ -989,7 +991,7 @@ const manifest = z.strictObject({
   defaultOff: z.literal(true).optional(),
 });
 
-const reprintKind = z.enum(['choice-options', 'choice-grants', 'features', 'items']);
+const reprintKind = z.enum(['choice-options', 'choice-grants', 'deities', 'features', 'items']);
 
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
