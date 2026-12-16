@@ -274,7 +274,7 @@ it('loads the anthology records', () => {
 
 it('defaults the anthology sources off for new characters', () => {
   expect(createCharacter(coreCatalog).disabledSources).toEqual([
-    'adventurers-armory', 'adventurers-armory-2', arcane, 'carrion-crown', divine, 'dungeoneers-handbook',
+    'adventurers-armory', 'adventurers-armory-2', arcane, 'carrion-crown', divine, 'dungeoneers-handbook', 'inner-sea-gods',
   ]);
 });
 
@@ -304,7 +304,7 @@ it('filters both anthology packs and keeps issues for saved selections', () => {
   const selected = character('cleric', {
     deityId: 'arqueros', alignment: 'Lawful Good', picks: { 'character-traits': ['dan-trait-eye-of-arqueros'] },
   });
-  const choices = { ...selected, disabledSources: [arcane, divine] };
+  const choices = { ...selected, disabledSources: [arcane, divine, 'inner-sea-gods'] };
   const enabled = catalogOf(selected);
   expect(enabled.spells.some(({ id }) => id === 'force-sword')).toBe(true);
   expect(sheet(selected).deity?.id).toBe('arqueros');

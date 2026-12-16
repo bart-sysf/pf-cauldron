@@ -1,0 +1,35 @@
+// Ids copied from the SyS-F workspace ledger for this pack.
+const ids = (lines: string[]) => lines.join(' ').split(' ');
+export const traitIds = ids([
+  'a-shining-beacon accident-resistant adventurous-imbiber affinity-for-the-elements agent-of-chance',
+  'always-threatening arcane-depth battlefield-surgeon besmaras-name bestial-wrath blessed-orphan broken-mind',
+  'centered cleansing-light contract-master corpse-hunter covenant-of-abaddon deadeye-bowman deathspeaker',
+  'deck-fighter deep-wounding defensive-strategist deformed demonic-persuasion demoralizing-presence denial-of-fate',
+  'destructive-blows diseased-heart dragon-tracker dragonslayer elemental-resilience elven-polytheist',
+  'empty-heart-full-heart empyreal-focus enchanting-conniver erastils-speaker eternal-understanding extended-toil',
+  'eye-for-quality eye-of-the-father faithful-artist fatal-trapper favored-prey fiendish-confidence flames-of-hell',
+  'frightening-speed furious-vengeance gifted-medium good-natured hatred-of-the-gods holy-schemer honey-tongued',
+  'illuminator inner-beauty inoculated inspiring-leader intense-artist iron-grip kuthite-caster lessons-of-chaldira',
+  'liars-tongue light-bringer light-sleeper lover-of-the-law loyal-bond magics-might natural-philosopher',
+  'nimble-fingers-keen-mind opener-of-doors opportune-slayer opportunistic poisonous-slayer potent-concoctions',
+  'practiced-deception propitiation protective-faith purity-of-faith reckless-luck regal-presence river-freedom',
+  'scaly-ally secret-knowledge seer-of-reality serpentine-squeeze shaper-of-reality shield-trained spirit-guide',
+  'split-second-defense stabilizing-touch steady-strength stoic-optimism strengths-fanfare strict-judgment',
+  'strip-the-veils strong-heart strong-swimmer strong-willed structural-knowledge talented-organizer the-flexing-arm',
+  'thirst-for-knowledge thrill-seeker underlying-principles unhinged-mentality unspeakable-bond unswaying-love',
+  'veils-upon-veils wedded-bliss well-prepared wise-teacher worthless-pawn wronged',
+]).map((id) => `isg-trait-${id}`);
+export const deityIds = ids([
+  'abraxas achaekek aldinach alseta andirifkhu angazhan apollyon apsu areshkagal arshea ashava ayrzul azathoth',
+  'baalzebul baphomet barbatos belial benorus besmara bharnarol black-butterfly bokrug bolka brigh cernunnos chadali',
+  'charon chucaro count-ranalc cthulhu cyth-vsug dagon dahak dalenydra damerrich deskari dispater dranngvit droskar',
+  'eldas eritrice falayna findeladlara flauros geryon ghenshau ghlaunder gogunta groetus grundinnar gyronna haagenti',
+  'halcamora hanspur hastur hembad hshurha imbrex immonhiel irez jaidz jalaijatali jezelda jubilex kabriri kelinahat',
+  'kelizandri keltheald ketephys korada kostchtchie kroina kurgess lalaci lorris lymnieris lythertida magdh magrim',
+  'mammon marishi mazmezz mephistopheles mestama mhar milani moloch naderi neshen ng nivi-rhombodazzle nocticula',
+  'nurgal nyarlathotep-black-pharaoh nyarlathotep-haunter-of-the-dark olheon ondisso orcus orgesh pazuzu picoperi',
+  'pulura ragadahn reymenda rowdrosh seramaydiel shax shei shivaska shub-niggurath shyka sifkesh sinashakti sivanah',
+  'smiad socothbenoth soralyon svarozic szuriel tanagaar thamir-gixx the-green-mother the-lantern-king',
+  'the-lost-prince thisamet tolc trelmarixian urxehl uskyeria valani winlas xhamen-dor xoveron ydersius yhidothrus',
+  'ylimancha ymeri yog-sothoth zevgavizeb zohls zura zyphus',
+]);

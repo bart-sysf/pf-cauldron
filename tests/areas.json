@@ -188,7 +188,8 @@
         "tests/sheet-stats.test.ts",
         "tests/spell-lists.test.ts",
         "tests/uca.test.ts",
-        "tests/uw.test.ts"
+        "tests/uw.test.ts",
+        "tests/inner-sea-gods.test.ts"
       ]
     },
     {
@@ -233,7 +234,8 @@
         "tests/source-groups.test.ts",
         "tests/source-search.test.ts",
         "tests/catalog-extensions.test.ts",
-        "tests/extension.test.ts"
+        "tests/extension.test.ts",
+        "tests/inner-sea-gods.test.ts"
       ]
     }
   ]

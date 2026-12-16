@@ -26,7 +26,7 @@ it('Gozreh clerics can choose the APG Oceans subdomain', () => {
 });
 
 it('registers all APG subdomain pairings and generated choice sources', () => {
-  const catalog = characterCatalog(coreCatalog, { disabledSources: ['divine-anthology'] });
+  const catalog = characterCatalog(coreCatalog, { disabledSources: ['divine-anthology', 'inner-sea-gods'] });
   const apgSubdomains = catalog.subdomains.filter(({ id }) => catalog.sourceIdByKind.subdomains[id] === 'apg');
   expect(apgSubdomains).toHaveLength(66);
   expect(apgSubdomains.flatMap(({ parents }) => parents)).toHaveLength(70);
