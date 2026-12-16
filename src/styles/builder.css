@@ -1249,6 +1249,27 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .menu-item-danger:hover, .menu-item-danger:focus-visible { background: var(--error-ground); }
 .menu-icon { inline-size: 1rem; color: var(--muted); }
 .menu-item-danger .menu-icon { color: currentColor; }
+
+/* Explain numbers */
+.explain-switch { margin: 0; padding: .25rem .75rem; gap: .6rem; }
+.explain-number { all: unset; position: relative; display: inline-block; padding: 4px 8px; margin: -4px -8px; cursor: pointer; }
+.explain-number, .explain-mark { text-decoration: underline wavy var(--buff) 1px; text-underline-offset: .25em; text-decoration-skip-ink: none; }
+.explain-number:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+.explain-body { display: grid; gap: 1rem; }
+.explain-back { justify-self: start; }
+.explain-section h3, .explain-section h4 { margin: 0 0 .35rem; }
+.explain-section h4 { margin-block-start: .75rem; }
+.explain-parts, .explain-notes { margin: 0; padding: 0; list-style: none; }
+.explain-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .25rem; border-block-end: 1px solid var(--line); }
+.explain-name { min-width: 0; overflow-wrap: anywhere; }
+.explain-name small { display: block; color: var(--muted); }
+.explain-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain-link { background: none; border: 0; padding: 0; min-block-size: 24px; color: var(--green); font: inherit; text-decoration: underline; cursor: pointer; }
+.explain-total { display: flex; justify-content: space-between; margin: .35rem 0 0; font-weight: 700; }
+.explain-dropped { color: var(--muted); }
+.explain-without { margin: .5rem 0 0; }
+.explain-notes li { padding-block: .2rem; overflow-wrap: anywhere; }
+.explain-copy-text { inline-size: 100%; box-sizing: border-box; font: .9rem/1.4 ui-monospace, monospace; }
 .rest-house { padding: .6rem .8rem; border: 1px solid var(--green); border-radius: .5rem; background: var(--selected); }
 
 /* Encounter, rounds and reminders */

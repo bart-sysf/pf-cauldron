@@ -12,6 +12,7 @@ import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/
 import { spellLevelFor } from '../engine/spell-progression';
 import { extractClassIds, isExtractCaster } from '../engine/extracts';
 import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
+import ExplainNumber from './ExplainNumber.vue';
 import { icons } from '../icons';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import WitchHexes from './WitchHexes.vue';
@@ -275,13 +276,13 @@ function applyRest() {
                 :aria-pressed="index - 1 >= entry.left" :aria-label="index - 1 < entry.left ? `Spend one use of ${entry.name}` : `Give back one use of ${entry.name}`"
                 @click="pip(entry, index - 1)" />
             </span>
-            <span class="use-count">{{ entry.left }} of {{ entry.max }} left</span>
+            <span class="use-count">{{ entry.left }} of <ExplainNumber :k="`feature:${entry.id}`" :label="`${entry.name} uses`">{{ entry.max }}</ExplainNumber> left</span>
           </template>
           <template v-else>
             <span class="stepper" role="group" :aria-label="entry.name">
               <button type="button" class="button button-secondary stepper-button" :disabled="entry.left <= 0" :aria-label="`Spend ${entry.step}${entry.unit} of ${entry.name}`"
                 @click="step(entry, -1)"><FontAwesomeIcon :icon="icons.minus" /></button>
-              <span class="use-count">{{ entry.left }} of {{ entry.max }}{{ entry.unit }}</span>
+              <span class="use-count">{{ entry.left }} of <ExplainNumber :k="`feature:${entry.id}`" :label="`${entry.name} uses`">{{ entry.max }}</ExplainNumber>{{ entry.unit }}</span>
               <button type="button" class="button button-secondary stepper-button" :disabled="entry.left >= entry.max" :aria-label="`Give back ${entry.step}${entry.unit} of ${entry.name}`"
                 @click="step(entry, 1)"><FontAwesomeIcon :icon="icons.plus" /></button>
             </span>
@@ -317,7 +318,7 @@ function applyRest() {
                   :aria-pressed="index - 1 >= slot.left" :aria-label="index - 1 < slot.left ? `Use a level ${slot.level} slot` : `Restore a level ${slot.level} slot`"
                   @click="slotPip(caster.id, slot.level, slot.total, index - 1, slot.left)" />
               </span>
-              <span class="use-count">{{ slot.left }} of {{ slot.total }} left</span>
+              <span class="use-count">{{ slot.left }} of <ExplainNumber :k="`slots:${caster.id}:${slot.level}`" :label="`${caster.name} level ${slot.level} slots`">{{ slot.total }}</ExplainNumber> left</span>
             </div>
             <ul class="cast-list">
               <li v-for="spell in slot.spells" :key="spell.id">

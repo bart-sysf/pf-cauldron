@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { abilityAbbr } from '../engine/ability-substitution';
 import { conditionalAmount, vsText } from '../engine/features';
+import ExplainNumber from './ExplainNumber.vue';
 import { signed, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -36,7 +37,7 @@ const evasion = computed(() => props.result.features.some(({ id }) => id === 'ro
     <ul class="save-list">
       <li v-for="save in saves" :key="save.id">
         <span class="save-name">{{ save.name }}</span>
-        <strong class="save-total" :class="save.tone">{{ signed(save.total) }}</strong>
+        <strong class="save-total" :class="save.tone"><ExplainNumber :k="save.id" :label="save.name" :none="save.total === null">{{ signed(save.total) }}</ExplainNumber></strong>
         <span class="save-parts">{{ save.parts }}</span>
       </li>
     </ul>

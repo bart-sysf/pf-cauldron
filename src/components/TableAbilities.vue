@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { abilities, abilityNames } from '../engine/character';
+import ExplainNumber from './ExplainNumber.vue';
 import TableSaves from './TableSaves.vue';
 import { signed, type TableProps } from './useTable';
 
@@ -31,7 +32,7 @@ const cells = computed(() => abilities.map((id) => {
     <ul class="ability-grid">
       <li v-for="cell in cells" :key="cell.id" class="ability-cell" :class="cell.tone">
         <span class="ability-name">{{ cell.name }}</span>
-        <strong class="ability-mod">{{ signed(cell.modifier) }}</strong>
+        <strong class="ability-mod"><ExplainNumber :k="`ability:${cell.id}`" :label="`${cell.name} modifier`" :none="cell.modifier === null">{{ signed(cell.modifier) }}</ExplainNumber></strong>
         <span class="ability-score">{{ cell.score ?? '—' }}</span>
         <span v-if="cell.line" class="ability-note">{{ cell.line }}</span>
       </li>

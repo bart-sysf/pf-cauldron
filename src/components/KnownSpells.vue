@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ExplainNumber from './ExplainNumber.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 import type { Catalog, Spell } from '../catalog/types';
@@ -43,7 +44,7 @@ const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.acce
       <div class="board-level">
         <h3 :id="`known-${group.level}`">{{ group.level === 0 ? (ctx.characterClass.id === 'oracle' ? 'Orisons' : 'Cantrips') : `Level ${group.level}` }}</h3>
         <span class="choice-count-pill">{{ group.perDay }}</span>
-        <span v-if="group.dc !== null" class="board-dc">Save DC {{ group.dc }}</span>
+        <span v-if="group.dc !== null" class="board-dc">Save DC <ExplainNumber :k="`slots:${ctx.characterClass.id}:${group.level}`" :label="`Level ${group.level} save DC`">{{ group.dc }}</ExplainNumber></span>
       </div>
       <p v-if="!group.known.length" class="section-note">No spells known at this level.</p>
       <ul v-else class="spell-list">

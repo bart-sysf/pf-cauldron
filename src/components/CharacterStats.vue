@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { abilities as abilityIds, abilityNames, type evaluateCharacter } from '../engine/character';
+import type { ExplainKey } from '../engine/explain';
 import { conditionalAmount, vsText } from '../engine/features';
+import ExplainNumber from './ExplainNumber.vue';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 const props = defineProps<{
@@ -29,37 +31,38 @@ const targetLabels: Record<string, string> = {
 };
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map((entry) =>
   `${targetLabels[entry.target] ?? entry.target} ${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} (${entry.sources.join(', ')})`));
-const abilityCells = computed<[string, string | number, string?, string?][]>(() => props.abilities ? abilityIds.map((id) => {
+type Cell = [label: string, value: string | number, note?: string, line?: string, key?: ExplainKey];
+const abilityCells = computed<Cell[]>(() => props.abilities ? abilityIds.map((id) => {
   const ability = props.abilities![id];
-  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier), props.abilityLines?.[id]];
+  return [abilityNames[id], ability.score ?? '—', signed(ability.modifier), props.abilityLines?.[id], `ability:${id}`];
 }) : []);
 const groups = computed(() => [
   ...(abilityCells.value.length ? [{ name: 'Abilities', cells: abilityCells.value }] : []),
   { name: 'Defense', cells: [
-    ['Max HP', props.stats.hp ?? '—'],
-    ['AC', props.stats.ac ?? '—'],
-    ['Touch AC', props.stats.touchAc ?? '—'],
-    ['Flat-footed AC', props.stats.flatFootedAc ?? '—'],
-    ['Fortitude (CON)', signed(props.stats.fort)],
-    ['Reflex (DEX)', signed(props.stats.ref)],
-    ['Will (WIS)', signed(props.stats.will)],
+    ['Max HP', props.stats.hp ?? '—', undefined, undefined, 'hp'],
+    ['AC', props.stats.ac ?? '—', undefined, undefined, 'ac'],
+    ['Touch AC', props.stats.touchAc ?? '—', undefined, undefined, 'touch'],
+    ['Flat-footed AC', props.stats.flatFootedAc ?? '—', undefined, undefined, 'flat'],
+    ['Fortitude (CON)', signed(props.stats.fort), undefined, undefined, 'fort'],
+    ['Reflex (DEX)', signed(props.stats.ref), undefined, undefined, 'ref'],
+    ['Will (WIS)', signed(props.stats.will), undefined, undefined, 'will'],
   ] },
   { name: 'Offense', cells: [
-    ['Initiative', signed(props.stats.initiative)],
-    ['Base attack bonus', props.iterativeAttacks.length ? props.iterativeAttacks.map(signed).join('/') : '—'],
-    ['Melee attack', signed(props.stats.melee)],
-    ['Ranged attack', signed(props.stats.ranged)],
-    ['CMB', signed(props.stats.cmb)],
-    ['CMD', props.stats.cmd ?? '—'],
+    ['Initiative', signed(props.stats.initiative), undefined, undefined, 'initiative'],
+    ['Base attack bonus', props.iterativeAttacks.length ? props.iterativeAttacks.map(signed).join('/') : '—', undefined, undefined, 'bab'],
+    ['Melee attack', signed(props.stats.melee), undefined, undefined, 'melee'],
+    ['Ranged attack', signed(props.stats.ranged), undefined, undefined, 'ranged'],
+    ['CMB', signed(props.stats.cmb), undefined, undefined, 'cmb'],
+    ['CMD', props.stats.cmd ?? '—', undefined, undefined, 'cmd'],
   ] },
   { name: 'Movement', cells: [
-    ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`],
+    ['Speed', props.stats.speed === null ? '—' : `${props.stats.speed} ft`, undefined, undefined, 'speed'],
     ['Size', props.stats.size === 'small' ? 'Small' : 'Medium'],
     ...(props.spellFailure ? [['Arcane spell failure', `${props.spellFailure}%`]] : []),
     ...(props.equipment?.magusSpellFailure !== undefined
       ? [['Magus arcane spell failure', `${props.equipment.magusSpellFailure}% for somatic spells`]] : []),
   ] },
-] as { name: string; cells: [string, string | number, string?, string?][] }[]);
+] as { name: string; cells: Cell[] }[]);
 
 const attackText = (attacks: number[]) => attacks.map(signed).join('/');
 const gearCells = computed<[string, string | number][]>(() => {
@@ -85,8 +88,8 @@ const gearCells = computed<[string, string | number][]>(() => {
     <section v-for="group in groups" :key="group.name" class="stat-group" :aria-label="group.name">
       <h3 class="stat-subhead">{{ group.name }}</h3>
       <dl class="stat-grid">
-        <div v-for="[label, value, note, line] in group.cells" :key="label">
-          <dt>{{ label }}</dt><dd>{{ value }}</dd><small v-if="note" class="stat-note">{{ note }}</small>
+        <div v-for="[label, value, note, line, key] in group.cells" :key="label">
+          <dt>{{ label }}</dt><dd><ExplainNumber v-if="key" :k="key" :label="label" :none="value === '—'">{{ value }}</ExplainNumber><template v-else>{{ value }}</template></dd><small v-if="note" class="stat-note">{{ note }}</small>
           <small v-if="line" class="stat-note stat-line">{{ line }}</small>
         </div>
       </dl>

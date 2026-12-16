@@ -10,6 +10,7 @@ import { useSlot } from '../engine/session';
 import { loadSpellTexts } from '../catalog/spell-texts-client';
 import type { SpellText } from '../catalog/spell-texts-client';
 import CureSheet, { type CureChoice } from './CureSheet.vue';
+import ExplainNumber from './ExplainNumber.vue';
 import MagusRecall from './MagusRecall.vue';
 import RestoreSpellSheet from './RestoreSpellSheet.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
@@ -209,7 +210,7 @@ const restoreText = computed(() => {
       <div v-for="level in caster.levels" :key="level.level" class="spell-level">
         <div class="spell-level-head">
           <h4>{{ ordinal(level.level) }} level</h4>
-          <span class="section-note">{{ level.left }} of {{ level.count }} left · DC {{ level.dc }} · defensively DC {{ level.defensive }}</span>
+          <span class="section-note">{{ level.left }} of {{ level.count }} left · DC <ExplainNumber :k="`slots:${caster.id}:${level.level}`" :label="`${caster.name} level ${level.level} save DC`">{{ level.dc }}</ExplainNumber> · defensively DC {{ level.defensive }}</span>
         </div>
         <ul class="spell-rows">
           <template v-if="caster.prepares">

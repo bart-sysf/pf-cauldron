@@ -3,7 +3,7 @@ import { abilityAbbr } from '../engine/ability-substitution';
 import { toggleStateIds } from '../engine/session';
 import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, toRaw, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, provide, reactive, ref, shallowRef, toRaw, watch } from 'vue';
 import { registerSW } from 'virtual:pwa-register';
 import type { Catalog } from '../catalog/types';
 import { characterCatalog } from '../catalog/character-catalog';
@@ -56,6 +56,8 @@ import HomebrewPage from './HomebrewPage.vue';
 import type { HomebrewPeer } from '../engine/homebrew';
 import SyncConflictSheet from './SyncConflictSheet.vue';
 import SyncDialog from './SyncDialog.vue';
+import ExplainDialog from './ExplainDialog.vue';
+import { explainHostKey, useExplainHost } from './useExplain';
 import { isExtractCaster } from '../engine/extracts';
 
 const { baseCatalog } = defineProps<{ baseCatalog: Catalog }>();
@@ -100,6 +102,11 @@ const deityId = computed({
 const catalog = computed(() => characterCatalog(baseCatalog, choices.value));
 const current = computed(() => evaluateCharacter(catalog.value, choices.value));
 const activeId = computed(() => active.value?.id ?? '');
+const explainHost = useExplainHost(() => phase.value === 'character' && active.value
+  ? { catalog: catalog.value, choices: choices.value, characterId: activeId.value, sheet: current.value.progression, combat: false }
+  : undefined);
+provide(explainHostKey, { open: explainHost.open });
+watch(() => [view.value.mode, 'section' in view.value ? view.value.section : '', activeId.value].join(), () => explainHost.close());
 const activeLink = computed(() => links.value.get(activeId.value));
 const activeSyncStatus = computed(() => activeLink.value ? sync.status.get(activeId.value) ?? 'synced' : undefined);
 const activeConflict = computed(() => sync.conflicts.get(activeId.value));
@@ -985,6 +992,8 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
   <SyncDialog v-if="syncOpen && phase === 'character' && active" :name="characterName(choices.name)" :link="activeLink"
     :status="activeSyncStatus" :last-synced-at="activeLink?.lastSyncedAt ?? null" :busy="syncBusy" :error="syncError"
     :save-label="saveState.label" :save-tone="saveState.tone" @enable="enableSync" @stop="stopSync" @close="syncOpen = false" />
+  <ExplainDialog v-if="explainHost.explanation.value" :explanation="explainHost.explanation.value" :nested="explainHost.nested.value"
+    @open="explainHost.push" @back="explainHost.back" @close="explainHost.close" />
   <SyncConflictSheet v-if="conflictOpen && activeConflict && phase === 'character'" :catalog="catalog" :conflict="activeConflict"
     :busy="syncBusy" @resolve="resolveConflict" @close="conflictOpen = false" />
 

@@ -38,6 +38,7 @@
         "src/engine/level-grants.ts",
         "src/engine/modifiers.ts",
         "src/engine/scale.ts",
+        "src/engine/explain.ts",
         "src/catalog/load.ts",
         "src/catalog/schema.ts",
         "src/catalog/types.ts",
@@ -63,7 +64,9 @@
         "tests/level-edit.test.ts",
         "tests/readiness.test.ts",
         "tests/races.test.ts",
-        "tests/companion.test.ts"
+        "tests/companion.test.ts",
+        "tests/explain.test.ts",
+        "tests/use-explain.test.ts"
       ]
     },
     {

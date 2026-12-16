@@ -4,6 +4,7 @@ import { onUnmounted, ref } from 'vue';
 import { icons } from '../icons';
 import { hidesLocalSave, syncStatusLabels } from '../sync/relative-time';
 import type { SyncStatus } from '../sync/sync-service';
+import { useExplain } from './useExplain';
 import { useTheme, type Theme } from './useTheme';
 
 defineProps<{
@@ -24,6 +25,7 @@ defineProps<{
 const emit = defineEmits<{ retry: []; reload: []; delete: []; export: []; sync: []; syncStatus: [] }>();
 
 const { theme, setTheme } = useTheme();
+const { explaining, setExplaining } = useExplain();
 const themes: { id: Theme; label: string }[] = [{ id: 'system', label: 'System' }, { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }];
 const menu = ref<HTMLDetailsElement>();
 function closeMenu(restoreFocus = false) {
@@ -72,6 +74,10 @@ onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
                   :aria-pressed="theme === option.id" @click="setTheme(option.id)">{{ option.label }}</button>
               </span>
             </div>
+            <label class="switch-row explain-switch">
+              <input id="explain-numbers" type="checkbox" :checked="explaining" @change="setExplaining(($event.target as HTMLInputElement).checked)" />
+              <span>Explain numbers<small>Tap an underlined number to see its calculation</small></span>
+            </label>
             <hr class="menu-divider" />
             <a v-if="settingsHref" class="menu-item" :href="settingsHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.gear" class="menu-icon" />Settings</a>
             <a v-if="sourcesHref" class="menu-item" :href="sourcesHref" @click="closeMenu()"><FontAwesomeIcon :icon="icons.bookOpen" class="menu-icon" />Sources</a>

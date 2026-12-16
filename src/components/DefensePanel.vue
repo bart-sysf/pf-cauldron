@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { vsText } from '../engine/features';
+import ExplainNumber from './ExplainNumber.vue';
 import { tone, type CombatProps } from './useCombat';
 import { signed } from './useTable';
 
@@ -9,15 +10,15 @@ const props = defineProps<CombatProps>();
 const stats = computed(() => props.combat.stats);
 const plain = computed(() => props.combat.plain.stats);
 const main = computed(() => [
-  { id: 'ac', label: 'AC', value: stats.value.ac, tone: tone(stats.value.ac, plain.value.ac) },
-  { id: 'touch', label: 'Touch', value: stats.value.touchAc, tone: tone(stats.value.touchAc, plain.value.touchAc) },
-  { id: 'flat', label: 'Flat-footed', value: stats.value.flatFootedAc, tone: tone(stats.value.flatFootedAc, plain.value.flatFootedAc) },
-  { id: 'cmd', label: 'CMD', value: stats.value.cmd, tone: tone(stats.value.cmd, plain.value.cmd) },
+  { id: 'ac' as const, label: 'AC', value: stats.value.ac, tone: tone(stats.value.ac, plain.value.ac) },
+  { id: 'touch' as const, label: 'Touch', value: stats.value.touchAc, tone: tone(stats.value.touchAc, plain.value.touchAc) },
+  { id: 'flat' as const, label: 'Flat-footed', value: stats.value.flatFootedAc, tone: tone(stats.value.flatFootedAc, plain.value.flatFootedAc) },
+  { id: 'cmd' as const, label: 'CMD', value: stats.value.cmd, tone: tone(stats.value.cmd, plain.value.cmd) },
 ]);
 const more = computed(() => [
-  { id: 'cmb', label: 'CMB', text: signed(stats.value.cmb), tone: tone(stats.value.cmb, plain.value.cmb) },
-  { id: 'init', label: 'Init', text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
-  { id: 'speed', label: 'Speed', text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
+  { id: 'cmb' as const, label: 'CMB', value: stats.value.cmb, text: signed(stats.value.cmb), tone: tone(stats.value.cmb, plain.value.cmb) },
+  { id: 'initiative' as const, label: 'Init', value: stats.value.initiative, text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
+  { id: 'speed' as const, label: 'Speed', value: stats.value.speed, text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
 ]);
 const parts = computed(() => props.combat.acParts.map(({ label, value, source }) => `${label} ${signed(value)}${source ? ` (${source})` : ''}`).join(' · '));
 const flags = computed(() => props.combat.combatFlags);
@@ -49,14 +50,14 @@ const situational = computed(() => {
     <ul class="defense-grid">
       <li v-for="cell in main" :key="cell.id" :class="cell.tone">
         <span class="cell-label">{{ cell.label }}</span>
-        <strong>{{ cell.value ?? '—' }}</strong>
+        <strong><ExplainNumber :k="cell.id" :label="cell.label" :none="cell.value === null">{{ cell.value ?? '—' }}</ExplainNumber></strong>
       </li>
     </ul>
     <p v-if="parts" class="section-note ac-parts">{{ parts }}</p>
     <ul class="defense-row">
       <li v-for="cell in more" :key="cell.id" :class="cell.tone">
         <span class="cell-label">{{ cell.label }}</span>
-        <strong>{{ cell.text }}</strong>
+        <strong><ExplainNumber :k="cell.id" :label="cell.label" :none="cell.value === null">{{ cell.text }}</ExplainNumber></strong>
       </li>
     </ul>
     <ul v-if="situational.length" class="skill-situational">

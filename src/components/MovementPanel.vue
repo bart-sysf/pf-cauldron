@@ -4,6 +4,7 @@ import { movement } from '../engine/combat';
 import { mountInfo, rideableMounts, terrains, travelPace, travelPaths, type MountInfo, type TravelPath } from '../engine/mounts';
 import { canRide, evaluateCompanion } from '../engine/companion';
 import type { TableSession } from '../engine/character';
+import ExplainNumber from './ExplainNumber.vue';
 import { signed, useTable, type TableProps } from './useTable';
 
 const props = defineProps<TableProps>();
@@ -114,7 +115,7 @@ function toggleTerrain() {
   <section class="table-panel movement-panel" aria-labelledby="movement-heading">
     <div class="panel-heading">
       <h2 id="movement-heading">Movement</h2>
-      <span v-if="basis" class="section-note">{{ basis }}</span>
+      <span v-if="basis" class="section-note"><ExplainNumber k="speed" :label="`Speed ${result.stats.speed} ft`" :none="mounted !== undefined || result.stats.speed === null">{{ basis }}</ExplainNumber></span>
     </div>
     <p v-if="moves.noMove" class="section-note movement-note">You can't move while grappled.</p>
     <p v-else-if="moves.prone" class="section-note movement-note">Prone: crawl 5 ft as a move action, or stand up as a move action</p>
