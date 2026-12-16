@@ -14,6 +14,7 @@ Cauldron is a free Pathfinder First Edition (PF1e) character builder and play sh
 - The Ultimate Combat Ninja through level 20, with ordinary and master tricks and a shared ki pool for Ninja/Monk characters.
 - The Advanced Class Guide Investigator with its talents and the Empiricist archetype, with inspiration and studied combat at the table.
 - Optional Arcane Anthology and Divine Anthology rules, including apocryphal subdomains and spellbooks you can copy from.
+- Optional Inner Sea Gods traits and deities.
 - A play sheet for the table: combat, spells, conditions, rest and an inventory with a gold log.
 - Crafting, companions and mounts.
 - Per-character homebrew items and boons.

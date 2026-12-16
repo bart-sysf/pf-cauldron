@@ -19,5 +19,6 @@ import adventurersArmoryProvenance from '../data/pf1e/adventurers-armory/PROVENA
 import adventurersArmory2Provenance from '../data/pf1e/adventurers-armory-2/PROVENANCE.md?raw';
 import arcaneAnthologyProvenance from '../data/pf1e/arcane-anthology/PROVENANCE.md?raw';
 import divineAnthologyProvenance from '../data/pf1e/divine-anthology/PROVENANCE.md?raw';
+import innerSeaGodsProvenance from '../data/pf1e/inner-sea-gods/PROVENANCE.md?raw';
 export { openGameLicense, provenance, apgProvenance, ueProvenance, ucProvenance, umProvenance, ucaProvenance, uiProvenance, uwProvenance, carrionCrownProvenance, argProvenance, bestiaryProvenance, bestiary2Provenance, bestiary6Provenance, acgProvenance, dungeoneersHandbookProvenance,
-  adventurersArmoryProvenance, adventurersArmory2Provenance, arcaneAnthologyProvenance, divineAnthologyProvenance };
+  adventurersArmoryProvenance, adventurersArmory2Provenance, arcaneAnthologyProvenance, divineAnthologyProvenance, innerSeaGodsProvenance };
