@@ -220,7 +220,7 @@ entries:
   - id: alchemist-grand-discovery-eternal-youth
     name: "Eternal Youth"
     source: { kind: option, optionIds: [alchemist-grand-discovery-eternal-youth], levelOf: [alchemist] }
-    summary: "Remove and prevent physical aging penalties, with age handled at the table"
+    summary: "Remove and prevent physical aging penalties; age bonuses stay"
     effects: []
   - id: alchemist-grand-discovery-fast-healing
     name: "Fast Healing"
