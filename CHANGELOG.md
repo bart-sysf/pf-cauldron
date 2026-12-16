@@ -1,3 +1,24 @@
+# [1.71.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.70.1...v1.71.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* compare Combat view stats without states and list what CMD loses ([e1874bc](https://github.com/bart-sysf/pf-cauldron/commit/e1874bceb596f2f83d964644cc68a83840f53d24))
+* count armor, shield, skill and spell rules in the sheet's totals ([6532ade](https://github.com/bart-sysf/pf-cauldron/commit/6532ade18ace23b8968ecbfb467415e9c682172d))
+* keep a rule about one save off the other saves ([b971aee](https://github.com/bart-sysf/pf-cauldron/commit/b971aee84451b7fbbd73c3270287c87fbea91e1b))
+* keep typing in the session notes fast ([ff3af1a](https://github.com/bart-sysf/pf-cauldron/commit/ff3af1a89271557de15745e8fcfd10c32a5f9db0))
+* pad the calculation popup and name its buttons ([a8749fc](https://github.com/bart-sysf/pf-cauldron/commit/a8749fcd828e4321ff993140d2d4abf7e2587c27))
+* pad the save DC notes on the preparation board ([73b2725](https://github.com/bart-sysf/pf-cauldron/commit/73b27254089b3a35b6291d20e33e5c737d3b535c))
+* type the feature meta line for vue-tsc ([0158cf6](https://github.com/bart-sysf/pf-cauldron/commit/0158cf6f34831f99ca2f916e805d6c5c64df7a90))
+
+
+### Features
+
+* clean up At the table and open spell texts in Combat ([28f82d1](https://github.com/bart-sysf/pf-cauldron/commit/28f82d17621a64a502a147cb6fb8c4e1b16a8979))
+* explain numbers on the sheet ([22249d4](https://github.com/bart-sysf/pf-cauldron/commit/22249d465577cdc1ef950d52d9f40403b55866c5))
+* explain the calculated numbers with their parts, links and rules ([a203312](https://github.com/bart-sysf/pf-cauldron/commit/a203312eebd3fcc0ddd46483039dddebf7bc0c92))
+* record how the sheet reaches its numbers ([23247b3](https://github.com/bart-sysf/pf-cauldron/commit/23247b337617de441541806b3424cd1307e32351))
+
 ## [1.70.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.70.0...v1.70.1) (2026-12-16)
 
 
