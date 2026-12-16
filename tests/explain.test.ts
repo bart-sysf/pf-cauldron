@@ -206,6 +206,12 @@ describe('worked examples: barbarian and sorcerer', () => {
     expect(stunned.adds).toBe(true);
   });
 
+  it('keeps a rule about one save off the other saves', () => {
+    for (const key of ['fort', 'ref'] as const) {
+      expect(explainer(fighter())(key)!.unapplied.map(({ name }) => name)).not.toContain('Bravery');
+    }
+  });
+
   it('explains the spell slots and save DC of the sorcerer', () => {
     const [slots, dc] = explainer(sorcerer())('slots:sorcerer:1')!.sections;
     expect(slots).toMatchObject({ title: 'Slots per day', total: 5, adds: true });

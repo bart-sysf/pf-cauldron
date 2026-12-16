@@ -424,7 +424,10 @@ function mentions(input: ExplainInput, key: ExplainKey): ((sentence: string) => 
   if (key === 'fort' || key === 'ref' || key === 'will') {
     // The save's name is matched with its capital, so "you will" doesn't count.
     const name = new RegExp(`\\b${saveWords[key]}\\b`);
-    return (sentence) => !/\bDC\b/.test(sentence) && (/\bsaving throws?\b|\bsaves\b/i.test(sentence) || name.test(sentence));
+    // "Will saves" is only about Will: a sentence that names other saves says nothing about this one.
+    const named = new RegExp(`\\b(?:${Object.values(saveWords).join('|')})\\b`);
+    return (sentence) => !/\bDC\b/.test(sentence)
+      && (name.test(sentence) || (!named.test(sentence) && /\bsaving throws?\b|\bsaves\b/i.test(sentence)));
   }
   if (key.startsWith('weapon:')) return match(/\battack rolls?\b/i);
   if (key.startsWith('skill:')) {
