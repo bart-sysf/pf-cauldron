@@ -1,3 +1,20 @@
+# [1.70.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.69.0...v1.70.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* type the Inner Sea Gods test totals ([6769d9a](https://github.com/bart-sysf/pf-cauldron/commit/6769d9a83189b5bd0a9e989cda28c83826b1a66b))
+
+
+### Features
+
+* add deity groups and the deity-group prerequisite ([8e12605](https://github.com/bart-sysf/pf-cauldron/commit/8e126058e2a2cfdec69a7ea68922ca883fe600ff))
+* add the Inner Sea Gods traits and deities ([ecb9216](https://github.com/bart-sysf/pf-cauldron/commit/ecb92166ec278960b6b9f11750bde7cd7ccde24d))
+* cover Inner Sea Gods deity requirements ([733f7a4](https://github.com/bart-sysf/pf-cauldron/commit/733f7a430d047a7038641213cc44d70ea0b9306e))
+* document the Inner Sea Gods source and its notices ([0133b99](https://github.com/bart-sysf/pf-cauldron/commit/0133b99344c2f085bfb97b744e1a7c27f5d78c0c))
+* sort the deity picker and keep its options stable ([2737687](https://github.com/bart-sysf/pf-cauldron/commit/2737687f8660b3da6365cdfbe02c9620a0877cfe))
+* test the Inner Sea Gods pack ([de315e9](https://github.com/bart-sysf/pf-cauldron/commit/de315e9370ccd3ea443a7650088d7d896687dcfd))
+
 # [1.69.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.68.0...v1.69.0) (2026-12-16)
 
 
