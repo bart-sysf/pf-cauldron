@@ -51,6 +51,18 @@ describe('the popup', () => {
     inventory: { coins: 0, log: [], entries: [{ key: 'longsword', ...worn('longsword', 'main') }] },
     ...changes,
   });
+  // The level 4 fighter of the spec's worked examples.
+  const leveled = () => fighter({
+    baseScores: { str: 15, dex: 16, con: 14, int: 10, wis: 12, cha: 8 },
+    picks: { 'human-adjustment': ['racial-str'] },
+    advancement: [6, 7, 5].map((hitDieResult, index) => ({
+      classId: 'fighter', hitDieResult, skillRanks: {}, picks: (index ? {} : { 'fighter-bonus:fighter:2': ['dodge'] }) as Record<string, string[]>, replacements: [],
+      favoredBenefit: 'hp' as const, ...(index === 2 ? { abilityIncrease: 'str' as const } : {}),
+    })),
+    inventory: { coins: 0, log: [], entries: [
+      { key: 'breastplate', ...worn('breastplate') }, { key: 'shield', ...worn('heavy-steel-shield') }, { key: 'longsword', ...worn('longsword', 'main') },
+    ] },
+  });
   const sheetOf = (choices: CharacterChoices) => combatSummary(coreCatalog, choices, evaluate(choices).progression);
   function host(choices: CharacterChoices) {
     const sheet = shallowRef(sheetOf(choices));
@@ -59,13 +71,13 @@ describe('the popup', () => {
   }
 
   it('follows the sheet while it is open', async () => {
-    const shielded = withSession(fighter(), { custom: [custom('Shield of faith', 2)] });
+    const shielded = withSession(leveled(), { effects: ['shaken'], custom: [custom('Shield of faith', 2), custom('Ring', 1)] });
     const { sheet, state } = host(shielded);
     state.open('ac');
-    expect(state.explanation.value!.sections[0]!.total).toBe(14);
-    sheet.value = sheetOf(fighter());
+    expect(state.explanation.value!.sections[0]!.total).toBe(24);
+    sheet.value = sheetOf(withSession(leveled(), { effects: ['shaken'] }));
     await nextTick();
-    expect(state.explanation.value!.sections[0]!.total).toBe(12);
+    expect(state.explanation.value!.sections[0]!.total).toBe(22);
   });
 
   it('closes when its number disappears', async () => {

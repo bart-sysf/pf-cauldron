@@ -195,6 +195,17 @@ describe('worked examples: barbarian and sorcerer', () => {
     expect(rage.parts.find(({ label }) => label === 'CON')!.opens).toBeUndefined();
   });
 
+  it('compares a stat in the Combat view with the sheet without states or effects', () => {
+    expect(only(explainer(shaken(), true)('ac')!)).toMatchObject({ total: 24, without: 22 });
+    expect(only(explainer(barbarian(), true)('ac')!)).toMatchObject({ total: 9, without: 11 });
+  });
+
+  it('lists the Dexterity and dodge bonuses CMD loses', () => {
+    const stunned = only(explainer(withSession(fighter(), { effects: ['stunned'] }))('cmd')!);
+    expect(dropped(stunned)).toEqual([['DEX', 3, 'lost-dex'], ['Dodge', 1, 'lost-dex']]);
+    expect(stunned.adds).toBe(true);
+  });
+
   it('explains the spell slots and save DC of the sorcerer', () => {
     const [slots, dc] = explainer(sorcerer())('slots:sorcerer:1')!.sections;
     expect(slots).toMatchObject({ title: 'Slots per day', total: 5, adds: true });

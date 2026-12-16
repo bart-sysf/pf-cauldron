@@ -128,7 +128,7 @@ function makeSection(id: string, title: string, total: number, format: ExplainSe
   };
 }
 
-/** The sheet the total is compared with: the Combat view also leaves out states such as rage. */
+/** The sheet an ability or skill is compared with. The Combat view's comparison, without states such as rage, has neither. */
 const without = ({ sheet, combat }: ExplainInput) => combat ? undefined : sheet.baseline;
 
 function statParts(input: ExplainInput, key: StatKey): Draft[] {
@@ -200,12 +200,15 @@ function statParts(input: ExplainInput, key: StatKey): Draft[] {
     case 'cmd': {
       const { ability, source } = trace.choices.cmd;
       const cmdAbility = trace.cmdAbility!;
-      const fromAc = list('ac').filter(({ bonusType = 'untyped', value }) =>
-        ((value < 0 && bonusType !== 'size') || acCmdTypes.has(bonusType)) && !(trace.deniedDex && bonusType === 'dodge'));
+      const fromAc = list('ac').filter(({ bonusType = 'untyped', value }) => (value < 0 && bonusType !== 'size') || acCmdTypes.has(bonusType));
+      const dexterity = abilityPart(ability, cmdAbility, source);
       return [
         kept('Base', 10), babPart(), abilityPart('str', trace.scores.str.modifier!),
-        abilityPart(ability, trace.deniedDex ? Math.min(0, cmdAbility) : cmdAbility, source),
-        size(trace.specialSize), ...modifierParts(fromAc, href), ...mods('cmd'),
+        trace.deniedDex && cmdAbility > 0 ? { ...dexterity, dropped: 'lost-dex' } : dexterity,
+        size(trace.specialSize),
+        ...modifierParts(fromAc, href).map((entry): Draft =>
+          trace.deniedDex && !entry.dropped && entry.bonusType === 'dodge' ? { ...entry, dropped: 'lost-dex' } : entry),
+        ...mods('cmd'),
       ];
     }
     case 'melee':
@@ -480,7 +483,7 @@ function sectionsFor(input: ExplainInput, key: ExplainKey): { title: string; sec
   if (total === null || total === undefined) return undefined;
   const format = stat === 'speed' ? 'feet' : bonusStats.has(stat) ? 'bonus' : 'number';
   const title = statTitles[stat];
-  return { title, sections: [makeSection('total', title, total, format, statParts(input, stat), without(input)?.stats[statFields[stat]])] };
+  return { title, sections: [makeSection('total', title, total, format, statParts(input, stat), (input.combat ? input.sheet.plain : input.sheet.baseline).stats[statFields[stat]])] };
 }
 
 /** How the sheet got a number, or undefined when it has none or the key no longer exists. */
