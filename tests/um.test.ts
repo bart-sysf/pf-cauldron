@@ -206,3 +206,52 @@ it('maps divine focus and tracked materials while leaving other prices in the ru
   }
   expect(coreCatalog.spells.filter(({ id, potion }) => coreCatalog.sourceIdByKind.spells[id] === 'um' && potion)).toEqual([]);
 });
+
+const added = [
+  'abundant-revelations', 'accursed-critical', 'channeled-shield-wall', 'create-reliquary-arms-and-shields', 'detect-expertise',
+  'divine-interference', 'eldritch-heritage', 'evolved-familiar', 'extra-arcana', 'extra-arcane-pool', 'extra-cantrips-or-orisons',
+  'favored-judgment', 'fire-music', 'greater-eldritch-heritage', 'greater-spell-specialization', 'greater-wild-empathy',
+  'implant-bomb', 'improved-eldritch-heritage', 'ki-stand', 'learn-ranger-trap', 'life-lure', 'moonlight-summons',
+  'oracular-intuition', 'prodigy', 'prophetic-visionary', 'quarterstaff-master', 'remote-bomb', 'sacred-summons', 'shaping-focus',
+  'skeleton-summoner', 'spell-specialization', 'spellsong', 'spontaneous-metafocus', 'starlight-summons', 'sunlight-summons',
+  'theurgy', 'tripping-twirl', 'undead-master', 'unsanctioned-knowledge', 'versatile-channeler', 'warrior-priest', 'witch-knife',
+];
+
+it('offers the Ultimate Magic feats that a supported character can qualify for', () => {
+  const um = coreCatalog.feats.filter(({ id }) => coreCatalog.sourceIdByKind.feats[id] === 'um').map(({ id }) => id);
+  expect(added.filter((id) => !um.includes(id))).toEqual([]);
+});
+
+it('gates Divine Interference on divine caster level 10', () => {
+  const rules = coreCatalog.feats.find(({ id }) => id === 'divine-interference')?.prerequisites ?? [];
+  const at = (classId: string, level: number) =>
+    firstPrerequisite(coreCatalog, rules, { classLevels: new Map([[classId, level]]), casterLevel: level });
+  expect(rules.length).toBeGreaterThan(0);
+  expect(at('cleric', 10)).toBeUndefined();
+  expect(at('cleric', 9)).toBeDefined();
+  expect(at('wizard', 12)).toBeDefined();
+  expect(at('paladin', 12)).toBeDefined();
+  expect(at('paladin', 13)).toBeUndefined();
+});
+
+it('accepts class features from real characters and refuses other classes', () => {
+  const issue = (classId: string, feat: string) => sheet(character(classId, { picks: { 'level-one': [feat] } })).issues
+    .find(({ field }) => field.startsWith('choice:level-one'))?.message;
+  expect(issue('cleric', 'life-lure')).toBeUndefined();
+  expect(issue('cleric', 'extra-cantrips-or-orisons')).toBeUndefined();
+  expect(issue('fighter', 'life-lure')).toBeDefined();
+  expect(issue('magus', 'extra-arcane-pool')).toBeUndefined();
+  expect(issue('fighter', 'extra-arcane-pool')).toBeDefined();
+  expect(issue('bard', 'spellsong')).toBeUndefined();
+  expect(issue('wizard', 'spellsong')).toBeDefined();
+});
+
+it('adds two arcane pool points with Extra Arcane Pool', () => {
+  const pool = (picks: CharacterChoices['picks']) => sheet(character('magus', { picks })).features
+    .find(({ id }) => id === 'magus-arcane-pool')?.usesMax ?? 0;
+  expect(pool({ 'level-one': ['extra-arcane-pool'] })).toBe(pool({}) + 2);
+});
+
+it('gives spell texts their damage and rules', () => {
+  expect(allSpellTexts().get('spear-of-purity')?.description.join(' ')).toContain('1d8 points of damage per two caster levels');
+});

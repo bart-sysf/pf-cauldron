@@ -11,7 +11,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Absolution"
     description:
-      - "Removes enchantments and forgives actions taken under their effects."
+      - "You purge impure thoughts from the target’s mind and fill him with exultant relief at the forgiveness of his sins. Absolution ends all charm or compulsion effects affecting the target (including harmless compulsions, such as heroism) as per break enchantment. If the target was forced to perform any actions contrary to his alignment, monk vows, paladin oath, or similar code of conduct by that charm or compulsion effect, that action doesn’t cause him to lose access to class abilities, including divine spellcasting."
+      - "Unlike an atonement spell, absolution can’t reverse alignment change or the effects of willing transgressions, induce a creature to change its alignment, or restore class abilities lost because of misdeeds performed in the past. Absolution automatically works if the caster and the target share the same alignment or the same patron deity. If they don’t, but their alignments are within one step of each other, absolution has a 5% chance of success per caster level. If neither of these is true, the spell automatically fails."
+      - "If using the honor subsystem (Pathfinder RPG Ultimate Campaign 160), casting absolution also eliminates the honor loss for events and actions committed by the target while he was affected by a charm or compulsion effect that the spell ended."
   - id: aerial-tracks
     castingTime: "1 standard action"
     components: "V, S"
@@ -22,7 +24,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Aerial%20Tracks"
     description:
-      - "Track flying creatures through the air."
+      - "You cause the air in the area to ripple where creatures have flown through it up to 1 day ago per caster level. These aerial ripples are tinged by glowing wisps, providing enough illumination to follow the tracks without penalties due to poor lighting. The area moves with you, allowing you to follow the tracks through the air over long distances provided you can fly or follow the route along the ground within range to read the aerial tracks. Other creatures can also follow the trail as long as they move with you. The base DC of Survival checks to track creatures through the air with this spell is the same as tracking creatures across soft ground."
   - id: animal-ambassador
     castingTime: "10 minutes"
     components: "V, S, M (a morsel of food the animal likes)"
@@ -33,7 +35,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Animal%20Ambassador"
     description:
-      - "Grant an animal messenger sentience to deliver your message."
+      - "You compel a single animal to travel to a spot you designate and deliver a message to a creature you identify. This spell is similar to animal messenger, but can affect larger animals. In addition, the target animal is temporarily awakened to sentience (as the awaken spell) for the duration of this spell, and it can use its increased mental acuity to come up with creative solutions to overcome obstacles to delivering its message. The awakened target animal speaks any one language you know. In addition, you can imbue the animal with up to 5 ranks in any of the following skills: Bluff, Diplomacy, Knowledge (local), Knowledge (nobility), Linguistics, or Sense Motive. It treats any of these skills that are class skills for you as class skills. The number of ranks you imbue in any of these skills can’t exceed the target animal’s Hit Dice nor the number of ranks you possess in that skill."
+      - "The message you send with your animal ambassador can be a verbal message, which the awakened target animal can speak using its own voice or deliver using your voice. It can engage in conversation using its own intellect, knowledge, and linguistic abilities. The animal ambassador is loyal to you, but it is otherwise susceptible to mind-affecting effects like any other creature. You can also send your animal ambassador with an object or container that is within its physical ability to carry, making it deliver the contents to the target of your intended message. If the object it is given to carry is poisonous, trapped, or otherwise inherently dangerous (even if it would normally be dangerous only to the creature receiving it rather than the animal), or if you or your allies attack the target animal, the animal ambassador spell fails and the animal becomes hostile toward you. The animal ambassador intelligently but singlemindedly attempts to deliver the message to its intended target, and you can’t task it with other tasks like fighting, scouting, searching for traps, and so on. It leaves on its delivery once it receives its message."
+      - "Once the animal ambassador has located its target and delivered its message (and object, if desired), its enhanced mental abilities fade within 2d6 minutes. The spell then ends, even if its duration hasn’t elapsed."
   - id: aphasia
     castingTime: "1 standard action"
     components: "V, S"
@@ -44,7 +48,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Aphasia"
     description:
-      - "Prevent a target from understanding language."
+      - "You render the target unable to understand any language, including spoken language, written language, sign language, gestures attempting to mimic a crude language, or even truespeech and telepathy. The affected creature is unable to communicate, use command words, cast spells with verbal components, or use any other abilities that requires language. At the end of each of its turns, the subject can attempt a new saving throw to end the effect."
+      - "Tongues counters and dispels aphasia, and a creature with the tongues spell active is immune to aphasia. Oracles with the Tongues curse ignore aphasia in combat."
   - id: audiovisual-hallucination
     castingTime: "1 standard action"
     components: "S"
@@ -55,7 +60,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Audiovisual%20Hallucination"
     description:
-      - "Create a phantasm with auditory and visual effects."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: auditory-hallucination
     castingTime: "1 standard action"
     components: "S"
@@ -66,7 +71,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Auditory%20Hallucination"
     description:
-      - "Create a phantasm with auditory effects."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: aura-of-the-unremarkable
     castingTime: "1 standard action"
     components: "V, S, M (a white feather)"
@@ -77,7 +82,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Aura%20of%20the%20Unremarkable"
     description:
-      - "Make actions seem mundane to nearby creatures."
+      - "An invisible sphere of magic surrounds you, clouding the minds of creatures in the area so they regard even the strangest actions as innocuous. For example, if you and your allies are beating a member of the city guard for information, creatures within the area don’t think this is unusual or cause for alarm; if your ally is aiming a crossbow at the queen from a balcony, the affected creatures accept this as normal and unworthy of concern. Any hostile actions by you or your allies against a creature or its allies break the effect of the spell for that creature. When the spell ends (or when the affected creatures move outside of the range of the emanation), observers see things normally but altered perceptions from the earlier events remain. Each mention of the events as noteworthy (such as being questioned about them by an authority figure) allows the target another Will save to break the effect and remember things normally."
   - id: bountiful-banquet
     castingTime: "10 minutes"
     components: "V, S, M (a turkey bone)"
@@ -88,7 +93,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Bountiful%20Banquet"
     description:
-      - "Create a luxurious feast for (CASTERLEVEL*2) creatures."
+      - "You conjure a beautiful and delicious feast with hors d’oeuvres, four courses worth of food, and plentiful drink. The food appears on ornate serving trays or in exquisite covered tureens, as appropriate to each type of dish. Place settings and serving utensils also appear—enough for each creature that will participate in the feast—along with elegant tablecloths and table linens. The spell doesn’t create furniture, but the feast does adapt to appear on top of existing tables (or similar objects in the environment)."
+      - "Though the feast and all the finery last only 1 hour, creatures that partake remain nourished and sated for 24 hours. Though you have little control over the fine details of the feast, you can specify what type of dish you want for each course and what sorts of beverages are provided. The feast automatically adjusts depending on the type of spellcaster you are. For instance, a druid casting this spell typically creates a spread of natural berries, whole roasted animals, and sweet (and possibly fermented) nectar for beverages, all on rough-hewn wooden plates with chopsticks instead of silverware and sizable leaves replacing napkins."
   - id: break-greater
     castingTime: "1 round"
     components: "V, S, M (an unbroken platinum tuning fork worth 100 gp)"
@@ -99,7 +105,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Break,%20Greater"
     description:
-      - "Break all nearby objects."
+      - "You can attempt to break or at least damage any one Medium or smaller object within range. If the target fails its Fortitude saving throw, it gains the broken condition. If cast on a broken item, that item is destroyed on a failed save."
   - id: build-trust
     castingTime: "1 standard action"
     components: "V, S, M (a gold piece)"
@@ -110,7 +116,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Build%20Trust"
     description:
-      - "Gain various bonuses when interacting with the target."
+      - "You get a sense of the best way to interact with the target in order to encourage positive regard and fellowship toward you. You gain a +2 circumstance bonus on all Charisma checks and Charisma-based skill checks you attempt when interacting with the target. In addition, whenever you fail a Charisma check or Charisma-based skill check when interacting with the target, you can reroll the check as an immediate action. Attempting this reroll grants the target a new saving throw to end the spell. The target doesn’t become hostile to you when the spell ends, but it does become disillusioned of its new trust in you. Attacking the target or taking an obvious hostile action against it automatically ends the spell."
+      - "If you are using the contacts rules (Ultimate Campaign 148), your trust score with the target increases by 1 for the duration of the spell. If you’re using the individual influence system (see pages 102–109), if the target fails its initial saving throw you learn one of its influence skills, strengths, or weaknesses as though you had succeeded at a discovery check."
   - id: charm-person-mass
     castingTime: "1 standard action"
     components: "V, S"
@@ -121,7 +128,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Charm%20Person,%20Mass"
     description:
-      - "As charm person, but affects multiple creatures within 30 ft."
+      - "This charm makes a humanoid creature regard you as its trusted friend and ally (treat the target's attitude as friendly). If the creature is currently being threatened or attacked by you or your allies, however, it receives a +5 bonus on its saving throw."
+      - "The spell does not enable you to control the charmed person as if it were an automaton, but it perceives your words and actions in the most favorable way. You can try to give the subject orders, but you must win an opposed Charisma check to convince it to do anything it wouldn't ordinarily do. (Retries are not allowed.) An affected creature never obeys suicidal or obviously harmful orders, but it might be convinced that something very dangerous is worth doing. Any act by you or your apparent allies that threatens the charmed person breaks the spell. You must speak the person's language to communicate your commands, or else be good at pantomiming."
   - id: codespeak
     castingTime: "1 standard action"
     components: "V, S, M (a complex rune inscribed on a slip of paper that is then placed under your tongue)"
@@ -132,7 +140,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Codespeak"
     description:
-      - "Speak, read, and write a new code language."
+      - "Upon casting this spell, all recipients gain the ability to speak a new language. This language sounds like random, babbling syllables to anyone not under the influence of the spell, but the targets understand each other perfectly."
+      - "Anyone using codespeak can read and write in this new language as well. Once the spell expires, however, any coded writing suddenly appears as gibberish. If the exact same group of individuals become the targets of a codespeak spell again, cast by the same caster, they can once again read any coded writings. A dedicated codebreaker can crack such writing’s code, deciphering it one page at a time with a series of DC 30 Linguistics checks."
+      - "Comprehend languages doesn’t enable a caster to understand the language of another’s codespeak spell, but it does reveal that the targets are speaking a magical language. Tongues translates codespeak normally."
   - id: complex-hallucination
     castingTime: "1 standard action"
     components: "S"
@@ -143,7 +153,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Complex%20Hallucination"
     description:
-      - "Create a phantasm with effects for all senses."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: compulsive-liar
     castingTime: "1 standard action"
     components: "V, S"
@@ -154,7 +164,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Compulsive%20Liar"
     description:
-      - "Prevent target from speaking the truth."
+      - "The target becomes unable to speak the truth. Lies the target speaks don’t need to be convincing, nor do they even need to be consistent, but they can’t be true as far as the target is aware. This extends to non-verbal communication, such as hand signs or written notes. The spell allows talking in metaphors and talking about fictional figures."
+      - "The spell doesn’t affect the target’s ability to say things that are neither true nor false, such as questions, commands, or verbal spell components. If the target of this spell is simultaneously compelled to tell the truth (for instance, by being within a zone of truth), the target is only able to say things that are neither true nor false."
   - id: conditional-curse
     castingTime: "1 standard action"
     components: "V, S"
@@ -165,7 +176,13 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Conditional%20Curse"
     description:
-      - "Bestow a curse that is difficult to remove without fulfilling a condition."
+      - "You place a curse on the subject. Choose one of the following."
+      - "–6 decrease to an ability score (minimum 1)."
+      - "–4 penalty on attack rolls, saves, ability checks, and skill checks."
+      - "Each turn, the target has a 50% chance to act normally; otherwise, it takes no action."
+      - "You may also invent your own curse, but it should be no more powerful than those described above."
+      - "The curse bestowed by this spell cannot be dispelled, but it can be removed with a break enchantment, limited wish, miracle, remove curse, or wish spell."
+      - "Bestow curse counters remove curse."
   - id: conditional-favor
     castingTime: "1 swift action"
     components: "V"
@@ -176,7 +193,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Conditional%20Favor"
     description:
-      - "Provide another spell whose effects reverse if the target breaks a restriction."
+      - "You must cast this spell immediately before casting another spell on the same creature, eliciting a promise or warning against a behavior and binding the target to the paired spell. If you don’t cast a paired spell, conditional favor has no effect. The paired spell must be from the abjuration, conjuration (healing), enchantment, or transmutation school or subschool, and must be cast on a willing creature. If the spell’s recipient violates the oath or prohibition while conditional favor remains in effect, the paired spell is undone as if never cast. If the spell was a healing spell, the hit point damage or condition you removed returns immediately, even if the subject has enjoyed subsequent rest or healing. Poisons, diseases, curses, restored ability damage, and negative levels removed by the paired spell return as well."
+      - "Conditional favor recognizes the spirit of your condition and doesn’t trigger a violation due to unintended consequences or circumstances that the subject could not predict with her current knowledge of the situation. For instance, if the prohibition prevented the subject from laying a finger on royalty, touching a disguised prince would not count as a violation if the subject did not recognize the prince, nor would touching a member of royalty while dominated."
+      - "The subject of the spell intuitively knows beforehand whether an action will cause it to lose the paired spell’s benefit."
   - id: conjuration-foil
     castingTime: "1 immediate action"
     components: "S"
@@ -187,7 +206,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Conjuration%20Foil"
     description:
-      - "Interfere with nearby teleportation effects."
+      - "All creatures in the area gain a +4 bonus on saving throws against teleportation effects. If any creature would enter or depart the area via a summoning or teleportation effect, that creature takes 1d6 points of damage per spell level of the triggering effect (or half the HD of the originating creature if the effect has no spell level) and arrives in a random similar location within the triggering effect’s range, rather than the intended destination."
+      - "A successful Will save halves the damage and negates the altered destination."
   - id: conjure-carriage
     castingTime: "1 round"
     components: "V, S, M (a gourd)"
@@ -198,7 +218,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Conjure%20Carriage"
     description:
-      - "Create a fine carriage."
+      - "You create a fine wooden carriage with whatever cosmetic embellishments you desire. It is well constructed, although not exceptionally ostentatious. The carriage can carry up to six Medium or Small passengers. When conjured, the carriage comes with a team of two quasi-real light horses, which are already harnessed to the carriage. At your command, an invisible coachman similar to an unseen servant can assume the role of driver and direct the carriage, although it can’t perform any complex or dangerous driving, and fails any checks made to drive the carriage in such conditions. At the end of the spell’s duration, the carriage, horses, and coachman disappear into nothingness, depositing everything on or in it on the ground in its space."
   - id: contingent-venom
     castingTime: "1 standard action"
     components: "V, S, M (herbs used in antitoxins worth 100 gp)"
@@ -209,7 +229,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Contingent%20Venom"
     description:
-      - "As languid venom, but with a triggering condition."
+      - "You greatly extend the time it takes for the poison you touch to take effect, giving that poison an onset time up to 1 hour per caster level. (You touch the poison’s container, so you don’t risk exposing yourself to a contact poison.) The target doesn’t attempt a saving throw when initially exposed to the languid venom, but instead saves at the end of the poison’s onset time. If the poison is neutralized or otherwise cured prior to the end of its onset time, it is rendered harmless. Failing saves against multiple doses of languid venom have the normal cumulative effect for poisons (Pathfinder RPG Core Rulebook 558)."
+      - "Languid venom is difficult to detect or identify. Detect poison and similar effects detect languid venom only with a successful caster level check against a DC equal to 11 + your caster level (rolled secretly by the GM). Even if the poison is detected, the DC of Craft (alchemy) or Wisdom checks to identify the poison is increased by 10. If a poison is affected by an additional effect that requires a caster level check to detect the poison or increases the DC to identify it—such as obscure poison—those effects don’t stack. Use only the caster level check with the higher DC and increase the DC of the check to identify the poison by the higher of the two."
+      - "If cast upon a venomous creature, languid venom delays the onset of that creature’s poison when the creature next delivers its natural poison."
   - id: controlled-fireball
     castingTime: "1 standard action"
     components: "V, S, M (a ball of bat guano and sulfur)"
@@ -220,7 +242,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Controlled%20Fireball"
     description:
-      - "As fireball, but secretly deals less damage to your allies."
+      - "A fireball spell generates a searing explosion of flame that detonates with a low roar and deals 1d6 points of fire damage per caster level (maximum 10d6) to every creature within the area. Unattended objects also take this damage. The explosion creates almost no pressure."
+      - "You point your finger and determine the range (distance and height) at which the fireball is to burst. A glowing, pea-sized bead streaks from the pointing digit and, unless it impacts upon a material body or solid barrier prior to attaining the prescribed range, blossoms into the fireball at that point. An early impact results in an early detonation. If you attempt to send the bead through a narrow passage, such as through an arrow slit, you must “hit” the opening with a ranged touch attack, or else the bead strikes the barrier and detonates prematurely."
+      - "The fireball sets fire to combustibles and damages objects in the area. It can melt metals with low melting points, such as lead, gold, copper, silver, and bronze. If the damage caused to an interposing barrier shatters or breaks through it, the fireball may continue beyond the barrier if the area permits; otherwise it stops at the barrier just as any other spell effect does."
   - id: crime-wave
     castingTime: "1 standard action"
     components: "V, S, M (a tarnished coin)"
@@ -231,7 +255,13 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Crime%20Wave"
     description:
-      - "Compel targets to commit criminal actions."
+      - "You instill overwhelming avarice in the targets and impel them toward a wild spree of larceny. Creatures affected by a crime wave must roll percentile dice each round to determine what action they take."
+      - "d% | Behavior"
+      - "1–25 | Act normally, but with suspicion toward others. The target doesn’t benefit from or provide benefits with teamwork feats and the aid another action. If a creature attempts to use a harmless spell or effect on the target, there is a 50% chance the target tries to avoid that effect as best as possible (taking an attack of opportunity against a spellcaster, requiring a successful attack roll on a touch spell, or attempting a saving throw)."
+      - "26–50 | Attempt a stealAPG combat maneuver or Sleight of Hand check to steal a random valuable object from the nearest creature (or a nearby unattended object, if obviously of great value), moving adjacent to that creature or object as needed. Once an affected creature has stolen an item, further results of 26–50 cause the affected creature to flee, focusing all of its efforts on escaping with its loot and fighting to prevent the stolen object from being taken."
+      - "51–75 | Attempt to break, destroy, or deface the nearest unattended manufactured object or structure. If the object or structure is too difficult to damage, the affected creature instead vandalizes or otherwise defaces its appearance."
+      - "76–100 | Attack the nearest creature (for this purpose, a familiar counts as part of the affected creature’s self)."
+      - "A character affected by a crime wave who is unable to carry out the indicated action moves toward the nearest source of cover or concealment and attempts a Stealth check to hide. Affected creatures with the ability to turn invisible (including through the use of magic items or spells) do so instead of attempting a Stealth check."
   - id: cultural-adaptation
     castingTime: "1 standard action"
     components: "V, S, M/DF (a document written in the language of the culture to be emulated)"
@@ -242,7 +272,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Cultural%20Adaptation"
     description:
-      - "Adapt to fit the local culture."
+      - "When casting this spell, you must concentrate on a culture or subculture to which you wish to adapt. If you speak the native language of the culture in question, then for the duration of this spell, you speak the language with a native accent. The spell doesn’t teach you the language in question, but can be combined with tongues or a similar spell. Your body language and gestures mark you as a native of the culture, and you unconsciously make small decisions that help you blend in. Combined, these grant you a +2 circumstance bonus on Diplomacy checks to influence members of the culture to which you have adapted, which doesn’t stack with other circumstance bonuses you might possess by virtue of being a member of the chosen culture. You also gain a +2 circumstance bonus on Disguise checks to pass yourself off as if you were a member of the culture, if you are not."
+      - "This doesn’t provide benefits when disguising yourself as a specific member of the culture, though it negates any circumstance penalties you might otherwise have taken due to not acting appropriately for that person’s culture. Finally, the DCs of enchantment (charm) spells you cast against natives of the culture to which you are attuned increase by 1."
   - id: curse-of-the-outcast
     castingTime: "1 standard action"
     components: "V, S, M (a handful of earthworms)"
@@ -253,7 +284,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Curse%20of%20the%20Outcast"
     description:
-      - "Curse someone to rub people the wrong way."
+      - "Everything about the target seems off-putting and grating, and everyone he meets is compelled to see the worst in him. Whenever the target attempts a Bluff, Diplomacy, Intimidate, or Perform check, he must roll twice and take the lower result."
+      - "Additionally, each creature he encounters has its initial attitude toward him reduced by one step (helpful becomes friendly, friendly becomes indifferent, and so on)."
   - id: dark-whispers
     castingTime: "1 standard action"
     components: "V, S, F/DF (a scrap of black cloth)"
@@ -264,7 +296,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Dark%20Whispers"
     description:
-      - "Whisper through the shadows."
+      - "You communicate through the shadows of one or more targets within range. The shadows have no physical presence and don’t move or animate. Instead, your words emerge from the shadow as a clear whisper, absent any accent or other identifying features. The targets can make conversation with the shadow, but must speak aloud to do so. The targets’ voices emerge from your own shadow only when they intend to speak to the shadow, but you hear no other sounds from the target’s immediate area. Their responses also emerge as clear whispers, absent identifying features, but you can instinctively identify which target is speaking to you through the shadow. Once the spell has been cast, you don’t need to have line of effect to the targets or their shadows to communicate back and forth."
+      - "The shadow communication is audible, so it can be intercepted by adversaries who succeed at a DC 25 Perception check. The spell can be silenced. You can’t cast spells on subjects or otherwise establish line of effect through the shadows, but spells that allow you to speak or understand languages work normally across dark whispers."
   - id: deadman-s-contingency
     castingTime: "10 minutes"
     components: "V, S, M (a scorpion's tail), F (ivory statuette of you worth 1,500 gp)"
@@ -275,7 +308,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Deadman's%20Contingency"
     description:
-      - "Set one of a list of contingencies for your demise."
+      - "You can place another spell upon your person so that it comes into effect under some condition you dictate when casting contingency. The contingency spell and the companion spell are cast at the same time. The 10-minute casting time is the minimum total for both castings; if the companion spell has a casting time longer than 10 minutes, use that instead. You must pay any costs associated with the companion spell when you cast contingency."
+      - "The spell to be brought into effect by the contingency must be one that affects your person and be of a spell level no higher than one-third your caster level (rounded down, maximum 6th level)."
+      - "The conditions needed to bring the spell into effect must be clear, although they can be general. In all cases, the contingency immediately brings into effect the companion spell, the latter being “cast” instantaneously when the prescribed circumstances occur. If complicated or convoluted conditions are prescribed, the whole spell combination (contingency and the companion magic) may fail when triggered. The companion spell occurs based solely on the stated conditions, regardless of whether you want it to."
+      - "You can use only one contingency spell at a time; if a second is cast, the first one (if still active) is dispelled."
   - id: deceitful-veneer
     castingTime: "1 standard action"
     components: "V, S"
@@ -286,7 +322,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Deceitful%20Veneer"
     description:
-      - "Make someone seem like an obvious liar."
+      - "You subtly alter both the target’s aura and subtle cues in its body language, tone of voice, and word choice, which makes everything that the target says seem to be a lie. Every statement that the target makes appears to be a lie under both magical scrutiny (such as discern lies) and mundane scrutiny (such as using the Sense Motive skill). Someone who closely scrutinizes the target can determine when it is actually telling the truth with a successful Sense Motive check (DC = 15 + your caster level)."
+      - "As long as you are within close range of the target, as a standard action you can suppress or resume the effects of this spell, allowing you to let the target seem to be telling the truth at some times and still seem to be lying at others."
   - id: deflect-blame
     castingTime: "1 immediate action"
     components: "V, S"
@@ -297,7 +334,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Deflect%20Blame"
     description:
-      - "Blame someone else for your action."
+      - "You can cast this spell immediately after attacking a creature, causing that creature to believe that a different creature that threatens it was responsible for the attack rather than you. You can instead cast this spell immediately after a failed Bluff, Diplomacy, or Intimidate check, causing the target of that check to believe that a different creature you designate within spell range was responsible for the content of that failed check. Using the spell in these ways doesn’t compel the target to undertake a specific action in response to its belief of where the blame lies."
   - id: demanding-message
     castingTime: "1 standard action"
     components: "V, S, F (a piece of copper wire)"
@@ -308,7 +345,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Demanding%20Message"
     description:
-      - "Send messages as per message with a suggestion for one creature."
+      - "You can whisper messages and receive whispered replies. Those nearby can hear these messages with a DC 25 Perception check. You point your finger at each creature you want to receive the message. When you whisper, the whispered message is audible to all targeted creatures within range. Magical silence, 1 foot of stone, 1 inch of common metal (or a thin sheet of lead), or 3 feet of wood or dirt blocks the spell. The message does not have to travel in a straight line. It can circumvent a barrier if there is an open path between you and the subject, and the path's entire length lies within the spell's range. The creatures that receive the message can whisper a reply that you hear. The spell transmits sound, not meaning; it doesn't transcend language barriers. To speak a message, you must mouth the words and whisper."
   - id: demanding-message-mass
     castingTime: "1 standard action"
     components: "V, S, F (a piece of copper wire)"
@@ -319,7 +356,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Demanding%20Message,%20Mass"
     description:
-      - "Send messages as per message with one suggestion for each creature."
+      - "You can whisper messages and receive whispered replies. Those nearby can hear these messages with a DC 25 Perception check. You point your finger at each creature you want to receive the message. When you whisper, the whispered message is audible to all targeted creatures within range. Magical silence, 1 foot of stone, 1 inch of common metal (or a thin sheet of lead), or 3 feet of wood or dirt blocks the spell. The message does not have to travel in a straight line. It can circumvent a barrier if there is an open path between you and the subject, and the path's entire length lies within the spell's range. The creatures that receive the message can whisper a reply that you hear. The spell transmits sound, not meaning; it doesn't transcend language barriers. To speak a message, you must mouth the words and whisper."
   - id: desperate-weapon
     castingTime: "1 swift action"
     components: "V"
@@ -330,7 +367,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Desperate%20Weapon"
     description:
-      - "Create an improvised weapon."
+      - "You create a one-handed object that you might expect to see in your current surroundings, which you can then use as an improvised weapon. The spell conjures such an object near your hand such that you can retrieve it as you complete the spell. No matter what sort of object you picked, it functions as a one-handed improvised weapon appropriate for your size and that deals 1d6 points of damage for a Medium creature (1d4 for Small creatures). The item deals the type of damage you choose (bludgeoning, piercing, or slashing) when casting the spell, though the object you request must conform to the damage type."
+      - "The spell ends prematurely if the improvised weapon leaves your grasp. The object has no value and can’t be used for other functions other than as an improvised weapon (for instance, this spell doesn’t allow you to conjure an expensive spyglass and sell it or use its other abilities, but you could still use it to beat someone over the head). The conjured object can’t already be a manufactured weapon, even in a location where you might expect to see manufactured weapons. It can be an object that would normally make for an unusual improvised weapon, like a herring at a fish market, and it still deals its full damage."
   - id: detect-anxieties
     castingTime: "1 standard action"
     components: "V, S, F/DF (a medallion)"
@@ -341,7 +379,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Detect%20Anxieties"
     description:
-      - "Learn what makes creatures anxious."
+      - "You detect surface thoughts. The amount of information revealed depends on how long you study a particular area or subject."
+      - "1st Round: Presence or absence of thoughts (from conscious creatures with Intelligence scores of 1 or higher)."
+      - "2nd Round: Number of thinking minds and the Intelligence score of each. If the highest Intelligence is 26 or higher (and at least 10 points higher than your own Intelligence score), you are stunned for 1 round and the spell ends. This spell does not let you determine the location of the thinking minds if you can't see the creatures whose thoughts you are detecting."
+      - "3rd Round: Surface thoughts of any mind in the area. A target's Will save prevents you from reading its thoughts, and you must cast detect thoughts again to have another chance. Creatures of animal intelligence (Int 1 or 2) have simple, instinctual thoughts."
+      - "Each round, you can turn to detect thoughts in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it."
   - id: detect-desires
     castingTime: "1 standard action"
     components: "V, S, F/DF (a medallion)"
@@ -352,7 +394,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Detect%20Desires"
     description:
-      - "Learn what creatures desire."
+      - "You detect surface thoughts. The amount of information revealed depends on how long you study a particular area or subject."
+      - "1st Round: Presence or absence of thoughts (from conscious creatures with Intelligence scores of 1 or higher)."
+      - "2nd Round: Number of thinking minds and the Intelligence score of each. If the highest Intelligence is 26 or higher (and at least 10 points higher than your own Intelligence score), you are stunned for 1 round and the spell ends. This spell does not let you determine the location of the thinking minds if you can't see the creatures whose thoughts you are detecting."
+      - "3rd Round: Surface thoughts of any mind in the area. A target's Will save prevents you from reading its thoughts, and you must cast detect thoughts again to have another chance. Creatures of animal intelligence (Int 1 or 2) have simple, instinctual thoughts."
+      - "Each round, you can turn to detect thoughts in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it."
   - id: detect-magic-greater
     castingTime: "1 standard action"
     components: "V, S"
@@ -363,7 +409,24 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Detect%20Magic,%20Greater"
     description:
-      - "As detect magic, but learn more information."
+      - "You detect magical auras. The amount of information revealed depends on how long you study a particular area or subject."
+      - "1st Round: Presence or absence of magical auras."
+      - "2nd Round: Number of different magical auras and the power of the most potent aura."
+      - "3rd Round: The strength and location of each aura. If the items or creatures bearing the auras are in line of sight, you can make Knowledge (arcana) skill checks to determine the school of magic involved in each. (Make one check per aura: DC 15 + spell level, or 15 + 1/2 caster level for a nonspell effect.) If the aura eminates from a magic item, you can attempt to identify its properties (see Spellcraft)."
+      - "Magical areas, multiple types of magic, or strong local magical emanations may distort or conceal weaker auras."
+      - "Aura Strength: An aura's power depends on a spell's functioning spell level or an item's caster level; see the accompanying table. If an aura falls into more than one category, detect magic indicates the stronger of the two."
+      - "Lingering Aura: A magical aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a magic item). If detect magic is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:"
+      - "Original Strength | Duration of Lingering Aura"
+      - "Faint | 1d6 rounds"
+      - "Moderate | 1d6 minutes"
+      - "Strong | 1d6 x 10 minutes"
+      - "Overwhelming | 1d6 days"
+      - "Outsiders and elementals are not magical in themselves, but if they are summoned, the conjuration spell registers. Each round, you can turn to detect magic in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it."
+      - "Detect magic can be made permanent with a permanency spell."
+      - "Spell or Object | Aura Power"
+      - "Faint | Moderate | Strong | Overwhelming"
+      - "Functioning spell (spell level) | 3rd or lower | 4th-6th | 7th-9th | 10th+ (deity-level)"
+      - "Magic item (caster level) | 5th or lower | 6th-11th | 12th-20th | 21st+ (artifact)"
   - id: detect-the-faithful
     castingTime: "1 standard action"
     components: "V, S, DF"
@@ -374,7 +437,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Detect%20the%20Faithful"
     description:
-      - "Find others of the same faith."
+      - "You can detect other worshipers of your deity (mortal worshipers, outsider servants, and so on). The amount of information revealed depends on how long you focus on a particular area or subject."
+      - "1st Round: Presence or absence of the faithful."
+      - "2nd Round: Number of individual faithful in the area."
+      - "3rd Round: The exact location of each worshiper. If a fellow worshiper is outside your line of sight, then you discern his direction but not his exact location."
+      - "Each round, you can rotate to detect worshipers in a new area. The spell can penetrate barriers, but a sheet of lead, 1 foot of stone, 1 inch of common metal, or 3 feet of wood or dirt blocks it. A creature’s personal interpretation of its beliefs determines whether or not it is of the same faith as you—hence heretics and splinter cultists of your deity still count as worshipers of that deity. Furthermore, since the spell picks up a creature’s current beliefs and feelings, a creature actively pretending to be a member of the same faith also appears to the spell to be a member. Thus, the spell is still useful in locating potential hidden members of the same faith among the general populace, but on its own, it doesn’t weed out spies."
   - id: disrupt-silence
     castingTime: "1 standard action"
     components: "S, M (tiny silver bell, chime, or gong)"
@@ -385,7 +452,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Disrupt%20Silence"
     description:
-      - "Disrupt all silence effects in an area."
+      - "You suppress magical sound-dampening effects within the area. Disrupt silence temporarily negates magical silence within its area, so that normal sounds can be heard within the overlapping areas of effect. Additionally, disrupt silence can automatically counter or dispel any magical silence effect of equal or lower level cast upon the same target, such as silence. If you cast disrupt silence on the target of a higher-level silence effect, it functions as dispel magic instead of its normal function."
   - id: dress-corpse
     castingTime: "1 standard action"
     components: "V, S, M (a pickled herring)"
@@ -396,7 +463,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Dress%20Corpse"
     description:
-      - "Doctor the evidence on a corpse."
+      - "You cause the flesh and bones of a corpse to shift themselves to suit a narrative of your choosing. This spell can hide or create telltale wounds, bruising, and other subtle clues as to the nature of the target’s death, and the final hours leading up to it, allowing you to make the corpse appear to have died in just about any way. You could, for example, make stab wounds close up as though they were never there, rearrange bruises on the neck, evaporate traces of poison within the body into nothingness, make burn marks grow to cover the corpse’s skin, or shrivel the target’s body as though the creature had starved. This spell can’t hide extreme alterations to the body (such as the loss of a limb), nor can it restore flesh to a skeletal corpse or strip a corpse down to skeletal form. It is also unable to change the apparent identity of the corpse."
+      - "Anyone who closely examines the corpse can attempt a Perception check (DC = 10 + your caster level) to notice that the corpse’s wounds (or lack thereof) don’t look natural, but this doesn’t allow the observer to determine what the corpse looked like before this spell was cast. Closely examining the corpse with a successful Heal check (DC = 15 + your caster level) not only reveals that the target’s apparent wounds are false, but also what the originally obscured wounds were."
   - id: entice-fey
     castingTime: "10 minutes"
     components: "V, S, M (offerings worth 1,250 gp plus payment), DF"
@@ -407,7 +475,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Entice%20Fey"
     description:
-      - "Entice service from a fey of 12 Hit Dice or fewer."
+      - "This spell functions as lesser planar ally, except that you entice a fey of 6 HD or fewer to lend you its aid with an offering of music or something else it finds appealing. Like lesser planar ally, this spell is unpredictable, and the fey who answers the calling is up to the whims of nature and the fey, not your own choice. You must succeed at a Knowledge (nature) check or Perform check (DC = 20 + target’s HD) in addition to the spell’s material component to entice the fey into appearing, after which you can negotiate for the service and your payment. The maximum HD of fey that you can call with that casting is equal to the result of your check – 20. For example, if your check result is a 24, the maximum HD for the called fey is 4. A high result doesn’t allow you to break the HD maximum for the spell, and a result of 20 or less means you can’t call a fey at all. If the fey doesn’t like the sound of your offer, it can simply choose to refuse, in which case you don’t expend any of the material components for the spell, either the offerings or the payment."
   - id: entice-fey-greater
     castingTime: "10 minutes"
     components: "V, S, M (offerings worth 2,500 gp plus payment), DF"
@@ -418,7 +486,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Entice%20Fey,%20Greater"
     description:
-      - "Entice service from a fey of 18 Hit Dice or fewer."
+      - "This spell functions as lesser planar ally, except that you entice a fey of 6 HD or fewer to lend you its aid with an offering of music or something else it finds appealing. Like lesser planar ally, this spell is unpredictable, and the fey who answers the calling is up to the whims of nature and the fey, not your own choice. You must succeed at a Knowledge (nature) check or Perform check (DC = 20 + target’s HD) in addition to the spell’s material component to entice the fey into appearing, after which you can negotiate for the service and your payment. The maximum HD of fey that you can call with that casting is equal to the result of your check – 20. For example, if your check result is a 24, the maximum HD for the called fey is 4. A high result doesn’t allow you to break the HD maximum for the spell, and a result of 20 or less means you can’t call a fey at all. If the fey doesn’t like the sound of your offer, it can simply choose to refuse, in which case you don’t expend any of the material components for the spell, either the offerings or the payment."
   - id: entice-fey-lesser
     castingTime: "10 minutes"
     components: "V, S, M (offerings worth 500 gp plus payment, see text), DF"
@@ -429,7 +497,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Entice%20Fey,%20Lesser"
     description:
-      - "Entice service from a fey of 6 Hit Dice or fewer."
+      - "This spell functions as lesser planar ally, except that you entice a fey of 6 HD or fewer to lend you its aid with an offering of music or something else it finds appealing. Like lesser planar ally, this spell is unpredictable, and the fey who answers the calling is up to the whims of nature and the fey, not your own choice. You must succeed at a Knowledge (nature) check or Perform check (DC = 20 + target’s HD) in addition to the spell’s material component to entice the fey into appearing, after which you can negotiate for the service and your payment. The maximum HD of fey that you can call with that casting is equal to the result of your check – 20. For example, if your check result is a 24, the maximum HD for the called fey is 4. A high result doesn’t allow you to break the HD maximum for the spell, and a result of 20 or less means you can’t call a fey at all. If the fey doesn’t like the sound of your offer, it can simply choose to refuse, in which case you don’t expend any of the material components for the spell, either the offerings or the payment."
   - id: fabricate-disguise
     castingTime: "1 standard action"
     components: "S"
@@ -440,7 +508,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Fabricate%20Disguise"
     description:
-      - "Create a disguise in an instant."
+      - "You change outfits or create a disguise out of materials you are wearing or carrying (potentially including a disguise kit). The spell can’t alter your body or change the structure of objects, but can style wigs, apply makeup or piercings, and otherwise make use of tools to make superficial changes. In an instant, you have a nonmagical disguise or clothing change. Attempt a Disguise check to determine the effectiveness of the disguise."
   - id: false-belief
     castingTime: "10 minutes"
     components: "V, S, M (lemon juice and a scrap of parchment)"
@@ -451,7 +519,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=False%20Belief"
     description:
-      - "Temporarily plant a false memory."
+      - "You temporarily alter the target’s memory (similar to modify memory) to eliminate, change, or implant a memory of up to 1 hour in length. When the duration of this expires, the target’s real memory returns, and the false memory fades to little more than a vague outline, like a dream. This false memory seems true to the target, so effects that detect lies or force the target to speak the truth (as the subject understands it) don’t detect the falsehood."
   - id: false-future
     castingTime: "1 standard action"
     components: "V, S, M (crushed jade worth 100 gp)"
@@ -462,7 +530,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=False%20Future"
     description:
-      - "Cause divinations of the future to reveal the result you choose."
+      - "You interfere with attempts to predict the target’s future by preventing divinations from revealing what the target will do and what will befall the target while under the spell’s effects. Instead of the target’s true actions or experiences, divinations resolve as if the target will experience some different future you describe as you cast false future. The target creature can attempt a Will save to avoid the initial effect, and creatures using divinations get a Will save to disbelieve the illusion. This spell doesn’t prevent divinations cast after the duration’s end from determining what the subject actually did during the time you obscured using false future."
+      - "False future can’t be detected by detect magic or identify, but greater detect magic can detect it."
   - id: false-resurrection
     castingTime: "1 minute"
     components: "V, S, M (diamond worth 10,000 gp), DF"
@@ -473,7 +542,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=False%20Resurrection"
     description:
-      - "Appear to resurrect someone but instead allow a shadow demon to possess the corpse."
+      - "This spell functions like raise dead, except that you are able to restore life and complete strength to any deceased creature."
+      - "The condition of the remains is not a factor. So long as some small portion of the creature's body still exists, it can be resurrected, but the portion receiving the spell must have been part of the creature's body at the time of death. (The remains of a creature hit by a disintegrate spell count as a small portion of its body.) The creature can have been dead no longer than 10 years per caster level."
+      - "Upon completion of the spell, the creature is immediately restored to full hit points, vigor, and health, with no loss of prepared spells. The subject of the spell gains one permanent negative level when it is raised, just as if it had been hit by an energy-draining creature. If the subject is 1st level, it takes 2 points of Constitution drain instead (if this would reduce its Con to 0 or less, it can't be resurrected)."
+      - "You can resurrect someone killed by a death effect or someone who has been turned into an undead creature and then destroyed. You cannot resurrect someone who has died of old age. Constructs, elementals, outsiders, and undead creatures can't be resurrected."
   - id: false-resurrection-greater
     castingTime: "1 minute"
     components: "V, S, M (diamond worth 25,000 gp), DF"
@@ -484,7 +556,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=False%20Resurrection,%20Greater"
     description:
-      - "Appear to use true resurrection on someone but instead allow a belier devil to possess the corpse."
+      - "This spell functions like raise dead, except that you are able to restore life and complete strength to any deceased creature."
+      - "The condition of the remains is not a factor. So long as some small portion of the creature's body still exists, it can be resurrected, but the portion receiving the spell must have been part of the creature's body at the time of death. (The remains of a creature hit by a disintegrate spell count as a small portion of its body.) The creature can have been dead no longer than 10 years per caster level."
+      - "Upon completion of the spell, the creature is immediately restored to full hit points, vigor, and health, with no loss of prepared spells. The subject of the spell gains one permanent negative level when it is raised, just as if it had been hit by an energy-draining creature. If the subject is 1st level, it takes 2 points of Constitution drain instead (if this would reduce its Con to 0 or less, it can't be resurrected)."
+      - "You can resurrect someone killed by a death effect or someone who has been turned into an undead creature and then destroyed. You cannot resurrect someone who has died of old age. Constructs, elementals, outsiders, and undead creatures can't be resurrected."
   - id: false-vision-greater
     castingTime: "1 standard action"
     components: "V, S, M (a jade sphere worth 500 gp)"
@@ -495,7 +570,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=False%20Vision,%20Greater"
     description:
-      - "As false vision, but moves with the target."
+      - "This spell creates a subtle illusion, causing any divination (scrying) spell used to view anything within the area of this spell to instead receive a false image (as the major image spell), as defined by you at the time of casting. As long as the duration lasts, you can concentrate to change the image as desired. While you aren't concentrating, the image remains static."
   - id: ghost-brand
     castingTime: "10 minutes"
     components: "V, S, M (a branding iron and a strip of white silk worth 10 gp)"
@@ -506,7 +581,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Ghost%20Brand"
     description:
-      - "Allow an item to transform into a brand and back."
+      - "You alter the fundamental substance of a single object up to 2 cubic feet per level in size and at least one size category smaller than the target creature, causing it to become shadowy and intangible, as though made out of quasi-real shadowstuff. You link the intangible item to the target’s flesh by making a brand shaped like the item on the target’s skin. The intangible item merges with the target’s flesh and is contained within the target’s body, moving with the target wherever it goes. The creature can retrieve the item or reabsorb it as a full-round action, and can do so as many times as it wants. When worn or wielded by the target, the item regains its solidity and functions normally, though the target can’t drop or remove the item (other than by using the full-round action), nor can it be disarmed or stolen. If the item is destroyed, the spell ends. If the ghost brand spell is dispelled while the object is inside the target’s body, the object bursts out of the target’s flesh, dealing 3d6 points of piercing and slashing damage to the target that bypasses DR, as well as 1d6 points of bleed damage."
   - id: glimpse-of-truth
     castingTime: "1 standard action"
     components: "V, S, M (a tourmaline costing 50 gp)"
@@ -517,7 +592,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Glimpse%20of%20Truth"
     description:
-      - "Gain true seeing for 1 round."
+      - "You confer on the subject the ability to see all things as they actually are. The subject sees through normal and magical darkness, notices secret doors hidden by magic, sees the exact locations of creatures or objects under blur or displacement effects, sees invisible creatures or objects normally, sees through illusions, and sees the true form of polymorphed, changed, or transmuted things. Further, the subject can focus its vision to see into the Ethereal Plane (but not into extradimensional spaces). The range of true seeing conferred is 120 feet."
+      - "True seeing, however, does not penetrate solid objects. It in no way confers X-ray vision or its equivalent. It does not negate concealment, including that caused by fog and the like. True seeing does not help the viewer see through mundane disguises, spot creatures who are simply hiding, or notice secret doors hidden by mundane means. In addition, the spell effects cannot be further enhanced with known magic, so one cannot use true seeing through a crystal ball or in conjunction with clairaudience/clairvoyance."
   - id: handy-grapnel
     castingTime: "1 standard action"
     components: "V, S, M (an arrowhead)"
@@ -528,7 +604,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Handy%20Grapnel"
     description:
-      - "Transform a ropelike object into a retracting grapple."
+      - "You cause the target rope to shrink and reshape itself into an arrow, bolt, or similar piece of ammunition, which you can shoot at any Medium or larger object. With a successful attack roll against an AC equal to 5 plus the hardness of the target object, the handy grapnel strikes and embeds itself in that object with the strength of an iron grappling hook."
+      - "As a move action, you can command the rope to extend from the arrow. If you are within a distance equal to the length of the rope and have a hand free, the end of the rope swings directly into your hand. With another move action, you can command the handy grapnel to retract itself up to the grappling hook, pulling up any creature or object supported by the rope at a speed of 50 feet per round."
+      - "Once embedded, the rope can be used for climbing or any other purpose a rope could serve, and it can bear up to 200 pounds per level of the caster at a time (maximum 1,000 pounds). If this weight limit is exceeded, the handy grapnel comes loose and any creature or object supported by the rope falls."
   - id: hidden-presence
     castingTime: "1 standard action"
     components: "V, S, M (eye drops made with extract of poppy)"
@@ -539,7 +617,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Hidden%20Presence"
     description:
-      - "Prevent creatures from noticing your presence."
+      - "You prevent the targets from having conscious awareness of your presence. You make yourself completely undetectable to the subjects by erasing all awareness of your presence from their minds. The targets can’t see, hear, smell, feel, or taste you, including with extraordinary or supernatural senses such as blindsense, blindsight, scent, or tremorsense. They can’t pinpoint your location by any means, including detect spells."
+      - "The targets remain unaware of your actions, provided you don’t make any attacks or cause any obvious or directly threatening changes in the targets’ environment. If you attack any of the target creatures, the effect ends. If you take an action that creates a sustained and obvious change in the target’s environment—for example, attacking a creature other than a target or moving a sizeable or attended object the target can see—the target immediately receives a new saving throw."
   - id: hollow-heroism
     castingTime: "1 standard action"
     components: "V, S"
@@ -550,7 +629,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Hollow%20Heroism"
     description:
-      - "Provide a heroism effect that you can reverse at any time."
+      - "This spell imbues a single creature with great bravery and morale in battle. The target gains a +2 morale bonus on attack rolls, saves, and skill checks."
   - id: hollow-heroism-greater
     castingTime: "1 standard action"
     components: "V, S"
@@ -561,7 +640,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Hollow%20Heroism,%20Greater"
     description:
-      - "Provide a greater heroism effect that you can reverse at any time."
+      - "This spell imbues a single creature with great bravery and morale in battle. The target gains a +2 morale bonus on attack rolls, saves, and skill checks."
   - id: illusion-of-treachery
     castingTime: "1 standard action"
     components: "S, F (a tiny marionette)"
@@ -572,7 +651,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Illusion%20of%20Treachery"
     description:
-      - "Make it seem like another is also responsible for your attacks."
+      - "You create an illusion that takes the same space as a foe and mimics its movements perfectly. Whenever you cast a spell or throw a weapon, the illusion ceases mimicking the target’s actions just long enough to make it look like the target cast the spell or threw the weapon simultaneously with you, such that witnesses who can see both you and the target can’t tell with certainty who truly cast the spell or threw the weapon. Witnesses who can see only the target see it as the only apparent source. The subject of this spell doesn’t provoke attacks of opportunity from these illusory actions. Each target of the attack or spell counts as interacting with the illusion and thus receives a save to disbelieve."
   - id: illusion-of-treachery-greater
     castingTime: "1 standard action"
     components: "S, F (a tiny marionette)"
@@ -583,7 +662,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Illusion%20of%20Treachery,%20Greater"
     description:
-      - "Make it seem like another is responsible for your attacks while concealing your own actions."
+      - "You create an illusion that takes the same space as a foe and mimics its movements perfectly. Whenever you cast a spell or throw a weapon, the illusion ceases mimicking the target’s actions just long enough to make it look like the target cast the spell or threw the weapon simultaneously with you, such that witnesses who can see both you and the target can’t tell with certainty who truly cast the spell or threw the weapon. Witnesses who can see only the target see it as the only apparent source. The subject of this spell doesn’t provoke attacks of opportunity from these illusory actions. Each target of the attack or spell counts as interacting with the illusion and thus receives a save to disbelieve."
   - id: insect-spies
     castingTime: "1 round"
     components: "V, S, M (a drop of honey)"
@@ -594,7 +673,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Insect%20Spies"
     description:
-      - "Use magic beetles as spies."
+      - "You summon one or more glossy black beetles, which have a measure of intelligence and make for excellent spies. When they are in your presence, the insects obey your mental commands, and you can issue orders to any number of them as a single standard action, provided that you issue the same orders to each one. In order to issue different orders to different insects, you must spend a separate standard action for each set of orders. An insect in physical contact with you can answer simple questions about what it has observed, at a rate of one question per round. It can relate only what it perceived with its senses, and can’t repeat speech. It has difficulty making subjective judgments, and questions that demand such reasoning are unlikely to yield a clear answer. For example, an insect is unable to relay someone’s emotional state or determine who among several people it saw might be in charge."
+      - "Each insects’ size is Fine. Each insect has 1 hit point, AC 20 (+2 Dexterity, +8 size), a movement speed of 5 feet, a climb speed of 5 feet, and a fly speed of 20 feet (perfect maneuverability). The insects use your saving throw bonuses, have a total Perception skill bonus equal to 5 + 1/2 your caster level, and can’t make attacks. Due to their incredibly small size and magical nature, they can make Stealth checks to avoid being noticed even if they lack a source of cover or concealment, and they have a total Stealth skill bonus equal to 18 + 1/2 your caster level. The insects can even climb onto creatures of Tiny or larger size while using Stealth, possibly riding on those creatures unnoticed. A Tiny creature gains a +16 bonus on Perception checks made to notice one of these insects currently climbing on it. For each size category larger than Tiny the creature being climbed is, this bonus is reduced by 4 (to a minimum of +0 for Huge or larger creatures)."
+      - "You also maintain a faint mystical connection with these insects, which allows you to sense where they are. As a full-round action, you can concentrate on the spell in order to learn the direction and relative distance of each of the insects."
   - id: insect-spies-greater
     castingTime: "1 round"
     components: "V, S, M (a drop of honey)"
@@ -605,7 +686,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Insect%20Spies,%20Greater"
     description:
-      - "Use magic beetles as spies and also share their senses."
+      - "You summon one or more glossy black beetles, which have a measure of intelligence and make for excellent spies. When they are in your presence, the insects obey your mental commands, and you can issue orders to any number of them as a single standard action, provided that you issue the same orders to each one. In order to issue different orders to different insects, you must spend a separate standard action for each set of orders. An insect in physical contact with you can answer simple questions about what it has observed, at a rate of one question per round. It can relate only what it perceived with its senses, and can’t repeat speech. It has difficulty making subjective judgments, and questions that demand such reasoning are unlikely to yield a clear answer. For example, an insect is unable to relay someone’s emotional state or determine who among several people it saw might be in charge."
+      - "Each insects’ size is Fine. Each insect has 1 hit point, AC 20 (+2 Dexterity, +8 size), a movement speed of 5 feet, a climb speed of 5 feet, and a fly speed of 20 feet (perfect maneuverability). The insects use your saving throw bonuses, have a total Perception skill bonus equal to 5 + 1/2 your caster level, and can’t make attacks. Due to their incredibly small size and magical nature, they can make Stealth checks to avoid being noticed even if they lack a source of cover or concealment, and they have a total Stealth skill bonus equal to 18 + 1/2 your caster level. The insects can even climb onto creatures of Tiny or larger size while using Stealth, possibly riding on those creatures unnoticed. A Tiny creature gains a +16 bonus on Perception checks made to notice one of these insects currently climbing on it. For each size category larger than Tiny the creature being climbed is, this bonus is reduced by 4 (to a minimum of +0 for Huge or larger creatures)."
+      - "You also maintain a faint mystical connection with these insects, which allows you to sense where they are. As a full-round action, you can concentrate on the spell in order to learn the direction and relative distance of each of the insects."
   - id: instant-fake
     castingTime: "1 standard action"
     components: "V, S, M (a piece of costume jewelry)"
@@ -616,7 +699,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Instant%20Fake"
     description:
-      - "Provide a short-term replica of an object."
+      - "You create an illusory duplicate of the target item. If you hold the charge on this spell, you can deliver it while touching an object you steal with Sleight of Hand or a stealAPG combat maneuver; in this case, the illusion phases into existence exactly as you remove the genuine article, allowing you to instantaneously replace a protected or guarded item with no change in appearance, weight, or other factors."
+      - "The illusion appears to be a perfect replica. Actively examining the fake with an Appraise or Perception check grants a creature a Will save, but on a failed saving throw, it concludes that the fake is the genuine article. The illusion isn’t a functional item, nor does it have any magical properties of the original. For example, an instant fake of a set of thieves’ tools can’t be used to pick a lock, a false warhammer can’t harm a person or break an object, a suit of unreal chainmail offers no actual protection, and an illusory potion of cure light wounds doesn’t heal any hit points when imbibed."
   - id: instant-summons-greater
     castingTime: "1 standard action"
     components: "V, S, M (sapphires worth 1,000 gp each)"
@@ -627,7 +711,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Instant%20Summons,%20Greater"
     description:
-      - "As instant summons, but for multiple objects and creatures."
+      - "You call some nonliving item directly to your hand from virtually any location."
+      - "First, you must place your arcane mark on the item. Then you cast this spell, which magically and invisibly inscribes the name of the item on a sapphire worth at least 1,000 gp. Thereafter, you can summon the item by speaking a special word (set by you when the spell is cast) and crushing the gem. The item appears instantly in your hand. Only you can use the gem in this way."
+      - "If the item is in the possession of another creature, the spell does not work, but you know who the possessor is and roughly where that creature is located when the summons occurs."
+      - "The inscription on the gem is invisible. It is also unreadable, except by means of a read magic spell, to anyone but you."
+      - "The item can be summoned from another plane, but only if no other creature has claimed ownership of it."
   - id: know-peerage
     castingTime: "1 standard action"
     components: "V, S, M (thread from a tabard or livery)"
@@ -638,7 +726,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Know%20Peerage"
     description:
-      - "Target uses your Knowledge (nobility) ranks."
+      - "You impart your knowledge of nobility and peerage to the target, allowing her to recognize members of noble households, differentiate one set of heraldry from another, and otherwise identify who’s who at a royal gala or other noteworthy social event. The target is able to identify noble individuals, noble family names, and noble crests, signets, heraldry, and other symbols. The target treats her number of ranks in Knowledge (nobility) as though it were equal to your number of ranks in Knowledge (nobility), to a maximum of 5 ranks and a minimum of 0. If the target’s number of ranks is greater than yours, she uses her own number of ranks instead. In addition, if the target’s new total skill bonus on Knowledge (nobility) checks is at least +0, she automatically succeeds on all Knowledge (nobility) checks with a DC of 10 or lower."
   - id: languid-venom
     castingTime: "1 standard action"
     components: "V, S, M (herbs used in antitoxins worth 25 gp)"
@@ -649,7 +737,9 @@ entries:
     spellResistance: "yes"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Languid%20Venom"
     description:
-      - "Delay a poison's onset and hide its presence."
+      - "You greatly extend the time it takes for the poison you touch to take effect, giving that poison an onset time up to 1 hour per caster level. (You touch the poison’s container, so you don’t risk exposing yourself to a contact poison.) The target doesn’t attempt a saving throw when initially exposed to the languid venom, but instead saves at the end of the poison’s onset time. If the poison is neutralized or otherwise cured prior to the end of its onset time, it is rendered harmless. Failing saves against multiple doses of languid venom have the normal cumulative effect for poisons (Pathfinder RPG Core Rulebook 558)."
+      - "Languid venom is difficult to detect or identify. Detect poison and similar effects detect languid venom only with a successful caster level check against a DC equal to 11 + your caster level (rolled secretly by the GM). Even if the poison is detected, the DC of Craft (alchemy) or Wisdom checks to identify the poison is increased by 10. If a poison is affected by an additional effect that requires a caster level check to detect the poison or increases the DC to identify it—such as obscure poison—those effects don’t stack. Use only the caster level check with the higher DC and increase the DC of the check to identify the poison by the higher of the two."
+      - "If cast upon a venomous creature, languid venom delays the onset of that creature’s poison when the creature next delivers its natural poison."
   - id: life-of-crime
     castingTime: "1 standard action"
     components: "V, S, M (a black mask)"
@@ -660,7 +750,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Life%20of%20Crime"
     description:
-      - "Permanently turn someone into a crazed criminal."
+      - "You unleash the basest instincts of iniquity in the target and cause them to become his overriding reason for being. The target neither gains nor provides benefit from teamwork feats or the aid another action and can’t willingly accept harmless magical effects from others."
+      - "The target moves by Stealth whenever possible, and lies and deceives others instinctively to further its personal agenda. In addition, when the target is conscious, it must succeed at a Will save against the spell’s save DC each hour (or each round during combat or a similarly stressful situation) or behave as if affected by a crime wave spell for 1 round."
+      - "Life of crime is particularly difficult to remove. Only a remove curse with a higher caster level than life of crime’s caster level, or a limited wish, wish, or miracle can remove its effects."
   - id: mage-s-decree
     castingTime: "1 standard action"
     components: "V, S, F (a brass cone or trumpet)"
@@ -671,7 +763,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Mage's%20Decree"
     description:
-      - "Send a message to creatures within miles."
+      - "You speak a short message (up to 25 words), and it is immediately transmitted to each target, who hear it as clearly as if you were standing next to them. By default, the spell targets every creature with an Intelligence score of 3 or greater that is within the spell’s range, but at your discretion, you can choose to restrict the spell to certain creatures, causing it to either only deliver its message to creatures meeting a certain criteria, or to deliver it to all creatures except those meeting that criteria. The criteria must be something objective and observable. For example, you could cause the mage’s decree to reach only creatures of a certain race. You can’t choose recipients that rely on unobservable information, such as creatures of a certain alignment or of a particular class."
+      - "You can’t pick and choose individual creatures to target or exclude. While the spell’s range defaults to 1 mile per caster level, you can choose to reduce it to a smaller radius, although the spell’s area can’t be shaped."
+      - "The nature of the spell prevents the message it carries from having any magical power; the message can’t be used to transmit spells or abilities that are conveyed via speech. The message is transmitted in your voice in whatever language you use to speak it, and is not automatically translated. Any steps you take to disguise your voice are just as effective for messages delivered via this spell as they are for your normal speech. Mage’s decree isn’t a language-dependent spell; all targeted creatures receive the message, but might not understand it if they don’t understand the language in which you spoke the message."
   - id: magic-aura-greater
     castingTime: "1 standard action"
     components: "V, S, F (a woolen handkerchief)"
@@ -682,7 +776,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Magic%20Aura,%20Greater"
     description:
-      - "As magic aura, but also affects creatures and allows more options."
+      - "You alter an item's aura so that it registers to detect spells (and spells with similar capabilities) as though it were nonmagical, or a magic item of a kind you specify, or the subject of a spell you specify. If the object bearing magic aura has identify cast on it or is similarly examined, the examiner recognizes that the aura is false and detects the object's actual qualities if he succeeds on a Will save. Otherwise, he believes the aura and no amount of testing reveals what the true magic is."
+      - "If the targeted item's own aura is exceptionally powerful (if it is an artifact, for instance), magic aura doesn't work."
+      - "Note: A magic weapon, shield, or suit of armor must be a masterwork item, so a sword of average make, for example, looks suspicious if it has a magical aura."
   - id: majestic-image
     castingTime: "1 standard action"
     components: "V, S, M (a drop of paint and a ball of clay)"
@@ -693,7 +789,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Majestic%20Image"
     description:
-      - "As enter image, but also gain bonuses on social skills while in the image."
+      - "You cast your consciousness into a single object within range that bears your likeness, as if choosing a specific image with the spell enter imageAPG. In addition to observing your surroundings, speaking, and manipulating the image you inhabit, however, you can converse with nearby creatures and use your normal social skills."
+      - "You gain a +5 bonus on Bluff checks to tell lies and Diplomacy checks to make a request. You gain a +2 bonus on Intimidate checks and use the object’s size to determine whether you gain a bonus or penalty on Intimidate checks for size."
   - id: matchmaker
     castingTime: "1 standard action"
     components: "S, M (a rose petal)"
@@ -704,7 +801,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Matchmaker"
     description:
-      - "Cause two creatures to fall in love."
+      - "You entice the target creatures to become romantically interested in one another. Each creature saves and applies spell resistance separately. Both must be affected for the spell to have an effect. If either creatures has a prior unfriendly or hostile attitude toward the other, it receives a +4 bonus on its saving throw."
+      - "This spell doesn’t override the targets’ normal sexual preferences or other limitations. If romantic feelings are incompatible for this reason, the creature instead feels an intimate platonic bond with the other."
   - id: meticulous-match
     castingTime: "10 minutes"
     components: "V, S"
@@ -715,7 +813,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Meticulous%20Match"
     description:
-      - "Determine if two things are identical."
+      - "You compare two similar items and know if they are identical to one another or not. The spell can indicate an identical match, a categorical match, or no match. For instance, blood samples are identical if they are from the same creature. They are categorical if they are from the same species. There is no match if they are from different species, or if one sample is merely stage blood."
+      - "Alternatively, you can compare dissimilar items and know if they have a potential relationship. For instance, you can compare a creature’s tooth against a bite mark and know if that creature could have caused the bite mark."
+      - "This spell is not infallible—an identical match can result from comparing items or creatures that are duplicates of one another. For instance, a knife might have an identical match with a stab wound if an identical knife was used to inflict the wound, and twins might have identical blood or tissues."
   - id: obscure-poison
     castingTime: "1 standard action"
     components: "S, M (herbs used in antitoxins worth 10 gp)"
@@ -726,7 +826,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Obscure%20Poison"
     description:
-      - "Make it harder to detect a poison or a venomous creature."
+      - "You make the touched poison difficult to detect or identify. Detect poison and similar effects detect an obscured poison only with a successful caster level check against a DC equal to 15 + your caster level (rolled secretly by the GM). Even if the poison is detected, the DC of Craft (alchemy) or Wisdom checks to identify the poison is increased by 10."
+      - "If cast upon a venomous creature, obscure poison disguises all of the creature’s natural poisons in the same way."
   - id: open-and-shut
     castingTime: "1 swift action"
     components: "V, S, F (a doornail, doorknob, or hinge)"
@@ -737,7 +838,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Open%20and%20Shut"
     description:
-      - "Obfuscate whether a door is open or closed."
+      - "You alter the appearance of a door and disguise whether it is open or closed. You can cause the touched door to appear closed regardless of whether it is open or closed, to appear open regardless of whether it is open or closed, or to appear to open or close. After you cast the spell, you can change between these options as a move action. Creatures using a move action to open or shut the door can attempt a Will save to disbelieve the illusion."
+      - "Regardless of how you alter the appearance of the door, creatures that believe the illusion take a –5 penalty on Perception checks regarding the door itself or creatures on the other side of the door."
+      - "This spell affects windows, gates, and similar openings in the same way it affects doors."
   - id: open-book
     castingTime: "1 standard action"
     components: "V, S, M (a page torn from a book)"
@@ -748,7 +851,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Open%20Book"
     description:
-      - "Make it permanently easier to learn more about a target."
+      - "You lay bare not only the mind of a target, but the target’s history as well. The target takes a –2 penalty on saving throws against divinations, and Diplomacy checks to gather information about the target gain a bonus equal to half your caster level (maximum +10)."
   - id: overwhelming-poison
     castingTime: "1 standard action"
     components: "V, S, M (an adder's fang)"
@@ -759,7 +862,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Overwhelming%20Poison"
     description:
-      - "Make a poison more difficult to resist."
+      - "This spell increases the virulence of the targeted dose of poison, making the poison more difficult to resist. The poison is unaffected by delay poison, and the DC to remove it with neutralize poison is increased by 5. Additionally, the poison uses its own saving throw DC or overwhelming poison’s DC, whichever is higher."
+      - "If cast on a creature that is currently suffering from exposure to one or more doses of poison, the spell applies to one of the doses of your choice, or a random dose of poison affecting the target if you don’t know what poisons are afflicting the target."
+      - "If cast on a creature that is venomous, this spell affects the first dose of poison that creature delivers before the end of the spell’s duration."
   - id: pack-empathy
     castingTime: "1 standard action"
     components: "V, S"
@@ -770,7 +875,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Pack%20Empathy"
     description:
-      - "Create an empathic bond with allies."
+      - "You create an instinctual connection between the targets. Each can sense the others’ overall emotional states, which allows them to communicate basic emotional concepts (such as alerting each other of danger due to increased stress). Once the spell has been cast on the subjects, the distance between them and the caster doesn’t affect the spell as long as they are on the same plane of existence. If a subject leaves the plane, or if it dies, the spell ceases to function for it."
   - id: peacebond-greater
     castingTime: "1 standard action"
     components: "S"
@@ -781,7 +886,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Peacebond,%20Greater"
     description:
-      - "As peacebond, but on multiple weapons, even if they aren't sheathed."
+      - "You lock a weapon in place on its owner’s body, or within the weapon’s sheath or holster. Anyone who then tries to draw the weapon must spend a standard action and succeed at a Strength check (DC equal to the saving throw DC) to do so, provoking attacks of opportunity whether the attempt succeeds or fails."
   - id: permanent-hallucination
     castingTime: "1 standard action"
     components: "S"
@@ -792,7 +897,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Permanent%20Hallucination"
     description:
-      - "As scripted hallucination, but permanent."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: phantasmal-affliction
     castingTime: "1 standard action"
     components: "V, S, M (a drop of cod liver oil)"
@@ -803,7 +908,12 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Phantasmal%20Affliction"
     description:
-      - "Convince a target that it contracted an affliction."
+      - "You cause the creature to believe she has a debilitating affliction. The target can attempt a Will save to recognize the affliction as unreal. If that save fails, the creature suffers an imaginary affliction of your choice."
+      - "Curse: The target believes she has been cursed. She takes a permanent –4 penalty on attack rolls, saves, ability checks, and skill checks for 1 hour per caster level. After her save to disbelieve, the target attempts a second Will save to negate this effect."
+      - "Poison: The target believes she has been poisoned. Choose a physical ability score. Each round for 6 rounds, plus 1 round per 5 caster levels, the target takes 1d3 points of damage to the chosen ability score. Each turn, the creature can attempt a Fortitude save to negate the damage and end the ongoing damage."
+      - "Wasting: The target believes she has contracted a wasting disease. Each day, the creature takes 1d4 points of Constitution damage and becomes fatigued. A successful Fortitude save prevents this damage. Two consecutive successful saves end the effect."
+      - "Since the affliction exists entirely in the creature’s mind, phantasmal affliction is not affected by normal cures like neutralize poison or remove disease, or other effects like delay poison or the Heal skill. Ordinary immunities do not apply in this case (though a creature immune to the affliction receives a +4 bonus on the Will save to disbelieve the illusion). Constitution damage from the affliction can’t kill the target. Instead, it causes the target to fall unconscious like other forms of ability damage. Phantasmal affliction is a spell effect and can be dispelled normally."
+      - "Placebo effectOA counters and dispels phantasmal affliction."
   - id: pocketful-of-vipers
     castingTime: "1 round"
     components: "V, S, M (a snake scale and fang)"
@@ -814,7 +924,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Pocketful%20of%20Vipers"
     description:
-      - "Ward a container with summoned vipers."
+      - "You set a magical ward upon the object touched, which must be a container such as a pouch, bag, backpack, or pocket. If any creature opens the container without first speaking a command word, 1d3 summoned venomous snakes (Pathfinder RPG Bestiary 255) appear, slithering out of the container and attacking that creature for 1 round/level before disappearing. They attack other creatures only if they themselves are attacked."
   - id: poisonous-balm
     castingTime: "1 standard action"
     components: "V, S"
@@ -825,7 +935,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Poisonous%20Balm"
     description:
-      - "As cure serious wounds, but leave behind a latent venom."
+      - "You mend the target’s injuries, curing 3d8 hit points + 1 point per caster level (maximum +15) as cure serious wounds, but leaving its body laced with a subtle toxin that remains inert until you activate it. A target that decides to attempt the Will save and succeeds is healed for half (as cure serious wounds) and negates the toxin. Otherwise, you can activate the toxin by concentrating on the spell as a standard action, at which point the victim takes 1d3 points of Strength damage per round for 6 rounds. Once the poison is active, the target can attempt a Fortitude save each round to negate that round’s damage and end the affliction. If you don’t trigger the poison for 1 hour, the spell ends and leaves the target unharmed."
+      - "Detect poison reveals an inert poisonous balm only if the caster succeeds at a caster level check against a DC equal to 15 + your caster level. Attempts to identify poisonous balm with a skill check incorrectly identify it as cure serious wounds. A fooled viewer mistakes poisonous balm’s aura as the lingering aura of an instantaneous effect."
   - id: pox-of-rumors
     castingTime: "8 hours"
     components: "V, S, M (a physical connection to the target; see text)"
@@ -836,7 +947,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Pox%20of%20Rumors"
     description:
-      - "Curse a creature to attract nasty rumors."
+      - "You curse the target to attract negative assumptions and rumors of a sort you specify when you cast the spell. If the target fails the initial save to negate the curse, every day that it spends in a settlement, it must attempt a Will save. If it fails, it accidentally says or does something that makes others assume the rumor you specified is true in some way that is unflattering or incriminating. If the creature is not aware of the nature of the rumors, it takes a –4 penalty on these secondary saves. After the first failed save, the attitude each resident in the settlement has regarding the target is worsened by one step. For each additional failure, the target becomes the victim of focused harassment. A group of residents taunts or attacks the creature, potentially sending the authorities to investigate if the rumor indicates criminal guilt."
+      - "The spell can be cast at any distance. The difficulty of the save depends on your knowledge of the subject and what sort of physical connection you have to that creature. The target gains the same bonuses and penalties on its Will save to resist this spell as the bonuses and penalties that apply to the scrying spell (including a +5 bonus if the target is on another plane), except that you can’t cast pox of rumors without at least a possession or garment to use as the material component, and the target takes no penalty when you use a possession or garment and only a –5 penalty when you use a piece of the target’s body. Pox of rumors is a curse, and until its duration expires, it can be removed only by remove curse or similar magic."
   - id: prognostication
     castingTime: "8 hours"
     components: "V, S, M (rare incense and tonics worth 250 gp)"
@@ -847,7 +959,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Prognostication"
     description:
-      - "Gain cryptic information from further in the future than divination."
+      - "Similar to augury but more powerful, a divination spell can provide you with a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within 1 week. The advice granted by the spell can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. If your party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct divination is 70% + 1% per caster level, to a maximum of 90%. If the die roll fails, you know the spell failed, unless specific magic yielding false information is at work."
+      - "As with augury, multiple divinations about the same topic by the same caster use the same dice result as the first divination spell and yield the same answer each time."
   - id: quieting-weapons
     castingTime: "1 standard action"
     components: "S"
@@ -858,7 +971,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Quieting%20Weapons"
     description:
-      - "Weapons make no sound and quiet their victims."
+      - "The target weapons and any ammunition they fire make no sound as part of their normal functions as a weapon. For instance, a firearm’s firing would not make an explosive sound, but if you cast this spell on a creature’s bite attack, it would not prevent it from vocalizing from its mouth. The first time a creature is struck by a weapon affected by this spell, it must succeed at a Will save (SR applies to this effect) or it becomes unable to make noise louder than a whisper (Perception DC 10 to hear) whether vocally or by other means for the duration of the effect. Because the creature can still whisper, this doesn’t interfere with verbal spell components. Whether it succeeds or fails its saving throw, the creature is immune to further effects from this casting of quieting weapons."
   - id: red-hand-of-the-killer
     castingTime: "1 standard action"
     components: "V, S, M (a black candle), F (a corpse slain no more than 1 day ago per caster level)"
@@ -869,7 +982,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Red%20Hand%20of%20the%20Killer"
     description:
-      - "Stain the hand of a creature's killer red."
+      - "Drawing upon the spiritual link between a corpse and its killer, you reach out across space to brand the killer of the corpse you used as a focus for this spell, creating a physical manifestation of the killer’s guilt."
+      - "The killer’s right hand becomes stained indelibly red, and this stain can’t be removed (although it can be hidden by magical or mundane means, such as disguise self or by wearing gloves). If the killer is not humanoid, or doesn’t have a right hand for some other reason, the spell instead causes a red stain in the shape of a hand to appear elsewhere on the creature’s body (typically on the chest)."
+      - "This spell affects only the creature that directly killed the targeted corpse. Other individuals that contributed to the target’s death are unaffected, and if the victim did not die from violence or died indirectly (for instance, if the creature died from suffocating after someone trapped it in a room filling with water), then the spell has no effect. The killer can attempt a Will save to resist the spell’s effects. Distance is not a factor, but the killer must be on the same plane as you at the time you cast the spell, or the spell fails. Once a corpse has acted as the focus for red hand of the killer, it can never act as the focus for another casting of red hand of the killer."
   - id: reincarnate-spy
     castingTime: "10 minutes"
     components: "V, S, M (oils worth 2,500 gp and a possession or piece of the body of the creature to resemble), DF"
@@ -880,7 +995,30 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Reincarnate%20Spy"
     description:
-      - "As reincarnate, but creating a body similar to that of a chosen creature, and you secretly keep part of the body."
+      - "With this spell, you bring back a dead creature in another body, provided that its death occurred no more than 1 week before the casting of the spell and the subject’s soul is free and willing to return. If the subject’s soul is not willing to return, the spell does not work; therefore, a subject that wants to return receives no saving throw."
+      - "Since the dead creature is returning in a new body, all physical ills and afflictions are repaired. The condition of the remains is not a factor. So long as some small portion of the creature’s body still exists, it can be reincarnated, but the portion receiving the spell must have been part of the creature’s body at the time of death. The magic of the spell creates an entirely new young adult body for the soul to inhabit from the natural elements at hand. This process takes 1 hour to complete. When the body is ready, the subject is reincarnated."
+      - "A reincarnated creature recalls the majority of its former life and form. It retains any class abilities, feats, or skill ranks it formerly possessed. Its class, base attack bonus, base save bonuses, and hit points are unchanged. Strength, Dexterity, and Constitution scores depend partly on the new body. First eliminate the subject’s racial adjustments (since it is no longer necessarily of his previous race) and then apply the adjustments found below to its remaining ability scores. The subject of the spell gains two permanent negative levels when it is reincarnated. Negative levels equal to or greater than the creature’s Hit Dice are instead applied as Constitution drain (if this would reduce its Con to 0 or less, it can’t be reincarnated). A character who died with spells prepared has a 50% chance of losing any given spell upon being reincarnated. A spellcasting creature that doesn’t prepare spells (such as a sorcerer) has a 50% chance of losing any given unused spell slot as if it had been used to cast a spell."
+      - "It’s possible for the change in the subject’s ability scores to make it difficult for it to pursue its previous character class. If this is the case, the subject is advised to become a multiclass character."
+      - "For a humanoid creature, the new incarnation is determined using the table on the next page. For nonhumanoid creatures, a similar table of creatures of the same type should be created."
+      - "A creature that has been turned into an undead creature or killed by a death effect can’t be returned to life by this spell. Constructs, elementals, outsiders, and undead creatures can’t be reincarnated. The spell can bring back a creature that has died of old age."
+      - "d% | Incarnation | Str | Dex | Con"
+      - "01 | Bugbear | +4 | +2 | +2"
+      - "02-13 | Dwarf | +0 | +0 | +2"
+      - "14-25 | Elf | +0 | +2 | -2"
+      - "26 | Gnoll | +4 | +0 | +2"
+      - "27-38 | Gnome | -2 | +0 | +2"
+      - "39-42 | Goblin | -2 | +2 | +0"
+      - "43-52 | Half-elf | +0 | +2 | +0"
+      - "53-62 | Half-orc | +2 | +0 | +0"
+      - "63-74 | Halfling | -2 | +2 | +0"
+      - "75-89 | Human | +0 | +0 | +2"
+      - "90-93 | Kobold | -4 | +0 | -2"
+      - "94 | Lizardfolk | +2 | +2 | +2"
+      - "95-98 | Orc | +4 | +0 | +0"
+      - "99 | Troglodyte | +0 | -2 | +4"
+      - "100 | Other (GM's choice) | ? | ? | ?"
+      - "The reincarnated creature gains all abilities associated with its new form, including forms of movement and speeds, natural armor, natural attacks, extraordinary abilities, and the like, but it doesn’t automatically speak the language of the new form."
+      - "A wish or a miracle spell can restore a reincarnated character to his or her original form."
   - id: resplendent-mansion
     castingTime: "1 minute"
     components: "V, S, F (a miniature cornerstone carved from precious gemstones worth 500 gp)"
@@ -891,7 +1029,11 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Resplendent%20Mansion"
     description:
-      - "Conjure an opulent mansion several stories tall."
+      - "This spell creates a towering mansion. While casting the spell, you hold an image of the mansion and its desired appearance in your mind. The mansion can contain as many or as few rooms as you desire, and is decorated to match your image. You can imagine a purpose for each room of the mansion, and the proper accouterments appear within. Any furniture or other mundane fixtures function normally for anyone inside the mansion, but cease to exist if taken beyond its walls. No fixture created with this spell can create magical effects, but magical devices brought into the mansion function normally."
+      - "A resplendent mansion contains the same types of foodstuffs and servants as a mage’s magnificent mansion."
+      - "Each of the mansion’s exterior doorways and windows are protected by alarm spells. You choose whether each alarm is audible or mental as you cast the spell, and each alarm has a different sound (for an audible alarm) or sensation (for a mental one), allowing you to instantly determine which portal has been used."
+      - "The mansion must be created on a plot of land free of other structures. It adapts to the natural terrain, adopting all structural requirements for being built on, for example, a mountainside. The mansion adjusts around small features such as ponds or spires of rock, but can’t be created on water or other nonsolid surfaces. If created on snow, sand dunes, or other soft surfaces with a solid surface underneath, the foundation reaches the solid ground. If created on a solid but unstable surface, such as a swamp or an area plagued by tremors, there’s a 10% chance each day that the mansion begins to sink or collapse."
+      - "The mansion doesn’t harm creatures within the area when it appears, and can’t be created among a crowd or in a densely populated area. Any creature inadvertently caught inside the mansion when the spell is cast ends up unharmed inside the complete mansion."
   - id: rumormonger
     castingTime: "1 standard action"
     components: "V"
@@ -902,7 +1044,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Rumormonger"
     description:
-      - "Follow a rumor to see where it spreads."
+      - "You utter a brief anecdote or bit of news as the verbal component of this spell and track its progress through a social gathering or other crowd. When someone who heard the rumor directly from you and repeated the rumor is within your range, they glow silver to your sight, though this glow doesn’t occur if the creature is in disguise (unless it was in the same disguise at the time of casting). You can choose to follow the rumor by selecting any such creature in range, at which point the creatures who heard the rumor from you no longer glow silver, and now the creatures who heard the rumor from your chosen creature glow silver instead. You can follow the rumor’s path until you reach a creature that heard the rumor but didn’t repeat it (or repeated it incorrectly). The glow identifies only creatures who heard the same information you conveyed. Minor cosmetic changes in the rumor don’t interrupt the chain, but when the rumor no longer resembles the information you imparted, the trail stops and the spell ends."
+      - "You can instead use this spell to trace a rumor back to its source once you hear it. In this case, you repeat the rumor as you heard it for the spell’s verbal component. The person who told you the rumor can attempt a Will save to end the effect. Failure indicates the silver glow leads to the individual that told her. This process continues each time you locate the next individual spreading the same information. Each individual attempts the save until one of them succeeds (in which case the spell ends and you can’t attempt to trace this particular rumor again) or you trace the rumor to its original source. As with the other application of the spell, tracing a rumor back fails to cause a creature to glow if it is in disguise, unless it was in the same disguise at the time of speaking the rumor."
   - id: scripted-hallucination
     castingTime: "1 standard action"
     components: "S"
@@ -913,7 +1056,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Scripted%20Hallucination"
     description:
-      - "As complex hallucination, but without concentration."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: selective-alarm
     castingTime: "1 standard action"
     components: "V, S, F/DF (a slender iron rod 1 foot in length)"
@@ -924,7 +1067,12 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Selective%20Alarm"
     description:
-      - "As alarm, but only against selected creatures."
+      - "Alarm creates a subtle ward on an area you select. Once the spell effect is in place, it thereafter sounds a mental or audible alarm each time a creature of Tiny or larger size enters the warded area or touches it. A creature that speaks the password (determined by you at the time of casting) does not set off the alarm. You decide at the time of casting whether the alarm will be mental or audible in nature."
+      - "Mental Alarm: A mental alarm alerts you (and only you) so long as you remain within 1 mile of the warded area. You note a single mental “ping” that awakens you from normal sleep but does not otherwise disturb concentration. A silence spell has no effect on a mental alarm."
+      - "Audible Alarm: An audible alarm produces the sound of a hand bell, and anyone within 60 feet of the warded area can hear it clearly. Reduce the distance by 10 feet for each interposing closed door and by 20 feet for each substantial interposing wall."
+      - "In quiet conditions, the ringing can be heard faintly as far as 180 feet away. The sound lasts for 1 round. Creatures within a silence spell cannot hear the ringing."
+      - "Ethereal or astral creatures do not trigger the alarm."
+      - "Alarm can be made permanent with a permanency spell."
   - id: shamefully-overdressed
     castingTime: "1 standard action"
     components: "V, S"
@@ -935,7 +1083,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Shamefully%20Overdressed"
     description:
-      - "Force target to remove equipment."
+      - "The target sees its own attire as hopelessly out of fashion, ostentatious, and embarrassing, and is filled with a compulsion to strip off all clothing. Each round, the target must spend a move action to remove a worn item that can be removed with a move action, dropping the item once it is removed. The target doesn’t distinguish between magical and nonmagical items when removing them. Each round it removes an item as determined randomly from the following slots: belt, body, chest, eyes, feet, hands, head, headband, shoulders, or wrists. When determining randomly, don’t include any slots if the character has no item of that sort, and don’t include items that take more than one move action to remove. Though creatures can’t have more than one magic item in any of those slots, they can have multiple mundane items that fit each slot, in which case randomly decide which one they remove. If a target is wearing clothing that doesn’t fit in any of those slots, such as breeches or a quiver, add it to the list of possibilities at the GM’s discretion."
+      - "The target regards the discarded items with revulsion, and if forced to touch such an item (such as with a melee or ranged touch attack using the item as an improvised weapon), the target becomes sickened for 1d3 rounds. Other than the move action to remove items, the character can take whatever actions it chooses."
   - id: shifted-steps
     castingTime: "1 standard action"
     components: "V, S"
@@ -946,7 +1095,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Shifted%20Steps"
     description:
-      - "Make a target sound as if elsewhere."
+      - "You cause the target to sound as if it is elsewhere within range, including its movements, speech, and all other sounds. As long as you concentrate, you can cause the sound’s apparent location to change as you see fit within range from your current location. Once you cease concentrating, the sound moves so that it remains the same relative distance and direction from the target. This spell can fool any sound-based blindsense or blindsight (including echolocation), but it can’t fool other forms of detection such as other forms of blindsense or blindsight, lifesense, normal vision, and tremorsense. The target receives a saving throw against the effect if it doesn’t wish for you to shift its sound, and any creature that interacts with the illusion receives a Will save to disbelieve the glamer."
   - id: swallow-poison
     castingTime: "1 standard action"
     components: "V, S, DF"
@@ -957,7 +1106,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Swallow%20Poison"
     description:
-      - "Protect yourself from ingested poison, then spit it out in a cone."
+      - "A special gland grows on the inside of your throat, which absorbs any poisons that you ingest, and can be used to expel them in a toxic spray. Any time you consume ingested poison during the spell’s duration, you can roll a caster level check against the poison’s save DC in order to harmlessly absorb the poison, ignoring its effects. The spell can absorb up to 1 dose of poison per 3 caster levels, after which the gland is unable to process any more poison, and any further doses of ingested poison affect you normally."
+      - "You store each dose of absorbed poison within the gland, and you can end the spell to spray one dose of absorbed poison out of your mouth as a standard action. This sprays the poison in a 15-foot cone. Each creature in the area must succeed at a Reflex save (at swallow poison’s DC) or be exposed to the sprayed poison, which is treated as though it were a contact poison for this purpose. Everything about the poison other than its type, including its frequency, effect, and saving throw DC, are unaffected by this spell. Any other doses of poison you had absorbed instantly become inert when you end the spell. If the spell’s duration ends without you spraying a poison, all poisons you had absorbed become inert."
   - id: they-know
     castingTime: "1 standard action"
     components: "V, S, M (a drop of black ink)"
@@ -968,7 +1118,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=They%20Know"
     description:
-      - "Convince target that a nearby creature knows her greatest secret."
+      - "You instill a target with the fear that the nearest other intelligent creature knows her darkest secret. If she is in the midst of another situation as vital as protecting her darkest secret, such as combat, this doesn’t cause her to cease participating, but otherwise, she becomes compelled to use her abilities and skills to determine exactly how much the other individual knows. Even if she isn’t around other creatures or otherwise avoids confronting her paranoia for a time, the nagging fear causes the target to become shaken for the duration of the spell (though this doesn’t stack with other fear effects to make the target frightened or panicked)."
+      - "The subject’s paranoia increases over time, forcing her to take additional steps to protect herself from the other creature. Depending on her personality (or subject to the GM’s discretion), she might confess, publicly demand to know what the other creature knows, attack the other creature to silence it, or offer the other creature a bribe."
+      - "The spell fails if the target truly feels she has nothing to hide."
   - id: trace-teleport
     castingTime: "1 round"
     components: "V, S, F (a magnifying lens)"
@@ -979,7 +1131,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Trace%20Teleport"
     description:
-      - "Determine where and when teleportation occurred, and glimpse the origin or destination."
+      - "You immediately become aware of any teleportation effects that begin or end within the spell’s area. The spell’s area radiates from you and moves as you move. You know the exact origin point of any teleportation effect that originates within the spell’s area, and the exact end point of any teleportation effect that terminates within the spell’s area. Further, you can detect the lingering traces of any teleportation effect that occurred up to 1 hour previously, in the same fashion. You intuitively know, to the nearest minute, when the teleportation effect occurred."
+      - "Whenever you detect the origin point or termination point of any teleportation effect with this spell, you can study that origin point or termination point for 1 round. If you do, you can attempt a caster level check (DC = 11 + the teleportation effect’s caster level), taking a –5 penalty if the effect occurred more than 1 minute ago. If you succeed, you gain a glimpse of the teleportation effect’s termination point (if you detected an origin point) or origin point (if you detected a termination point). This glimpse lasts long enough for you to get a brief look at the area, but not long enough to scrutinize it in detail. It doesn’t come with any geographic knowledge of the location, so it is not sufficient for teleport or similar magic. You can’t retry the caster level check, even if you cast trace teleport again."
   - id: trade-items
     castingTime: "1 standard action"
     components: "V, S"
@@ -990,7 +1143,14 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Trade%20Items"
     description:
-      - "Swap a focus object with a target object."
+      - "You cause the target object and the object used as a focus for the spell to immediately swap places. The target object appears in your hand (or falls to the ground in your square if you are unable to hold it). The stronger the connection between the two objects, the more difficult the spell is to resist, as indicated on the table below. The modifiers are cumulative."
+      - "Similarity | DC"
+      - "The two objects are the same type of object (such as “keys,” “swords,” “scrolls”) | +1"
+      - "The two objects are made of the same material | +1"
+      - "The two objects have the same weight (accurate to the nearest ounce) | +1"
+      - "The two objects are part of the same set or made in the exact same mold | +2"
+      - "The target object has a higher gp value than the focus item | –2"
+      - "The target object is tied its holder, such as a bonded item | –2"
   - id: treacherous-teleport
     castingTime: "1 standard action"
     components: "V"
@@ -1001,7 +1161,21 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Treacherous%20Teleport"
     description:
-      - "As teleport, except you choose some creatures to suffer a mishap or go elsewhere."
+      - "This spell instantly transports you to a designated destination, which may be as distant as 100 miles per caster level. Interplanar travel is not possible. You can bring along objects as long as their weight doesn't exceed your maximum load. You may also bring one additional willing Medium or smaller creature (carrying gear or objects up to its maximum load) or its equivalent per three caster levels. A Large creature counts as two Medium creatures, a Huge creature counts as four Medium creatures, and so forth. All creatures to be transported must be in contact with one another, and at least one of those creatures must be in contact with you. As with all spells where the range is personal and the target is you, you need not make a saving throw, nor is spell resistance applicable to you. Only objects held or in use (attended) by another person receive saving throws and spell resistance."
+      - "You must have some clear idea of the location and layout of the destination. The clearer your mental image, the more likely the teleportation works. Areas of strong physical or magical energy may make teleportation more hazardous or even impossible."
+      - "To see how well the teleportation works, roll d% and consult the table at the end of this spell. Refer to the following information for definitions of the terms on the table."
+      - "Familiarity: “Very familiar” is a place where you have been very often and where you feel at home. “Studied carefully” is a place you know well, either because you can currently physically see it or you've been there often. “Seen casually” is a place that you have seen more than once but with which you are not very familiar. “Viewed once” is a place that you have seen once, possibly using magic such as scrying."
+      - "“False destination” is a place that does not truly exist or if you are teleporting to an otherwise familiar location that no longer exists as such or has been so completely altered as to no longer be familiar to you. When traveling to a false destination, roll 1d20+80 to obtain results on the table, rather than rolling d%, since there is no real destination for you to hope to arrive at or even be off target from."
+      - "On Target: You appear where you want to be."
+      - "Off Target: You appear safely a random distance away from the destination in a random direction. Distance off target is d% of the distance that was to be traveled. The direction off target is determined randomly."
+      - "Similar Area: You wind up in an area that's visually or thematically similar to the target area. Generally, you appear in the closest similar place within range. If no such area exists within the spell's range, the spell simply fails instead."
+      - "Mishap: You and anyone else teleporting with you have gotten “scrambled.” You each take 1d10 points of damage, and you reroll on the chart to see where you wind up. For these rerolls, roll 1d20+80. Each time “Mishap” comes up, the characters take more damage and must reroll."
+      - "Familiarity | On Target | Off Target | Similar Area | Mishap"
+      - "Very familiar | 01-97 | 98-99 | 100 | —"
+      - "Studied carefully | 01-94 | 95-97 | 98-99 | 100"
+      - "Seen casually | 01-88 | 89-94 | 95-98 | 99-100"
+      - "Viewed once | 01-76 | 77-88 | 89-96 | 97-100"
+      - "False destination | — | — | 81-92 | 93-100"
   - id: triggered-hallucination
     castingTime: "1 standard action"
     components: "V, S, M (jade dust worth 25 gp)"
@@ -1012,7 +1186,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Triggered%20Hallucination"
     description:
-      - "As scripted hallucination, but it only appears when triggered."
+      - "You cause the targets to believe they hear any sound you imagine. The sound can include intelligible speech. Instead of precisely imagining a sound, you can identify a sound the subjects know and they imagine it doing what you describe as you cast the spell. For example, you could cast this spell on orc warriors and have them imagine the sound of their chieftain calling for help, even if you’ve never heard their chieftain and even if the chieftain speaks in a language you don’t understand. All targets hear the same hallucination. You can change the sound as part of concentrating on the spell."
   - id: true-prognostication
     castingTime: "1 standard action"
     components: "V, S, M (rare incense and tonics worth 1,000 gp)"
@@ -1022,7 +1196,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=True%20Prognostication"
     description:
-      - "Gain incredibly cryptic information from the distant future."
+      - "Similar to augury but more powerful, a divination spell can provide you with a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within 1 week. The advice granted by the spell can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. If your party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct divination is 70% + 1% per caster level, to a maximum of 90%. If the die roll fails, you know the spell failed, unless specific magic yielding false information is at work."
+      - "As with augury, multiple divinations about the same topic by the same caster use the same dice result as the first divination spell and yield the same answer each time."
   - id: underbrush-decoy
     castingTime: "1 swift action"
     components: "S"
@@ -1033,7 +1208,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Underbrush%20Decoy"
     description:
-      - "Create a rustling distraction to hide."
+      - "You cause a plant to rustle noisily, distracting nearby creatures. You can attempt a Bluff check to create a distraction to hide, using your caster level + your Wisdom modifier in place of your total Bluff skill bonus and applying the result to all creatures within 30 feet. You count the target as distracted, as do any creatures that knew about your distraction in advance. Creatures might not be distracted if they detect you casting the spell or otherwise anticipate your subterfuge."
   - id: undetectable-trap
     castingTime: "10 minutes"
     components: "V, S, M (a square of black silk worth 50 gp)"
@@ -1044,7 +1219,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Undetectable%20Trap"
     description:
-      - "Make a trap extremely difficult to find."
+      - "You shroud a single trap with a powerful illusion to make it more difficult to locate. Spells like detect magic can’t locate any magic aura from either the target trap or from undetectable trap. Furthermore, a character under the effect of the find traps spell doesn’t receive an automatic chance to locate the target trap when she comes within 10 feet of it, and the bonus on Perception checks from find traps doesn’t apply to attempts to notice the target trap. Add 1/2 your caster level to the DC for any creature without the trapfinding class ability to notice the target trap with Perception checks."
+      - "A ranger with the ranger traps class feature (Pathfinder RPG Ultimate Magic 64) can cast this spell on a ranger trap he creates as part of the same action he uses to prepare a ranger trap. This doesn’t reduce the spell’s casting time if such a ranger casts this spell on an ordinary trap, even one that he created himself using Craft (traps)."
   - id: unerring-tracker
     castingTime: "10 minutes"
     components: "V, S, DF"
@@ -1055,7 +1231,10 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Unerring%20Tracker"
     description:
-      - "Follow an entire trail unerringly."
+      - "During this spell’s duration, you can touch the sign of a creature’s passage that you have identified using the Survival skill to make the other steps in the creature’s path perfectly clear to you, no matter how minute. This trail can’t be more than 24 hours old. You can follow the trail at any speed, provided you have line of sight to the trail. You can distinguish the trail of the particular creature followed even if it joins and splits with other trails. Once you have selected a trail to follow using this spell, it can’t be changed."
+      - "The spell is unable to follow teleportation or interplanar travel for any distance. The trail appears to end where the creature teleported (though a successful Spellcraft check allows you to determine the method of teleportation, if a spell was used). Unerring tracker can’t track creatures under the effect of a pass without trace spell, as those creatures leave no trail at all, but can track creatures using nondetection (though not mind blank)."
+      - "This spell can be used to track flying creatures, but the trail must at least begin on a solid surface."
+      - "This spell doesn’t reveal the creature’s current position or any shorter path than the one it followed (for instance, it will not reveal that the creature doubled back upon the trail until you reach the point where the creature turned around.) It doesn’t reveal traps or other hazards along the trail."
   - id: urban-step
     castingTime: "1 standard action"
     components: "V, S, M (scrap of cobweb)"
@@ -1066,7 +1245,8 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Urban%20Step"
     description:
-      - "Step into one doorway and out another."
+      - "You set up a magical connection between two doors (or other physical portals, such as windows) that both must be within range, line of sight, and line of effect. During the spell’s duration, you can move through one of the two portals. When you do, you teleport to the other portal, emerging in either direction. Both portals must be open and unobstructed when you cast the spell and enter the first portal, and they both must be large enough for you to fit through, otherwise the spell ends and the teleportation fails. You can bring along objects as long as their combined weight doesn’t exceed your maximum load."
+      - "You can’t bring other creatures with you, and other creatures that go through the portals don’t teleport. Once you step through, the spell ends and you can’t take any other actions until your next turn."
   - id: vicarious-view
     castingTime: "1 standard action"
     components: "V, S"
@@ -1077,7 +1257,7 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Vicarious%20View"
     description:
-      - "Plant a scrying sensor that you can use to spy on a creature, object, or location."
+      - "You plant a scrying sensor on a touched creature, object, or point in space, allowing you to see and hear the creature, object, or point and its surroundings (approximately 10 feet in all directions). If the creature or object on moves, the sensor moves with it. Unlike other scrying spells, vicarious view doesn’t allow magically or supernaturally enhanced senses to work through it."
   - id: voluminous-vocabulary
     castingTime: "1 standard action"
     components: "V, S, M (a quill)"
@@ -1088,7 +1268,9 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Voluminous%20Vocabulary"
     description:
-      - "Grant ability to speak, read, and write one or more languages for 8 hours."
+      - "You choose any language (except for secret languages, such as Druidic). The target gains the ability to speak, understand, read, and write that language. When you cast this spell, you can attempt a DC 15 Linguistics check. If you succeed, choose an additional language, plus one more language for every 10 by which your check result exceeded the DC."
+      - "Written material can be read at the rate of one page (250 words) per minute. As with comprehend languages, this spell doesn’t impart insight into material the target read, just the literal meaning, and it doesn’t allow the target to read magical writing or decipher codes."
+      - "If the target lacks the mental capacity to grasp a language, it still gains enough knowledge to respond to and carry out even extremely complex commands or suggestions coached in the language (whether written or spoken). However, since this spell endows the target merely with a temporarily enhanced vocabulary, the person offering instructions to nonsentient creatures must take care to avoid metaphors or any other ambiguity."
   - id: wizened-appearance
     castingTime: "1 standard action"
     components: "V, S"
@@ -1099,4 +1281,5 @@ entries:
     spellResistance: "no"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Wizened%20Appearance"
     description:
-      - "Make a target appear as an older version of itself."
+      - "You polymorph your target to look like an older version of itself. You select how much older (for example, “10 years older” or “as an adult”). You can’t otherwise change the target’s appearance other than those details directly associated with aging (for example, a target’s hair might turn gray or the target might develop liver spots). This spell allows children of creatures that are Medium or smaller when fully grown to grow one size category to the normal, adult size of that type of creature, but otherwise the selected age increase doesn’t alter the creature’s size. A change in size doesn’t alter the target’s ability scores. This spell doesn’t affect or cause any age-based modifications to ability scores or other age-related effects like dragon age categories or natural metamorphoses."
+      - "Wizened appearance and youthful appearanceUM counter and dispel each other."

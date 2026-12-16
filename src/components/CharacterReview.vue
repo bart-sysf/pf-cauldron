@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { abilities, abilityNames, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
+import { abilities, abilityNames, ageCategories, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
 import { conditionalAmount } from '../engine/features';
 import { classLevelRows, levelRows } from '../engine/level-edit';
@@ -29,6 +29,7 @@ const skillRows = computed(() => {
 
 const identity = computed(() => [
   ['Gender', props.choices.gender.trim()],
+  ['Age category', ageCategories.find(({ id }) => id === props.choices.ageCategory)?.name],
   ['Handedness', ({ left: 'Left-handed', right: 'Right-handed', ambidextrous: 'Ambidextrous' } as Record<string, string>)[props.choices.handedness]],
   ['Region', props.choices.region.trim()],
 ].filter(([, value]) => value));

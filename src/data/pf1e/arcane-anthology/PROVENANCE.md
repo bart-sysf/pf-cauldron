@@ -20,3 +20,11 @@ are omitted. Preparation ritual boons and the Stone Warder's restriction
 on elemental spells appear as text.
 
 Arcane Anthology is off for new characters. Turn it on per character in Sources.
+
+## Full spell descriptions
+
+On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
+that lacked damage and rules were replaced with the Open Game Content
+description from each entry's `source` page. Longer text was left as it was.
+Aroden's Spellsword, Human Potential and its mass version keep their summaries,
+because the source text names a setting deity.

@@ -134,7 +134,7 @@ function signed(value: number | null) {
 
     <p v-if="!result.race" class="section-note error prereq-note">Choose a race in <a href="#/edit/information">Character information</a> to apply its adjustments.</p>
     <table class="builder-table ability-table">
-      <thead><tr><th scope="col">Ability</th><th scope="col">Base</th><th scope="col">Race</th><th scope="col">Final</th><th scope="col"><abbr title="Modifier">Mod</abbr></th></tr></thead>
+      <thead><tr><th scope="col">Ability</th><th scope="col">Base</th><th scope="col">{{ choices.ageCategory ? 'Race, age' : 'Race' }}</th><th scope="col">Final</th><th scope="col"><abbr title="Modifier">Mod</abbr></th></tr></thead>
       <tbody>
         <template v-for="ability in abilities" :key="ability">
           <tr>

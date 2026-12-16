@@ -1076,6 +1076,15 @@ it('stores an advancement entry with and without a spellcasting class', async ()
   expect(await store.create('invalid', invalid)).toMatchObject({ ok: false, reason: 'error' });
 });
 
+it('stores an age category and refuses an unknown one', async () => {
+  const store = setup().make();
+  const older: CharacterChoices = { ...draft(), ageCategory: 'old' };
+  expect(await store.create('older', older)).toMatchObject({ ok: true });
+  expect(await store.load('older')).toMatchObject({ status: 'restored', record: { choices: older } });
+  const invalid = { ...draft(), ageCategory: 'ancient' } as unknown as CharacterChoices;
+  expect(await store.create('invalid', invalid)).toMatchObject({ ok: false, reason: 'error' });
+});
+
 describe('character export and import', () => {
   const wrap = (record: unknown) => JSON.stringify({ format: 'cauldron-character', formatVersion: 1, record });
   it('round trips an exported record', () => {

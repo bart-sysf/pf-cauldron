@@ -1,5 +1,5 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices, type CharacterSnapshot } from '../engine/character.ts';
+import { abilities, ageCategories, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices, type CharacterSnapshot } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
 import { oracleMountIds } from '../engine/companion';
@@ -97,6 +97,7 @@ function isV3Choices(value: unknown): value is Record<string, unknown> {
     || (value.deityId !== undefined && typeof value.deityId !== 'string')
     || (value.divineConcept !== undefined && typeof value.divineConcept !== 'string')
     || !['hair', 'height', 'age', 'eyes', 'weight'].every((key) => typeof value[key] === 'string')
+    || (value.ageCategory !== undefined && !ageCategories.some(({ id }) => id === value.ageCategory))
     || (value.creationStep !== null && !characterSteps.includes(value.creationStep as typeof characterSteps[number]))
     || !isGeneration(value.generation)) return false;
   const choices = value as unknown as CharacterChoices;

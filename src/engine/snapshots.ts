@@ -14,11 +14,18 @@ export function defaultSnapshotName(choices: CharacterChoices): string {
   return `Level ${1 + choices.advancement.length}`;
 }
 
+/** The newest snapshot with this name, ignoring case and outer spaces: saving under it replaces it. */
+export function snapshotNamed(snapshots: CharacterSnapshot[] | undefined, name: string): CharacterSnapshot | undefined {
+  const wanted = name.trim().toLowerCase();
+  return snapshots?.find((snapshot) => snapshot.name.toLowerCase() === wanted);
+}
+
 export function saveSnapshot(choices: CharacterChoices, name: string, id: string, savedAt: string): CharacterSnapshot[] | undefined {
   const { snapshots = [], homebrew: _homebrew, ...rest } = choices;
   const trimmed = name.trim();
-  if (!trimmed || trimmed.length > snapshotNameLimit || snapshots.length >= snapshotLimit) return undefined;
-  return [{ id, name: trimmed, savedAt, choices: copy(rest) }, ...copy(snapshots)];
+  const replaced = snapshotNamed(snapshots, trimmed);
+  if (!trimmed || trimmed.length > snapshotNameLimit || (!replaced && snapshots.length >= snapshotLimit)) return undefined;
+  return [{ id, name: trimmed, savedAt, choices: copy(rest) }, ...copy(snapshots.filter((snapshot) => snapshot !== replaced))];
 }
 
 export function restoreSnapshot(

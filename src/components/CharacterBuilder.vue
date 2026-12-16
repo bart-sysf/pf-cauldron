@@ -10,7 +10,7 @@ import { characterCatalog } from '../catalog/character-catalog';
 import { download } from './download';
 import {
   applyChoice, characterSteps, createCharacter, evaluateCharacter, favoredAfterClassChange, rulesetVersion, withSecondFavored,
-  type CharacterChoices, type CharacterStep,
+  ageCategories, type AgeCategory, type CharacterChoices, type CharacterStep,
 } from '../engine/character';
 import {
   characterHref, characterRoute, choiceGroupsForSection, sectionForField, sectionHref, sectionLabels, type CharacterView,
@@ -189,6 +189,16 @@ const appearance = [
   { key: 'hair', label: 'Hair' }, { key: 'height', label: 'Height' }, { key: 'age', label: 'Age' },
   { key: 'eyes', label: 'Eyes' }, { key: 'weight', label: 'Weight' },
 ] as const;
+
+const ageNote = computed(() => {
+  const age = ageCategories.find(({ id }) => id === choices.value.ageCategory);
+  return age ? `${age.physical} Str, Dex and Con, +${age.mental} Int, Wis and Cha.` : 'No ability changes.';
+});
+function setAgeCategory(event: Event) {
+  const id = (event.target as HTMLSelectElement).value as AgeCategory | '';
+  if (id) choices.value.ageCategory = id;
+  else delete choices.value.ageCategory;
+}
 
 const characterName = (name: string) => name.trim() || 'Unnamed character';
 /** Other characters in this browser that hold homebrew, read each time Sources opens. */
@@ -849,6 +859,14 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
                   <option value="right">Right-handed</option>
                   <option value="ambidextrous">Ambidextrous</option>
                 </select>
+              </div>
+              <div class="field">
+                <label for="character-age-category">Age category</label>
+                <select id="character-age-category" :value="choices.ageCategory ?? ''" aria-describedby="age-category-note" @change="setAgeCategory">
+                  <option value="">Adult</option>
+                  <option v-for="age in ageCategories" :key="age.id" :value="age.id">{{ age.name }}</option>
+                </select>
+                <p id="age-category-note" class="section-note">{{ ageNote }}</p>
               </div>
             </div>
             <div class="detail-grid faith-fields">

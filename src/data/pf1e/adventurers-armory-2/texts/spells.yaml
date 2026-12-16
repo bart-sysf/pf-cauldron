@@ -9,7 +9,7 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Allied%20Cloak"
     description:
-      - "Your cloak gives a +2 shield bonus to AC and, once a round as a free action, aids another on a skill check, attack or AC with a bonus of your caster level + casting modifier."
+      - "You cause a cloak, shawl, poncho, or other outer garment you are wearing to animate to aid and defend you. The cloak provides a +2 shield bonus to your AC. In addition, once each round during your turn, you can take a free action to direct your cloak to use the aid another action to assist your skill check, attack roll, or AC. The cloak has an attack bonus or a total skill bonus equal to your caster level plus your key spellcasting ability score modifier (Charisma for bards, Intelligence for wizards, and so on). If another creature dons the cloak during the duration, the cloak provides its protection and aid to the wearer, but it still uses the same bonus on the aid another actions as if you were the wearer. The cloak cannot take any other type of action."
   - id: billowing-skirt
     castingTime: "1 standard action"
     components: "V, S, F (skirt, kilt or gown)"
@@ -18,7 +18,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Billowing%20Skirt"
     description:
-      - "You fall slowly as feather fall; a move action and DC 15 Fly check hovers for a round."
+      - "A skirt, kilt, or gown you are wearing enables you to control your falls through the air. A creature wearing the enchanted item of clothing falls slowly as if affected by feather fall and can attempt a DC 15 Fly skill check as a move action to hover in place for 1 round."
   - id: grappling-scarf
     castingTime: "1 standard action"
     components: "V, S, F (scarf)"
@@ -27,7 +27,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Grappling%20Scarf"
     description:
-      - "Your scarf works as a grappling hook (20-ft. range increment) and stretches to 100 ft. of silk rope."
+      - "A scarf you are wearing frays at the end into hook-like shapes and can extend to incredible lengths. Although your scarf retains its weight, its frayed ends function as a grappling hook that can be thrown with a range increment of 20 feet. Your scarf elongates to 100 feet the first time it is thrown during the spell duration. Regardless of its apparent material, the scarf is as strong and easy to climb as a knotted silk rope. At the end of the duration, the scarf detaches and returns to its former shape, fluttering down from its position if you haven’t already retrieved it."
   - id: restful-cloak
     castingTime: "1 standard action"
     components: "V, S, F (cloak)"
@@ -36,7 +36,7 @@ entries:
     duration: "1 hour/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Restful%20Cloak"
     description:
-      - "Your cloak becomes a tent for four Medium creatures; each hour of rest heals 1 hp, and an hour removes fatigue once per casting."
+      - "A cloak you are wearing transforms into a canvas tent large enough to hold four Medium creatures, firmly pitched in a flat area adjacent to you (if there is no such area, this spell simply fails). A creature regains 1 hit point for each hour it rests in the tent, in addition to any other benefits of resting. Additionally, a fatigued creature resting within the tent for 1 hour loses the fatigued condition, but a creature cannot recover from being fatigued more than once per casting of restful tent. At the end of the spell’s duration, the tent transforms back into a cloak. If the tent is moved prior to the expiration of the spell’s duration, the spell immediately ends."
   - id: sculpted-cape
     castingTime: "1 standard action"
     components: "V, S, F (cape)"
@@ -45,7 +45,7 @@ entries:
     duration: "1 minute/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Sculpted%20Cape"
     description:
-      - "Your garment holds its shape: hardness 2, hp equal to caster level, supports 1 lb. per level and can give cover."
+      - "Your cape, cloak, or shawl stiffens and maintains its shape even if removed. A sculpted cape has hardness 2 and a number of hit points equal to your caster level, and it can support 1 pound of weight per caster level. An unworn sculpted cape can provide cover."
   - id: surefoot-boots
     castingTime: "1 standard action"
     components: "V, S, F (footwear)"
@@ -54,4 +54,4 @@ entries:
     duration: "1 round/level"
     source: "https://aonprd.com/SpellDisplay.aspx?ItemName=Surefoot%20Boots"
     description:
-      - "Acrobatics checks to balance count as natural 20s."
+      - "You touch your boots, shoes, or other footwear and imbue them with the ability to find purchase on even the most treacherous ground. While the spell is in effect, the footwear’s wearer treats any Acrobatics skill check to balance as though the wearer had rolled a 20."

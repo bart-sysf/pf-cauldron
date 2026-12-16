@@ -152,3 +152,9 @@ descriptors it can take. Potions of these spells are not included.
 `items-poisons.yaml` adds black spider marsh poison and spellscorch, and `items-gear.yaml` the poison tattoo, collected on 2026-12-03 from the Archives of Nethys poison and equipment entries, with original notes. The tattoo's DC increase stays in its note.
 
 `languages.yaml` entries carry `spokenBy` and `summary` text; the summaries are original Cauldron text.
+
+## Full spell descriptions
+
+On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
+that lacked damage and rules were replaced with the Open Game Content
+description from each entry's `source` page. Longer text was left as it was.

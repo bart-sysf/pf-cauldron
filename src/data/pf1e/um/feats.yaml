@@ -418,3 +418,358 @@ entries:
     note: Choose an eligible first-level Witch spell to use as a hex three times per day.
     prerequisites: [{ kind: class-feature, id: witch-major-hex }]
     effects: []
+  - id: abundant-revelations
+    name: "Abundant Revelations"
+    category: general
+    repeatable: true
+    note: "Choose a revelation with daily uses and gain 1 more use of it per day. Each further copy names another revelation. Track the extra use at the table."
+    prerequisites:
+      - { kind: class-feature, id: oracle-revelation }
+    effects: []
+  - id: accursed-critical
+    name: "Accursed Critical"
+    category: general
+    note: "On a confirmed critical with a spell or spell-like ability, cast an available bestow curse or major curse on the target as an immediate action, at any range."
+    prerequisites:
+      - { kind: feat, id: critical-focus }
+      - { kind: castable-spell, ids: [bestow-curse], label: bestow curse or major curse }
+      - { kind: minimum-caster-level, value: 9 }
+    effects: []
+  - id: channeled-shield-wall
+    name: "Channeled Shield Wall"
+    category: general
+    note: "Swift action and one channel energy use: +2 deflection to AC while using a shield, for 1 minute per cleric level. Adjacent allies with shields share it."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: channel-energy }, { kind: class-feature, id: channel-positive-energy }], label: "the channel energy class feature" }
+      - { kind: proficiency, id: shields }
+    effects: []
+  - id: create-reliquary-arms-and-shields
+    name: "Create Reliquary Arms and Shields"
+    category: general
+    note: "Cast consecrate or desecrate while crafting magic arms, armor or a shield to make it a reliquary and holy symbol. Adds 250 gp to the price."
+    prerequisites:
+      - { kind: feat, id: craft-magic-arms-and-armor }
+      - { kind: castable-spell, ids: [consecrate, desecrate], label: consecrate or desecrate }
+    effects: []
+  - id: detect-expertise
+    name: "Detect Expertise"
+    category: general
+    note: "After 3 rounds of observing with a detect spell, a failed Will save (DC 10 + half caster level + Int modifier) reveals bloodlines, domains, hexes, schools or mysteries."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: castable-spell, ids: [detect-chaos, detect-evil, detect-good, detect-law, detect-magic], label: a detect spell }
+    effects: []
+  - id: divine-interference
+    name: "Divine Interference"
+    category: general
+    note: "Immediate action when a foe within 30 ft. hits an ally: sacrifice a prepared divine spell or unused slot of 1st level or higher to force a reroll with a penalty equal to the spell level. Once per day against each creature."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: minimum-class-level, id: cleric, value: 10 }, { kind: minimum-class-level, id: druid, value: 10 }, { kind: minimum-class-level, id: inquisitor, value: 10 }, { kind: minimum-class-level, id: oracle, value: 10 }, { kind: minimum-class-level, id: paladin, value: 13 }, { kind: minimum-class-level, id: ranger, value: 13 }], label: "divine caster level 10" }
+    effects: []
+  - id: eldritch-heritage
+    name: "Eldritch Heritage"
+    category: general
+    note: "Pick a sorcerer bloodline whose class skill has your Skill Focus and gain its 1st-level power, at a sorcerer level of your character level - 2. Track the power at the table."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: feat, id: skill-focus }
+      - { kind: minimum-character-level, value: 3 }
+    effects: []
+  - id: improved-eldritch-heritage
+    name: "Improved Eldritch Heritage"
+    category: general
+    repeatable: true
+    note: "Gain the 3rd- or 9th-level power of your Eldritch Heritage bloodline, at a sorcerer level of your character level - 2. Each further copy takes another of those powers."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 15 }
+      - { kind: feat, id: eldritch-heritage }
+      - { kind: minimum-character-level, value: 11 }
+    effects: []
+  - id: greater-eldritch-heritage
+    name: "Greater Eldritch Heritage"
+    category: general
+    note: "Gain a bloodline power of 15th level or lower and use your character level as your sorcerer level for all heritage powers."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 17 }
+      - { kind: feat, id: eldritch-heritage }
+      - { kind: feat, id: improved-eldritch-heritage }
+      - { kind: minimum-character-level, value: 17 }
+    effects: []
+  - id: evolved-familiar
+    name: "Evolved Familiar"
+    category: general
+    repeatable: true
+    note: "Give your familiar one 1-point eidolon evolution that fits its body. Each further copy adds another. Record the evolution at the table."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: any-of, rules: [{ kind: class-feature, id: witch-familiar-bond }, { kind: class-feature, id: wizard-bond-familiar }, { kind: class-feature, id: sorcerer-bond-familiar }, { kind: class-feature, id: magus-arcana-familiar }], label: "a familiar" }
+    effects: []
+  - id: extra-arcana
+    name: "Extra Arcana"
+    category: general
+    repeatable: true
+    note: "Choose one additional magus arcana for which you qualify."
+    prerequisites:
+      - { kind: class-feature, id: magus-arcana }
+    effects:
+      - { kind: extra-choice, grant: magus-arcana, count: 1 }
+  - id: extra-arcane-pool
+    name: "Extra Arcane Pool"
+    category: general
+    repeatable: true
+    note: "Your arcane pool increases by 2."
+    prerequisites:
+      - { kind: class-feature, id: arcane-pool }
+    effects:
+      - { kind: feature-modifier, features: [magus-arcane-pool], uses: 2 }
+  - id: extra-cantrips-or-orisons
+    name: "Extra Cantrips or Orisons"
+    category: general
+    repeatable: true
+    note: "Add two cantrips or two orisons to those you know. Record them at the table."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: cantrips }, { kind: class-feature, id: orisons }], label: "cantrips or orisons" }
+    effects: []
+  - id: favored-judgment
+    name: "Favored Judgment"
+    category: general
+    repeatable: true
+    note: "Choose a ranger favored enemy. Judgment bonuses are 1 higher against it. Each further copy names another enemy."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: class-feature, id: judgment }
+    effects: []
+  - id: fire-music
+    name: "Fire Music"
+    category: general
+    note: "Damaging bard spells can deal all or half fire damage and gain the fire descriptor. Creatures summoned by bard spells can burn: fire resistance 5 and +1 fire damage."
+    prerequisites:
+      - { kind: skill-ranks, id: spellcraft, value: 5 }
+      - { kind: minimum-class-level, id: bard, value: 1 }
+      - { kind: any-of, rules: [{ kind: minimum-class-level, id: magus, value: 1 }, { kind: minimum-class-level, id: sorcerer, value: 1 }, { kind: minimum-class-level, id: witch, value: 1 }, { kind: minimum-class-level, id: wizard, value: 1 }], label: "an arcane fire spell from another class" }
+    effects: []
+  - id: spell-specialization
+    name: "Spell Specialization"
+    category: general
+    repeatable: true
+    note: "Choose a spell of a school you have Spell Focus in: +2 caster level for its level-based effects. You can switch spells at even class levels. Each further copy names another spell."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: spell-focus }
+    effects: []
+  - id: greater-spell-specialization
+    name: "Greater Spell Specialization"
+    category: general
+    note: "Sacrifice a prepared spell of the same or higher level to cast your specialized spell spontaneously, with metamagic if the slot allows."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: spell-focus }
+      - { kind: feat, id: spell-specialization }
+      - { kind: castable-spell-level, value: 5, prepared: true }
+    effects: []
+  - id: greater-wild-empathy
+    name: "Greater Wild Empathy"
+    category: general
+    repeatable: true
+    note: "Gain +2 insight on wild empathy, use it to intimidate, and add elementals, fey, lycanthropes, plants or vermin. Each further copy adds a type."
+    prerequisites:
+      - { kind: skill-ranks, id: knowledge-nature, value: 5 }
+      - { kind: class-feature, id: wild-empathy }
+    effects: []
+  - id: implant-bomb
+    name: "Implant Bomb"
+    category: general
+    note: "Spend 1 hour and a daily bomb to implant it in a willing or helpless creature. It explodes on death or after 24 hours; 150 gp of reagents per damage die removes the time limit."
+    prerequisites:
+      - { kind: skill-ranks, id: heal, value: 5 }
+      - { kind: class-feature, id: alchemist-discovery-delayed-bomb }
+    effects: []
+  - id: remote-bomb
+    name: "Remote Bomb"
+    category: general
+    note: "Delayed bombs can wait your level in minutes. With line of effect, detonate one early with an Int check: DC 20 + 1 per 10 ft."
+    prerequisites:
+      - { kind: class-feature, id: alchemist-discovery-delayed-bomb }
+    effects: []
+  - id: ki-stand
+    name: "Ki Stand"
+    category: general
+    note: "With ki left, stand up as a swift action. Spend 1 ki to do it without provoking."
+    prerequisites:
+      - { kind: class-feature, id: ki-pool }
+    effects: []
+  - id: learn-ranger-trap
+    name: "Learn Ranger Trap"
+    category: general
+    note: "Learn one ranger trap and set it Wis modifier times per day (minimum 1), DC 10 + half your level + Wis modifier. Non-rangers set only extraordinary traps, at DC -2. Ultimate Magic p. 64 lists the traps."
+    prerequisites:
+      - { kind: skill-ranks, id: survival, value: 5 }
+    effects: []
+  - id: life-lure
+    name: "Life Lure"
+    category: general
+    note: "Standard action: channel positive energy to fascinate undead within 30 ft. for Cha modifier rounds (minimum 1). Will DC 10 + half cleric level + Cha modifier negates."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: channel-energy }, { kind: class-feature, id: channel-positive-energy }], label: "the channel energy class feature" }
+    effects: []
+  - id: moonlight-summons
+    name: "Moonlight Summons"
+    category: general
+    note: "Your summoned creatures shed light, resist confusion and sleep completely, and strike as silver."
+    prerequisites:
+      - { kind: feat, id: spell-focus-conjuration }
+      - { kind: castable-spell, ids: [summon-nature-s-ally-i, summon-nature-s-ally-ii, summon-nature-s-ally-iii, summon-nature-s-ally-iv, summon-nature-s-ally-v, summon-nature-s-ally-vi, summon-nature-s-ally-vii, summon-nature-s-ally-viii, summon-nature-s-ally-ix], label: summon nature's ally }
+    effects: []
+  - id: starlight-summons
+    name: "Starlight Summons"
+    category: general
+    note: "Your summoned creatures gain Blind-Fight and +5 Perception and Stealth in dim light or darkness, and strike as cold iron."
+    prerequisites:
+      - { kind: feat, id: spell-focus-conjuration }
+      - { kind: castable-spell, ids: [summon-nature-s-ally-i, summon-nature-s-ally-ii, summon-nature-s-ally-iii, summon-nature-s-ally-iv, summon-nature-s-ally-v, summon-nature-s-ally-vi, summon-nature-s-ally-vii, summon-nature-s-ally-viii, summon-nature-s-ally-ix], label: summon nature's ally }
+    effects: []
+  - id: sunlight-summons
+    name: "Sunlight Summons"
+    category: general
+    note: "Your summoned creatures shed light, are immune to blinding and dazzling, and strike as magic."
+    prerequisites:
+      - { kind: feat, id: spell-focus-conjuration }
+      - { kind: castable-spell, ids: [summon-nature-s-ally-i, summon-nature-s-ally-ii, summon-nature-s-ally-iii, summon-nature-s-ally-iv, summon-nature-s-ally-v, summon-nature-s-ally-vi, summon-nature-s-ally-vii, summon-nature-s-ally-viii, summon-nature-s-ally-ix], label: summon nature's ally }
+    effects: []
+  - id: oracular-intuition
+    name: "Oracular Intuition"
+    category: general
+    note: "+2 on Sense Motive and Spellcraft checks, rising to +4 for a skill with 10 or more ranks."
+    prerequisites:
+      - { kind: class-feature, id: oracle-mystery }
+    effects:
+      - { kind: skill-modifier, skill: sense-motive, value: 2 }
+      - { kind: skill-modifier, skill: spellcraft, value: 2 }
+  - id: prodigy
+    name: "Prodigy"
+    category: general
+    repeatable: true
+    note: "Choose two Craft, Perform or Profession skills: +2 on each, or +4 with 10 or more ranks. Each further copy names two more. Add the bonus at the table."
+    prerequisites: []
+    effects: []
+  - id: prophetic-visionary
+    name: "Prophetic Visionary"
+    category: general
+    note: "Once per day, a 10-minute trance answers whether an action bodes well or ill, as augury with a 70% success chance."
+    prerequisites:
+      - { kind: class-feature, id: oracle-mystery }
+    effects: []
+  - id: quarterstaff-master
+    name: "Quarterstaff Master"
+    category: combat
+    note: "At the start of your turn, choose to wield a quarterstaff one-handed or two-handed. You can take Weapon Specialization with it without fighter levels."
+    prerequisites:
+      - { kind: feat, id: weapon-focus-quarterstaff }
+      - { kind: minimum-bab, value: 5 }
+    effects: []
+  - id: sacred-summons
+    name: "Sacred Summons"
+    category: general
+    note: "Cast summon monster as a standard action for creatures whose alignment subtypes exactly match your aura."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: aura }, { kind: class-feature, id: aura-of-good }], label: "the aura class feature" }
+      - { kind: castable-spell, ids: [summon-monster-i, summon-monster-ii, summon-monster-iii, summon-monster-iv, summon-monster-v, summon-monster-vi, summon-monster-vii, summon-monster-viii, summon-monster-ix], label: summon monster }
+    effects: []
+  - id: shaping-focus
+    name: "Shaping Focus"
+    category: general
+    note: "A multiclass druid uses wild shape as if 4 druid levels higher, up to character level."
+    prerequisites:
+      - { kind: class-feature, id: wild-shape }
+      - { kind: skill-ranks, id: knowledge-nature, value: 5 }
+    effects: []
+  - id: skeleton-summoner
+    name: "Skeleton Summoner"
+    category: general
+    note: "Add human skeleton to summon monster I and human skeletal champion to summon monster III. Once per day, summon a skeletal version of a listed creature."
+    prerequisites:
+      - { kind: feat, id: spell-focus-necromancy }
+      - { kind: castable-spell, ids: [summon-monster-i, summon-monster-ii, summon-monster-iii, summon-monster-iv, summon-monster-v, summon-monster-vi, summon-monster-vii, summon-monster-viii, summon-monster-ix], label: summon monster }
+    effects: []
+  - id: spellsong
+    name: "Spellsong"
+    category: general
+    note: "Hide a bard spell inside a performance with a swift action and 1 performance round, or spend 1 round as a move action to keep concentration."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: class-feature, id: bardic-performance }
+      - { kind: castable-spell-level, value: 1 }
+    effects: []
+  - id: spontaneous-metafocus
+    name: "Spontaneous Metafocus"
+    category: general
+    repeatable: true
+    note: "Choose a spontaneously cast spell: metamagic no longer slows its casting. Each further copy names another spell."
+    prerequisites:
+      - { kind: minimum-ability, ability: cha, value: 13 }
+      - { kind: feat-count, ids: [bouncing-spell, dazing-spell, disruptive-spell, ectoplasmic-spell, elemental-spell, focused-spell, intensified-spell, lingering-spell, merciful-spell, persistent-spell, reach-spell, selective-spell, sickening-spell, thundering-spell, empower-spell, enlarge-spell, extend-spell, heighten-spell, maximize-spell, quicken-spell, silent-spell, still-spell, widen-spell, piercing-spell, burning-spell, concussive-spell, echoing-spell, flaring-spell, rime-spell, thanatopic-spell, threnodic-spell, toppling-spell], count: 1, label: metamagic feat }
+      - { kind: any-of, rules: [{ kind: minimum-class-level, id: bard, value: 1 }, { kind: minimum-class-level, id: inquisitor, value: 1 }, { kind: minimum-class-level, id: oracle, value: 1 }, { kind: minimum-class-level, id: sorcerer, value: 1 }], label: "the ability to cast spells spontaneously" }
+    effects: []
+  - id: theurgy
+    name: "Theurgy"
+    category: general
+    note: "Swift action: sacrifice an arcane spell to raise a divine spell by +1 caster level, or a divine spell to turn half an arcane spell\u2019s damage holy or unholy. The sacrificed spell must be of equal or higher level."
+    prerequisites:
+      - { kind: minimum-ability, ability: wis, value: 13 }
+      - { kind: any-of, rules: [{ kind: minimum-ability, ability: int, value: 13 }, { kind: minimum-ability, ability: cha, value: 13 }], label: "Intelligence or Charisma 13" }
+      - { kind: castable-spell-level, value: 1, arcane: true }
+      - { kind: any-of, rules: [{ kind: minimum-class-level, id: cleric, value: 1 }, { kind: minimum-class-level, id: druid, value: 1 }, { kind: minimum-class-level, id: inquisitor, value: 1 }, { kind: minimum-class-level, id: oracle, value: 1 }, { kind: minimum-class-level, id: paladin, value: 4 }, { kind: minimum-class-level, id: ranger, value: 4 }], label: "the ability to cast divine spells" }
+    effects: []
+  - id: tripping-twirl
+    name: "Tripping Twirl"
+    category: combat
+    note: "Full-round action with a two-handed quarterstaff: try to trip every adjacent enemy."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: feat, id: combat-expertise }
+      - { kind: feat, id: improved-trip }
+      - { kind: feat, id: tripping-staff }
+      - { kind: feat, id: weapon-focus-quarterstaff }
+      - { kind: feat, id: weapon-specialization-quarterstaff }
+      - { kind: minimum-bab, value: 12 }
+    effects: []
+  - id: undead-master
+    name: "Undead Master"
+    category: general
+    note: "Count 4 levels higher for the Hit Dice you animate with animate dead or Command Undead, and double command undead durations."
+    prerequisites:
+      - { kind: feat, id: spell-focus-necromancy }
+      - { kind: castable-spell, ids: [animate-dead, command-undead], label: animate dead or command undead }
+    effects: []
+  - id: unsanctioned-knowledge
+    name: "Unsanctioned Knowledge"
+    category: general
+    note: "Add one 1st-, 2nd-, 3rd- and 4th-level spell from the bard, cleric, inquisitor or oracle lists to your paladin list. Record them at the table."
+    prerequisites:
+      - { kind: minimum-ability, ability: int, value: 13 }
+      - { kind: minimum-class-level, id: paladin, value: 4 }
+    effects: []
+  - id: versatile-channeler
+    name: "Versatile Channeler"
+    category: general
+    note: "Also channel the other energy, as a cleric 2 levels lower. Only for necromancers and neutral clerics who chose their energy themselves."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: class-feature, id: channel-energy }, { kind: class-feature, id: channel-positive-energy }], label: "the channel energy class feature" }
+    effects: []
+  - id: warrior-priest
+    name: "Warrior Priest"
+    category: general
+    note: "+1 initiative and +2 on concentration checks when casting defensively or grappled."
+    prerequisites:
+      - { kind: any-of, rules: [{ kind: minimum-class-level, id: cleric, value: 1 }, { kind: minimum-class-level, id: druid, value: 1 }, { kind: minimum-class-level, id: inquisitor, value: 1 }, { kind: minimum-class-level, id: oracle, value: 1 }, { kind: minimum-class-level, id: paladin, value: 4 }, { kind: minimum-class-level, id: ranger, value: 4 }], label: "the ability to cast divine spells" }
+      - { kind: any-of, rules: [{ kind: class-feature, id: domains }, { kind: class-feature, id: domain }, { kind: class-feature, id: oracle-mystery }], label: "a domain or mystery" }
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 1 }
+  - id: witch-knife
+    name: "Witch Knife"
+    category: general
+    note: "A masterwork or magic dagger chosen when you prepare spells serves as a focus for patron spells and adds +1 to their DC."
+    prerequisites:
+      - { kind: minimum-class-level, id: witch, value: 1 }
+    effects: []

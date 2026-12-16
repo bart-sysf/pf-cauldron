@@ -361,6 +361,8 @@ export interface CharacterChoices {
   hair: string;
   height: string;
   age: string;
+  /** Aging effects. Absent means adult; `age` itself is free text and changes nothing. */
+  ageCategory?: AgeCategory;
   eyes: string;
   weight: string;
   generation: AbilityGeneration;
@@ -435,6 +437,24 @@ export interface PreparedSpell {
   components?: { itemId: string; quantity: number }[];
 }
 export interface SavedPreparation { id: string; name: string; prepared: PreparedSpell[] }
+
+/** Core Rulebook aging effects, as totals for each category. */
+export const ageCategories = [
+  { id: 'middle', name: 'Middle age', physical: -1, mental: 1 },
+  { id: 'old', name: 'Old', physical: -3, mental: 2 },
+  { id: 'venerable', name: 'Venerable', physical: -6, mental: 3 },
+] as const;
+export type AgeCategory = typeof ageCategories[number]['id'];
+const physicalAbilities: ReadonlySet<AbilityId> = new Set(['str', 'dex', 'con']);
+
+function ageAdjustment(choices: CharacterChoices, ability: AbilityId) {
+  const age = ageCategories.find(({ id }) => id === choices.ageCategory);
+  if (!age) return 0;
+  if (!physicalAbilities.has(ability)) return age.mental;
+  const youthful = choices.advancement.some(({ picks }) =>
+    Object.values(picks).some((ids) => ids.includes('alchemist-grand-discovery-eternal-youth')));
+  return youthful ? 0 : age.physical;
+}
 
 export function createCharacter(catalog?: Pick<Catalog, 'manifests'>): CharacterChoices {
   const disabledSources = catalog?.manifests.filter(({ defaultOff }) => defaultOff).map(({ id }) => id).sort() ?? [];
@@ -551,8 +571,9 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const scores = {} as Record<AbilityId, AbilityResult>;
   for (const ability of abilities) {
     const base = choices.baseScores[ability];
-    const adjustment = adjustments.reduce((sum, effect) => effect.ability === ability ? sum + effect.value : sum, 0);
-    const score = base !== null && generation.validAbilities.has(ability) ? base + adjustment : null;
+    const adjustment = adjustments.reduce((sum, effect) => effect.ability === ability ? sum + effect.value : sum, ageAdjustment(choices, ability));
+    // No penalty takes a score below 1.
+    const score = base !== null && generation.validAbilities.has(ability) ? Math.max(1, base + adjustment) : null;
     scores[ability] = { base, adjustment, score, modifier: score === null ? null : Math.floor((score - 10) / 2) };
   }
 

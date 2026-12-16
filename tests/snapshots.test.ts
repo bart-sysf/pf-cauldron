@@ -71,6 +71,26 @@ describe('character snapshots', () => {
     expect(restoreSnapshot(full, 's1')?.advancement).toHaveLength(2);
   });
 
+  it('replaces the snapshot with the same name, also when the list is full', () => {
+    const choices = afterLevelUp();
+    const [other] = saveSnapshot(choices, 'Before the dungeon', 's0', savedAt)!;
+    const full = {
+      ...choices,
+      snapshots: [...Array.from({ length: 4 }, (_, i) => ({ ...other, id: `o${i}`, name: `Other ${i}` })), choices.snapshots[0]],
+    };
+    const saved = saveSnapshot(full, ' level 3 ', 's2', keep.savedAt);
+    expect(saved?.map(({ id }) => id)).toEqual(['s2', 'o0', 'o1', 'o2', 'o3']);
+    expect(saved?.[0]).toMatchObject({ name: 'level 3', savedAt: keep.savedAt });
+    expect(saved?.[0].choices.advancement).toHaveLength(3);
+  });
+
+  it('can keep the current state under the name of the snapshot being restored', () => {
+    const restored = restoreSnapshot(afterLevelUp(), 's1', { ...keep, name: 'Level 3' })!;
+    expect(restored.advancement).toHaveLength(2);
+    expect(restored.snapshots?.map(({ id }) => id)).toEqual(['s2']);
+    expect(restored.snapshots?.[0].choices.advancement).toHaveLength(3);
+  });
+
   it('drops the list when the last snapshot is deleted', () => {
     expect(deleteSnapshot(afterLevelUp(), 's1')).toBeUndefined();
   });
