@@ -27,7 +27,7 @@ it('requires the named deity and applies the trait', () => {
   const without = sheet(character([], { deityId: 'milani' })).skills.find(({ id }) => id === 'sense-motive')!;
   const picked = sheet(character(['isg-trait-talented-organizer'], { deityId: 'milani' }))
     .skills.find(({ id }) => id === 'sense-motive')!;
-  expect(picked.total - without.total).toBe(1);
+  expect(picked.total! - without.total!).toBe(1);
   expect(without.classSkill).toBe(false);
   expect(picked.classSkill).toBe(true);
 });
@@ -71,7 +71,7 @@ it('shows conditional bonuses as their own lines without changing totals', () =>
   ] as const) {
     const before = sheet(character([], { deityId }));
     const after = sheet(character([trait], { deityId }));
-    expect(after.stats[save] - before.stats[save], trait).toBe(bonus);
+    expect(after.stats[save]! - before.stats[save]!, trait).toBe(bonus);
     expect(after.conditionals).toContainEqual(expect.objectContaining(conditional));
   }
 });
