@@ -53,6 +53,12 @@ describe('daily counters', () => {
     favoredClassIds: ['fighter'], baseScores: { str: 12, dex: 15, con: 12, int: 10, wis: 15, cha: 12 },
     picks: { 'character-traits': [id] }, disabledSources: [], ...(id === 'dan-trait-pristine-reputation' ? { deityId: 'shizuru' } : {}),
   });
+  it.each(['fearless-zeal-story', 'domain-subdomain-self-realization'])('%s spends one use and rests back', (id) => {
+    const spent = spendUse(emptySession(), id, 1, 1);
+    expect(spent.spentUses[id]).toBe(1);
+    expect(spendUse(spent, id, 1, 1).spentUses[id]).toBe(1);
+    expect(rest(coreCatalog, { ...createCharacter(), session: spent }, 0).session?.spentUses[id] ?? 0).toBe(0);
+  });
   it.each(['dan-trait-pristine-reputation', 'dan-trait-untrained-scholar', 'uca-trait-alchemical-intuition', 'uca-trait-possessed'])(
     '%s gets a counter that spending and resting change', (id) => {
       const choices = trait(id);

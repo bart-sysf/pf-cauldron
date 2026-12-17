@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { explain, type ExplainKey } from '../src/engine/explain';
 import { createCharacter, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
 import { maneuverText } from '../src/engine/features';
+import { characterCatalog } from '../src/catalog/character-catalog';
+import { evaluateCharacter } from '../src/engine/character';
 import { coreCatalog, evaluate, inventory, withSession, worn } from './seeds';
 
 const base = (changes: Partial<CharacterChoices>): CharacterChoices => ({
@@ -28,6 +30,8 @@ const view = (choices: CharacterChoices, id: string) => evaluate(choices).progre
 describe('maneuver numbers', () => {
   it('adds the bonuses of a maneuver to its own CMB and CMD only', () => {
     const result = evaluate(fighter('human'));
+    const broken = [...result.mechanicalIssues, ...evaluate(fighter('dwarf')).mechanicalIssues];
+    expect(broken.filter(({ message }) => /prerequisite|require|can't|cannot|not allowed|no longer/i.test(message))).toEqual([]);
     expect(result.stats).toMatchObject({ cmb: 12, cmd: 24 });
     expect(view(fighter('human'), 'trip')).toMatchObject({ cmb: 16, cmd: 26, safe: true, special: true });
     expect(view(fighter('human'), 'bull-rush')).toMatchObject({ cmb: 12, cmd: 24, safe: false, special: false });
@@ -133,7 +137,7 @@ describe('state-gated and capped bonuses', () => {
       advancement: [level('monk', { skillRanks: ranks }), level('monk', { skillRanks: ranks, picks: { 'level-feat:character:3': ['janni-style'] } })],
       activeStates,
     });
-    return charge ? withSession(choices, { options: { charge: true } }) : choices;
+    return charge ? withSession(choices, { options: { charge: 'turn' } }) : choices;
   };
   it('lowers AC and CMD by 1 for a charge with Janni Style, not by 2', () => {
     const plain = evaluate(monk([], true)).stats;
@@ -150,5 +154,61 @@ describe('state-gated and capped bonuses', () => {
     const value = (picks: number) => evaluate(ranger(picks)).conditionals.find(({ target }) => target === 'attack')?.value;
     expect(value(3)).toBe(1);
     expect(value(10)).toBe(4);
+  });
+});
+
+describe('homebrew, old saves and styles', () => {
+  const grappler = () => base({
+    raceId: 'human', classId: 'fighter', favoredClassIds: ['fighter'], baseScores: { str: 14, dex: 10, con: 10, int: 13, wis: 10, cha: 10 },
+    picks: { 'human-adjustment': ['racial-str'], 'level-one': ['combat-expertise'], 'fighter-bonus': ['improved-trip'] },
+    advancement: [level('fighter')],
+  });
+  it('keeps a homebrew bonus "to trip" as a general line that does not count in the Trip number', () => {
+    const source = { id: 'hb-tripper01', name: 'Tripper', updatedAt: '2026-11-27T12:00:00.000Z', entries: [
+      { id: 'hb-tripboots', kind: 'item' as const, name: 'Boots of tripping', description: '', slot: 'feet' as const, price: 0, weight: 0,
+        effects: [{ kind: 'stat-modifier' as const, stat: 'cmb' as const, value: 1, bonusType: 'luck' as const, vs: 'to trip' }] },
+    ] };
+    const choices = { ...grappler(), homebrew: [source], inventory: inventory([worn('hb-tripboots')]) };
+    const sheet = evaluateCharacter(characterCatalog(coreCatalog, choices), choices);
+    const plain = evaluate(grappler());
+    expect(sheet.progression.maneuvers.find(({ id }) => id === 'trip')!.cmb).toBe(plain.progression.maneuvers.find(({ id }) => id === 'trip')!.cmb);
+    expect(sheet.conditionals).toContainEqual(expect.objectContaining({ target: 'cmb', vs: 'to trip', value: 1 }));
+    expect(sheet.conditionals.find(({ target, maneuvers }) => target === 'cmb' && maneuvers)).toMatchObject({ vs: 'to trip', value: 2 });
+  });
+  it('loads a character saved before maneuvers existed', () => {
+    const saved = JSON.parse(JSON.stringify(grappler()));
+    delete saved.session;
+    const result = evaluate(saved);
+    expect(result.stats.cmb).not.toBeNull();
+    expect(result.progression.maneuvers).toHaveLength(10);
+  });
+  it('shows a Fearless Zeal bonus that grows with the level', () => {
+    const zeal = (count: number) => base({
+      raceId: 'human', classId: 'fighter', favoredClassIds: ['fighter'], baseScores: { str: 14, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+      picks: { 'human-adjustment': ['racial-str'] },
+      advancement: Array.from({ length: count - 1 }, (_, index) => level('fighter', index === 5 ? { picks: { 'level-feat:character:7': ['fearless-zeal-story'] } } : {})),
+    });
+    const line = (count: number) => evaluate(zeal(count)).conditionals.find(({ target, vs }) => target === 'attack' && vs === 'for one roll per day')?.value;
+    expect(line(9)).toBe(2);
+    expect(line(10)).toBe(4);
+  });
+  it('counts Tiger Claws only while the style is on', () => {
+    const tiger = (activeStates: string[]) => base({
+      raceId: 'human', classId: 'monk', favoredClassIds: ['monk'], baseScores: { str: 16, dex: 14, con: 12, int: 10, wis: 14, cha: 10 },
+      picks: { 'human-adjustment': ['racial-str'], 'monk-bonus-feat:monk:1': ['monk-bonus-feat-dodge'] },
+      advancement: [level('monk'), level('monk', { picks: { 'level-feat:character:3': ['tiger-style'] } }), level('monk'), level('monk', { picks: { 'level-feat:character:5': ['tiger-claws'] } })],
+      activeStates,
+    });
+    const lines = (states: string[]) => evaluate(tiger(states)).conditionals.filter(({ vs }) => vs.includes('Tiger Claws'));
+    expect(lines([])).toEqual([]);
+    expect(lines(['tiger-style'])).toEqual([expect.objectContaining({ value: 2, vs: 'to bull rush after a two-handed Tiger Claws hit' })]);
+  });
+  it('marks the bonus that does not stack in the grapple popup', () => {
+    const choices = withSession({ ...grappler(), inventory: inventory([worn('anacondas-coils')]) },
+      { custom: [{ id: 'g', label: 'Guidance', value: 2, bonusType: 'competence', target: { kind: 'stat', stat: 'cmb' } }] });
+    const sheet = evaluate(choices).progression;
+    const popup = explain({ catalog: coreCatalog, choices, characterId: 'c', sheet, combat: false }, 'maneuver:grapple:cmb')!;
+    expect(popup.sections[0]!.parts.filter(({ dropped }) => dropped)).toHaveLength(1);
+    expect(popup.sections[0]!.adds).toBe(true);
   });
 });

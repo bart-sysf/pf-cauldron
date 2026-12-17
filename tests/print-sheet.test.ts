@@ -179,6 +179,8 @@ describe('situational bonuses on the print sheet', () => {
         ...(at === 6 ? { 'fighter-bonus:fighter:6': ['throw-anything'] } : {}), ...(at === 8 ? { 'fighter-bonus:fighter:8': ['opening-volley'] } : {}),
       })),
     };
+    // Open actions such as skill ranks are fine; no pick may fail a rule.
+    expect(evaluate(halfling).mechanicalIssues.filter(({ message }) => /prerequisite|require|can't|cannot|not allowed|no longer/i.test(message))).toEqual([]);
     const printed = sheet(halfling);
     const lines = [...printed.saveNotes, ...printed.combatNotes];
     expect(lines).toContain('+4 circumstance attack to confirm critical hits (Critical Focus)');

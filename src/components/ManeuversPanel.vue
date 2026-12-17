@@ -20,7 +20,7 @@ const closing = computed(() => {
 });
 const lineText = (line: ReturnType<typeof situationalLines>[number]) =>
   `${conditionalAmount(line)} ${line.target.toUpperCase()} ${vsText(line.vs)} · ${line.sources.join(', ')}`;
-const general = computed(() => situationalLines(props.combat.trace.conditionals.filter(({ maneuvers }) => !maneuvers), ['cmb']).map((line) => panelLine(line, undefined)));
+const general = computed(() => situationalLines(props.combat.trace.conditionals.filter(({ maneuvers }) => !maneuvers), ['cmb']).map((line) => panelLine(line)));
 </script>
 
 <template>
