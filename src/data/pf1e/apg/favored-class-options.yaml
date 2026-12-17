@@ -28,7 +28,7 @@ entries:
     note: "Add +1 to the fighter's CMD when resisting a bull rush or trip."
     prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: fighter }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against bull rush or trip" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [bull-rush, trip] }
   - id: apg-favored-dwarf-paladin
     name: "+1 concentration for paladin spells"
     groupId: favored-benefit
@@ -72,7 +72,7 @@ entries:
     note: "Add +1 to the elf's CMD when resisting a disarm or sunder attempt."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: bard }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or sunder" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [disarm, sunder] }
   - id: apg-favored-elf-fighter
     name: "+1 CMD against disarm or sunder"
     groupId: favored-benefit
@@ -81,15 +81,16 @@ entries:
     note: "Add +1 to the elf's CMD when resisting a disarm or sunder attempt."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: fighter }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or sunder" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [disarm, sunder] }
   - id: apg-favored-elf-ranger
     name: "+1/2 critical confirmation with an elven weapon"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2, max: 4 }
     note: "Choose a weapon from the following list: longbow, longsword, rapier, shortbow, short sword, or any weapon with \"elven\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: ranger }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: circumstance, vs: "to confirm critical hits with your chosen weapon (not with Critical Focus)" }
   - id: apg-favored-elf-sorcerer
     name: "+1/2 use of a 1st-level bloodline power"
     groupId: favored-benefit
@@ -174,7 +175,7 @@ entries:
     note: "Add +1 to the fighter's CMD when resisting a disarm or overrun."
     prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: fighter }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against disarm or overrun" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [disarm, overrun] }
   - id: apg-favored-half-elf-ranger
     name: "+1 skill rank for the animal companion"
     groupId: favored-benefit
@@ -253,7 +254,7 @@ entries:
     note: "Add +1 to the fighter's CMD when resisting a grapple or trip."
     prerequisites: [{ kind: race, id: halfling }, { kind: class, id: fighter }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against grapple or trip" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [grapple, trip] }
   - id: apg-favored-halfling-monk
     name: "+1 CMD against grapple and +1/2 stunning attack"
     groupId: favored-benefit
@@ -262,7 +263,7 @@ entries:
     note: "Add +1 to the monk's CMD when resisting a grapple and +1/2 to the number of stunning attacks he can attempt per day."
     prerequisites: [{ kind: race, id: halfling }, { kind: class, id: monk }]
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against grapple" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [grapple] }
   - id: apg-favored-halfling-paladin
     name: "+1/2 HP for lay on hands"
     groupId: favored-benefit
@@ -284,10 +285,11 @@ entries:
     name: "+1/2 critical confirmation with a halfling weapon"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2, max: 4 }
     note: "Choose a weapon from the following list: sling, dagger, or any weapon with \"halfling\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
     prerequisites: [{ kind: race, id: halfling }, { kind: class, id: rogue }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: circumstance, vs: "to confirm critical hits with your chosen weapon (not with Critical Focus)" }
   - id: apg-favored-human-barbarian
     name: "+1/2 trap sense"
     groupId: favored-benefit

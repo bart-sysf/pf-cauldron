@@ -264,7 +264,9 @@ entries:
         - cleric
         - druid
         - inquisitor
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 }, max: 5 }, bonusType: sacred, vs: "against polymorph, petrification and transmutation" }
+    uses: { amount: 1, per: day }
   - id: domain-subdomain-thirst
     name: Wilting Glare
     type: Su

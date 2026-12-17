@@ -30,7 +30,8 @@ entries:
     name: "Subject of Study"
     source: { kind: "option", optionIds: ["cc-trait-subject-of-study"], levelOf: [] }
     summary: "Choose a non-humanoid creature type (and subtype for outsiders). +1 bonus on damage rolls against creatures of that type."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 1, vs: against your chosen creature type }
   - id: "trait-teachers-pet"
     name: "Teacher's Pet"
     source: { kind: "option", optionIds: ["cc-trait-teachers-pet"], levelOf: [] }

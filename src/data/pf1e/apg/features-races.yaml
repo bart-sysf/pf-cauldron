@@ -12,14 +12,16 @@ entries:
     name: Craftsman
     source: { kind: option, optionIds: [apg-dwarf-craftsman], levelOf: [] }
     summary: "+2 racial bonus on Craft or Profession checks that create objects from metal or stone."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft, value: 2, bonusType: racial, vs: to create objects from metal or stone }
+      - { kind: skill-modifier, skill: profession, value: 2, bonusType: racial, vs: to create objects from metal or stone }
   - id: dwarf-deep-warrior
     name: Deep warrior
     source: { kind: option, optionIds: [apg-dwarf-deep-warrior], levelOf: [] }
     summary: "Dodge aberrations more easily and grapple them better."
     effects:
       - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge, vs: "monsters of the aberration type" }
-      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: racial, vs: "to grapple aberrations or continue such a grapple" }
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: racial, maneuvers: [grapple], vs: "against aberrations"}
   - id: dwarf-lorekeeper
     name: Lorekeeper
     source: { kind: option, optionIds: [apg-dwarf-lorekeeper], levelOf: [] }
@@ -38,7 +40,7 @@ entries:
     source: { kind: option, optionIds: [apg-dwarf-relentless], levelOf: [] }
     summary: "Better at bull rushing and overrunning while both of you stand on the ground."
     effects:
-      - { kind: stat-modifier, stat: cmb, value: 2, vs: "to bull rush or overrun while you and your opponent stand on the ground" }
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [bull-rush, overrun], vs: "while you and your opponent stand on the ground"}
   - id: dwarf-stonesinger
     name: Stonesinger
     source: { kind: option, optionIds: [apg-dwarf-stonesinger], levelOf: [] }
@@ -209,7 +211,7 @@ entries:
     source: { kind: option, optionIds: [apg-half-orc-gatecrasher], levelOf: [] }
     summary: "+2 on Strength checks to break objects and on sunder attempts."
     effects:
-      - { kind: stat-modifier, stat: cmb, value: 2, vs: "to sunder" }
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [sunder] }
   - id: half-orc-plagueborn
     name: Plagueborn
     source: { kind: option, optionIds: [apg-half-orc-plagueborn], levelOf: [] }
@@ -254,7 +256,8 @@ entries:
     name: Low blow
     source: { kind: option, optionIds: [apg-halfling-low-blow], levelOf: [] }
     summary: "+1 on critical confirmation rolls against larger opponents."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: to confirm critical hits against larger foes }
   - id: halfling-outrider
     name: Outrider
     source: { kind: option, optionIds: [apg-halfling-outrider], levelOf: [] }

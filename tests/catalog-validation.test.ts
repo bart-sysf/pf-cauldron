@@ -49,6 +49,11 @@ entries:
     ['{ kind: spell-modifier, stat: dc, value: 1, subschools: [missing] }', /subschools/],
     ['{ kind: spell-modifier, stat: dc, value: 1, descriptors: [missing-tag] }', /descriptors\.0: unknown reference missing-tag/],
     ['{ kind: skill-modifier, skill: knowledge, value: 2, atTenRanks: 4 }', /atTenRanks needs a single skill/],
+    ['{ kind: stat-modifier, stat: ac, value: 2, maneuvers: [trip] }', /maneuvers apply to cmb and cmd only/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [kick] }', /maneuvers/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [trip, trip] }', /maneuvers must be unique/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [trip], weaponGroup: axes }', /maneuvers take no weapon or weaponGroup/],
+    ['{ kind: maneuver-safe, maneuvers: [] }', /maneuvers/],
   ])('rejects the effect %s', (effect, error) => {
     const yaml = `kind: features
 entries:

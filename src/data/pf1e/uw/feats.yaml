@@ -24,7 +24,8 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: disguise, value: 6 }
       - { kind: skill-ranks, id: knowledge-nature, value: 6 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 2, vs: to pass as an animal with its pelt }
   - id: aquatic-combatant
     name: "Aquatic Combatant"
     category: combat
@@ -46,7 +47,9 @@ entries:
     note: "Cold environments count as one severity step lower. Gain +2 Perception against creatures with a racial Stealth bonus in snow, and +4 on checks and saves against blindness or dazzling from ice or snow glare."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-cold }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, vs: against creatures with a racial Stealth bonus in snow }
+      - { kind: stat-modifier, stat: saves, value: 4, vs: against blindness or dazzling from ice or snow glare }
   - id: beast-hunter
     name: "Beast Hunter"
     category: combat
@@ -212,14 +215,17 @@ entries:
     note: "Gain +4 Acrobatics to reduce dive damage and +4 Perception in dim or dark water. On a successful Swim check to descend at least 45 degrees, swim half speed as a move action or full speed as a full-round action. With a swim speed, add 10 feet to a move action spent entirely descending. Hold your breath for three times your Constitution score in rounds. Gain +4 on Constitution checks to hold it longer or resist underwater cold. Halve deep-water pressure damage."
     prerequisites:
       - { kind: feat, id: endurance }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 4, vs: to reduce dive damage }
+      - { kind: skill-modifier, skill: perception, value: 4, vs: in dim or dark water }
   - id: desert-dweller
     name: "Desert Dweller"
     category: general
     note: "Treat heat as one severity step lower, or two with a stacking ability such as Torrid Tolerance. Drink half the normal water and gain +4 on Constitution checks against thirst. Gain +4 on checks and saves against glare-induced blindness or dazzling and against desert mirages."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-desert }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, vs: against desert mirages and blindness or dazzling from glare }
   - id: disruptive-companion
     name: "Disruptive Companion"
     category: combat
@@ -233,7 +239,8 @@ entries:
     note: "Distance adds only +1 to visual Perception DC per 50 feet in bright or normal light, or per 20 feet in dim light. Gain +2 circumstance on ranged attacks past 100 feet."
     prerequisites:
       - { kind: skill-ranks, id: perception, value: 3 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: 2, bonusType: circumstance, vs: on attacks beyond 100 feet }
   - id: earth-magic
     name: "Earth Magic"
     category: general
@@ -309,7 +316,10 @@ entries:
     prerequisites:
       - { kind: minimum-ability, ability: wis, value: 13 }
       - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 2 }, { kind: skill-ranks, id: knowledge-planes, value: 2 }] }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: against fey, atTenRanks: 4 }
+      - { kind: skill-modifier, skill: diplomacy, value: 2, vs: against fey, atTenRanks: 4 }
+      - { kind: skill-modifier, skill: sense-motive, value: 2, vs: against fey, atTenRanks: 4 }
   - id: fey-performance
     name: "Fey Performance"
     category: general
@@ -323,7 +333,8 @@ entries:
     note: "Gain +2 morale on saves against fey creatures' enchantment and illusion spells and spell-like abilities."
     prerequisites:
       - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 3 }, { kind: skill-ranks, id: knowledge-planes, value: 3 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale, vs: "against fey creatures' enchantments and illusions" }
   - id: flinging-charge
     name: "Flinging Charge"
     category: combat
@@ -347,7 +358,9 @@ entries:
     note: "Ignore light and heavy undergrowth as difficult terrain and ignore their Acrobatics and Stealth DC increases. Adjacent trees grant +1 cover AC, or +2 cover AC and +1 Reflex with two or more trees."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-forest }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, vs: "with an adjacent tree for cover (+2 with two or more)" }
+      - { kind: stat-modifier, stat: ref, value: 1, vs: with two or more adjacent trees }
   - id: frightful-shape
     name: "Frightful Shape"
     category: general
@@ -366,7 +379,8 @@ entries:
       - { kind: feat, id: improved-beast-hunter }
       - { kind: minimum-bab, value: 6 }
       - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 6 }, { kind: skill-ranks, id: survival, value: 6 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 4, vs: to confirm critical hits against animals native to your chosen terrains }
   - id: greater-hunters-bond
     name: "Greater Hunter's Bond"
     category: combat
@@ -418,7 +432,8 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: craft-armor, value: 3 }
       - { kind: skill-ranks, id: knowledge-nature, value: 3 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-armor, value: 4, vs: to make armor or shields from hides }
   - id: ice-climber
     name: "Ice Climber"
     category: general
@@ -426,7 +441,11 @@ entries:
     prerequisites:
       - { kind: any-of, rules: [{ kind: feat, id: arctic-adaptation }, { kind: feat, id: mountaineer }] }
       - { kind: skill-ranks, id: climb, value: 2 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 5, vs: on slippery surfaces }
+      - { kind: skill-modifier, skill: acrobatics, value: 5, vs: to balance on slippery surfaces }
+      - { kind: skill-modifier, skill: perception, value: 5, vs: to spot avalanches }
+      - { kind: stat-modifier, stat: ref, value: 2, bonusType: circumstance, vs: to avoid avalanches }
   - id: improved-beast-hunter
     name: "Improved Beast Hunter"
     category: combat
@@ -435,7 +454,10 @@ entries:
       - { kind: feat, id: beast-hunter }
       - { kind: minimum-bab, value: 3 }
       - { kind: any-of, rules: [{ kind: skill-ranks, id: knowledge-nature, value: 3 }, { kind: skill-ranks, id: survival, value: 3 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 4, vs: against larger animals native to your chosen terrains }
+      - { kind: stat-modifier, stat: cmd, value: 4, vs: against larger animals native to your chosen terrains }
+      - { kind: stat-modifier, stat: ref, value: 2, vs: against larger animals native to your chosen terrains }
   - id: improved-hunters-bond
     name: "Improved Hunter's Bond"
     category: combat
@@ -519,27 +541,37 @@ entries:
     note: "Gain +2 on saves against disease, poison and swarm distraction, +2 on Acrobatics and Climb to climb trees, and +2 Perception against creatures with a racial Stealth bonus in vegetation."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-jungle }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: "against disease, poison and swarm distraction" }
+      - { kind: skill-modifier, skill: acrobatics, value: 2, vs: to climb trees }
+      - { kind: skill-modifier, skill: climb, value: 2, vs: to climb trees }
+      - { kind: skill-modifier, skill: perception, value: 2, vs: against creatures with a racial Stealth bonus in vegetation }
   - id: live-off-the-land
     name: "Live off the Land"
     category: general
     note: "You and allies you assist can forage at full speed. Gain +4 Survival for foraging. In favored terrain, add half your terrain bonus to the caster level of spells that create edible food or potable water."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 4, vs: to forage }
   - id: moontouched
     name: "Moontouched"
     category: general
     note: "At night with at least part of the moon visible to you, gain +2 Fortitude and Reflex and take −2 Will."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 2, vs: at night with the moon in sight }
+      - { kind: stat-modifier, stat: ref, value: 2, vs: at night with the moon in sight }
+      - { kind: stat-modifier, stat: will, value: -2, vs: at night with the moon in sight }
   - id: mountaineer
     name: "Mountaineer"
     category: general
     note: "Gain +2 Climb on natural rock and +4 Fortitude against altitude fatigue and sickness. After 24 hours at a dangerous altitude, treat it as one step lower. After a week, ignore its fatigue and sickness. Lose this acclimation after more than a week at a lower altitude."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-mountain }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 2, vs: on natural rock }
+      - { kind: stat-modifier, stat: fort, value: 4, vs: against altitude fatigue and sickness }
   - id: mutated-shape
     name: "Mutated Shape"
     category: general
@@ -588,20 +620,24 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: bluff, value: 3 }
       - { kind: skill-ranks, id: stealth, value: 3 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, bonusType: circumstance, vs: "to feint with this feat in bright light (+4 in natural sunlight)" }
   - id: plains-nomad
     name: "Plains Nomad"
     category: general
     note: "You and your ridden mount gain +2 on Constitution checks against hustling or forced-march damage and fatigue. Double it on plains, where it also applies to Survival for navigation, foraging, weather protection and forecasting."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-plains }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 4, vs: "in plains terrain to navigate, forage and handle weather" }
   - id: river-raider
     name: "River Raider"
     category: combat
     note: "Gain +2 Swim and Stealth while swimming in calm or rough water. If you start a surprise round in water and can act, take a move and a standard action. Full-round actions remain unavailable."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 2, vs: in calm or rough water }
+      - { kind: skill-modifier, skill: stealth, value: 2, vs: while swimming in calm or rough water }
   - id: rubble-skirmisher
     name: "Rubble Skirmisher"
     category: combat
@@ -610,14 +646,19 @@ entries:
       - { kind: minimum-ability, ability: dex, value: 13 }
       - { kind: feat, id: nimble-moves }
       - { kind: minimum-bab, value: 2 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: circumstance, vs: in naturally difficult terrain }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: circumstance, vs: in naturally difficult terrain }
   - id: scion-of-the-land
     name: "Scion of the Land"
     category: general
     note: "When a terrain ability lets you travel without tracks, extend that benefit to allies with this feat within 60 feet. If one of those allies can already move normally there without tracks, gain +1 on Knowledge (nature), Perception and Survival in that terrain."
     prerequisites:
       - { kind: skill-ranks, id: survival, value: 1 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-nature, value: 1, vs: in terrain where you and an ally with this feat both leave no tracks }
+      - { kind: skill-modifier, skill: perception, value: 1, vs: in terrain where you and an ally with this feat both leave no tracks }
+      - { kind: skill-modifier, skill: survival, value: 1, vs: in terrain where you and an ally with this feat both leave no tracks }
   - id: storm-survivor
     name: "Storm Survivor"
     category: general
@@ -625,14 +666,20 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: knowledge-nature, value: 2 }
       - { kind: skill-ranks, id: survival, value: 2 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, bonusType: circumstance, vs: during storms, atTenRanks: 4 }
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: during storms, atTenRanks: 4 }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: circumstance, vs: "against a storm's effects" }
   - id: swamper
     name: "Swamper"
     category: general
     note: "Gain +2 on Climb, Swim and balance-related Acrobatics on slippery ground. Cross bogs at full speed, see twice as far through fog, mist, murky water or vegetation, and ignore their concealment for adjacent creatures."
     prerequisites:
       - { kind: class-feature, id: ranger-favored-terrain-swamp }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 2, vs: on slippery ground }
+      - { kind: skill-modifier, skill: swim, value: 2, vs: in bogs and marshes }
+      - { kind: skill-modifier, skill: acrobatics, value: 2, vs: to balance on slippery ground }
   - id: tenacious-hunter
     name: "Tenacious Hunter"
     category: general
@@ -724,7 +771,8 @@ entries:
     note: "Gain +2 on saves against hags' and witches' hexes, spells and spell-like or supernatural abilities. When you confirm a critical hit against one, allies under its mind-affecting effect may immediately spend an immediate action to save again."
     prerequisites:
       - { kind: feat, id: iron-will }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: "against hags' and witches' hexes, spells and abilities" }
   - id: wolf-savage
     name: "Wolf Savage"
     category: combat
@@ -754,7 +802,8 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: feat, id: wolf-style }
       - { kind: skill-ranks, id: knowledge-nature, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: 2, vs: as an attack of opportunity, when: wolf-style }
   - id: wood-crafter
     name: "Wood Crafter"
     category: general
@@ -762,7 +811,8 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: craft-armor, value: 3 }
       - { kind: skill-ranks, id: knowledge-nature, value: 3 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-armor, value: 4, vs: to make wooden armor or shields }
   - id: woodland-wraith
     name: "Woodland Wraith"
     category: combat
@@ -779,7 +829,8 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: craft-alchemy, value: 6 }
       - { kind: skill-ranks, id: survival, value: 6 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: 2, vs: to preserve harvested poison }
   - id: improved-natural-poison-harvester
     name: "Improved Natural Poison Harvester"
     category: general

@@ -324,7 +324,7 @@ entries:
     requires: { armorCategories: [light, medium] }
     note: "+4 CMD against overrun and trip and on Acrobatics to keep your balance. Dropping prone is a move action."
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 4, vs: "against overrun and trip" }
+      - { kind: stat-modifier, stat: cmd, value: 4, maneuvers: [overrun, trip] }
   - id: bitter
     name: "Bitter"
     appliesTo: [armor]

@@ -314,7 +314,8 @@ entries:
     minLevel: 15
     type: Ex
     summary: "Once per round, when an enemy hits you or an adjacent ally of your faith in melee, make an attack of opportunity against it with +2 morale. If its hit was a critical hit, treat it as your challenge target for this attack."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, bonusType: morale, vs: on the attack of opportunity from Retribution }
   - id: cavalier-order-sword-challenge
     name: "Order challenge"
     source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }

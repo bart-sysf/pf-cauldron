@@ -58,8 +58,8 @@ entries:
     values:
       - {label: "Damage against objects", amount: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, format: "bonus"}
     effects:
-      - {kind: "stat-modifier", stat: "cmb", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, vs: "to sunder"}
-      - {kind: "stat-modifier", stat: "cmd", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, vs: "to sunder"}
+      - {kind: "stat-modifier", stat: "cmb", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, maneuvers: [sunder]}
+      - {kind: "stat-modifier", stat: "cmd", value: {table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]]}, maneuvers: [sunder]}
   - id: fighter-two-handed-overhand-chop
     name: "Overhand chop"
     source: { kind: class, classId: fighter, featureId: fighter-two-handed-overhand-chop }

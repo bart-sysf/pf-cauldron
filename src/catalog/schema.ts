@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames, creatureTypes, deityGroups, spellSubschools } from './types';
+import { alignmentNames, creatureTypes, deityGroups, maneuverNames, spellSubschools, type ManeuverId } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -97,14 +97,22 @@ const abilityAdjustment = z.strictObject({
   ability: z.union([ability, z.literal('chosen')]),
   value: integer,
 });
+const maneuverId = z.enum(Object.keys(maneuverNames) as [ManeuverId, ...ManeuverId[]]);
+const maneuverList = z.array(maneuverId).min(1).refine((list) => new Set(list).size === list.length, 'maneuvers must be unique.');
 const statModifier = z.strictObject({
   kind: z.literal('stat-modifier'),
   stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'melee-damage', 'cmb', 'cmd', 'speed']),
   value: amount,
   weapon: id.optional(),
   weaponGroup: weaponGroup.optional(),
+  maneuvers: maneuverList.optional(),
   ...qualifiers,
-});
+}).refine((e) => e.maneuvers === undefined || e.stat === 'cmb' || e.stat === 'cmd',
+  { path: ['maneuvers'], error: 'maneuvers apply to cmb and cmd only.' })
+  .refine((e) => e.maneuvers === undefined || (e.weapon === undefined && e.weaponGroup === undefined),
+    { path: ['maneuvers'], error: 'maneuvers take no weapon or weaponGroup.' });
+/** The character does not provoke an attack of opportunity when performing these maneuvers. */
+const maneuverSafe = z.strictObject({ kind: z.literal('maneuver-safe'), maneuvers: maneuverList });
 const abilityBonus = z.strictObject({
   kind: z.literal('ability-bonus'), ability, value: amount, bonusType,
   when: id.optional(), minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
@@ -207,7 +215,7 @@ const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
-  spellList, spellListChoice, armorAdjustment, shieldBonus, spellModifier,
+  spellList, spellListChoice, armorAdjustment, shieldBonus, spellModifier, maneuverSafe,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -326,12 +334,12 @@ const choiceOption = z.strictObject({
   featuresOf: id.optional(),
   companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
-  favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
+  favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional(), max: z.number().int().min(1).max(20).optional() }).optional(),
   prerequisites: z.array(prerequisite),
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
     abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
-    featureModifier, extraChoice, abilitySubstitute, spellModifier,
+    featureModifier, extraChoice, abilitySubstitute, spellModifier, maneuverSafe,
   ])),
 });
 

@@ -78,7 +78,7 @@ An alternate racial trait is a `choice-options` entry in an `alternate-racial-tr
 
 A choice grant with `trait` belongs to that race feature and disappears when the trait is replaced. A grant with `requiresOption` exists only while that option is an effective pick. Race effects of kind `extra-feat` and `skill-ranks` take a `trait` too, and a race's `favoredClassTrait` names the trait that gives its second favored class.
 
-A favored class option is a `choice-options` entry in `favored-benefit` with `favored: { perPicks: n }`. Its numeric stat, skill or feature-use effects apply once for every `n` picks, rounded down, multiplied by that count. The dwarf fighter option is the example.
+A favored class option is a `choice-options` entry in `favored-benefit` with `favored: { perPicks: n, max: m }`. Its numeric stat, skill or feature-use effects apply once for every `n` picks, rounded down, multiplied by that count; `max` (1 to 20) caps the number of steps at the printed maximum. The dwarf fighter option is the example.
 
 The `races` prerequisite (`ids` of at least two races) passes for any listed race. The `racial-trait` prerequisite passes while any listed race feature is active, so a replaced trait fails it. A metamagic feat can set `metamagic: 0` for no level increase.
 
@@ -149,7 +149,7 @@ A `features` document describes what a feature does on the sheet. Put it in a fi
 
 Any number can be a plain value or a `Scale`. A Scale adds an optional `base`, a `level` term (`multiplier`, `divisor` and `offset`, rounded down), a `table` of `[level, value]` rows (the highest row at or below the level applies), an `ability` modifier (`abilityPositive` ignores penalties) and a `min` and `max`. Rage rounds per day are `{ base: 2, level: { multiplier: 2 }, ability: con }`. Use `uses`, `dc` and `values` to show these numbers on the sheet, and `effects` to change statistics, skills, defenses and senses. Bonuses carry a `bonusType`. Same-type bonuses take the highest, except `untyped` and `dodge` bonuses, which sum. Penalties always sum.
 
-An effect with `vs` never changes a total. It appears as its own line, such as `Will +1 vs fear (Bravery)`. A feature with `state` becomes a toggle on the dashboard, and an effect with `when` applies only while that state is on. The toggle is saved with the character in `activeStates`.
+An effect with `vs` never changes a total. It appears as its own line, such as `Will +1 vs fear (Bravery)`. A condition that starts with `with`, `in`, `to`, `for`, `against`, `while`, `when`, `on`, `during`, `under`, `at`, `after` or `as` is shown as written; any other gets `vs ` in front. A `stat-modifier` on `cmb` or `cmd` takes `maneuvers: [trip, disarm]` (at least one, no duplicates, from bull-rush, dirty-trick, disarm, drag, grapple, overrun, reposition, steal, sunder, trip; never with `weapon` or `weaponGroup`). Without `vs` it counts in the CMB or CMD of those maneuvers in the Maneuvers panel and nowhere else, and it still shows as a line such as `+4 to trip`. With `vs` it stays a line of those maneuvers, such as `+4 racial CMD while standing on the ground`. The effect `{ kind: maneuver-safe, maneuvers: [trip] }` marks maneuvers that don't provoke an attack of opportunity. Homebrew can't use `maneuvers`. A feature with `state` becomes a toggle on the dashboard, and an effect with `when` applies only while that state is on. The toggle is saved with the character in `activeStates`.
 
 ```yaml
 kind: features

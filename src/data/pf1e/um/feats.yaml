@@ -379,7 +379,10 @@ entries:
     note: "When using your voice, gain +1 to Bluff, Diplomacy and Perform (oratory), rising to +3 individually for each skill at 10 ranks."
     prerequisites:
       - { kind: minimum-ability, ability: cha, value: 15 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1, vs: when you use your voice, atTenRanks: 3 }
+      - { kind: skill-modifier, skill: diplomacy, value: 1, vs: when you use your voice, atTenRanks: 3 }
+      - { kind: skill-modifier, skill: perform-oratory, value: 1, vs: when you use your voice, atTenRanks: 3 }
   - id: wild-speech
     name: "Wild Speech"
     category: general

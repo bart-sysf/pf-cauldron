@@ -35,7 +35,7 @@ export function favoredPicks(catalog: Catalog, choices: CharacterChoices): Map<s
 }
 
 function steps(option: ChoiceOption, count: number) {
-  return Math.floor(count / (option.favored?.perPicks ?? 1));
+  return Math.min(option.favored?.max ?? Infinity, Math.floor(count / (option.favored?.perPicks ?? 1)));
 }
 
 function scaled(effect: Effect, factor: number): Effect {

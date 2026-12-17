@@ -100,4 +100,6 @@ entries:
     name: "Zealous"
     source: { kind: "option", optionIds: ["uca-drawback-zealous"], levelOf: [] }
     summary: "–5 penalty on your first attack roll against a creature you know worships a different religion, with a +2 trait bonus on that attack's damage roll."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: -5, vs: on your first attack against a follower of another religion }
+      - { kind: stat-modifier, stat: damage, value: 2, bonusType: trait, vs: on your first attack against a follower of another religion }

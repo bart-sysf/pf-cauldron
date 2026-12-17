@@ -8,6 +8,7 @@ import GunslingerPanel from './GunslingerPanel.vue';
 import InspirationPanel from './InspirationPanel.vue';
 import KiPanel from './KiPanel.vue';
 import MagusPanel from './MagusPanel.vue';
+import ManeuversPanel from './ManeuversPanel.vue';
 import DefensePanel from './DefensePanel.vue';
 import MountedPanel from './MountedPanel.vue';
 import MovementPanel from './MovementPanel.vue';
@@ -38,6 +39,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
   <div v-if="wide" class="equipment-columns table-columns combat-columns">
     <div class="equipment-main">
       <AttacksPanel v-bind="full" />
+      <ManeuversPanel v-bind="full" />
       <ActivatedItems v-bind="shared" />
       <GunslingerPanel v-bind="full" />
       <InspirationPanel v-bind="shared" />
@@ -66,6 +68,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
     <AfflictionsPanel v-bind="shared" />
     <TableCompanion v-bind="shared" />
     <AttacksPanel v-bind="full" />
+    <ManeuversPanel v-bind="full" />
     <ActivatedItems v-bind="shared" />
     <GunslingerPanel v-bind="full" />
     <InspirationPanel v-bind="shared" />

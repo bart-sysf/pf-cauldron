@@ -1,9 +1,9 @@
 /** Explains the sheet's calculated numbers. Totals come from the sheet; the parts are rebuilt from its `trace`. */
-import { abilityNames, type AbilityId, type BonusType, type Catalog, type Effect } from '../catalog/types';
+import { abilityNames, type AbilityId, type BonusType, type Catalog, type Effect, type ManeuverId } from '../catalog/types';
 import { ageAdjustment, type CharacterChoices } from './character';
 import { characterHref, homebrewHref, levelEditHref, type CharacterView } from './character-sections';
-import { acCmdTypes, conditionalAmount, matchesSkill, partsOf, vsText, type Conditional, type TraceModifier } from './features';
-import { stack } from './modifiers';
+import { acCmdTypes, conditionalAmount, matchesSkill, partsOf, situationalLines, vsText, type TraceModifier } from './features';
+import { maneuverLines, ownItems, type ManeuverBab } from './maneuvers';
 import type { characterProgression } from './progression';
 import { scaleParts } from './scale';
 import { isExtractCaster } from './extracts';
@@ -12,7 +12,7 @@ import { castingModifier } from './spell-progression';
 
 export type StatKey = 'hp' | 'initiative' | 'ac' | 'touch' | 'flat' | 'fort' | 'ref' | 'will' | 'bab' | 'cmb' | 'cmd' | 'melee' | 'ranged' | 'speed';
 export type ExplainKey = StatKey | `ability:${AbilityId}` | `skill:${string}` | `weapon:${string}` | `feature:${string}`
-  | `slots:${string}:${number}`;
+  | `slots:${string}:${number}` | `maneuver:${ManeuverId}:${'cmb' | 'cmd'}`;
 export type Dropped = 'stacking' | 'max-dex' | 'touch' | 'lost-dex';
 export interface ExplainPart {
   label: string; value: number; bonusType?: BonusType; note?: string; session?: true;
@@ -133,7 +133,10 @@ function makeSection(id: string, title: string, total: number, format: ExplainSe
 /** The sheet an ability or skill is compared with. The Combat view's comparison, without states such as rage, has neither. */
 const without = ({ sheet, combat }: ExplainInput) => combat ? undefined : sheet.baseline;
 
-function statParts(input: ExplainInput, key: StatKey): Draft[] {
+/** What one maneuver adds to the general CMB or CMD: its own bonuses and its base attack bonus replacements. */
+interface ManeuverExtra { items: readonly TraceModifier[]; bab: readonly ManeuverBab[] }
+
+function statParts(input: ExplainInput, key: StatKey, extra?: ManeuverExtra): Draft[] {
   const { sheet } = input;
   const { trace, stats } = sheet;
   const href = links(input).modifier;
@@ -195,8 +198,9 @@ function statParts(input: ExplainInput, key: StatKey): Draft[] {
     case 'cmb': {
       const { ability, modifier, source } = trace.choices.cmb;
       return [
-        babPart(), part('Class level as base attack bonus', trace.cmbAdjustment), abilityPart(ability, modifier!, source),
-        size(trace.specialSize), ...mods('cmb'),
+        babPart(), ...(extra?.bab ?? []).map(({ label, value }) => part(label, value)),
+        part('Class level as base attack bonus', trace.cmbAdjustment), abilityPart(ability, modifier!, source),
+        size(trace.specialSize), ...modifierParts([...list('cmb'), ...extra?.items ?? []], href),
       ];
     }
     case 'cmd': {
@@ -210,7 +214,7 @@ function statParts(input: ExplainInput, key: StatKey): Draft[] {
         size(trace.specialSize),
         ...modifierParts(fromAc, href).map((entry): Draft =>
           trace.deniedDex && !entry.dropped && entry.bonusType === 'dodge' ? { ...entry, dropped: 'lost-dex' } : entry),
-        ...mods('cmd'),
+        ...modifierParts([...list('cmd'), ...extra?.items ?? []], href),
       ];
     }
     case 'melee':
@@ -402,24 +406,18 @@ function targetsOf(input: ExplainInput, key: ExplainKey): string[] {
 }
 
 function situationalFor(input: ExplainInput, key: ExplainKey) {
-  const [kind, classId = ''] = key.split(':');
+  const [kind, classId = '', stat] = key.split(':');
   if (kind === 'slots') {
     const mods = isExtractCaster(classId) ? [] : input.sheet.spellModifiers;
     return dcNotes(mods, classId).map((text) => ({ text, sources: [] as string[] }));
   }
-  const targets = targetsOf(input, key);
-  return input.sheet.trace.conditionals.flatMap(({ target, vs, items }) => {
-    if (vs === 'always' || !targets.includes(target)) return [];
-    // The weapon line already counts weapon-bound bonuses as "Weapon bonus".
-    const left = key.startsWith('weapon:')
-      ? items.filter(({ effect }) => !(effect?.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup))) : items;
-    const value = stack(left);
-    if (!left.length || value === 0) return [];
-    const bonusType = left[0]!.bonusType;
-    const sameType = bonusType && bonusType !== 'untyped' && left.every((item) => item.bonusType === bonusType);
-    const entry: Conditional = { target, vs, value, sources: [...new Set(left.map(({ source }) => source))], ...(sameType ? { bonusType } : {}) };
-    return [{ text: `${conditionalAmount(entry)} ${vsText(vs)} (${entry.sources.join(', ')})`, sources: entry.sources }];
-  });
+  const { trace } = input.sheet;
+  // A maneuver lists the general lines and its own conditions; the bonuses it counts are not situational.
+  const lines = kind === 'maneuver'
+    ? [...situationalLines(trace.conditionals.filter(({ maneuvers }) => !maneuvers), [stat!]),
+      ...maneuverLines(trace, classId as ManeuverId).filter(({ target }) => target === stat)]
+    : situationalLines(trace.conditionals, targetsOf(input, key), { skipWeaponBound: key.startsWith('weapon:') });
+  return lines.map((entry) => ({ text: `${conditionalAmount(entry)} ${vsText(entry.vs)} (${entry.sources.join(', ')})`, sources: entry.sources }));
 }
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -492,6 +490,14 @@ function sectionsFor(input: ExplainInput, key: ExplainKey): { title: string; sec
   if (kind === 'weapon') return weaponSections(input, key.slice('weapon:'.length));
   if (kind === 'feature') return featureSections(input, key.slice('feature:'.length));
   if (kind === 'slots') return slotSections(input, id, Number(level));
+  if (kind === 'maneuver') {
+    const stat = level as 'cmb' | 'cmd';
+    const total = sheet.maneuvers.find((entry) => entry.id === id)?.[stat];
+    if (total === null || total === undefined) return undefined;
+    const title = `${id.replace('-', ' ').replace(/^./, (first) => first.toUpperCase())} ${stat.toUpperCase()}`;
+    const extra = { items: ownItems(sheet.trace, stat, id as ManeuverId), bab: sheet.trace.maneuverBab.filter((entry) => entry.id === id) };
+    return { title, sections: [makeSection('total', title, total, stat === 'cmb' ? 'bonus' : 'number', statParts(input, stat, stat === 'cmb' ? extra : { ...extra, bab: [] }))] };
+  }
   const stat = key as StatKey;
   const total = sheet.stats[statFields[stat]];
   if (total === null || total === undefined) return undefined;

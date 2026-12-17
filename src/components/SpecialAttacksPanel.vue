@@ -32,7 +32,7 @@ const powers = computed(() => props.result.features.flatMap((view) => {
   const owner = props.catalog.features.find(({ id }) => id === view.id);
   if (!owner || view.usesMax === undefined || view.usesPer === undefined || view.usesMax < 1) return [];
   // Inspiration and Ninja ki have their own panels.
-  if (owner.state || view.id === 'investigator-inspiration' || view.id === ninjaKiFeature) return [];
+  if ((owner.state && !owner.state.story) || view.id === 'investigator-inspiration' || view.id === ninjaKiFeature) return [];
   const spent = Math.min(view.usesMax, state.value.spentUses[view.id] ?? 0);
   const lifeChannel = view.id === 'oracle-revelation-life-channel';
   const undeadServitude = view.id === 'oracle-revelation-bones-undead-servitude';
@@ -74,7 +74,7 @@ function step(power: typeof powers.value[number], direction: 1 | -1) {
   <section v-if="powers.length" class="table-panel special-panel" aria-labelledby="special-heading">
     <div class="panel-heading">
       <h2 id="special-heading">Special attacks</h2>
-      <span class="section-note">Class and domain powers</span>
+      <span class="section-note">Powers with limited uses</span>
     </div>
     <ul class="power-list">
       <li v-for="power in powers" :key="power.id" class="power">

@@ -8,18 +8,21 @@ entries:
     grantId: samurai-weapon-expertise
     note: "Draw the katana as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, vs: to confirm critical hits with a katana }
   - id: samurai-weapon-expertise-naginata
     name: "Naginata"
     groupId: class-features
     grantId: samurai-weapon-expertise
     note: "Draw the naginata as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, vs: to confirm critical hits with a naginata }
   - id: samurai-weapon-expertise-wakizashi
     name: "Wakizashi"
     groupId: class-features
     grantId: samurai-weapon-expertise
     note: "Draw the wakizashi as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, vs: to confirm critical hits with a wakizashi }

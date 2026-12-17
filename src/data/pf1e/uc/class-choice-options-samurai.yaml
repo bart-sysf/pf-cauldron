@@ -87,7 +87,8 @@ entries:
     grantId: samurai-weapon-expertise
     note: "Draw the longbow as a free action, +2 on critical confirmation rolls with it, and samurai levels count as fighter levels for feats that select it."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, vs: to confirm critical hits with a longbow }
   - id: cavalier-teamwork-back-to-back
     name: "Back to Back"
     groupId: class-features

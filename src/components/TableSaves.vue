@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { conditionalAmount, vsText } from '../engine/features';
+import { panelLine, situationalLines } from '../engine/features';
+import ConditionalLines from './ConditionalLines.vue';
 import ExplainNumber from './ExplainNumber.vue';
 import { signed, type TableProps } from './useTable';
 
@@ -14,12 +15,8 @@ const saves = computed(() => (['fort', 'ref', 'will'] as const).map((id) => {
   const tone = total === null || before === null || total === before ? undefined : total < before ? 'lower' : 'higher';
   return { id, name: `${saveNames[id]} (${ability.toUpperCase()})`, total, tone };
 }));
-const situational = computed(() => props.result.conditionals
-  .filter(({ target }) => ['fort', 'ref', 'will', 'saves'].includes(target))
-  .map((entry) => {
-    const prefix = entry.target === 'saves' ? '' : `${saveNames[entry.target as keyof typeof saveNames]} `;
-    return `${prefix}${conditionalAmount(entry)} ${vsText(entry.vs)} · ${entry.sources.join(', ')}`;
-  }));
+const situational = computed(() => situationalLines(props.result.progression.trace.conditionals, ['fort', 'ref', 'will', 'saves'])
+  .map((entry) => panelLine(entry, entry.target === 'saves' ? '' : saveNames[entry.target as keyof typeof saveNames])));
 const evasion = computed(() => props.result.features.some(({ id }) => id === 'rogue-evasion'));
 </script>
 
@@ -34,9 +31,9 @@ const evasion = computed(() => props.result.features.some(({ id }) => id === 'ro
     </ul>
     <template v-if="situational.length || evasion">
       <h3 class="skill-heading">Situational</h3>
-      <ul class="skill-situational">
-        <li v-for="line in situational" :key="line">{{ line }}</li>
-        <li v-if="evasion">Evasion · No damage on a successful Reflex save for half</li>
+      <ConditionalLines :lines="situational" />
+      <ul v-if="evasion" class="skill-situational">
+        <li>Evasion · No damage on a successful Reflex save for half</li>
       </ul>
     </template>
   </section>

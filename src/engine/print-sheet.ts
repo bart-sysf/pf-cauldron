@@ -109,6 +109,9 @@ const saveTargets: Record<string, string> = { fort: 'Fortitude', ref: 'Reflex', 
 const saves = [['fort', 'Fortitude'], ['ref', 'Reflex'], ['will', 'Will']] as const;
 const parenthetical = (value: string, detail: string) => value && detail ? `${value} (${detail})` : value || detail;
 
+/** The condition with its trailing space, or nothing for a bonus that always counts. */
+const condition = (vs: string) => vs === 'always' ? '' : `${vsText(vs)} `;
+
 export function printSheet(catalog: Catalog, choices: CharacterChoices, options: PrintOptions,
   texts?: ReadonlyMap<string, SpellText>): PrintSheet {
   const clean = cleanChoices(choices);
@@ -123,10 +126,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
     const text = `${conditionalAmount(entry)} `;
     const skillId = entry.target.startsWith('skill:') ? entry.target.slice(6) : undefined;
     if (skillId) {
-      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${vsText(entry.vs)} (${entry.sources.join(', ')})`]);
+      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${condition(entry.vs)}(${entry.sources.join(', ')})`]);
       return [];
     }
-    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${vsText(entry.vs)} (${entry.sources.join(', ')})`;
+    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${condition(entry.vs)}(${entry.sources.join(', ')})`;
     (['fort', 'ref', 'will', 'saves'].includes(entry.target) ? saveNotes : combatNotes).push(note);
     return [note];
   });

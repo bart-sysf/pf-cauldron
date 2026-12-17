@@ -1,0 +1,2622 @@
+{
+  "improved-bull-rush": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "bull-rush"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "bull-rush"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "bull-rush"
+        ]
+      }
+    ]
+  },
+  "greater-bull-rush": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "bull-rush"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-disarm": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "disarm"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "disarm"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "disarm"
+        ]
+      }
+    ]
+  },
+  "greater-disarm": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "disarm"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-grapple": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "grapple"
+        ]
+      }
+    ]
+  },
+  "greater-grapple": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-overrun": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "overrun"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "overrun"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "overrun"
+        ]
+      }
+    ]
+  },
+  "greater-overrun": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "overrun"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-sunder": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "sunder"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "sunder"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "sunder"
+        ]
+      }
+    ]
+  },
+  "greater-sunder": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "sunder"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-trip": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "trip"
+        ]
+      }
+    ]
+  },
+  "greater-trip": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "critical-focus": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 4,
+        "bonusType": "circumstance",
+        "vs": "to confirm critical hits"
+      }
+    ]
+  },
+  "endurance": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "swim",
+        "value": 4,
+        "vs": "to resist nonlethal damage from exhaustion"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "fort",
+        "value": 4,
+        "vs": "against hot or cold environments and suffocation"
+      }
+    ]
+  },
+  "mobility": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 4,
+        "bonusType": "dodge",
+        "vs": "against attacks of opportunity for moving in or out of a threatened area"
+      }
+    ]
+  },
+  "run": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 4,
+        "vs": "to jump after a running start"
+      }
+    ]
+  },
+  "throw-anything": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 1,
+        "bonusType": "circumstance",
+        "vs": "with thrown splash weapons"
+      }
+    ]
+  },
+  "weapon-focus-grapple": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 1
+      }
+    ]
+  },
+  "weapon-focus-ray": {
+    "file": "core/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 1,
+        "vs": "with rays"
+      }
+    ]
+  },
+  "improved-dirty-trick": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "dirty-trick"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "dirty-trick"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "dirty-trick"
+        ]
+      }
+    ]
+  },
+  "greater-dirty-trick": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "dirty-trick"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-drag": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "drag"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "drag"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "drag"
+        ]
+      }
+    ]
+  },
+  "greater-drag": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "drag"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-reposition": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "reposition"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "reposition"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "reposition"
+        ]
+      }
+    ]
+  },
+  "greater-reposition": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "reposition"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "improved-steal": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "steal"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "maneuvers": [
+          "steal"
+        ],
+        "value": 2
+      },
+      {
+        "kind": "maneuver-safe",
+        "maneuvers": [
+          "steal"
+        ]
+      }
+    ]
+  },
+  "greater-steal": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "steal"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "childlike": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "disguise",
+        "value": 2,
+        "vs": "to pose as a human child"
+      }
+    ]
+  },
+  "coordinated-defense": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 2,
+        "bonusType": "competence",
+        "vs": "with an adjacent ally who has this feat (+4 if the attacker is larger than both of you)"
+      }
+    ]
+  },
+  "coordinated-maneuvers": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "competence",
+        "vs": "with an adjacent ally who has this feat (+4 to break free from a grapple)"
+      }
+    ]
+  },
+  "duck-and-cover": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "vs": "against ranged attacks while an adjacent ally with this feat uses a shield"
+      }
+    ]
+  },
+  "improved-stonecunning": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 4,
+        "bonusType": "racial",
+        "vs": "to notice unusual stonework"
+      }
+    ]
+  },
+  "ironguts": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "bonusType": "racial",
+        "vs": "against ingested poison and effects that nauseate or sicken"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 2,
+        "vs": "to find food for yourself"
+      }
+    ]
+  },
+  "low-profile": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 1,
+        "bonusType": "dodge",
+        "vs": "against ranged attacks"
+      }
+    ]
+  },
+  "outflank": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 2,
+        "vs": "when flanking with an ally who has this feat"
+      }
+    ]
+  },
+  "paired-opportunists": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 4,
+        "bonusType": "circumstance",
+        "vs": "on attacks of opportunity against foes that you and an adjacent ally with this feat threaten"
+      }
+    ]
+  },
+  "pass-for-human": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "disguise",
+        "value": 10,
+        "vs": "to pass as a human"
+      }
+    ]
+  },
+  "smell-fear": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 4,
+        "vs": "to detect frightened creatures by scent"
+      }
+    ]
+  },
+  "steel-soul": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 4,
+        "bonusType": "racial",
+        "vs": "against spells and spell-like abilities (replaces Hardy's +2)"
+      }
+    ]
+  },
+  "stone-faced": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 4,
+        "vs": "to lie or hide your feelings or motives"
+      }
+    ]
+  },
+  "under-and-over": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 2,
+        "vs": "against a larger foe that just failed to grapple you"
+      }
+    ]
+  },
+  "underfoot": {
+    "file": "apg/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 4,
+        "bonusType": "dodge",
+        "vs": "to move past larger foes without provoking"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "bonusType": "dodge",
+        "vs": "against attacks of opportunity from larger foes for moving"
+      }
+    ]
+  },
+  "cavalier-order-star-retribution": {
+    "file": "apg/features-cavalier.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 2,
+        "bonusType": "morale",
+        "vs": "on the attack of opportunity from Retribution"
+      }
+    ]
+  },
+  "oracle-revelation-lore-focused-trance": {
+    "file": "apg/features-oracle.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": {
+          "level": {}
+        },
+        "vs": "against sonic effects and gaze attacks in a trance"
+      }
+    ]
+  },
+  "oracle-revelation-lore-think-on-it": {
+    "file": "apg/features-oracle.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "knowledge",
+        "value": 10,
+        "bonusType": "competence",
+        "vs": "for one retry per day"
+      }
+    ]
+  },
+  "oracle-revelation-nature-natural-divination": {
+    "file": "apg/features-oracle.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": {
+          "ability": "cha",
+          "abilityPositive": true
+        },
+        "bonusType": "insight",
+        "vs": "for one save after a reading"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "initiative",
+        "value": 4,
+        "bonusType": "insight",
+        "vs": "for one check after a reading"
+      }
+    ]
+  },
+  "dwarf-craftsman": {
+    "file": "apg/features-races.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft",
+        "value": 2,
+        "bonusType": "racial",
+        "vs": "to create objects from metal or stone"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "profession",
+        "value": 2,
+        "bonusType": "racial",
+        "vs": "to create objects from metal or stone"
+      }
+    ]
+  },
+  "halfling-low-blow": {
+    "file": "apg/features-races.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "vs": "to confirm critical hits against larger foes"
+      }
+    ]
+  },
+  "witch-familiar-hawk": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in bright light"
+      }
+    ]
+  },
+  "sorcerer-familiar-hawk": {
+    "file": "core/class-choice-options.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in bright light"
+      }
+    ]
+  },
+  "wizard-familiar-hawk": {
+    "file": "core/class-choice-options.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in bright light"
+      }
+    ]
+  },
+  "magus-familiar-hawk": {
+    "file": "um/class-choice-options-magus.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in bright light"
+      }
+    ]
+  },
+  "witch-familiar-owl": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in shadows or darkness"
+      }
+    ]
+  },
+  "sorcerer-familiar-owl": {
+    "file": "core/class-choice-options.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in shadows or darkness"
+      }
+    ]
+  },
+  "wizard-familiar-owl": {
+    "file": "core/class-choice-options.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in shadows or darkness"
+      }
+    ]
+  },
+  "magus-familiar-owl": {
+    "file": "um/class-choice-options-magus.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 3,
+        "vs": "on sight-based and opposed checks in shadows or darkness"
+      }
+    ]
+  },
+  "witch-familiar-king-crab": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "sorcerer-familiar-king-crab": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "wizard-familiar-king-crab": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "magus-familiar-king-crab": {
+    "file": "apg/class-choice-options-witch.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": 2
+      }
+    ]
+  },
+  "apg-favored-elf-ranger": {
+    "file": "apg/favored-class-options.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "circumstance",
+        "vs": "to confirm critical hits with your chosen weapon (not with Critical Focus)"
+      }
+    ],
+    "favored": {
+      "perPicks": 2,
+      "max": 4
+    }
+  },
+  "apg-favored-halfling-rogue": {
+    "file": "apg/favored-class-options.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "circumstance",
+        "vs": "to confirm critical hits with your chosen weapon (not with Critical Focus)"
+      }
+    ],
+    "favored": {
+      "perPicks": 2,
+      "max": 4
+    }
+  },
+  "acg-favored-half-orc-investigator": {
+    "file": "acg/favored-class-options.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "vs": "to confirm critical hits against the target of studied combat"
+      }
+    ],
+    "favored": {
+      "perPicks": 3,
+      "max": 5
+    }
+  },
+  "aa-trait-rough-and-ready": {
+    "file": "adventurers-armory/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "with a tool of a trade you have ranks in"
+      }
+    ]
+  },
+  "aa-trait-stage-magic": {
+    "file": "adventurers-armory/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perform",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "when you use an attention-getting alchemical item"
+      }
+    ]
+  },
+  "aa-trait-stealthy-escape": {
+    "file": "adventurers-armory/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "to seem still bound"
+      }
+    ]
+  },
+  "spell-denial-abjuration": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against abjuration spells"
+      }
+    ]
+  },
+  "spell-denial-conjuration": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against conjuration spells"
+      }
+    ]
+  },
+  "spell-denial-divination": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against divination spells"
+      }
+    ]
+  },
+  "spell-denial-enchantment": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against enchantment spells"
+      }
+    ]
+  },
+  "spell-denial-evocation": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against evocation spells"
+      }
+    ]
+  },
+  "spell-denial-illusion": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against illusion spells"
+      }
+    ]
+  },
+  "spell-denial-necromancy": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against necromancy spells"
+      }
+    ]
+  },
+  "spell-denial-transmutation": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against transmutation spells"
+      }
+    ]
+  },
+  "masked-intent": {
+    "file": "arcane-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 4,
+        "bonusType": "circumstance",
+        "vs": "on opposed checks while Nameless One applies"
+      }
+    ]
+  },
+  "aan-trait-founders-heritage": {
+    "file": "arcane-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "to influence citizens of Absalom"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "to influence citizens of Absalom"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "intimidate",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "to influence citizens of Absalom"
+      }
+    ]
+  },
+  "arg-ifrit-fire-starter": {
+    "file": "arg/features-races.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "morale",
+        "vs": "for one roll after you ignite a creature"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 1,
+        "bonusType": "morale",
+        "vs": "for one roll after you ignite a creature"
+      }
+    ]
+  },
+  "trait-subject-of-study": {
+    "file": "carrion-crown/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 1,
+        "vs": "against your chosen creature type"
+      }
+    ]
+  },
+  "divine-fighting-technique-torag": {
+    "file": "divine-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": {
+          "ability": "wis",
+          "abilityPositive": true
+        },
+        "vs": "on attacks of opportunity with a warhammer"
+      }
+    ]
+  },
+  "crowd-control": {
+    "file": "divine-anthology/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 2,
+        "bonusType": "competence",
+        "vs": "against Acrobatics through squares you threaten (+2 more per adjacent ally with this feat)"
+      }
+    ]
+  },
+  "domain-subdomain-self-realization": {
+    "file": "divine-anthology/features-subdomains.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": {
+          "base": 1,
+          "level": {
+            "divisor": 5
+          },
+          "max": 5
+        },
+        "bonusType": "sacred",
+        "vs": "against polymorph, petrification and transmutation"
+      }
+    ],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "dan-trait-ancestors-blade": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "with your heirloom weapon type while smiting evil"
+      }
+    ]
+  },
+  "dan-trait-gemstone-collector": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "will",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "while you carry jewels worth 200 gp × your level"
+      }
+    ]
+  },
+  "dan-trait-mischievous-smite": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "dirty-trick"
+        ],
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "against your smite target, if it already didn't provoke"
+      }
+    ]
+  },
+  "dan-trait-pristine-reputation": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "on the daily reroll against charm or compulsion"
+      }
+    ],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "dan-trait-strength-of-submission": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "while under a compulsion effect"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "while under a compulsion effect"
+      }
+    ]
+  },
+  "dan-trait-untrained-scholar": {
+    "file": "divine-anthology/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "knowledge-geography",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "for one untrained check per day"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "knowledge-history",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "for one untrained check per day"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "knowledge-local",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "for one untrained check per day"
+      }
+    ],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "isg-trait-blessed-orphan": {
+    "file": "inner-sea-gods/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "for one save per day"
+      }
+    ]
+  },
+  "isg-trait-furious-vengeance": {
+    "file": "inner-sea-gods/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "for one attack per day"
+      }
+    ]
+  },
+  "isg-trait-inner-beauty": {
+    "file": "inner-sea-gods/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 4,
+        "bonusType": "trait",
+        "vs": "for one check per day"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "craft",
+        "value": 4,
+        "bonusType": "trait",
+        "vs": "for one check per day"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 4,
+        "bonusType": "trait",
+        "vs": "for one check per day"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perform",
+        "value": 4,
+        "bonusType": "trait",
+        "vs": "for one check per day"
+      }
+    ]
+  },
+  "ninja-trick-acrobatic-master": {
+    "file": "uc/class-choice-options-ninja.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 20,
+        "vs": "for one check after you spend 1 ki"
+      }
+    ]
+  },
+  "samurai-weapon-expertise-longbow": {
+    "file": "uc/class-choice-options-samurai.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "vs": "to confirm critical hits with a longbow"
+      }
+    ]
+  },
+  "samurai-weapon-expertise-katana": {
+    "file": "ue/class-choice-options-samurai.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "vs": "to confirm critical hits with a katana"
+      }
+    ]
+  },
+  "samurai-weapon-expertise-naginata": {
+    "file": "ue/class-choice-options-samurai.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "vs": "to confirm critical hits with a naginata"
+      }
+    ]
+  },
+  "samurai-weapon-expertise-wakizashi": {
+    "file": "ue/class-choice-options-samurai.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "vs": "to confirm critical hits with a wakizashi"
+      }
+    ]
+  },
+  "back-to-back": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "against flankers while adjacent to an ally with this feat"
+      }
+    ]
+  },
+  "improved-back-to-back": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "vs": "against an adjacent ally's flankers, as a swift action"
+      }
+    ]
+  },
+  "deathless-initiate": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 2,
+        "vs": "while using Diehard"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "melee-damage",
+        "value": 2,
+        "vs": "while using Diehard"
+      }
+    ]
+  },
+  "dimensional-maneuvers": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "bull-rush",
+          "disarm",
+          "reposition",
+          "trip"
+        ],
+        "value": 4,
+        "vs": "while using Dimensional Dervish"
+      }
+    ]
+  },
+  "disorienting-maneuver": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "against a foe whose space you just tumbled through"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 4,
+        "bonusType": "circumstance",
+        "vs": "against a foe whose space you just tumbled through"
+      }
+    ]
+  },
+  "earth-child-topple": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": {
+          "ability": "wis",
+          "abilityPositive": true
+        },
+        "vs": "against giants",
+        "when": "earth-child-style"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": {
+          "ability": "wis",
+          "abilityPositive": true
+        },
+        "vs": "to confirm critical hits against giants",
+        "when": "earth-child-style"
+      }
+    ]
+  },
+  "enfilading-fire": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 2,
+        "vs": "against a foe flanked by an ally with this feat"
+      }
+    ]
+  },
+  "false-opening": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 4,
+        "bonusType": "dodge",
+        "vs": "against attacks of opportunity you invite with False Opening"
+      }
+    ]
+  },
+  "greater-snap-shot": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 2,
+        "vs": "on ranged attacks of opportunity (+4 at BAB +16, +6 at BAB +20)"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 2,
+        "vs": "to confirm critical hits on attacks of opportunity (+4 at BAB +16, +6 at BAB +20)"
+      }
+    ]
+  },
+  "intimidating-bane": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "intimidate",
+        "value": 2,
+        "vs": "for Dazzling Display against your bane weapon's creature type"
+      }
+    ]
+  },
+  "janni-tempest": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "bull-rush",
+          "trip"
+        ],
+        "value": 4,
+        "vs": "against a foe you just hit with an unarmed strike",
+        "when": "janni-style"
+      }
+    ]
+  },
+  "mantis-wisdom": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 2,
+        "vs": "with unarmed Stunning Fist attempts",
+        "when": "mantis-style"
+      }
+    ]
+  },
+  "monkey-shine": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 4,
+        "bonusType": "dodge",
+        "vs": "while in your foe's space",
+        "when": "monkey-style"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 4,
+        "vs": "while in your foe's space",
+        "when": "monkey-style"
+      }
+    ]
+  },
+  "moonlight-stalker": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 2,
+        "vs": "against foes you have concealment from"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 2,
+        "vs": "against foes you have concealment from"
+      }
+    ]
+  },
+  "net-and-trident": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee-damage",
+        "value": 2,
+        "vs": "against entangled foes with a light or one-handed weapon"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 2,
+        "vs": "to confirm critical hits against entangled foes with a light or one-handed weapon"
+      }
+    ]
+  },
+  "net-maneuvering": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "disarm"
+        ],
+        "value": 2,
+        "vs": "with a net"
+      }
+    ]
+  },
+  "net-trickery": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "drag",
+          "reposition"
+        ],
+        "value": 2,
+        "vs": "with a net"
+      }
+    ]
+  },
+  "opening-volley": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "melee",
+        "value": 4,
+        "bonusType": "circumstance",
+        "vs": "on your next attack against a foe you just hit at range"
+      }
+    ]
+  },
+  "passing-trick": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 2,
+        "vs": "to feint with Passing Trick against larger foes, if you have Underfoot"
+      }
+    ]
+  },
+  "rhetorical-flourish": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 4,
+        "vs": "after a successful Rhetorical Flourish"
+      }
+    ]
+  },
+  "shake-it-off": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 1,
+        "vs": "for each adjacent ally with this feat (maximum +4)"
+      }
+    ]
+  },
+  "strong-comeback": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "on rerolls"
+      }
+    ]
+  },
+  "team-pickpocketing": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "sleight-of-hand",
+        "value": 4,
+        "vs": "to pickpocket a foe an ally just feinted"
+      }
+    ]
+  },
+  "tiger-claws": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "bull-rush"
+        ],
+        "value": 2,
+        "vs": "after a two-handed Tiger Claws hit",
+        "when": "tiger-style"
+      }
+    ]
+  },
+  "twin-thunders-flurry": {
+    "file": "uc/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 2,
+        "vs": "against giants"
+      }
+    ]
+  },
+  "janni-style": {
+    "file": "uc/features-feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 1,
+        "when": [
+          "janni-style",
+          "charge"
+        ]
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 1,
+        "when": [
+          "janni-style",
+          "charge"
+        ]
+      }
+    ]
+  },
+  "kirin-style": {
+    "file": "uc/features-feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against a foe you identified",
+        "when": "kirin-style"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "bonusType": "dodge",
+        "vs": "against attacks of opportunity from a foe you identified",
+        "when": "kirin-style"
+      }
+    ]
+  },
+  "cavalier-order-warrior-honor-in-all-things": {
+    "file": "uc/features-samurai.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 4,
+        "bonusType": "morale",
+        "vs": "for one save after you spend a use"
+      }
+    ]
+  },
+  "uca-drawback-zealous": {
+    "file": "uca/features-drawbacks.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": -5,
+        "vs": "on your first attack against a follower of another religion"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "damage",
+        "value": 2,
+        "bonusType": "trait",
+        "vs": "on your first attack against a follower of another religion"
+      }
+    ]
+  },
+  "fearless-zeal-story": {
+    "file": "uca/features-story.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": {
+          "table": [
+            [
+              1,
+              2
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        "vs": "for one roll per day"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": {
+          "table": [
+            [
+              1,
+              2
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        "vs": "for one roll per day"
+      }
+    ],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "feral-heart-story": {
+    "file": "uca/features-story.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 1,
+        "vs": "with a morale bonus on Strength or attack rolls"
+      }
+    ]
+  },
+  "redemption-story": {
+    "file": "uca/features-story.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "vs": "on a roll you just made, then you are shaken for 1 minute"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 1,
+        "vs": "on a roll you just made, then you are shaken for 1 minute"
+      }
+    ]
+  },
+  "shamed-story": {
+    "file": "uca/features-story.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "vs": "in a conflict that uninvolved creatures watch"
+      }
+    ]
+  },
+  "uca-trait-reckless-contempt": {
+    "file": "uca/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "with firearm shots that provoke attacks of opportunity"
+      }
+    ]
+  },
+  "uca-trait-alchemical-intuition": {
+    "file": "uca/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-alchemy",
+        "value": {
+          "ability": "cha",
+          "abilityPositive": true
+        },
+        "bonusType": "trait",
+        "vs": "for one check per day"
+      }
+    ],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "uca-trait-bladed-magic": {
+    "file": "uca/features-traits.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-weapons",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "to make masterwork or magic weapons"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-bows",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "to make masterwork or magic weapons"
+      }
+    ]
+  },
+  "uca-trait-possessed": {
+    "file": "uca/features-traits.yaml",
+    "effects": [],
+    "uses": {
+      "amount": 1,
+      "per": "day"
+    }
+  },
+  "careful-flyer": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 2,
+        "vs": "to avoid attacks of opportunity while flying at less than half speed"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 2,
+        "vs": "against attacks of opportunity for moving while flying at less than half speed"
+      }
+    ]
+  },
+  "city-sprinter": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 2,
+        "vs": "on rooftops and slippery streets or sewers"
+      }
+    ]
+  },
+  "criminal-reputation": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 2,
+        "vs": "to influence criminals (not with Persuasive)",
+        "atTenRanks": 4
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "intimidate",
+        "value": 2,
+        "vs": "to influence criminals (not with Persuasive)",
+        "atTenRanks": 4
+      }
+    ]
+  },
+  "measure-foe": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "insight",
+        "vs": "against a foe you measured"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 1,
+        "bonusType": "insight",
+        "vs": "against a foe you measured"
+      }
+    ]
+  },
+  "piercing-grapple": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "grapple"
+        ],
+        "value": -2,
+        "vs": "to start a grapple with Piercing Grapple"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "intimidate",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "against a foe you hold with Piercing Grapple"
+      }
+    ]
+  },
+  "play-to-the-crowd": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 2,
+        "vs": "to change the attitude of someone you read with Sense Motive"
+      }
+    ]
+  },
+  "sense-relationships": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 2,
+        "vs": "to turn two creatures against each other after beating the DC by 5"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 2,
+        "vs": "to turn two creatures against each other after beating the DC by 5"
+      }
+    ]
+  },
+  "superior-scryer": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 2,
+        "vs": "to notice things through a scrying sensor"
+      }
+    ]
+  },
+  "timely-coordination": {
+    "file": "ui/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "vs": "on readied actions triggered by an ally with this feat"
+      }
+    ]
+  },
+  "voice-of-the-sibyl": {
+    "file": "um/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 1,
+        "vs": "when you use your voice",
+        "atTenRanks": 3
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 1,
+        "vs": "when you use your voice",
+        "atTenRanks": 3
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perform-oratory",
+        "value": 1,
+        "vs": "when you use your voice",
+        "atTenRanks": 3
+      }
+    ]
+  },
+  "animal-disguise": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "disguise",
+        "value": 2,
+        "vs": "to pass as an animal with its pelt"
+      }
+    ]
+  },
+  "arctic-adaptation": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 2,
+        "vs": "against creatures with a racial Stealth bonus in snow"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 4,
+        "vs": "against blindness or dazzling from ice or snow glare"
+      }
+    ]
+  },
+  "deep-diver": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 4,
+        "vs": "to reduce dive damage"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 4,
+        "vs": "in dim or dark water"
+      }
+    ]
+  },
+  "desert-dweller": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 4,
+        "vs": "against desert mirages and blindness or dazzling from glare"
+      }
+    ]
+  },
+  "eagle-eyed": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ranged",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "on attacks beyond 100 feet"
+      }
+    ]
+  },
+  "fey-insight": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 2,
+        "vs": "against fey",
+        "atTenRanks": 4
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "diplomacy",
+        "value": 2,
+        "vs": "against fey",
+        "atTenRanks": 4
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "sense-motive",
+        "value": 2,
+        "vs": "against fey",
+        "atTenRanks": 4
+      }
+    ]
+  },
+  "fey-guarded": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "bonusType": "morale",
+        "vs": "against fey creatures' enchantments and illusions"
+      }
+    ]
+  },
+  "forester": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "ac",
+        "value": 1,
+        "vs": "with an adjacent tree for cover (+2 with two or more)"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 1,
+        "vs": "with two or more adjacent trees"
+      }
+    ]
+  },
+  "greater-beast-hunter": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 4,
+        "vs": "to confirm critical hits against animals native to your chosen terrains"
+      }
+    ]
+  },
+  "improved-beast-hunter": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 4,
+        "vs": "against larger animals native to your chosen terrains"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 4,
+        "vs": "against larger animals native to your chosen terrains"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 2,
+        "vs": "against larger animals native to your chosen terrains"
+      }
+    ]
+  },
+  "hide-worker": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-armor",
+        "value": 4,
+        "vs": "to make armor or shields from hides"
+      }
+    ]
+  },
+  "wood-crafter": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-armor",
+        "value": 4,
+        "vs": "to make wooden armor or shields"
+      }
+    ]
+  },
+  "ice-climber": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "climb",
+        "value": 5,
+        "vs": "on slippery surfaces"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 5,
+        "vs": "to balance on slippery surfaces"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 5,
+        "vs": "to spot avalanches"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "to avoid avalanches"
+      }
+    ]
+  },
+  "jungle-survivalist": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against disease, poison and swarm distraction"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 2,
+        "vs": "to climb trees"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "climb",
+        "value": 2,
+        "vs": "to climb trees"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 2,
+        "vs": "against creatures with a racial Stealth bonus in vegetation"
+      }
+    ]
+  },
+  "live-off-the-land": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 4,
+        "vs": "to forage"
+      }
+    ]
+  },
+  "moontouched": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "fort",
+        "value": 2,
+        "vs": "at night with the moon in sight"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 2,
+        "vs": "at night with the moon in sight"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "will",
+        "value": -2,
+        "vs": "at night with the moon in sight"
+      }
+    ]
+  },
+  "mountaineer": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "climb",
+        "value": 2,
+        "vs": "on natural rock"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "fort",
+        "value": 4,
+        "vs": "against altitude fatigue and sickness"
+      }
+    ]
+  },
+  "natural-poison-harvester": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "craft-alchemy",
+        "value": 2,
+        "vs": "to preserve harvested poison"
+      }
+    ]
+  },
+  "out-of-the-sun": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "bluff",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "to feint with this feat in bright light (+4 in natural sunlight)"
+      }
+    ]
+  },
+  "plains-nomad": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 4,
+        "vs": "in plains terrain to navigate, forage and handle weather"
+      }
+    ]
+  },
+  "river-raider": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "swim",
+        "value": 2,
+        "vs": "in calm or rough water"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "stealth",
+        "value": 2,
+        "vs": "while swimming in calm or rough water"
+      }
+    ]
+  },
+  "rubble-skirmisher": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "in naturally difficult terrain"
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "in naturally difficult terrain"
+      }
+    ]
+  },
+  "scion-of-the-land": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "knowledge-nature",
+        "value": 1,
+        "vs": "in terrain where you and an ally with this feat both leave no tracks"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 1,
+        "vs": "in terrain where you and an ally with this feat both leave no tracks"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 1,
+        "vs": "in terrain where you and an ally with this feat both leave no tracks"
+      }
+    ]
+  },
+  "storm-survivor": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "perception",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "during storms",
+        "atTenRanks": 4
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "during storms",
+        "atTenRanks": 4
+      },
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "bonusType": "circumstance",
+        "vs": "against a storm's effects"
+      }
+    ]
+  },
+  "swamper": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "skill-modifier",
+        "skill": "climb",
+        "value": 2,
+        "vs": "on slippery ground"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "swim",
+        "value": 2,
+        "vs": "in bogs and marshes"
+      },
+      {
+        "kind": "skill-modifier",
+        "skill": "acrobatics",
+        "value": 2,
+        "vs": "to balance on slippery ground"
+      }
+    ]
+  },
+  "witchbreaker": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "saves",
+        "value": 2,
+        "vs": "against hags' and witches' hexes, spells and abilities"
+      }
+    ]
+  },
+  "wolf-trip": {
+    "file": "uw/feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "maneuvers": [
+          "trip"
+        ],
+        "value": 2,
+        "vs": "as an attack of opportunity",
+        "when": "wolf-style"
+      }
+    ]
+  },
+  "indomitable-mountain-style": {
+    "file": "uw/features-feats.yaml",
+    "effects": [
+      {
+        "kind": "stat-modifier",
+        "stat": "cmd",
+        "value": 4,
+        "bonusType": "morale",
+        "vs": "while you take no move actions",
+        "when": "indomitable-mountain-style"
+      }
+    ]
+  }
+}

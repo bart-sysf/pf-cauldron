@@ -67,7 +67,9 @@ entries:
     prerequisites:
       - { kind: feat, id: acrobatic }
       - { kind: skill-ranks, id: fly, value: 5 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, vs: to avoid attacks of opportunity while flying at less than half speed }
+      - { kind: stat-modifier, stat: ac, value: 2, vs: against attacks of opportunity for moving while flying at less than half speed }
   - id: careful-sneak
     name: "Careful Sneak"
     category: general
@@ -111,7 +113,8 @@ entries:
     note: "Benefit: You do not treat crowds as difficult terrain. You also gain an additional +2 bonus on Acrobatics checks to move along rooftops and on slippery sections of city streets and sewers. Prerequisites: Street Smarts."
     prerequisites:
       - { kind: feat, id: street-smarts }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 2, vs: on rooftops and slippery streets or sewers }
   - id: clambering-escape
     name: "Clambering Escape"
     category: combat
@@ -155,7 +158,9 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: diplomacy, value: 5 }
       - { kind: skill-ranks, id: intimidate, value: 5 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, vs: "to influence criminals (not with Persuasive)", atTenRanks: 4 }
+      - { kind: skill-modifier, skill: intimidate, value: 2, vs: "to influence criminals (not with Persuasive)", atTenRanks: 4 }
   - id: cunning-intuition
     name: "Cunning Intuition"
     category: combat
@@ -442,7 +447,9 @@ entries:
     prerequisites:
       - { kind: feat, id: street-smarts }
       - { kind: minimum-bab, value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: insight, vs: against a foe you measured }
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: insight, vs: against a foe you measured }
   - id: misdirection-attack
     name: "Misdirection Attack"
     category: combat
@@ -561,7 +568,9 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: feat, id: quick-draw }
       - { kind: skill-ranks, id: intimidate, value: 7 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [grapple], value: -2, vs: to start a grapple with Piercing Grapple }
+      - { kind: skill-modifier, skill: intimidate, value: 2, bonusType: circumstance, vs: against a foe you hold with Piercing Grapple }
   - id: planar-wanderer
     name: "Planar Wanderer"
     category: general
@@ -582,7 +591,8 @@ entries:
       - { kind: feat, id: ironclad-logic }
       - { kind: skill-ranks, id: diplomacy, value: 5 }
       - { kind: skill-ranks, id: sense-motive, value: 5 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, vs: to change the attitude of someone you read with Sense Motive }
   - id: quick-favor
     name: "Quick Favor"
     category: general
@@ -685,7 +695,9 @@ entries:
     note: "Benefit: After 1 minute or more of interaction or observation, you can attempt a DC 20 Sense Motive check to get a hunch in order to intuit the relationship between any two creatures interacting with one another. If you don't understand the language they are speaking, you take a -5 penalty on the check, and if the creatures are a different type than you, you take an additional -5 penalty on the check. If you succeed at this check by 5 or more, for the next hour, you gain a +2 bonus on Bluff checks to lie about one of the creatures to the other and on Diplomacy checks to request that one act against the other. If you fail the check, you cannot attempt this ability on the same creatures again until you gain an additional rank in Sense Motive. Prerequisites: Street Smarts."
     prerequisites:
       - { kind: feat, id: street-smarts }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: to turn two creatures against each other after beating the DC by 5 }
+      - { kind: skill-modifier, skill: diplomacy, value: 2, vs: to turn two creatures against each other after beating the DC by 5 }
   - id: shadows-of-fear
     name: "Shadows of Fear"
     category: combat
@@ -796,7 +808,8 @@ entries:
     prerequisites:
       - { kind: feat, id: spell-focus-divination }
       - { kind: castable-spell, ids: [arcane-eye, clairaudience-clairvoyance, scrying, scrying-greater, share-senses, symbol-of-scrying, vicarious-view, witness], label: "a scrying spell" }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 2, vs: to notice things through a scrying sensor }
   - id: swipe-and-stash
     name: "Swipe and Stash"
     category: combat
@@ -833,7 +846,8 @@ entries:
     category: general
     note: "Teamwork feat. Benefit: You gain a +1 bonus on attack rolls and skill checks made as part of readied actions triggered by one of your allies who also has this feat. When you and an ally who also has this feat are attempting to overcome separate simultaneous obstacles as part of a heist or infiltration, you also gain this +1 bonus on attack rolls and skill checks."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: on readied actions triggered by an ally with this feat }
   - id: unimpeachable-honor
     name: "Unimpeachable Honor"
     category: general

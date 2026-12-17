@@ -355,11 +355,21 @@ describe('adds up', () => {
 });
 
 describe('unapplied rules and weapons', () => {
-  it('lists Improved Sunder for CMD', () => {
+  it('no longer lists Improved Sunder for CMD, which now counts as a maneuver number and a situational line', () => {
     const value = explainer(fighter({}, { 'level-one': ['power-attack'], 'human-bonus': ['improved-sunder'] }))('cmd')!;
-    expect(value.unapplied.map(({ name }) => name)).toContain('Improved Sunder');
-    expect(value.unapplied.find(({ name }) => name === 'Improved Sunder')!.text).toContain('Combat Maneuver Defense');
+    expect(value.unapplied.map(({ name }) => name)).not.toContain('Improved Sunder');
     expect(value.unapplied.map(({ name }) => name)).not.toContain('Power Attack');
+    expect(value.situational).toContain('+2 against sunder (Improved Sunder)');
+  });
+
+  it('shows Critical Focus as a situational line of a weapon and not as a rule to apply yourself', () => {
+    const choices = fighter();
+    const more = Array.from({ length: 5 }, (_, index) => level('fighter', index === 4 ? { picks: { 'level-feat:character:9': ['critical-focus'] } } : {}));
+    const withFocus = { ...choices, advancement: [...choices.advancement, ...more] };
+    const key = combatSummary(coreCatalog, withFocus, evaluate(withFocus).progression).equipment.weapons[0]!.key;
+    const value = explainer(withFocus, true)(`weapon:${key}`)!;
+    expect(value.situational).toContain('+4 circumstance to confirm critical hits (Critical Focus)');
+    expect(value.unapplied.map(({ name }) => name)).not.toContain('Critical Focus');
   });
 
   it('does not list a rule the sheet already counts', () => {

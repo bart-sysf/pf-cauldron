@@ -1232,7 +1232,8 @@ entries:
       levelOf:
         - oracle
     summary: Focused Trance lasts 1d6 rounds with move actions only and your oracle level as a sonic/gaze save bonus, then grants +20 competence on one Intelligence skill check.
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { level: {  } }, vs: against sonic effects and gaze attacks in a trance }
     uses:
       amount:
         ability: cha
@@ -1290,7 +1291,8 @@ entries:
       levelOf:
         - oracle
     summary: Think On It retries a failed Knowledge check at +10 competence.
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: 10, bonusType: competence, vs: for one retry per day }
     uses:
       amount: 1
       per: day
@@ -1392,7 +1394,9 @@ entries:
       levelOf:
         - oracle
     summary: Natural Divination’s ten-minute readings grant one later insight save your Charisma modifier, competence skill +10 or insight initiative +4, declared before the roll within 24 hours.
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { ability: cha, abilityPositive: true }, bonusType: insight, vs: for one save after a reading }
+      - { kind: stat-modifier, stat: initiative, value: 4, bonusType: insight, vs: for one check after a reading }
     uses:
       amount:
         level:
@@ -1632,7 +1636,8 @@ entries:
       - kind: stat-modifier
         stat: cmd
         value: 4
-        vs: bull rush and trip while grounded
+        maneuvers: [bull-rush, trip]
+        vs: while grounded
   - id: oracle-revelation-stone-stone-stability-improved-trip
     name: "Stone Stability: Improved Trip"
     source:
@@ -1724,7 +1729,7 @@ entries:
       - kind: stat-modifier
         stat: cmd
         value: 4
-        vs: bull rush, drag, grapple, reposition, and trip
+        maneuvers: [bull-rush, drag, grapple, reposition, trip]
       - kind: stat-modifier
         stat: ac
         value: 4

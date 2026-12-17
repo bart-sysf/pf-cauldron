@@ -28,7 +28,10 @@ entries:
       optionIds:
         - aan-trait-founders-heritage
       levelOf: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1, bonusType: trait, vs: to influence citizens of Absalom }
+      - { kind: skill-modifier, skill: diplomacy, value: 1, bonusType: trait, vs: to influence citizens of Absalom }
+      - { kind: skill-modifier, skill: intimidate, value: 1, bonusType: trait, vs: to influence citizens of Absalom }
   - id: aan-trait-reassuring-advice
     name: Reassuring Advice
     summary: Once per day, give a human ally +1 insight on one attack roll, save or skill check within the next hour, chosen before the roll.

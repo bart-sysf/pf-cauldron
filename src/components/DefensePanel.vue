@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { vsText } from '../engine/features';
+import { panelLine, situationalLines } from '../engine/features';
+import ConditionalLines from './ConditionalLines.vue';
 import ExplainNumber from './ExplainNumber.vue';
 import { tone, type CombatProps } from './useCombat';
 import { signed } from './useTable';
@@ -20,6 +21,10 @@ const more = computed(() => [
   { id: 'initiative' as const, label: 'Init', value: stats.value.initiative, text: signed(stats.value.initiative), tone: tone(stats.value.initiative, plain.value.initiative) },
   { id: 'speed' as const, label: 'Speed', value: stats.value.speed, text: stats.value.speed === null ? '—' : `${stats.value.speed} ft`, tone: tone(stats.value.speed, plain.value.speed) },
 ]);
+/** Lines of the other numbers: all bonuses to AC apart from the prone ones, CMD without maneuvers, initiative and speed. */
+const lines = computed(() => situationalLines(props.combat.trace.conditionals.filter(({ maneuvers }) => !maneuvers),
+  ['ac', 'cmd', 'initiative', 'speed']).filter(({ target, sources }) => !(target === 'ac' && sources.length === 1 && sources[0] === 'Prone'))
+  .map((line) => panelLine(line)));
 const flags = computed(() => props.combat.combatFlags);
 const denied = computed(() => flags.value.has('denied-dex') || (flags.value.has('flat-footed') && !props.combat.uncannyDodge));
 const situational = computed(() => {
@@ -28,12 +33,9 @@ const situational = computed(() => {
   const armor = props.combat.equipment.armor;
   if (armor?.needsAdept) lines.push(`Needs ${armor.needsAdept}`);
   lines.push(...armor?.notes ?? []);
-  const against = props.result.conditionals.filter(({ target, vs }) => target === 'ac' && vs.startsWith('against '));
-  if (flags.value.has('prone') && against.length) {
-    lines.push(against.map(({ value, vs }, index) => `${signed(value)}${index === 0 ? ' AC' : ''} ${vs}`).join(', '));
-  }
-  for (const { target, value, vs, sources } of props.result.conditionals.filter(({ target, vs }) => (target === 'ac' && !vs.startsWith('against ')) || target === 'cmd')) {
-    lines.push(`${signed(value)} ${target === 'ac' ? 'AC' : 'CMD'} ${vsText(vs)} · ${sources.join(', ')}`);
+  const prone = props.combat.conditionals.filter(({ target, vs, sources }) => target === 'ac' && vs.startsWith('against ') && sources.length === 1 && sources[0] === 'Prone');
+  if (flags.value.has('prone') && prone.length) {
+    lines.push(prone.map(({ value, vs }, index) => `${signed(value)}${index === 0 ? ' AC' : ''} ${vs}`).join(', '));
   }
   for (const { kind, label } of props.combat.defenses) {
     if (kind === 'dr' || kind === 'sr' || kind === 'resist' || kind === 'immunity') lines.push(label);
@@ -61,5 +63,6 @@ const situational = computed(() => {
     <ul v-if="situational.length" class="skill-situational">
       <li v-for="line in situational" :key="line">{{ line }}</li>
     </ul>
+    <ConditionalLines :lines="lines" />
   </section>
 </template>

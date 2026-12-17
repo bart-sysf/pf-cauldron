@@ -7,7 +7,8 @@ entries:
     grantId: ninja-trick
     note: "Su. Ki: 1 swift. Gain +20 on one Acrobatics check before the start of your next turn."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 20, vs: for one check after you spend 1 ki }
   - id: ninja-trick-bleeding-attack
     name: "Bleeding Attack"
     groupId: class-features

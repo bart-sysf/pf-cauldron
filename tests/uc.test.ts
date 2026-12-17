@@ -127,7 +127,7 @@ it('shows the Snake Sidewind situational bonuses', () => {
       advance('monk', { 'level-feat:character:7': ['snake-sidewind'] }),
     ],
   }));
-  for (const [target, vs] of [['cmd', 'trip'], ['skill:acrobatics', 'to avoid being knocked prone'], ['saves', 'to avoid being knocked prone']]) {
+  for (const [target, vs] of [['cmd', 'against trip'], ['skill:acrobatics', 'to avoid being knocked prone'], ['saves', 'to avoid being knocked prone']]) {
     expect(result.conditionals).toContainEqual(expect.objectContaining({ target, vs, value: 4 }));
   }
 });

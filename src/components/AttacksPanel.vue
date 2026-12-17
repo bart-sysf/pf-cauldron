@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import { equip, setBroken } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import type { WeaponLine } from '../engine/equipment';
+import { panelLine, situationalLines } from '../engine/features';
+import ConditionalLines from './ConditionalLines.vue';
 import WeaponCard from './WeaponCard.vue';
 import { type CombatProps } from './useCombat';
 import { signed } from './useTable';
@@ -19,6 +21,8 @@ const plain = (line: WeaponLine) => props.combat.plain.weapons.find(({ key }) =>
 const inHand = computed(() => weapons.value.filter((line) => line.inHand));
 const carried = computed(() => weapons.value.filter((line) => !line.inHand));
 const two = computed(() => props.combat.equipment.twoWeapon);
+const situational = computed(() => situationalLines(props.combat.trace.conditionals,
+  ['attack', 'melee', 'ranged', 'damage', 'melee-damage'], { skipWeaponBound: true }).map((line) => panelLine(line)));
 const flanking = computed(() => Boolean(props.choices.session?.options?.flanking));
 
 const sneakAttack = computed(() => props.result.features.find(({ id }) => id === 'rogue-sneak-attack' || id === 'ninja-sneak-attack'));
@@ -123,9 +127,6 @@ const twoDamage = (line: WeaponLine) => `${line.damage} · ${line.critical}`;
       <h2 id="attacks-heading">Attacks</h2>
       <span class="section-note">{{ subtitle }}</span>
     </div>
-    <p v-if="combat.grapple" class="section-note">Grapple CMB {{ signed(combat.grapple.cmb) }} · king crab familiar</p>
-    <p v-if="combat.masteredManeuver" class="section-note">Maneuver mastery · {{ combat.masteredManeuver.name }} CMB {{ signed(combat.masteredManeuver.cmb) }}</p>
-    <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
       <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" :poisons="poisonsFor(line)"
@@ -143,6 +144,7 @@ const twoDamage = (line: WeaponLine) => `${line.damage} · ${line.critical}`;
         <p class="weapon-note">Penalties {{ signed(two.penalties[0]) }} main, {{ signed(two.penalties[1]) }} off hand · off hand adds ½ Str to damage</p>
       </li>
     </ul>
+    <ConditionalLines :lines="situational" />
     <template v-if="carried.length">
       <h3 class="skill-heading">Carried · draw first</h3>
       <ul class="weapon-list">

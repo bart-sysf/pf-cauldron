@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { abilityNames, combatOptionGates, gateIds, weaponGroupNames, type AbilityId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
+import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
@@ -67,7 +67,47 @@ export interface FeatureView {
   state?: { id: string; name: string; active: boolean; story?: true };
 }
 export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number; story?: true }
-export interface Conditional { target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType }
+export interface Conditional {
+  target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType;
+  /** The bonus counts for these maneuvers only. */
+  maneuvers?: ManeuverId[];
+  /** The condition on a maneuver bonus, such as `while standing on the ground`; the maneuvers themselves are in `vs`. */
+  extra?: string;
+}
+export interface ConditionalGroup { target: string; vs: string; items: TraceModifier[]; maneuvers?: ManeuverId[]; extra?: string }
+
+/** "to bull rush or trip" for CMB, "against bull rush or trip" for CMD, then the extra condition. */
+export function maneuverText(stat: 'cmb' | 'cmd', maneuvers: readonly ManeuverId[], vs?: string): string {
+  const names = Object.keys(maneuverNames).filter((id): id is ManeuverId => maneuvers.includes(id as ManeuverId)).map((id) => maneuverNames[id]);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0] ?? '';
+  return `${stat === 'cmb' ? 'to' : 'against'} ${list}${vs ? ` ${vs}` : ''}`;
+}
+
+export const targetLabels: Record<string, string> = {
+  saves: 'Saves', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', attack: 'Attack', melee: 'Melee attack',
+  ranged: 'Ranged attack', damage: 'Damage', 'melee-damage': 'Melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
+};
+
+/** One line of a panel: `Attack +4 circumstance to confirm critical hits · Critical Focus`. */
+export const panelLine = (entry: Conditional, label: string | undefined = targetLabels[entry.target] ?? entry.target) =>
+  `${label ? `${label} ` : ''}${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} · ${entry.sources.join(', ')}`;
+
+/** The situational lines of some targets: no `always` group, and with `skipWeaponBound` no bonus a weapon line already counts. */
+export function situationalLines(groups: readonly ConditionalGroup[], targets: readonly string[], { skipWeaponBound = false } = {}): Conditional[] {
+  return groups.flatMap(({ target, vs, items, maneuvers, extra }) => {
+    if (vs === 'always' || !targets.includes(target)) return [];
+    const left = skipWeaponBound
+      ? items.filter(({ effect }) => !(effect?.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup))) : items;
+    const value = stack(left);
+    if (!left.length || value === 0) return [];
+    const bonusType = left[0]!.bonusType;
+    const sameType = bonusType && bonusType !== 'untyped' && left.every((item) => item.bonusType === bonusType);
+    return [{
+      target, vs, value, sources: unique(left.map(({ source }) => source)), ...(sameType ? { bonusType } : {}),
+      ...(maneuvers ? { maneuvers } : {}), ...(extra !== undefined ? { extra } : {}),
+    }];
+  });
+}
 export interface DefenseView { kind: string; label: string; sources: string[] }
 
 const rowLevels = new WeakMap<Catalog, Map<string, number>>();
@@ -439,13 +479,15 @@ export function evaluateSheet(input: SheetInput) {
   type Modifier = TraceModifier;
   const byStat = new Map<string, Modifier[]>();
   const bySkill = new Map<string, Modifier[]>();
-  const conditionalGroups = new Map<string, { target: string; vs: string; items: Modifier[] }>();
-  const addConditional = (target: string, vs: string, item: Modifier) => {
-    const key = `${target}\u0000${vs}`;
-    const group = conditionalGroups.get(key) ?? { target, vs, items: [] };
+  const conditionalGroups = new Map<string, ConditionalGroup>();
+  // A maneuver bonus keeps its own group: a homebrew bonus worded "to trip" is a general line.
+  const addConditional = (target: string, vs: string, item: Modifier, maneuvers?: { list: ManeuverId[]; extra?: string }) => {
+    const key = `${target}\u0000${vs}${maneuvers ? `\u0000${maneuvers.list.join(',')}` : ''}`;
+    const group = conditionalGroups.get(key) ?? { target, vs, items: [], ...(maneuvers ? { maneuvers: maneuvers.list, ...(maneuvers.extra !== undefined ? { extra: maneuvers.extra } : {}) } : {}) };
     group.items.push(item);
     conditionalGroups.set(key, group);
   };
+  const maneuverItems: { stat: 'cmb' | 'cmd'; maneuvers: ManeuverId[]; vs?: string; item: Modifier }[] = [];
   const weaponEffects: WeaponEffect[] = [];
   for (const { effect, level, pickLevel, source, session, item: fromItem } of entries) {
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
@@ -454,6 +496,11 @@ export function evaluateSheet(input: SheetInput) {
     const value = evaluateScale(trained ? (effect as { atTenRanks: number }).atTenRanks : effect.value, { level, pickLevel, modifiers });
     if (!value) continue;
     const item: Modifier = { value, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) };
+    if (effect.kind === 'stat-modifier' && effect.maneuvers && (effect.stat === 'cmb' || effect.stat === 'cmd')) {
+      maneuverItems.push({ stat: effect.stat, maneuvers: effect.maneuvers, ...(effect.vs !== undefined ? { vs: effect.vs } : {}), item });
+      addConditional(effect.stat, maneuverText(effect.stat, effect.maneuvers, effect.vs), item, { list: effect.maneuvers, extra: effect.vs });
+      continue;
+    }
     if (effect.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup)) {
       // Weapon-bound bonuses never join the general totals; weapon lines apply them.
       const label = effect.weapon ? `with ${itemName(catalog, effect.weapon) ?? effect.weapon}`
@@ -636,11 +683,15 @@ export function evaluateSheet(input: SheetInput) {
       for (const item of items) addConditional(save, vs, item);
     }
   }
-  const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items }) => {
+  const conditionals: Conditional[] = [...conditionalGroups.values()].map(({ target, vs, items, maneuvers, extra }) => {
     const bonusType = items[0]?.bonusType;
     const sameType = bonusType && bonusType !== 'untyped' && items.every((item) => item.bonusType === bonusType);
-    return { target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)), ...(sameType ? { bonusType } : {}) };
+    return {
+      target, vs, value: stack(items), sources: unique(items.map(({ source }) => source)), ...(sameType ? { bonusType } : {}),
+      ...(maneuvers ? { maneuvers } : {}), ...(extra !== undefined ? { extra } : {}),
+    };
   }).filter(({ value }) => value !== 0);
+  const safeManeuvers = new Set<ManeuverId>(entries.flatMap(({ effect }) => effect.kind === 'maneuver-safe' ? effect.maneuvers : []));
   const alwaysDamage = conditionalGroups.get('damage\u0000always')?.items ?? [];
   const meleeDamage = [...alwaysDamage, ...conditionalGroups.get('melee-damage\u0000always')?.items ?? []];
   const unarmedFeature = active.find(({ feature }) => feature.id === 'monk-unarmed-strike');
@@ -908,7 +959,7 @@ export function evaluateSheet(input: SheetInput) {
     raceSpeed: race?.speed ?? null, racialSpeed,
     slowDelta: afterSlowing === null || baseSpeed === null ? 0 : afterSlowing - baseSpeed,
     slowSource: speedInfo.slowed?.source,
-    conditionals: [...conditionalGroups.values()],
+    conditionals: [...conditionalGroups.values()], maneuvers: maneuverItems, safeManeuvers,
     features: featureTrace, ki,
     kiModifiers: kiModifiers.flatMap(({ effect, level, pickLevel, source, session, item }): TraceModifier[] => effect.uses === undefined ? [] : [{
       value: evaluateScale(effect.uses, { level, pickLevel, totalLevel, modifiers: baseModifiers }) ?? 0, source, effect,

@@ -30,6 +30,7 @@
       "name": "engine core",
       "paths": [
         "src/engine/features.ts",
+        "src/engine/maneuvers.ts",
         "src/engine/progression.ts",
         "src/engine/character.ts",
         "src/engine/choices.ts",
@@ -47,6 +48,8 @@
         "src/catalog/character-catalog.ts"
       ],
       "tests": [
+        "tests/maneuvers.test.ts",
+        "tests/situational-bonuses.test.ts",
         "tests/sheet-stats.test.ts",
         "tests/combat-sheet.test.ts",
         "tests/combat.test.ts",

@@ -4532,8 +4532,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
-    "bonusType": "competence",
-    "vs": "to grapple"
+    "maneuvers": [
+     "grapple"
+    ],
+    "bonusType": "competence"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#anaconda's-coils",
@@ -4707,7 +4709,11 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
-    "vs": "to bull rush or overrun while charging"
+    "maneuvers": [
+     "bull-rush",
+     "overrun"
+    ],
+    "vs": "while charging"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#belt-of-thunderous-charging",
@@ -4986,7 +4992,9 @@
     "kind": "stat-modifier",
     "stat": "cmd",
     "value": 5,
-    "vs": "against steal"
+    "maneuvers": [
+     "steal"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#security-belt",
@@ -5605,7 +5613,10 @@
     "kind": "stat-modifier",
     "stat": "cmd",
     "value": 2,
-    "vs": "against disarm and sunder"
+    "maneuvers": [
+     "disarm",
+     "sunder"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html#tunic-of-deadly-might",
@@ -6030,8 +6041,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
-    "bonusType": "enhancement",
-    "vs": "to overrun"
+    "maneuvers": [
+     "overrun"
+    ],
+    "bonusType": "enhancement"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/feet.html#boots-of-the-mastodon",
@@ -7010,8 +7023,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
-    "bonusType": "competence",
-    "vs": "to reposition"
+    "maneuvers": [
+     "reposition"
+    ],
+    "bonusType": "competence"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-ninjitsu",
@@ -8316,8 +8331,10 @@
     "kind": "stat-modifier",
     "stat": "cmd",
     "value": 2,
-    "bonusType": "enhancement",
-    "vs": "against bull rush"
+    "maneuvers": [
+     "bull-rush"
+    ],
+    "bonusType": "enhancement"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html#pauldrons-of-the-bull",
@@ -8343,7 +8360,12 @@
     "kind": "stat-modifier",
     "stat": "cmd",
     "value": 2,
-    "vs": "against bull rush, grapple, reposition and trip"
+    "maneuvers": [
+     "bull-rush",
+     "grapple",
+     "reposition",
+     "trip"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html#pauldrons-of-the-serpent",
@@ -10250,8 +10272,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 1,
-    "bonusType": "competence",
-    "vs": "to grapple or break a grapple"
+    "maneuvers": [
+     "grapple"
+    ],
+    "bonusType": "competence"
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#armbands-of-the-brawler",

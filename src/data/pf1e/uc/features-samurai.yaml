@@ -127,7 +127,8 @@ entries:
     type: Ex
     summary: "As a free action, add a +4 morale bonus on one skill check or saving throw."
     uses: { amount: { table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]] }, per: day }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: morale, vs: for one save after you spend a use }
   - id: cavalier-order-warrior-way-of-the-samurai
     name: "Way of the samurai"
     source: { kind: option, optionIds: [cavalier-order-warrior], levelOf: [cavalier] }

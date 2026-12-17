@@ -134,7 +134,8 @@ entries:
     uses:
       amount: 1
       per: day
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: trait, vs: for one save per day }
   - id: isg-trait-broken-mind
     name: Broken Mind
     summary: +2 trait bonus on saves against madness and confusion effects.
@@ -352,7 +353,7 @@ entries:
         stat: cmb
         value: 2
         bonusType: trait
-        vs: to sunder
+        maneuvers: [sunder]
   - id: isg-trait-diseased-heart
     name: Diseased Heart
     summary: A creature that uses blood drain or swallow whole on you must succeed
@@ -639,7 +640,8 @@ entries:
     uses:
       amount: 1
       per: day
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, vs: for one attack per day }
   - id: isg-trait-gifted-medium
     name: Gifted Medium
     summary: +1 trait bonus on your caster level for divinations that contact other
@@ -741,7 +743,11 @@ entries:
     uses:
       amount: 1
       per: day
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 4, bonusType: trait, vs: for one check per day }
+      - { kind: skill-modifier, skill: craft, value: 4, bonusType: trait, vs: for one check per day }
+      - { kind: skill-modifier, skill: diplomacy, value: 4, bonusType: trait, vs: for one check per day }
+      - { kind: skill-modifier, skill: perform, value: 4, bonusType: trait, vs: for one check per day }
   - id: isg-trait-inoculated
     name: Inoculated
     summary: +2 trait bonus on saves against disease effects.
@@ -807,7 +813,7 @@ entries:
         stat: cmd
         value: 2
         bonusType: trait
-        vs: against disarm
+        maneuvers: [disarm]
   - id: isg-trait-kuthite-caster
     name: Kuthite Caster
     summary: +4 trait bonus on concentration checks to cast spells with the
@@ -1181,12 +1187,12 @@ entries:
         stat: cmb
         value: 1
         bonusType: trait
-        vs: to grapple
+        maneuvers: [grapple]
       - kind: stat-modifier
         stat: cmd
         value: 1
         bonusType: trait
-        vs: against grapple
+        maneuvers: [grapple]
   - id: isg-trait-shaper-of-reality
     name: Shaper of Reality
     summary: Once per day, cast a conjuration or transmutation spell at +1 caster level.
@@ -1302,12 +1308,14 @@ entries:
         stat: cmb
         value: 1
         bonusType: trait
-        vs: to bull rush, grapple or reposition under a sonic morale bonus
+        maneuvers: [bull-rush, grapple, reposition]
+        vs: under a sonic morale bonus
       - kind: stat-modifier
         stat: cmd
         value: 1
         bonusType: trait
-        vs: against bull rush, grapple or reposition under a sonic morale bonus
+        maneuvers: [bull-rush, grapple, reposition]
+        vs: under a sonic morale bonus
   - id: isg-trait-strict-judgment
     name: Strict Judgment
     summary: The save DC of your spells that prescribe behavior and punish breaking

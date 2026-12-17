@@ -234,7 +234,8 @@ entries:
     grantId: magus-familiar
     note: "Gain +3 on sight-based and opposed Perception checks in bright light."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 3, vs: on sight-based and opposed checks in bright light }
   - id: magus-familiar-lizard
     companion: lizard
     name: "Lizard"
@@ -256,7 +257,8 @@ entries:
     grantId: magus-familiar
     note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 3, vs: on sight-based and opposed checks in shadows or darkness }
   - id: magus-familiar-rat
     companion: rat
     name: "Rat"

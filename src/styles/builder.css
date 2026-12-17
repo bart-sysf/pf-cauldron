@@ -1321,6 +1321,13 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .rage-block { display: flex; align-items: center; gap: .75rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .5rem; margin-block-end: .5rem; flex-wrap: wrap; }
 .rage-block.on { border-color: var(--error-line); background: var(--error-ground); }
 .rage-text { display: grid; flex: 1 1 12rem; min-width: 0; }
+.maneuver-list { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .5rem; }
+.maneuver-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: .5rem; }
+.maneuver-name { font-weight: 650; min-width: 6rem; }
+.maneuver-numbers { font-variant-numeric: tabular-nums; }
+.maneuver-safe { color: var(--buff); font-size: .875rem; }
+.maneuver-lines { flex-basis: 100%; margin: 0; }
+.situational-toggle { margin-block-start: .1rem; }
 .defense-grid, .defense-row, .movement-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .defense-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .defense-row { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: .5rem; }

@@ -21,7 +21,8 @@ entries:
     summary: "While you refrain from move actions, gain +4 morale to CMD and the Bluff DC to feint against you. Count as one size larger when computing the Acrobatics DC to avoid opportunity attacks in your threatened spaces."
     state: { id: indomitable-mountain-style, name: "Indomitable Mountain Style", encounter: true, stance: true }
     combatNote: "+4 morale CMD and feint DC without a move action"
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: morale, vs: while you take no move actions, when: indomitable-mountain-style }
   - id: wolf-style
     name: "Wolf Style"
     source: { kind: feat, featId: wolf-style }

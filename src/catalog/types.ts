@@ -40,6 +40,12 @@ export const gateIds = (when: string | string[] | undefined) => when === undefin
 export const combatOptionGates = ['fighting-defensively', 'total-defense', 'charge'] as const;
 export const sessionGates = ['mounted'] as const;
 
+export const maneuverNames = {
+  'bull-rush': 'bull rush', 'dirty-trick': 'dirty trick', disarm: 'disarm', drag: 'drag', grapple: 'grapple',
+  overrun: 'overrun', reposition: 'reposition', steal: 'steal', sunder: 'sunder', trip: 'trip',
+} as const;
+export type ManeuverId = keyof typeof maneuverNames;
+
 interface Qualifiers {
   bonusType?: BonusType;
   vs?: string;
@@ -80,7 +86,8 @@ export type Effect =
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
-  | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount } & Qualifiers)
+  | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
+  | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
   | { kind: 'ability-bonus'; ability: AbilityId; value: Amount; bonusType: BonusType; when?: string; minLevel?: number; maxLevel?: number }
   | { kind: 'class-skill'; skill: SkillTarget; minLevel?: number }
   | { kind: 'untrained-skill'; skill: SkillTarget; minLevel?: number }
@@ -456,7 +463,7 @@ export interface ChoiceOption extends Entity {
   subdomain?: SubdomainChoice;
   companion?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
-  favored?: { perPicks?: number };
+  favored?: { perPicks?: number; max?: number };
 }
 
 export const standardGroups = {

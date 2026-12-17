@@ -6,7 +6,8 @@ import {
 } from '../catalog/types';
 import { archetypeRemovalMessage, turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
-import type { SourcedEffect } from './features';
+import { maneuverText, type SourcedEffect } from './features';
+import { maneuverNames } from '../catalog/types';
 import { vsText } from './modifiers';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
 import { alternateTraitGroup, type AlternateTraits } from './racial-traits';
@@ -158,7 +159,17 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'shield-bonus': return `${amountText(effect.value)} AC from your shield`;
     case 'spell-modifier': return spellModifierText(effect,
       catalog?.classes.find(({ id }) => id === effect.classId)?.name.toLowerCase() ?? effect.classId);
-    case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    case 'stat-modifier': {
+      if (effect.maneuvers && (effect.stat === 'cmb' || effect.stat === 'cmd')) {
+        return `${amountText(effect.value)} ${stats[effect.stat]} ${maneuverText(effect.stat, effect.maneuvers, effect.vs)}`;
+      }
+      return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    }
+    case 'maneuver-safe': {
+      const names = Object.keys(maneuverNames).filter((id) => effect.maneuvers.includes(id as never)).map((id) => maneuverNames[id as keyof typeof maneuverNames]);
+      const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+      return `No attack of opportunity when you ${list}`;
+    }
     case 'starting-wealth': return effect.fixed ? `Starting wealth ${effect.gp} gp` : `+${effect.gp} gp starting wealth`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
     case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'chosen ability' : abilityNames[effect.ability]}`;

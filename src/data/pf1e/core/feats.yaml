@@ -233,7 +233,8 @@ entries:
     note: "Benefit: You receive a +4 circumstance bonus on attack rolls made to confirm critical hits. Prerequisites: Base attack bonus +9."
     prerequisites:
       - { kind: "minimum-bab", value: 9 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 4, bonusType: circumstance, vs: to confirm critical hits }
   - id: critical-mastery
     name: "Critical Mastery"
     category: combat
@@ -339,7 +340,9 @@ entries:
     category: general
     note: "Benefit: You gain a +4 bonus on the following checks and saves: Swim checks made to resist nonlethal damage from exhaustion; Constitution checks made to continue running; Constitution checks made to avoid nonlethal damage from a forced march; Constitution checks made to hold your breath; Constitution checks made to avoid nonlethal damage from starvation or thirst; Fortitude saves made to avoid nonlethal damage from hot or cold environments; and Fortitude saves made to resist damage from suffocation."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 4, vs: to resist nonlethal damage from exhaustion }
+      - { kind: stat-modifier, stat: fort, value: 4, vs: against hot or cold environments and suffocation }
   - id: enlarge-spell
     name: "Enlarge Spell"
     category: general
@@ -475,7 +478,8 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush], value: 2 }
   - id: greater-disarm
     name: "Greater Disarm"
     category: combat
@@ -485,7 +489,8 @@ entries:
       - { kind: "feat", id: "improved-disarm" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [disarm], value: 2 }
   - id: greater-feint
     name: "Greater Feint"
     category: combat
@@ -505,7 +510,8 @@ entries:
       - { kind: "feat", id: "improved-unarmed-strike" }
       - { kind: "minimum-ability", ability: "dex", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [grapple], value: 2 }
   - id: greater-overrun
     name: "Greater Overrun"
     category: combat
@@ -515,7 +521,8 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [overrun], value: 2 }
   - id: greater-shield-focus
     name: "Greater Shield Focus"
     category: combat
@@ -617,7 +624,8 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [sunder], value: 2 }
   - id: greater-trip
     name: "Greater Trip"
     category: combat
@@ -627,7 +635,8 @@ entries:
       - { kind: "feat", id: "improved-trip" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: 2 }
   - id: greater-two-weapon-fighting
     name: "Greater Two-Weapon Fighting"
     category: combat
@@ -662,7 +671,10 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [bull-rush], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [bull-rush] }
   - id: improved-channel
     name: "Improved Channel"
     category: general
@@ -684,7 +696,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "combat-expertise" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [disarm], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [disarm] }
   - id: improved-familiar
     name: "Improved Familiar"
     category: general
@@ -706,7 +721,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "improved-unarmed-strike" }
       - { kind: "minimum-ability", ability: "dex", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [grapple], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [grapple], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [grapple] }
   - id: improved-great-fortitude
     name: "Improved Great Fortitude"
     category: general
@@ -743,7 +761,10 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [overrun], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [overrun], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [overrun] }
   - id: improved-precise-shot
     name: "Improved Precise Shot"
     category: combat
@@ -770,7 +791,10 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [sunder], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [sunder], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [sunder] }
   - id: improved-trip
     name: "Improved Trip"
     category: combat
@@ -778,7 +802,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "combat-expertise" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [trip], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [trip] }
   - id: improved-two-weapon-fighting
     name: "Improved Two-Weapon Fighting"
     category: combat
@@ -904,7 +931,8 @@ entries:
     prerequisites:
       - { kind: "feat", id: "dodge" }
       - { kind: "minimum-ability", ability: "dex", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: against attacks of opportunity for moving in or out of a threatened area }
   - id: mounted-archery
     name: "Mounted Archery"
     category: combat
@@ -1010,7 +1038,8 @@ entries:
     category: general
     note: "Benefit: When running, you move five times your normal speed (if wearing medium, light, or no armor and carrying no more than a medium load) or four times your speed (if wearing heavy armor or carrying a heavy load). If you make a jump after a running start (see the Acrobatics skill description), you gain a +4 bonus on your Acrobatics check. While running, you retain your Dexterity bonus to your Armor Class."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 4, vs: to jump after a running start }
   - id: scorpion-style
     name: "Scorpion Style"
     category: combat
@@ -2047,7 +2076,8 @@ entries:
     category: combat
     note: "Benefit: You do not suffer any penalties for using an improvised ranged weapon. You receive a +1 circumstance bonus on attack rolls made with thrown splash weapons."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: 1, bonusType: circumstance, vs: with thrown splash weapons }
   - id: tiring-critical
     name: "Tiring Critical"
     category: combat
@@ -3430,7 +3460,8 @@ entries:
     note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Grapple. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
     prerequisites:
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [grapple], value: 1 }
   - id: weapon-focus-ray
     name: "Weapon Focus (Ray)"
     category: combat
@@ -3438,7 +3469,8 @@ entries:
     note: "Benefit: You gain a +1 bonus on all attack rolls you make using the selected weapon. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon. Selected weapon: Ray. Prerequisites: Proficiency with selected weapon, base attack bonus +1."
     prerequisites:
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: 1, vs: with rays }
   - id: greater-weapon-focus-gauntlet
     name: "Greater Weapon Focus (Gauntlet)"
     category: combat

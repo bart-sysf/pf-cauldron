@@ -449,7 +449,7 @@ entries:
     summary: "Home terrain: forest. +1 trait bonus on Acrobatics checks and +1 trait bonus to CMB to resist trip attacks."
     effects:
       - { kind: "skill-modifier", skill: "acrobatics", value: 1, bonusType: "trait" }
-      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "trait", vs: "to resist trip attacks" }
+      - { kind: "stat-modifier", stat: cmd, value: 1, bonusType: "trait", maneuvers: [trip] }
   - id: "trait-militia-veteran"
     name: "Militia Veteran"
     source: { kind: "option", optionIds: ["apg-trait-militia-veteran"], levelOf: [] }

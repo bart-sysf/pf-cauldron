@@ -50,14 +50,18 @@ entries:
     summary: "While using this style, you take only a –1 penalty to AC for charging. Further, opponents that flank you gain only a +1 bonus on attack rolls against you."
     state: { id: janni-style, name: "Janni Style", encounter: true, stance: true }
     combatNote: "-1 AC when charging; flankers get only +1"
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, when: [janni-style, charge] }
+      - { kind: stat-modifier, stat: cmd, value: 1, when: [janni-style, charge] }
   - id: kirin-style
     name: "Kirin Style"
     source: { kind: feat, featId: kirin-style }
     summary: "While using this style, you can spend a swift action to make a Knowledge check to identify a single creature (DC 15 + the creature's CR for this purpose). If you succeed at the check, while using this style, you gain a +2 bonus on saving throws against that creature's attacks, as well as a +2 dodge bonus to AC against that creature's attacks of opportunity. These bonuses last for as long as you use this style. If you cease combat with the creature during this time and resume it later, you can attempt the check again."
     state: { id: kirin-style, name: "Kirin Style", encounter: true, stance: true }
     combatNote: "Swift: identify a foe for +2 saves and AC vs it"
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against a foe you identified, when: kirin-style }
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge, vs: against attacks of opportunity from a foe you identified, when: kirin-style }
   - id: mantis-style
     name: "Mantis Style"
     source: { kind: feat, featId: mantis-style }

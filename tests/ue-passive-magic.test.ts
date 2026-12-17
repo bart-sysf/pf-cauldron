@@ -133,7 +133,7 @@ describe('effects', () => {
     }
     const slippers = evaluate(worn('acrobat-slippers'));
     expect(slippers.conditionals).toEqual(expect.arrayContaining([
-      expect.objectContaining({ target: 'cmd', value: 2, vs: 'trip maneuvers' }),
+      expect.objectContaining({ target: 'cmd', value: 2, vs: 'against trip' }),
       expect.objectContaining({ target: 'ref', value: 2, vs: 'to avoid falling or falling prone' }),
     ]));
     const tunic = evaluate(worn('snakeskin-tunic'));
