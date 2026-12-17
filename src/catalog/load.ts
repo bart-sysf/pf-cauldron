@@ -545,7 +545,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.blockedBy`, option.blockedBy ?? [], new Set(catalog.conditions.map(({ id }) => id)));
       if (option.spends) references(`${location}.spends.feature`, [option.spends.feature], featureIds);
       for (const gate of gateIds(option.when)) {
-        if (!stateLocations.has(gate) && !combatOptionIds.has(gate)) fail(`${location}.when`, `unknown state or option ${gate}`);
+        if (!stateLocations.has(gate) && !combatOptionIds.has(gate) && !(sessionGates as readonly string[]).includes(gate)) fail(`${location}.when`, `unknown state or option ${gate}`);
         if (optionById.get(gate)?.when !== undefined) fail(`${location}.when`, `${gate} has its own when and can't be a gate`);
       }
       for (const [index, stat] of option.effects.entries()) {

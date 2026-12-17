@@ -660,7 +660,7 @@ describe('versioned character roster', () => {
         ...session(), rounds: { bless: 8, 'custom:c1': 2, 'ongoing:o1': 3 }, amounts: { bleed: 2 },
         ongoing: [{ id: 'o1', label: 'Acid arrow', amount: '2d4' }, { id: 'o2', label: 'Burning', amount: '1d6+1' }],
         reminders: [{ id: 'r1', label: 'Acid arrow', amount: '2d4' }], encounter: { round: 3, acted: true },
-        options: { 'power-attack': 'kept', charge: 'turn' }, stateRounds: { rage: 2 }, difficultTerrain: true,
+        options: { 'power-attack': 'kept', charge: 'turn', 'gone-option': 'turn' }, stateRounds: { rage: 2 }, difficultTerrain: true,
       };
       const choices = {
         ...draft(), session: combat, house: { freeAmmo: true, fullHpRest: false }, optionTaps: 'turn', trackTurns: false,

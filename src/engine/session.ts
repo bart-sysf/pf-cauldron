@@ -576,7 +576,7 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   // 3. This-turn options end.
   const optionName = (id: string) => catalog.combatOptions.find((option) => option.id === id)?.name ?? id;
   for (const [id, state] of Object.entries(session.options ?? {})) {
-    if (state === 'turn') ended.push(optionName(id));
+    if (state === 'turn' && catalog.combatOptions.some((option) => option.id === id)) ended.push(optionName(id));
   }
   session = { ...session, options: Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept')) };
   // A kept option with a cost pays again, or ends when it can't.
@@ -584,7 +584,9 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
     for (const { id, spends } of activeOptions(session, ctx.options)) {
       if (!spends) continue;
       const max = ctx.options.uses.get(spends.feature) ?? 0;
-      if (max - spentUseCount(session, spends.feature) >= spends.amount) {
+      // The round the rage itself costs this turn is kept back, so the option can't use up the pool that keeps its state on.
+      const reserve = roundSpenders(catalog).some(({ id: feature, state }) => feature === spends.feature && choices.activeStates?.includes(state!.id)) ? 1 : 0;
+      if (max - spentUseCount(session, spends.feature) >= spends.amount + reserve) {
         session = spendUse(session, spends.feature, spends.amount, max);
         notes.push(`${optionName(id)}: ${spends.amount} ${spends.amount === 1 ? 'round' : 'rounds'} spent`);
       } else {

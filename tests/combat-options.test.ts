@@ -162,14 +162,25 @@ describe('arcane strike, rage and spending (R4, R5)', () => {
   it('a kept option pays at each Start my turn and turns off when it cannot', async () => {
     const { startTurn } = await import('../src/engine/session');
     const ctx = brutality({ uses: new Map([['barbarian-rage', 6]]) });
-    const choices = { ...barbarian(), activeStates: ['rage'], session: { ...emptySession(), encounter: { round: 1, acted: true }, spentUses: { 'barbarian-rage': 3 },
+    const choices = { ...barbarian(), activeStates: ['rage'], session: { ...emptySession(), encounter: { round: 1, acted: true }, spentUses: { 'barbarian-rage': 2 },
       options: { 'power-attack': 'kept' as const, 'raging-brutality': 'kept' as const } } };
     const first = startTurn(coreCatalog, choices, { features: [{ id: 'barbarian-rage', usesMax: 6 }], options: ctx });
+    // 3 for the option and 1 for the rage round: the rage is still on.
     expect(first.choices.session!.spentUses['barbarian-rage']).toBe(6);
+    expect(first.choices.activeStates).toContain('rage');
     expect(first.choices.session!.options!['raging-brutality']).toBe('kept');
     const second = startTurn(coreCatalog, first.choices, { features: [{ id: 'barbarian-rage', usesMax: 6 }], options: ctx });
     expect(second.choices.session!.options).toEqual({ 'power-attack': 'kept' });
     expect(second.notes).toContain('Raging Brutality ended');
+  });
+  it('a kept option does not spend the round that keeps its rage on', async () => {
+    const { startTurn } = await import('../src/engine/session');
+    const choices = { ...barbarian(), activeStates: ['rage'], session: { ...emptySession(), encounter: { round: 1, acted: true }, spentUses: { 'barbarian-rage': 3 },
+      options: { 'power-attack': 'kept' as const, 'raging-brutality': 'kept' as const } } };
+    const result = startTurn(coreCatalog, choices, { features: [{ id: 'barbarian-rage', usesMax: 6 }], options: brutality({ uses: new Map([['barbarian-rage', 6]]) }) });
+    expect(result.choices.session!.options).toEqual({ 'power-attack': 'kept' });
+    expect(result.notes).toContain('Raging Brutality ended');
+    expect(result.choices.activeStates).toContain('rage');
   });
   it('Raging Throw adds Constitution to bull rush CMB only while raging', () => {
     const ctx = brutality({ feats: new Set(['raging-throw']) });
