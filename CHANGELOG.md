@@ -1,3 +1,20 @@
+# [1.72.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.71.0...v1.72.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* match the Fury note to the spec, reject a rounds duration on a minutes reserve and close review gaps ([7b5e105](https://github.com/bart-sysf/pf-cauldron/commit/7b5e105fc5de94f96fe3c30520821b8f8126694e))
+* repair the duplicated markup that broke the build in WeaponCard ([eee7120](https://github.com/bart-sysf/pf-cauldron/commit/eee71206290a98b7e18e37763d7368a4287b190e))
+* show number calculations only in Explain numbers mode ([8b2495d](https://github.com/bart-sysf/pf-cauldron/commit/8b2495d329a33fcc27b909cbafe147a731a15332))
+* show the notes of rule choice options and close the review's gaps ([a924ea5](https://github.com/bart-sysf/pf-cauldron/commit/a924ea59e5f7b000f4a8b464409083a350f0c253))
+
+
+### Features
+
+* choose the energy type, spell, class or skill that a feat, trait or favored option names ([a4e2002](https://github.com/bart-sysf/pf-cauldron/commit/a4e2002f29fddaa345b5baa0e9cddad74d9d7bb6))
+* show situational bonuses and maneuver numbers in the Combat view ([6d90e3b](https://github.com/bart-sysf/pf-cauldron/commit/6d90e3bb13500583236570c8189d124339903b9b))
+* timed buffs end on time, with counters for the monk formula feats ([217c76a](https://github.com/bart-sysf/pf-cauldron/commit/217c76a84d9a3110c1eaf699115d02ace78b6318))
+
 # [1.71.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.70.1...v1.71.0) (2026-12-16)
 
 
