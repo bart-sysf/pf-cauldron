@@ -1,3 +1,17 @@
+# [1.75.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.74.0...v1.75.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* keep the rage round when a kept option spends from the rage pool, and ignore unknown saved options ([56ebd2a](https://github.com/bart-sysf/pf-cauldron/commit/56ebd2a07e30b10bb39abcd9db6dd0fcd972ac5f))
+
+
+### Features
+
+* combat lines for every power with uses in Special attacks ([dd932ab](https://github.com/bart-sysf/pf-cauldron/commit/dd932ab7ab0c7a6146e22f6805b092715b8e9147))
+* combat options as catalog data with action lines, off-hand and thrown rules ([542235b](https://github.com/bart-sysf/pf-cauldron/commit/542235b28c782e1711c7836f1eaaad72f8458a9e))
+* space the action line name, attack and damage ([538a65e](https://github.com/bart-sysf/pf-cauldron/commit/538a65e3c4e610428da2d7644c2d64f28de07326))
+
 # [1.74.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.73.0...v1.74.0) (2026-12-17)
 
 
