@@ -8,4 +8,5 @@ entries:
     summary: "Declare before you roll. A hit stuns the target for 1 round unless it makes a Fortitude save. Once per round."
     uses: { amount: { level: {}, otherLevels: { divisor: 4 }, classLevel: monk }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Free", reach: "With one unarmed strike", effect: "Declare before the roll: a hit stuns for 1 round (Fort DC {dc} negates)" }
     effects: []

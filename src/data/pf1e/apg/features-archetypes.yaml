@@ -83,7 +83,8 @@ entries:
     source: { kind: class, classId: fighter, featureId: fighter-two-handed-greater-power-attack }
     type: Ex
     summary: "With a two-handed melee weapon, Power Attack increases its damage bonus by 100% instead of 50%."
-    effects: []
+    effects:
+      - { kind: option-modifier, option: power-attack, twoHanded: 2 }
   - id: fighter-two-handed-devastating-blow
     name: "Devastating blow"
     source: { kind: class, classId: fighter, featureId: fighter-two-handed-devastating-blow }
@@ -141,6 +142,7 @@ entries:
     type: Ex
     summary: "As an immediate action, reroll your missed attack or failed save, or make an enemy reroll an attack against you. Use the second result."
     uses: {amount: {table: [[9, 1], [14, 2], [19, 3]]}, per: "day"}
+    combat: { action: "Immediate", effect: "Reroll your missed attack or failed save, or make an enemy reroll an attack against you; the second roll stands" }
     effects: []
   - id: ranger-guide-inspired-moment
     name: "Inspired moment"

@@ -426,7 +426,8 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: option-modifier, option: power-attack, firstAttack: two-handed }
   - id: gang-up
     name: "Gang Up"
     category: combat

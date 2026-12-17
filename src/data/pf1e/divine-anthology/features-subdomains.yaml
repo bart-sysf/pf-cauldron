@@ -15,6 +15,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "1 minute", effect: "Infuse a flask of water with a prepared spell that targets creatures" }
     effects: []
     uses:
       amount:
@@ -35,6 +36,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Enemies: −5 Perception, and count 2 HD lower (3 at 16th) for your fascination" }
     effects: []
     minLevel: 8
     uses:
@@ -56,6 +58,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Swift", effect: "Your spell gains +2 DC and +2 on checks against spell resistance; a successful save negates it" }
     effects: []
     minLevel: 6
     uses:
@@ -116,6 +119,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Move", reach: "60 ft", effect: "You or an ally sheds light and gains touch of glory's bonus as a d6 (d12 on critical confirmations and fear saves)" }
     effects: []
     minLevel: 8
     uses:
@@ -138,6 +142,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Swift", effect: "One creature takes 50% more damage from your electricity spell; you take the same electricity" }
     effects: []
     minLevel: 8
     uses:
@@ -159,6 +164,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Free", effect: "Roll a Heal check twice and keep the higher" }
     effects: []
     uses:
       amount:
@@ -180,6 +186,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Standard", reach: "30 ft", effect: "Heals nonlethal damage equal to twice your cleric level; removes exhausted, fatigued, nauseated and sickened" }
     effects: []
     minLevel: 8
     uses:
@@ -268,6 +275,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Free", effect: "After a successful save against polymorph, petrification or transmutation: temporary hp equal to your cleric level and +2 morale for 1 minute" }
     effects:
       - { kind: stat-modifier, stat: saves, value: { base: 1, level: { divisor: 5 }, max: 5 }, bonusType: sacred, vs: "against polymorph, petrification and transmutation" }
     uses: { amount: 1, per: day }
@@ -284,6 +292,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Standard", reach: "30 ft", effect: "1d6 + 1 per 2 cleric levels nonlethal and fatigued (Fort DC {dc} negates)" }
     effects: []
     uses:
       amount:
@@ -325,6 +334,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Standard", reach: "5-ft burst", effect: "Thorny vines for 1 minute: half speed or bleed equal to half your cleric level" }
     effects: []
     uses:
       amount:
@@ -345,6 +355,7 @@ entries:
         - cleric
         - druid
         - inquisitor
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Share a vision: confused, staggered, then dazed over 3 rounds (Will DC {dc} each round)" }
     effects: []
     minLevel: 8
     uses:

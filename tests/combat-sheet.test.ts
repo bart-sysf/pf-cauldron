@@ -49,7 +49,7 @@ describe('barbarian', () => {
     expect(line(none, 'Longbow').ammo).toEqual({ name: 'Arrows', quantity: 0 });
   });
   it('Power Attack only adds to melee damage, Deadly Aim and Point-Blank Shot to ranged', () => {
-    const choices = options({ ...barbarian(), picks: { ...barbarian().picks } }, { 'power-attack': 'kept', 'point-blank-shot': 'kept' });
+    const choices = options({ ...barbarian(), picks: { ...barbarian().picks, 'human-bonus': ['point-blank-shot'] } }, { 'power-attack': 'kept', 'point-blank-shot': 'kept' });
     expect(line(choices, 'Longbow').damage).toBe('1d8+1');
     expect(line(choices, 'Greatsword').damage).toBe('2d6+7');
   });

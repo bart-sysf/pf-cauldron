@@ -21,8 +21,8 @@ export interface Scale {
   abilityPositive?: boolean;
   min?: number;
   max?: number;
-  /** `character` reads the total character level for the `level` part. */
-  levelBasis?: 'owner' | 'since-pick' | 'character';
+  /** `character` reads the total character level for the `level` part; `bab` and `caster-level` read those numbers. */
+  levelBasis?: 'owner' | 'since-pick' | 'character' | 'bab' | 'caster-level';
   /** Adds one per `divisor` levels the character has beyond the owner's level. */
   otherLevels?: { divisor: number };
   /** The level term and `otherLevels` count this class's levels instead of the owner's. */
@@ -40,7 +40,6 @@ export const weaponGroupNames: Record<WeaponGroup, string> = {
 };
 
 export const gateIds = (when: string | string[] | undefined) => when === undefined ? [] : [when].flat();
-export const combatOptionGates = ['fighting-defensively', 'total-defense', 'charge'] as const;
 export const sessionGates = ['mounted'] as const;
 
 export const maneuverNames = {
@@ -109,8 +108,9 @@ export type Effect =
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' }
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' | 'double-slice' | 'two-handed-thrower' | 'shield-master' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
+  | { kind: 'option-modifier'; option: string; twoHanded?: number; firstAttack?: 'two-handed'; dieBonus?: { value: number; max: number }; confirm?: true; note?: string }
   | { kind: 'feature-modifier'; features?: string[]; classFeatures?: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
   | { kind: 'extra-choice'; grant: string; count: number }
   | { kind: 'starting-wealth'; gp: number; fixed?: true }
@@ -337,6 +337,35 @@ export type FeatureSource =
   | { kind: 'feat'; featId: string }
   | { kind: 'option'; optionIds: string[]; levelOf: string[] }
   | { kind: 'homebrew'; sourceId: string; sourceName: string };
+export type OptionAttackKind = 'melee' | 'ranged' | 'thrown';
+export interface OptionStat {
+  stat: 'attack' | 'melee' | 'ranged' | 'damage' | 'melee-damage' | 'cmb' | 'cmd' | 'ac';
+  value: Amount; perStep?: true; negative?: true; bonusType?: BonusType; vs?: string; weapon?: string; maneuvers?: ManeuverId[];
+  ranks?: { skill: string; min: number };
+}
+export interface OptionDamageEntry { value: Amount; perStep?: true; attacks: OptionAttackKind[]; twoHanded?: number; offHand?: number }
+export type LineAction =
+  | { kind: 'vital-strike'; dice: 2 | 3 | 4 }
+  | { kind: 'single-attack'; attack?: Amount; damage?: Amount; strength?: number }
+  | { kind: 'note' };
+/** A switch in the Options panel, or an action line under a weapon. */
+export interface CombatOption extends Entity {
+  feats?: string[]; features?: string[]; choiceOptions?: string[];
+  when?: string | string[];
+  excludes?: string[]; blockedBy?: string[]; terrain?: true; blockedText?: string;
+  step?: Amount;
+  effects: OptionStat[];
+  damage?: OptionDamageEntry[];
+  extraAttacks?: { count: number; attacks: OptionAttackKind; weapon?: string };
+  noAttacks?: true;
+  spends?: { feature: string; amount: number };
+  values?: FeatureValue[];
+  notes?: string[];
+  action?: LineAction;
+  lines?: { attacks: OptionAttackKind[]; grip?: 'two-handed'; groups?: WeaponGroup[]; weapons?: string[] };
+  replaces?: string[];
+}
+
 export interface FeatureValue {
   label: string;
   amount?: Amount;
@@ -1029,6 +1058,7 @@ export interface Catalog {
   itemAbilities: ItemAbility[];
   modifications: ItemModification[];
   conditions: Condition[];
+  combatOptions: CombatOption[];
   companions: Companion[];
 }
 

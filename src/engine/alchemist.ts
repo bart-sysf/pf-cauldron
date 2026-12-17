@@ -51,7 +51,7 @@ export function feralMutagenAttacks(result: Evaluated, session: TableSession) {
   const finesse = result.progression.ownedFeatIds.has('weapon-finesse');
   const attackBonus = (result.stats.melee ?? 0) - bab - str - Number(small);
   const damageBonus = stack([...result.progression.damageParts, ...result.progression.meleeDamageParts])
-    + optionDamage(session, bab, 'melee', 'main', true);
+    + optionDamage(session, result.optionContext, 'melee', 'main', true).value;
   return attackViews([{ name: 'claw', count: 2, damage: small ? '1d4' : '1d6' },
     { name: 'bite', count: 1, damage: small ? '1d6' : '1d8' }], {
     bab, str, dex, attackBonus, damageBonus,

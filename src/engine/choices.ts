@@ -196,7 +196,12 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'language': return `Speak ${effect.id}`;
     case 'weapon-critical': return `Doubles the threat range of ${effect.weapon.replaceAll('-', ' ')}`;
     case 'flag': return effect.flag === 'weapon-finesse' ? 'Use Dexterity for attacks with light weapons'
-      : effect.flag === 'steady-speed' ? 'Armor and load do not slow you' : 'Keeps Dexterity bonus when flat-footed';
+      : effect.flag === 'steady-speed' ? 'Armor and load do not slow you'
+        : effect.flag === 'double-slice' ? 'The off-hand weapon adds full Strength to damage'
+          : effect.flag === 'two-handed-thrower' ? 'Thrown with two hands, a weapon adds 1½ × Strength to damage'
+            : effect.flag === 'shield-master' ? 'No penalty on shield attacks beside another weapon; the shield\'s enhancement counts'
+              : 'Keeps Dexterity bonus when flat-footed';
+    case 'option-modifier': return `Changes the ${effect.option.replaceAll('-', ' ')} option`;
     case 'combat-flag': return `Combat rule: ${effect.flag.replaceAll('-', ' ')}`;
     case 'extra-feat': return `+${effect.count} bonus ${effect.category} ${effect.count === 1 ? 'feat' : 'feats'}`;
     case 'skill-unavailable': return 'Some skills are unavailable';

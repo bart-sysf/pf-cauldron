@@ -33,6 +33,7 @@ entries:
     type: Sp
     summary: "Speak with animals for a number of rounds each day."
     uses: { amount: { base: 3, level: {} }, per: rounds }
+    combat: { action: "Standard", effect: "Speak with animals" }
     effects: []
   - id: domain-animal-animal-companion
     name: "Animal companion"
@@ -52,6 +53,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "to objects and constructs" }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "{dice} to an object or construct, ignoring hardness and DR up to your level" }
     effects: []
   - id: domain-artifice-dancing-weapons
     name: "Dancing weapons"
@@ -62,6 +64,7 @@ entries:
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
     values:
       - { label: Duration, text: "4 rounds" }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains dancing for {text}" }
     effects: []
   # Chaos
   - id: domain-chaos-touch-of-chaos
@@ -72,6 +75,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, text: "1 round" }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "The target rolls its next d20 twice and keeps the worse, for {text}" }
     effects: []
   - id: domain-chaos-chaos-blade
     name: "Chaos blade"
@@ -82,6 +86,7 @@ entries:
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains anarchic for {amount} rounds" }
     effects: []
   # Charm
   - id: domain-charm-dazing-touch
@@ -92,6 +97,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: "Maximum Hit Dice", amount: { level: {} } }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "A living creature of up to {amount} HD is dazed for 1 round" }
     effects: []
   - id: domain-charm-charming-smile
     name: "Charming smile"
@@ -101,6 +107,7 @@ entries:
     summary: "Cast charm person as a swift action for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Swift", reach: "30 ft", effect: "Charm person while you keep spending rounds (Will DC {dc} negates)" }
     effects: []
   # Community
   - id: domain-community-calming-touch
@@ -111,6 +118,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Healing, dice: { count: 1, sides: 6, bonus: { level: {} } }, text: nonlethal }
+    combat: { action: "Standard", reach: "Touch", effect: "Heal {dice} nonlethal and remove fatigued, shaken or sickened" }
     effects: []
   - id: domain-community-unity
     name: Unity
@@ -119,6 +127,7 @@ entries:
     type: Su
     summary: "Allies within 30 feet can use your saving throw instead of their own."
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    combat: { action: "Immediate", reach: "30 ft", effect: "Allies use your save instead of their own against one spell or effect" }
     effects: []
   # Darkness
   - id: domain-darkness-blind-fight
@@ -135,6 +144,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Everything has concealment for the target, for {amount} rounds" }
     effects: []
   - id: domain-darkness-eyes-of-darkness
     name: "Eyes of darkness"
@@ -143,6 +153,7 @@ entries:
     type: Su
     summary: "See normally in any darkness, even magical darkness, for a number of rounds each day."
     uses: { amount: { level: { divisor: 2 } }, per: rounds }
+    combat: { action: "Free", effect: "See normally in any darkness" }
     effects: []
   # Death
   - id: domain-death-bleeding-touch
@@ -154,6 +165,7 @@ entries:
     values:
       - { label: Bleed, text: "1d6 per round" }
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Bleeds {dice} each round for {amount2} rounds" }
     effects: []
   - id: domain-death-deaths-embrace
     name: "Death's embrace"
@@ -171,7 +183,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: morale }
-    combat: { action: Free, reach: "With one melee attack", effect: "{amount} morale bonus on damage" }
+    combat: { action: Free, reach: "With one melee attack", effect: "+{amount} morale bonus on damage" }
     effects: []
   - id: domain-destruction-destructive-aura
     name: "Destructive aura"
@@ -182,6 +194,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: "Damage bonus", amount: { level: { divisor: 2 } }, format: bonus }
+    combat: { action: "Free", reach: "30-ft aura", effect: "Attacks in the aura gain +{amount} damage and confirm critical threats automatically" }
     effects: []
   # Earth
   - id: domain-earth-acid-dart
@@ -212,6 +225,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Sickened for {amount} rounds" }
     effects: []
   - id: domain-evil-scythe-of-evil
     name: "Scythe of evil"
@@ -222,6 +236,7 @@ entries:
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains unholy for {amount} rounds" }
     effects: []
   # Fire
   - id: domain-fire-fire-bolt
@@ -258,6 +273,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Bonus, amount: { level: {} }, format: bonus }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} on one Charisma-based check within 1 hour" }
     effects: []
   - id: domain-glory-divine-presence
     name: "Divine presence"
@@ -267,6 +283,7 @@ entries:
     summary: "Surround yourself with a 30-foot aura of sanctuary that protects you and your allies."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Allies gain sanctuary (Will DC {dc} negates)" }
     effects: []
   # Good
   - id: domain-good-touch-of-good
@@ -277,6 +294,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: sacred }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} sacred on attacks, skill checks, ability checks and saves for 1 round" }
     effects: []
   - id: domain-good-holy-lance
     name: "Holy lance"
@@ -287,6 +305,7 @@ entries:
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains holy for {amount} rounds" }
     effects: []
   # Healing
   - id: domain-healing-rebuke-death
@@ -321,6 +340,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: "Knowledge check", amount: { base: 15, level: {}, ability: wis } }
+    combat: { action: "Standard", reach: "Touch", effect: "Identify a creature: Knowledge {amount}" }
     effects: []
   - id: domain-knowledge-remote-viewing
     name: "Remote viewing"
@@ -329,6 +349,7 @@ entries:
     type: Sp
     summary: "Cast clairaudience/clairvoyance for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", effect: "Clairaudience/clairvoyance" }
     effects: []
   # Law
   - id: domain-law-touch-of-law
@@ -339,6 +360,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, text: "1 round" }
+    combat: { action: "Standard", reach: "Touch", effect: "A willing creature treats its next d20 roll as an 11, for {text}" }
     effects: []
   - id: domain-law-staff-of-order
     name: "Staff of order"
@@ -349,6 +371,7 @@ entries:
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 } }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains axiomatic for {amount} rounds" }
     effects: []
   # Liberation
   - id: domain-liberation-liberation
@@ -357,6 +380,7 @@ entries:
     type: Su
     summary: "Move as if under freedom of movement for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Free", effect: "Freedom of movement" }
     effects: []
   - id: domain-liberation-freedoms-call
     name: "Freedom's call"
@@ -365,6 +389,7 @@ entries:
     type: Su
     summary: "Surround yourself with a 30-foot aura that lets allies ignore confusion, grappling and similar effects."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Free", reach: "30-ft aura", effect: "Allies ignore confusion, grapple, frightened, panicked, paralyzed, pinned and shaken" }
     effects: []
   # Luck
   - id: domain-luck-bit-of-luck
@@ -375,6 +400,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, text: "1 round" }
+    combat: { action: "Standard", reach: "Touch", effect: "The target rolls its next d20 twice and keeps the better, for {text}" }
     effects: []
   - id: domain-luck-good-fortune
     name: "Good fortune"
@@ -383,6 +409,7 @@ entries:
     type: Ex
     summary: "Reroll any d20 roll and take the better result."
     uses: { amount: { table: [[6, 1], [12, 2], [18, 3]] }, per: day }
+    combat: { action: "Immediate", effect: "Reroll a d20 roll you just made" }
     effects: []
   # Madness
   - id: domain-madness-vision-of-madness
@@ -394,6 +421,7 @@ entries:
     values:
       - { label: "Bonus and penalty", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
       - { label: Duration, text: "3 rounds" }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "+{amount} on attacks, saves or skill checks and −{amount} on the other two, for {text2}" }
     effects: []
   - id: domain-madness-aura-of-madness
     name: "Aura of madness"
@@ -403,6 +431,7 @@ entries:
     summary: "Surround yourself with a 30-foot aura that confuses your foes."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Enemies are confused while in the aura (Will DC {dc} negates)" }
     effects: []
   # Magic
   - id: domain-magic-hand-of-the-acolyte
@@ -411,6 +440,7 @@ entries:
     type: Su
     summary: "Throw a melee weapon up to 30 feet, using your Wisdom modifier on the attack roll."
     uses: { amount: { base: 3, ability: wis }, per: day }
+    combat: { action: "Standard", reach: "30 ft", effect: "Throw your melee weapon, using your Wis modifier on the attack" }
     effects: []
   - id: domain-magic-dispelling-touch
     name: "Dispelling touch"
@@ -419,6 +449,7 @@ entries:
     type: Sp
     summary: "Touch a creature or object to cast a targeted dispel magic."
     uses: { amount: { level: { offset: -4, divisor: 4 } }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Targeted dispel magic" }
     effects: []
   # Nobility
   - id: domain-nobility-inspiring-word
@@ -429,6 +460,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "30 ft", effect: "+2 morale on attacks, skill checks, ability checks and saves for {amount} rounds" }
     effects: []
   # Plant
   - id: domain-plant-wooden-fist
@@ -439,6 +471,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: rounds }
     values:
       - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    combat: { action: "Free", effect: "Unarmed strikes deal lethal damage, +{amount} damage, and provoke no attacks" }
     effects: []
   - id: domain-plant-bramble-armor
     name: "Bramble armor"
@@ -449,6 +482,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: piercing }
+    combat: { action: "Standard", effect: "Creatures hitting you in melee take {dice} piercing" }
     effects: []
   # Protection
   - id: domain-protection-resistance
@@ -478,6 +512,7 @@ entries:
       - { label: "Deflection bonus", amount: { base: 1, level: { offset: -8, divisor: 4 } }, format: bonus }
       - { label: "Energy resistance", table: [[8, "5"], [14, "10"]] }
       - { label: Energies, text: "acid, cold, electricity, fire, sonic" }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Allies gain +{amount} deflection AC and resistance {text2} to {text3}" }
     effects: []
   # Repose
   - id: domain-repose-gentle-rest
@@ -486,6 +521,7 @@ entries:
     type: Sp
     summary: "Touch a creature to stagger it for 1 round. A staggered creature falls asleep instead, and undead stay staggered longer."
     uses: { amount: { base: 3, ability: wis }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Staggered for 1 round; already staggered, it falls asleep; undead stay staggered for Wis mod rounds" }
     effects: []
   - id: domain-repose-ward-against-death
     name: "Ward against death"
@@ -494,6 +530,7 @@ entries:
     type: Su
     summary: "Surround yourself with a 30-foot aura that blocks death effects, energy drain and negative levels."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Allies are immune to death effects, energy drain and negative levels" }
     effects: []
   # Rune
   - id: domain-rune-scribe-scroll
@@ -511,6 +548,7 @@ entries:
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: "of your chosen energy" }
       - { label: Duration, amount: { level: {} }, text: rounds }
+    combat: { action: "Standard", reach: "Adjacent square", effect: "A rune for {amount2} rounds deals {dice} energy to the first creature entering its square" }
     effects: []
   - id: domain-rune-spell-rune
     name: "Spell rune"
@@ -528,6 +566,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: enhancement }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} enhancement on melee attacks, combat maneuvers, Str checks and Str-based skills for 1 round" }
     effects: []
   - id: domain-strength-might-of-the-gods
     name: "Might of the gods"
@@ -560,6 +599,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: "Damage to undead", amount: { level: {} } }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Undead in the light take {amount} damage each round" }
     effects: []
   # Travel
   - id: domain-travel-speed
@@ -574,6 +614,7 @@ entries:
     type: Su
     summary: "Ignore difficult terrain for 1 round as a free action."
     uses: { amount: { base: 3, ability: wis }, per: day }
+    combat: { action: "Free", effect: "Ignore difficult terrain for 1 round" }
     effects: []
   - id: domain-travel-dimensional-hop
     name: "Dimensional hop"
@@ -582,6 +623,7 @@ entries:
     type: Sp
     summary: "Teleport short distances, in 5-foot steps, up to a daily total."
     uses: { amount: { level: { multiplier: 10 } }, per: feet }
+    combat: { action: "Move", effect: "Teleport up to the feet you spend, in 5-ft steps, to a place you can see" }
     effects: []
   # Trickery
   - id: domain-trickery-class-skills
@@ -600,6 +642,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: Duration, amount: { level: {} }, text: rounds }
+    combat: { action: "Move", effect: "Mirror image with 1 image for {amount} rounds" }
     effects: []
   - id: domain-trickery-masters-illusion
     name: "Master's illusion"
@@ -609,6 +652,7 @@ entries:
     summary: "Cast a 30-foot veil that makes you and others look like something else."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft radius", effect: "Veil over you and your allies (Will DC {dc} disbelief)" }
     effects: []
   # War
   - id: domain-war-battle-rage
@@ -619,6 +663,7 @@ entries:
     uses: { amount: { base: 3, ability: wis }, per: day }
     values:
       - { label: "Damage bonus", amount: { level: { divisor: 2 }, min: 1 }, format: bonus }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} on melee damage for 1 round" }
     effects: []
   - id: domain-war-weapon-master
     name: "Weapon master"
@@ -627,6 +672,7 @@ entries:
     type: Su
     summary: "Use a combat feat you qualify for, without having to take it."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Swift", effect: "Use a combat feat you qualify for, for as long as you spend rounds" }
     effects: []
   # Water
   - id: domain-water-icicle
@@ -658,7 +704,7 @@ entries:
     values:
       - { label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } }, text: nonlethal }
       - { label: Penalty, text: "-2 on attacks" }
-    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} nonlethal; −2 on attacks for 1 round" }
+    combat: { action: Standard, reach: "30 ft", attack: ranged-touch, effect: "{dice} nonlethal; {text2} for 1 round" }
     effects: []
   - id: domain-weather-lightning-lord
     name: "Lightning lord"
@@ -667,4 +713,5 @@ entries:
     type: Sp
     summary: "Call down bolts of lightning, as call lightning, a number of times each day."
     uses: { amount: { level: {} }, per: day }
+    combat: { action: "Standard", reach: "Medium range", effect: "Call lightning bolts: 3d6 electricity each (Reflex half)" }
     effects: []

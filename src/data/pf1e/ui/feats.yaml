@@ -331,7 +331,8 @@ entries:
       - { kind: feat, id: fox-insight }
       - { kind: feat, id: fox-style }
       - { kind: feat, id: improved-dirty-trick }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [dirty-trick], value: 4, vs: with Intelligence 19 or higher, when: fox-style }
   - id: graceful-steal
     name: "Graceful Steal"
     category: combat
@@ -713,7 +714,8 @@ entries:
       - { kind: minimum-ability, ability: dex, value: 15 }
       - { kind: skill-ranks, id: acrobatics, value: 10 }
       - { kind: skill-ranks, id: bluff, value: 3 }
-    effects: []
+    effects:
+      - { kind: option-modifier, option: charge, note: "Sliding Dash: end on the far side of the foe" }
   - id: social-bravery
     name: "Social Bravery"
     category: combat

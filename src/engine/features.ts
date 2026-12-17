@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type StateDuration, type SubstituteTarget, type ShamanSpiritTier } from '../catalog/types';
+import { abilityNames, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type StateDuration, type SubstituteTarget, type ShamanSpiritTier } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
@@ -12,6 +12,7 @@ import { stack, vsText, type TypedValue } from './modifiers';
 import { fitsSpell, type SpellModifier } from './spell-modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
+import type { OptionContext } from './combat';
 import { enhancedInventory } from './magus';
 import { gritPool } from './gunslinger';
 import { kiAbilities, kiCounter, kiLevels, kiPool, ninjaKiFeature } from './ki';
@@ -254,6 +255,9 @@ export interface SheetInput {
   scores: Scores;
   activeStates: readonly string[];
   options?: TableSession['options'];
+  /** Ids of the options that are on and whose `when` holds; they count as gates. */
+  activeOptionIds: ReadonlySet<string>;
+  optionContext: OptionContext;
   magusEnhancement?: NonNullable<TableSession['magus']>['enhancement'];
   tableGrit?: TableSession['grit'];
   extraGrit?: number;
@@ -511,7 +515,7 @@ export function evaluateSheet(input: SheetInput) {
     ...(wieldsTwoWeapons(inventory, catalog) ? ['equipment-two-weapons'] : []),
   ];
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
-  const optionStates = [...combatOptionGates.filter((id) => input.options?.[id]), ...(input.mounted ? ['mounted'] : [])];
+  const optionStates = [...input.activeOptionIds, ...(input.mounted ? ['mounted'] : [])];
   const entries = [...raw, ...itemEntries].filter(gatesFor(new Set([...activeStates, ...equipmentStates, ...optionStates])));
   if (gunslingerLevel >= 2 && (!gear.armor || gear.armor.category === 'light')) entries.push({
     effect: { kind: 'stat-modifier', stat: 'ac', value: Math.floor((gunslingerLevel + 2) / 4), bonusType: 'dodge' },
@@ -797,11 +801,14 @@ export function evaluateSheet(input: SheetInput) {
     natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : [])
       .filter(({ id }, index, all) => all.findIndex((other) => other.id === id) === index),
     improvedShieldBash: input.feats.has('improved-shield-bash'),
+    doubleSlice: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'double-slice'),
+    twoHandedThrower: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'two-handed-thrower'),
+    shieldMaster: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'shield-master'),
     unarmed: showUnarmed || (combat && magusLevel)
       ? { damage: unarmedFeature && unarmedRows ? pickRow(unarmedRows, unarmedFeature.level) : undefined } : undefined,
     ...(combat ? {
       combat: {
-        bab: bab ?? 0, feats: input.feats, options: input.options, flags: combatFlags, includeCarried: combat.includeCarried,
+        bab: bab ?? 0, feats: input.feats, options: input.options, optionContext: { ...input.optionContext, modifiers }, flags: combatFlags, includeCarried: combat.includeCarried,
         freeAmmo: combat.freeAmmo, mounted: input.mounted ?? false, attackPenalty, spentUses: combat.spentUses,
         mightyCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'mighty-charge'),
         supremeCharge: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'supreme-charge'),
@@ -1044,5 +1051,10 @@ export function evaluateSheet(input: SheetInput) {
   return { trace, stats, combatFlags, uncannyDodge: flatFootedKept, acParts, speedInfo, scores: current, abilityEffects, abilitySources, saveAbilities, saveParts,
     rangedParts: partsOf([...byStat.get('attack') ?? [], ...byStat.get('ranged') ?? []]),
     damageParts: partsOf(alwaysDamage), meleeDamageParts: partsOf(meleeDamage),
-    skills, conditionals, spellModifiers, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki };
+    skills, conditionals, spellModifiers, defenses, features, states, stateChoices, active, equipment: equipmentView, grit, ki,
+    /** The context option text, damage and spending read: settled ability modifiers and the uses of every active feature. */
+    optionContext: {
+      ...input.optionContext, modifiers,
+      uses: new Map(features.flatMap(({ id, usesMax }) => usesMax === undefined ? [] : [[id, usesMax] as const])),
+    } satisfies OptionContext };
 }

@@ -101,6 +101,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: Against the chosen type, table: [[5, "+2 enhancement and +2d6 damage"], [12, "+2 enhancement and +4d6 damage"]] }
+    combat: { action: "Swift", effect: "Your weapon gains bane against the chosen type: +2 attack, +2d6 damage" }
     effects: []
   - id: inquisitor-discern-lies
     name: "Discern lies"
@@ -108,6 +109,7 @@ entries:
     type: Sp
     summary: "Discern lies, as the spell, as an immediate action. The rounds don't need to be consecutive."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Immediate", reach: "30 ft", effect: "Discern lies, as the spell, for as long as you spend rounds" }
     effects: []
   - id: inquisitor-second-judgment
     name: "Second judgment"

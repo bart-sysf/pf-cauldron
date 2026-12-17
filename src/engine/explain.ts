@@ -293,11 +293,20 @@ function weaponSections(input: ExplainInput, key: string) {
   const { sheet, combat } = input;
   // Only the Combat view records a full breakdown.
   if (!combat) return undefined;
-  const line = sheet.equipment.weapons.find((entry) => entry.key === key);
-  if (!line) return undefined;
+  // `<line key>|<action id>` explains an action line with the weapon's numbers plus the action's changes.
+  const [lineKey = '', actionId] = key.split('|');
+  const base = sheet.equipment.weapons.find((entry) => entry.key === lineKey);
+  if (!base) return undefined;
+  const action = actionId ? base.actions?.find(({ id }) => id === actionId) : undefined;
+  if (actionId && !action) return undefined;
+  const line = action ? {
+    ...base, name: `${base.name}: ${action.name}`, hit: action.attack ?? base.hit, attacks: [action.attack ?? base.hit],
+    damageBonus: action.breakdown.damage.reduce((sum, { value, ignored }) => sum + (ignored ? 0 : value), 0),
+    breakdown: { attack: action.breakdown.attack.length ? action.breakdown.attack : base.breakdown.attack, damage: action.breakdown.damage },
+  } : base;
   const { trace } = sheet;
   const melee = line.kind === 'melee';
-  const plain = sheet.plain.weapons.find((entry) => entry.key === key);
+  const plain = action ? undefined : sheet.plain.weapons.find((entry) => entry.key === lineKey);
   const always = (target: string) => trace.conditionals.find((group) => group.target === target && group.vs === 'always')?.items ?? [];
   const counted = (parts: typeof line.breakdown.attack): Draft[] => parts.filter(({ ignored }) => !ignored).map(({ label, value }) => {
     const ability = /^(Str|Dex)\b/.exec(label)?.[1]?.toLowerCase() as AbilityId | undefined;

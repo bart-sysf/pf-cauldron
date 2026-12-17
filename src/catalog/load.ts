@@ -5,7 +5,7 @@ import { creatureTypes, customKind, elementTypes, energyTypes } from '../engine/
 import { fillEffect } from '../engine/rule-fill';
 import { characterEffect, documentSchema } from './schema';
 import {
-  abilityNames, combatOptionGates, maneuverNames, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
+  abilityNames, maneuverNames, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
   type ActivationResource, type Entity, type Effect, type GrantOwner, type Item, type ItemActivation, type Manifest, type Prerequisite, type RuleChoice,
 } from './types';
 
@@ -63,7 +63,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {}, shaman: {} }, subdomains: [], deitySubdomains: {},
-    choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], companions: [],
+    choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], combatOptions: [], companions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -229,6 +229,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'item-abilities': catalog.itemAbilities.push(...document.entries); break;
         case 'item-modifications': catalog.modifications.push(...document.entries); break;
         case 'conditions': catalog.conditions.push(...document.entries); break;
+        case 'combat-options': catalog.combatOptions.push(...document.entries); break;
         case 'companions': catalog.companions.push(...document.entries); break;
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
@@ -454,7 +455,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy', 'equipment-armored', 'equipment-two-weapons', ...shieldStates]);
   const spellSchools = new Set(catalog.spells.map(({ school }) => school));
   const spellDescriptors = new Set(catalog.spells.flatMap(({ descriptors }) => descriptors ?? []));
-  const optionGates = new Set<string>([...combatOptionGates, ...sessionGates]);
+  const combatOptionIds = new Map<string, string>();
+  for (const [index, option] of catalog.combatOptions.entries()) {
+    const location = entryLocation('combat-options', option.id) || `combat-options.${index}`;
+    register(combatOptionIds, option.id, location, 'combat option ID');
+    if (stateLocations.has(option.id)) fail(`${location}.id`, `${option.id} is also a state ID`);
+  }
+  const optionGates = new Set<string>([...combatOptionIds.keys(), ...sessionGates]);
   const weaponTargets = new Set([
     ...catalog.items.filter(({ type }) => type === 'weapon').map(({ id }) => id),
     ...catalog.feats.flatMap(({ parameter }) => parameter?.kind === 'weapon' ? [parameter.target] : []), 'unarmed-strike',
@@ -477,6 +484,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         if (effect.classFeatures) references(`${at}.classFeatures`, effect.classFeatures, classFeatureIds);
       }
       if (effect.kind === 'extra-choice') references(`${at}.grant`, [effect.grant], grantIds);
+      if (effect.kind === 'option-modifier') references(`${at}.option`, [effect.option], combatOptionIds);
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
       if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
@@ -524,6 +532,29 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         references(`${at}.weapon`, [effect.weapon], weaponTargets);
       }
     });
+  }
+  {
+    const optionById = new Map(catalog.combatOptions.map((option) => [option.id, option]));
+    for (const option of catalog.combatOptions) {
+      const location = entryLocation('combat-options', option.id);
+      references(`${location}.feats`, option.feats ?? [], feats);
+      references(`${location}.features`, option.features ?? [], featureIds);
+      references(`${location}.choiceOptions`, option.choiceOptions ?? [], optionIds);
+      references(`${location}.excludes`, option.excludes ?? [], combatOptionIds);
+      references(`${location}.replaces`, option.replaces ?? [], combatOptionIds);
+      references(`${location}.blockedBy`, option.blockedBy ?? [], new Set(catalog.conditions.map(({ id }) => id)));
+      if (option.spends) references(`${location}.spends.feature`, [option.spends.feature], featureIds);
+      for (const gate of gateIds(option.when)) {
+        if (!stateLocations.has(gate) && !combatOptionIds.has(gate) && !(sessionGates as readonly string[]).includes(gate)) fail(`${location}.when`, `unknown state or option ${gate}`);
+        if (optionById.get(gate)?.when !== undefined) fail(`${location}.when`, `${gate} has its own when and can't be a gate`);
+      }
+      for (const [index, stat] of option.effects.entries()) {
+        if (stat.ranks) references(`${location}.effects.${index}.ranks.skill`, [stat.ranks.skill], skills);
+        if (stat.weapon) references(`${location}.effects.${index}.weapon`, [stat.weapon], weaponTargets);
+      }
+      if (option.extraAttacks?.weapon) references(`${location}.extraAttacks.weapon`, [option.extraAttacks.weapon], weaponTargets);
+      for (const weapon of option.lines?.weapons ?? []) references(`${location}.lines.weapons`, [weapon], weaponTargets);
+    }
   }
   for (const entry of catalog.classes) {
     const location = entryLocation('classes', entry.id);

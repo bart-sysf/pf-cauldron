@@ -1,19 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import { emptySession } from '../src/engine/character';
 import {
-  availableOptions, movement, nextOptionState, optionDamage, optionDisabled, optionEffects, twoWeaponPenalties,
+  movement, nextOptionState, optionDamage, optionDisabled, optionEffects, ownedOptions, twoWeaponPenalties, type OptionContext,
 } from '../src/engine/combat';
 import { setOption } from '../src/engine/session';
 import type { CombatFlag } from '../src/catalog/types';
+import { coreCatalog } from './seeds';
 
+const feats = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot', 'point-blank-shot'];
+const context = (bab = 3, acrobatics = 0, mountedArchery = false): OptionContext => ({
+  catalog: coreCatalog, bab, casterLevel: 0, classLevels: new Map(), totalLevel: Math.max(1, bab),
+  modifiers: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, ranks: { acrobatics },
+  feats: new Set(feats), features: new Set(), selected: new Set(), states: new Set(), owned: [], uses: new Map(), ...(mountedArchery ? { mountedArchery } : {}),
+});
 const on = (options: Record<string, 'turn' | 'kept'>) => ({ ...emptySession(), options });
-const stats = (session = emptySession(), bab = 3, acrobaticsRanks = 0, mountedArchery = false) =>
-  optionEffects(session, { bab, acrobaticsRanks, ...(mountedArchery ? { mountedArchery } : {}) }).map(({ effect, source }) => ({ ...effect, source }));
+/** The sum of each stat and bonus type, as the sheet adds them. */
+const sums = (effects: object[]) => {
+  const total: Record<string, number> = {};
+  for (const { stat, value, bonusType } of effects as { stat?: string; value?: unknown; bonusType?: string }[]) total[`${stat}${bonusType ? `:${bonusType}` : ''}`] = (total[`${stat}${bonusType ? `:${bonusType}` : ''}`] ?? 0) + (value as number);
+  return total;
+};
+const stats = (session = emptySession(), bab = 3, acrobatics = 0, mountedArchery = false) =>
+  optionEffects(session, context(bab, acrobatics, mountedArchery)).map(({ effect, source }) => ({ ...effect, source }));
+const option = (id: string) => coreCatalog.combatOptions.find((entry) => entry.id === id)!;
+const disabled = (session: ReturnType<typeof on>, id: string) => optionDisabled(session, context(), option(id));
+const damage = (session: ReturnType<typeof on>, bab: number, kind: 'melee' | 'ranged' | 'thrown', grip: 'main' | 'off' | 'two-handed', light: boolean) =>
+  optionDamage(session, context(bab), kind, grip, light).value;
 
 describe('available options', () => {
   it('lists feat options only with the feat, in the documented order', () => {
-    expect(availableOptions(new Set())).toEqual(['flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground']);
-    expect(availableOptions(new Set(['power-attack', 'deadly-aim', 'point-blank-shot']))).toEqual(
+    const owned = (...ids: string[]) => ownedOptions({ ...context(), feats: new Set(ids) }).map(({ id }) => id);
+    expect(owned()).toEqual(['flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground']);
+    expect(owned('power-attack', 'deadly-aim', 'point-blank-shot')).toEqual(
       ['power-attack', 'deadly-aim', 'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground']);
   });
 });
@@ -32,13 +50,12 @@ describe('option effects', () => {
       { kind: 'stat-modifier', stat: 'ac', value: 2, bonusType: 'dodge', source: 'Combat Expertise' });
   });
   it('Fighting defensively gives +2 dodge, or +3 with 3 Acrobatics ranks', () => {
-    expect(stats(on({ 'fighting-defensively': 'turn' }), 3, 2)).toContainEqual(expect.objectContaining({ stat: 'ac', value: 2, bonusType: 'dodge' }));
-    expect(stats(on({ 'fighting-defensively': 'turn' }), 3, 3)).toContainEqual(expect.objectContaining({ stat: 'ac', value: 3, bonusType: 'dodge' }));
-    expect(stats(on({ 'fighting-defensively': 'turn' }))[0]).toMatchObject({ stat: 'attack', value: -4 });
+    expect(sums(stats(on({ 'fighting-defensively': 'turn' }), 3, 2))).toEqual({ attack: -4, 'ac:dodge': 2 });
+    expect(sums(stats(on({ 'fighting-defensively': 'turn' }), 3, 3))).toEqual({ attack: -4, 'ac:dodge': 3 });
   });
   it('Total defense gives +4 dodge, or +6 with 3 Acrobatics ranks', () => {
-    expect(stats(on({ 'total-defense': 'turn' }), 3, 0)).toEqual([expect.objectContaining({ stat: 'ac', value: 4, bonusType: 'dodge' })]);
-    expect(stats(on({ 'total-defense': 'turn' }), 3, 3)[0]).toMatchObject({ value: 6 });
+    expect(sums(stats(on({ 'total-defense': 'turn' }), 3, 0))).toEqual({ 'ac:dodge': 4 });
+    expect(sums(stats(on({ 'total-defense': 'turn' }), 3, 3))).toEqual({ 'ac:dodge': 6 });
   });
   it('Charge, Flanking, Rapid Shot, Point-Blank Shot and Deadly Aim', () => {
     expect(stats(on({ charge: 'turn' }))).toEqual([
@@ -56,21 +73,21 @@ describe('option effects', () => {
 describe('option damage', () => {
   it('Power Attack at BAB 4: +6 two-handed, +4 one-handed, +2 off-hand', () => {
     const session = on({ 'power-attack': 'kept' });
-    expect(optionDamage(session, 4, 'melee', 'two-handed', false)).toBe(6);
-    expect(optionDamage(session, 4, 'melee', 'main', false)).toBe(4);
-    expect(optionDamage(session, 4, 'melee', 'off', false)).toBe(2);
+    expect(damage(session, 4, 'melee', 'two-handed', false)).toBe(6);
+    expect(damage(session, 4, 'melee', 'main', false)).toBe(4);
+    expect(damage(session, 4, 'melee', 'off', false)).toBe(2);
   });
   it('Power Attack at BAB 3 is +2, and +3 two-handed', () => {
-    expect(optionDamage(on({ 'power-attack': 'kept' }), 3, 'melee', 'two-handed', false)).toBe(3);
+    expect(damage(on({ 'power-attack': 'kept' }), 3, 'melee', 'two-handed', false)).toBe(3);
   });
   it('a light weapon gets no two-handed bonus, and Power Attack skips ranged weapons', () => {
     const session = on({ 'power-attack': 'kept' });
-    expect(optionDamage(session, 4, 'melee', 'two-handed', true)).toBe(4);
-    expect(optionDamage(session, 4, 'ranged', 'main', false)).toBe(0);
+    expect(damage(session, 4, 'melee', 'two-handed', true)).toBe(4);
+    expect(damage(session, 4, 'ranged', 'main', false)).toBe(0);
   });
   it('Deadly Aim and Point-Blank Shot add to ranged damage only', () => {
-    expect(optionDamage(on({ 'deadly-aim': 'kept', 'point-blank-shot': 'turn' }), 4, 'ranged', 'main', false)).toBe(5);
-    expect(optionDamage(on({ 'deadly-aim': 'kept' }), 4, 'melee', 'main', false)).toBe(0);
+    expect(damage(on({ 'deadly-aim': 'kept', 'point-blank-shot': 'turn' }), 4, 'ranged', 'main', false)).toBe(5);
+    expect(damage(on({ 'deadly-aim': 'kept' }), 4, 'melee', 'main', false)).toBe(0);
   });
 });
 
@@ -90,29 +107,29 @@ describe('tapping options', () => {
 
 describe('exclusions', () => {
   it('Total defense switches off Fighting defensively, Charge and Combat Expertise', () => {
-    const next = setOption(on({ 'fighting-defensively': 'turn', charge: 'kept', 'combat-expertise': 'kept', 'power-attack': 'kept' }), 'total-defense', 'turn');
+    const next = setOption(on({ 'fighting-defensively': 'turn', charge: 'kept', 'combat-expertise': 'kept', 'power-attack': 'kept' }), context(), 'total-defense', 'turn');
     expect(next.options).toEqual({ 'power-attack': 'kept', 'total-defense': 'turn' });
   });
   it('setting an option off removes it', () => {
-    expect(setOption(on({ charge: 'turn' }), 'charge', undefined).options).toEqual({});
+    expect(setOption(on({ charge: 'turn' }), context(), 'charge', undefined).options).toEqual({});
   });
   it('disables options while Total defense is on', () => {
     const session = on({ 'total-defense': 'turn' });
-    expect(optionDisabled(session, 'charge')).toBe('Not with total defense');
-    expect(optionDisabled(session, 'fighting-defensively')).toBe('Not with total defense');
-    expect(optionDisabled(session, 'combat-expertise')).toBe('Not with total defense');
-    expect(optionDisabled(session, 'power-attack')).toBeUndefined();
+    expect(disabled(session, 'charge')).toBe('Not with total defense');
+    expect(disabled(session, 'fighting-defensively')).toBe('Not with total defense');
+    expect(disabled(session, 'combat-expertise')).toBe('Not with total defense');
+    expect(disabled(session, 'power-attack')).toBeUndefined();
   });
   it("disables Charge while fatigued, exhausted, entangled or on difficult terrain", () => {
     for (const id of ['fatigued', 'exhausted', 'entangled']) {
-      expect(optionDisabled({ ...emptySession(), effects: [id] }, 'charge')).toBe("Can't charge now");
+      expect(disabled({ ...emptySession(), effects: [id] } as never, 'charge')).toBe("Can't charge now");
     }
-    expect(optionDisabled({ ...emptySession(), difficultTerrain: true }, 'charge')).toBe("Can't charge now");
-    expect(optionDisabled(emptySession(), 'charge')).toBeUndefined();
+    expect(disabled({ ...emptySession(), difficultTerrain: true } as never, 'charge')).toBe("Can't charge now");
+    expect(disabled(emptySession() as never, 'charge')).toBeUndefined();
   });
   it('refuses to turn on a disabled option', () => {
     const session = { ...on({ 'total-defense': 'turn' }) };
-    expect(setOption(session, 'charge', 'turn').options).toEqual({ 'total-defense': 'turn' });
+    expect(setOption(session, context(), 'charge', 'turn').options).toEqual({ 'total-defense': 'turn' });
   });
 });
 

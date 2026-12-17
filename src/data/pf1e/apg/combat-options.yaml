@@ -1,0 +1,59 @@
+# Combat options from the Advanced Player's Guide.
+kind: combat-options
+entries:
+  - id: bloody-assault
+    name: Bloody Assault
+    feats: [bloody-assault]
+    effects:
+      - { stat: melee, value: -5 }
+      - { stat: cmb, value: -5 }
+    notes: ["1d4 bleed on a hit"]
+  - id: dazing-assault
+    name: Dazing Assault
+    feats: [dazing-assault]
+    effects:
+      - { stat: melee, value: -5 }
+      - { stat: cmb, value: -5 }
+    values:
+      - { label: Fort DC, amount: { base: 10, level: {}, levelBasis: bab } }
+    notes: ["a hit dazes for 1 round"]
+  - id: stunning-assault
+    name: Stunning Assault
+    feats: [stunning-assault]
+    effects:
+      - { stat: melee, value: -5 }
+      - { stat: cmb, value: -5 }
+    values:
+      - { label: Fort DC, amount: { base: 10, level: {}, levelBasis: bab } }
+    notes: ["a hit stuns for 1 round"]
+  - id: shield-of-swings
+    name: Shield of Swings
+    feats: [shield-of-swings]
+    effects:
+      - { stat: ac, value: 4, bonusType: shield }
+      - { stat: cmd, value: 4, bonusType: shield }
+    notes: ["full attack with a two-handed weapon", "half damage until your next turn"]
+  - id: stabbing-shot
+    name: Stabbing Shot
+    feats: [stabbing-shot]
+    action: { kind: note }
+    lines: { attacks: [ranged], groups: [bows] }
+    notes: ["Adjacent foe in a full attack: one melee attack with an arrow instead of the Rapid Shot attack, pushing 5 ft on a hit. -2 on every attack that round"]
+  - id: overhand-chop
+    name: Overhand Chop
+    features: [fighter-two-handed-overhand-chop]
+    action: { kind: single-attack, strength: 2 }
+    lines: { attacks: [melee], grip: two-handed }
+    notes: ["Attack action or charge"]
+  - id: backswing
+    name: Backswing
+    features: [fighter-two-handed-backswing]
+    action: { kind: note }
+    lines: { attacks: [melee], grip: two-handed }
+    notes: ["Full attack: attacks after the first add Str ×2 to damage"]
+  - id: devastating-blow
+    name: Devastating Blow
+    features: [fighter-two-handed-devastating-blow]
+    action: { kind: single-attack, attack: -5 }
+    lines: { attacks: [melee], grip: two-handed }
+    notes: ["Standard action. A hit threatens a critical; effects that need a critical hit don't trigger"]

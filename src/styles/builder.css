@@ -1306,6 +1306,10 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .weapon .lower { color: var(--error); }
 .weapon.blocked .weapon-attack { color: var(--error); font-size: 1.05rem; }
 .weapon-note { font-size: .8125rem; color: var(--muted); }
+.weapon-action { display: grid; gap: .125rem; }
+.weapon-action-line { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0; font-size: .8125rem; color: var(--muted); }
+.weapon-action-line strong { color: var(--ink, inherit); }
+.weapon-action-line button { font: inherit; }
 .weapon-note-list { margin: 0; padding-inline-start: 1.1rem; font-size: .8125rem; color: var(--muted); }
 .option-grid { list-style: none; margin: .5rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 @container (min-width: 34rem) { .option-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

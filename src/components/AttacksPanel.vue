@@ -21,6 +21,8 @@ const plain = (line: WeaponLine) => props.combat.plain.weapons.find(({ key }) =>
 const inHand = computed(() => weapons.value.filter((line) => line.inHand));
 const carried = computed(() => weapons.value.filter((line) => !line.inHand));
 const two = computed(() => props.combat.equipment.twoWeapon);
+const offHandNote = computed(() => two.value?.off.breakdown.damage.some(({ label }) => label === 'Str (Double Slice)')
+  ? 'off hand adds full Str to damage' : 'off hand adds ½ Str to damage');
 const situational = computed(() => situationalLines(props.combat.trace.conditionals,
   ['attack', 'melee', 'ranged', 'damage', 'melee-damage'], { skipWeaponBound: true }).map((line) => panelLine(line)));
 const flanking = computed(() => Boolean(props.choices.session?.options?.flanking));
@@ -141,7 +143,7 @@ const twoDamage = (line: WeaponLine) => `${line.damage} · ${line.critical}`;
         <p v-if="two.blocked" class="weapon-note">{{ two.blocked }}</p>
         <p class="weapon-note">Main: {{ two.main.name }} {{ twoDamage(two.main) }} {{ two.main.attacks.map(signed).join('/') }}</p>
         <p class="weapon-note">Off: {{ two.off.name }} {{ twoDamage(two.off) }} {{ two.off.attacks.map(signed).join('/') }}</p>
-        <p class="weapon-note">Penalties {{ signed(two.penalties[0]) }} main, {{ signed(two.penalties[1]) }} off hand · off hand adds ½ Str to damage</p>
+        <p class="weapon-note">Penalties {{ signed(two.penalties[0]) }} main, {{ signed(two.penalties[1]) }} off hand · {{ offHandNote }}</p>
       </li>
     </ul>
     <ConditionalLines :lines="situational" />

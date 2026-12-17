@@ -7,6 +7,7 @@ entries:
     summary: "Learn one ranger trap and set it Wis modifier times per day (minimum 1), DC 10 + half your level + Wis modifier. Non-rangers set only extraordinary traps, at DC -2. Ultimate Magic p. 64 lists the traps."
     uses: { amount: { ability: wis, min: 1 }, per: day }
     dc: { base: 8, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "Adjacent square", effect: "Set a ranger trap (Reflex DC {dc}) that lasts 1 day per level" }
     effects: []
   - id: exploit-lore
     name: "Exploit Lore"

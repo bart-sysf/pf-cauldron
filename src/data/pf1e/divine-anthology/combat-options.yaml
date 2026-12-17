@@ -1,0 +1,9 @@
+# Combat options from Pathfinder Player Companion: Divine Anthology.
+kind: combat-options
+entries:
+  - id: irori-technique
+    name: Irori's average strike
+    feats: [divine-fighting-technique-irori]
+    effects:
+      - { stat: melee, value: -2, weapon: unarmed-strike }
+    notes: ["unarmed strikes deal average damage instead of rolling"]

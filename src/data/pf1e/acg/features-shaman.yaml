@@ -145,6 +145,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: minutes }
+    combat: { action: "Standard", effect: "Alter self; beast shape I at 8th level, II at 12th, III at 16th, IV at 20th" }
     effects: []
   - id: shaman-hex-tongues
     name: "Tongues"
@@ -156,6 +157,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: minutes }
+    combat: { action: "Standard", effect: "Comprehend languages, or tongues from 5th level" }
     effects: []
   - id: shaman-hex-ward
     name: "Ward"
@@ -208,6 +210,7 @@ entries:
       action: "Swift action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: day }
+    combat: { action: "Swift", reach: "30 ft", effect: "+10 insight on Perception to find invisible creatures for 1 round, or ignore cover on your next attack" }
     effects: []
   - id: shaman-hex-hampering-hex
     name: "Hampering Hex"
@@ -275,6 +278,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", reach: "30 ft", effect: "See whether creatures are alive, wounded, dying, dead or undead, poisoned or diseased" }
     effects: []
   - id: shaman-hex-cinder-dance
     name: "Cinder Dance"
@@ -319,6 +323,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", effect: "See through fire, fog and smoke; from 7th level, clairvoyance through a flame within 10 ft per level" }
     effects: []
   - id: shaman-hex-ward-of-flames
     name: "Ward of Flames"
@@ -383,6 +388,7 @@ entries:
       range: "30 ft."
       save: "Fortitude half"
     uses: { amount: { ability: cha, min: 1 }, per: day }
+    combat: { action: "Standard", effect: "1d6 fire per 2 levels and the target glows for 1 round (a save halves and stops the glow)" }
     effects: []
   - id: shaman-hex-deny-succor
     name: "Deny Succor"
@@ -425,6 +431,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", reach: "30 ft", effect: "See whether creatures are alive, wounded, dying or dead, and their conditions; from 12th level, blindsight on living creatures" }
     effects: []
   - id: shaman-hex-arcane-enlightenment
     name: "Arcane Enlightenment"
@@ -544,6 +551,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", effect: "See through stone, earth or sand up to your level in feet, or 1/12 that through metal" }
     effects: []
   - id: shaman-hex-lodestone
     name: "Lodestone"
@@ -639,6 +647,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", effect: "See through fog and mist; scrying from 7th level and greater scrying from 15th" }
     effects: []
   - id: shaman-hex-air-barrier
     name: "Air Barrier"
@@ -682,6 +691,7 @@ entries:
       action: "Standard action"
       range: "Personal"
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", effect: "Ignore Perception penalties from wind and the first 100 ft of distance; clairaudience/clairvoyance from 7th level" }
     effects: []
   - id: shaman-hex-wind-ward
     name: "Wind Ward"
@@ -736,6 +746,7 @@ entries:
     type: Su
     summary: "As a swift action, give a weapon you wield *bane* against a creature type for 1 minute; bane's extra damage becomes 4d6 if it already had that bane. Uses a day: 3 + Cha."
     uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    combat: { action: "Swift", effect: "A weapon you wield gains bane against a creature type for 1 minute; bane damage becomes 4d6 if it already had it" }
     effects: []
   - id: shaman-spirit-battle-true
     name: "Paragon of Battle"
@@ -744,6 +755,7 @@ entries:
     type: Su
     summary: "As a standard action, gain the effects of *enlarge person* and *deadly juggernaut* for 1 minute. Uses a day: 3 + Cha."
     uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    combat: { action: "Standard", effect: "Enlarge person and deadly juggernaut for 1 minute" }
     effects: []
   - id: shaman-spirit-battle-manifestation
     name: "Battle manifestation"
@@ -776,6 +788,7 @@ entries:
     summary: "Gain DR 3/magic, 1 more per 4 levels after 8th. Three times a day, with 1d4 rounds between, a 10-ft. burst of bone deals 1d6 piercing damage per 2 levels (Reflex half)."
     uses: { amount: { base: 3 }, per: day }
     values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 6 } }]
+    combat: { action: "Standard", reach: "10-ft burst", effect: "{dice} piercing (Reflex half); 1d4 rounds between uses" }
     effects:
       - { kind: defense, defense: dr, label: magic, value: { table: [[8, 3], [12, 4], [16, 5], [20, 6]] } }
   - id: shaman-spirit-bones-true
@@ -785,6 +798,7 @@ entries:
     type: Su
     summary: "As a standard action, become incorporeal, and your weapon attacks gain ghost touch. Rounds a day equal to your level."
     uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    combat: { action: "Standard", effect: "Incorporeal, and your weapon attacks gain ghost touch" }
     effects: []
   - id: shaman-spirit-bones-manifestation
     name: "Bones manifestation"
@@ -817,6 +831,7 @@ entries:
     summary: "Gain fire resistance 10. Three times a day, with 1d4 rounds between, breathe a 15-ft. cone of fire for 1d4 per level (Reflex half)."
     uses: { amount: { base: 3 }, per: day }
     values: [{ label: Damage, dice: { count: { level: { multiplier: 1 } }, sides: 4 } }]
+    combat: { action: "Standard", reach: "15-ft cone", effect: "{dice} fire (Reflex half); 1d4 rounds between uses" }
     effects:
       - { kind: defense, defense: resist, label: fire, value: 10 }
   - id: shaman-spirit-flame-true
@@ -826,6 +841,7 @@ entries:
     type: Su
     summary: "Once a day, as a standard action, become a Huge or smaller fire elemental as *elemental body IV* for 1 hour per level."
     uses: { amount: { base: 1 }, per: day }
+    combat: { action: "Standard", effect: "Become a Huge or smaller fire elemental (elemental body IV) for 1 hour per level" }
     effects: []
   - id: shaman-spirit-flame-manifestation
     name: "Flame manifestation"
@@ -849,6 +865,7 @@ entries:
     summary: "A creature within 30 ft. glows like a candle, loses concealment and invisibility, and takes −1 on attack rolls and sight-based Perception, 1 more at 4th level and every 4 levels after, for half your level in rounds. Uses a day: 3 + Cha."
     uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
     values: [{ label: Penalty, amount: { table: [[1, 1], [4, 2], [8, 3], [12, 4], [16, 5], [20, 6]] } }]
+    combat: { action: "Standard", reach: "30 ft", effect: "The target glows, loses concealment and invisibility, and takes −{amount} on attacks and sight-based Perception, for half your level in rounds" }
     effects: []
   - id: shaman-spirit-heavens-greater
     name: "Void Adaptation"
@@ -906,6 +923,7 @@ entries:
     type: Su
     summary: "Channel energy or cast a cure spell as a swift action. Uses a day: Cha."
     uses: { amount: { ability: cha, min: 0 }, per: day }
+    combat: { action: "Swift", effect: "Channel energy or cast a cure spell" }
     effects: []
   - id: shaman-spirit-life-manifestation
     name: "Life manifestation"
@@ -934,6 +952,7 @@ entries:
     type: Su
     summary: "As a standard action, identify a creature with a Knowledge check adding your level as insight, and gain +2 insight on attacks and AC against it for 1 minute. Uses a day: 3 + Cha."
     uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    combat: { action: "Standard", effect: "Identify a creature with a Knowledge check adding your level, and +2 insight on attacks and AC against it for 1 minute" }
     effects: []
   - id: shaman-spirit-lore-greater
     name: "Automatic Writing"
@@ -942,6 +961,7 @@ entries:
     type: Su
     summary: "After 10 minutes of meditation, receive a *divination* at 90% reliability. Once a day, one more at 12th, 16th and 20th level."
     uses: { amount: { table: [[8, 1], [12, 2], [16, 3], [20, 4]] }, per: day }
+    combat: { action: "10 minutes", effect: "Meditate to receive a divination at 90% reliability" }
     effects: []
   - id: shaman-spirit-lore-true
     name: "Perfect Knowledge"
@@ -973,6 +993,7 @@ entries:
     type: Su
     summary: "A creature within 30 ft. treats all foes as having concealment for 1 round + 1 per 4 levels. From 11th level your weapons count as thundering. Uses a day: 3 + Cha."
     uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "30 ft", effect: "The target treats all foes as having concealment for 1 round + 1 per 4 levels" }
     effects: []
   - id: shaman-spirit-nature-greater
     name: "Spirit of Nature"
@@ -1019,6 +1040,7 @@ entries:
     summary: "Gain DR 2/adamantine, 1 more per 4 levels after 8th. Three times a day, with 1d4 rounds between, a 10-ft. burst of stone deals 1d6 piercing damage per 2 levels (Reflex half)."
     uses: { amount: { base: 3 }, per: day }
     values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 6 } }]
+    combat: { action: "Standard", reach: "10-ft burst", effect: "{dice} piercing (Reflex half); 1d4 rounds between uses" }
     effects:
       - { kind: defense, defense: dr, label: adamantine, value: { table: [[8, 2], [12, 3], [16, 4], [20, 5]] } }
   - id: shaman-spirit-stone-true
@@ -1028,6 +1050,7 @@ entries:
     type: Su
     summary: "Once a day, as a standard action, become a Huge or smaller earth elemental as *elemental body IV* for 1 hour per level."
     uses: { amount: { base: 1 }, per: day }
+    combat: { action: "Standard", effect: "Become a Huge or smaller earth elemental (elemental body IV) for 1 hour per level" }
     effects: []
   - id: shaman-spirit-stone-manifestation
     name: "Stone manifestation"
@@ -1061,6 +1084,7 @@ entries:
     summary: "Gain a swim speed equal to your land speed and breathe water. Three times a day, with 1d4 rounds between, a 15-ft. cone of ice and water deals 1d4 cold per 2 levels and pushes 5 ft. (Reflex half, no push)."
     uses: { amount: { base: 3 }, per: day }
     values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 4 } }]
+    combat: { action: "Standard", reach: "15-ft cone", effect: "{dice} cold and a 5-ft push (Reflex half, no push); 1d4 rounds between uses" }
     effects:
       - { kind: defense, defense: movement, label: "Swim (land speed)" }
   - id: shaman-spirit-waves-true
@@ -1070,6 +1094,7 @@ entries:
     type: Su
     summary: "Once a day, as a standard action, become a Huge or smaller water elemental as *elemental body IV* for 1 hour per level."
     uses: { amount: { base: 1 }, per: day }
+    combat: { action: "Standard", effect: "Become a Huge or smaller water elemental (elemental body IV) for 1 hour per level" }
     effects: []
   - id: shaman-spirit-waves-manifestation
     name: "Waves manifestation"
@@ -1103,6 +1128,7 @@ entries:
     summary: "Gain electricity resistance 10. Three times a day, with 1d4 rounds between, a 20-ft. line of sparks deals 1d4 electricity per level (Reflex half)."
     uses: { amount: { base: 3 }, per: day }
     values: [{ label: Damage, dice: { count: { level: { multiplier: 1 } }, sides: 4 } }]
+    combat: { action: "Standard", reach: "20-ft line", effect: "{dice} electricity (Reflex half); 1d4 rounds between uses" }
     effects:
       - { kind: defense, defense: resist, label: electricity, value: 10 }
   - id: shaman-spirit-wind-true
@@ -1112,6 +1138,7 @@ entries:
     type: Su
     summary: "Once a day, as a standard action, become a Huge or smaller lightning elemental as *elemental body IV* for 1 hour per level."
     uses: { amount: { base: 1 }, per: day }
+    combat: { action: "Standard", effect: "Become a Huge or smaller lightning elemental (elemental body IV) for 1 hour per level" }
     effects: []
   - id: shaman-spirit-wind-manifestation
     name: "Wind manifestation"

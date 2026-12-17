@@ -311,6 +311,7 @@ entries:
     name: "Alchemical Intuition"
     source: { kind: "option", optionIds: ["uca-trait-alchemical-intuition"], levelOf: [] }
     summary: "Once per day as a free action, add your Charisma modifier (minimum 0) as a trait bonus to a Craft (alchemy) check after the roll."
+    combat: { action: "Free", effect: "After the roll: add your Cha modifier (minimum 0) as a trait bonus on a Craft (alchemy) check" }
     effects:
       - { kind: skill-modifier, skill: craft-alchemy, value: { ability: cha, abilityPositive: true }, bonusType: trait, vs: for one check per day }
     uses: { amount: 1, per: day }
@@ -443,6 +444,7 @@ entries:
     name: "Possessed"
     source: { kind: "option", optionIds: ["uca-trait-possessed"], levelOf: [] }
     summary: "Once per day, attempt any Knowledge check untrained, with a +2 trait bonus if that skill can normally be used untrained."
+    combat: { action: "Free", effect: "Make any Knowledge check untrained, at +2 trait if the skill can be used untrained" }
     effects: []
     uses: { amount: 1, per: day }
   - id: "uca-trait-pragmatic-activator"

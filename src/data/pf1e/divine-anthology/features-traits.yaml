@@ -273,6 +273,7 @@ entries:
       optionIds:
         - dan-trait-pristine-reputation
       levelOf: []
+    combat: { action: "Free", effect: "Reroll the first failed save against charm or compulsion today, at +2 trait" }
     effects:
       - { kind: stat-modifier, stat: saves, value: 2, bonusType: trait, vs: on the daily reroll against charm or compulsion }
     uses: { amount: 1, per: day }
@@ -404,6 +405,7 @@ entries:
       optionIds:
         - dan-trait-untrained-scholar
       levelOf: []
+    combat: { action: "Free", effect: "Make a Knowledge (geography, history or local) check untrained at +2 trait" }
     effects:
       - { kind: skill-modifier, skill: knowledge-geography, value: 2, bonusType: trait, vs: for one untrained check per day }
       - { kind: skill-modifier, skill: knowledge-history, value: 2, bonusType: trait, vs: for one untrained check per day }

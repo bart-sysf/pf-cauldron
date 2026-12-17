@@ -12,6 +12,7 @@ entries:
         table: [[1, 1], [4, 2], [6, 3], [8, 4], [10, 5], [12, 6], [14, 7], [16, 8], [18, 9], [20, 10]]
         ability: int
         min: 0
+    combat: { action: "Swift", effect: "Spend 1 point: your weapon gains enhancement or weapon abilities for 1 minute" }
     effects: []
   - id: magus-cantrips
     name: Cantrips
@@ -123,6 +124,7 @@ entries:
     type: Su
     summary: "Once per day before the result is resolved, reroll a concentration check with +4 and keep the new roll."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Reroll a concentration check at +4" }
     effects: []
   - id: magus-arcana-critical-strike
     name: Critical Strike
@@ -130,6 +132,7 @@ entries:
     type: Su
     summary: "Once per day after a melee weapon critical, cast a touch spell as a swift action and attempt to deliver it to that creature."
     uses: { amount: 1, per: day }
+    combat: { action: "Swift", effect: "After a melee critical: cast a touch spell and deliver it to that creature" }
     effects: []
   - id: magus-arcana-dispelling-strike
     name: Dispelling Strike
@@ -143,6 +146,7 @@ entries:
     type: Su
     summary: "Once per day, apply Empower Spell without increasing the slot level or casting time."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Empower a spell without raising its level" }
     effects: []
   - id: magus-arcana-familiar
     name: Familiar
@@ -164,6 +168,7 @@ entries:
     type: Su
     summary: "Once per day, apply Maximize Spell without increasing the slot level or casting time."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Maximize a spell without raising its level" }
     effects: []
   - id: magus-arcana-pool-strike
     name: Pool Strike
@@ -180,6 +185,7 @@ entries:
     type: Su
     summary: "Once per day, apply Quicken Spell without increasing the slot level."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Quicken a spell without raising its level" }
     effects: []
   - id: magus-arcana-reflection
     name: Reflection
@@ -193,6 +199,7 @@ entries:
     type: Su
     summary: "Once per day, apply Silent Spell without increasing the slot level or casting time."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Cast a spell as Silent without raising its level" }
     effects: []
   - id: magus-arcana-spell-blending-one
     name: Spell Blending (One Spell)
@@ -220,6 +227,7 @@ entries:
     type: Su
     summary: "Once per day, apply Still Spell without increasing the slot level or casting time. This cast ignores arcane spell failure."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Cast a spell as Still without raising its level; no arcane spell failure" }
     effects: []
   - id: magus-arcana-wand-mastery
     name: Wand Mastery

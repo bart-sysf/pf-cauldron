@@ -1,6 +1,6 @@
 import type { AbilityId, Catalog } from '../catalog/types';
 import { customStatNames, emptySession, evaluateCharacter, type CharacterChoices, type CombatOptionId, type CustomModifier, type TableSession } from './character';
-import { combatOptionNames, optionDisabled, optionEffects, type OptionContext } from './combat';
+import { activeOptions, optionDisabled, optionEffects, type OptionContext } from './combat';
 import type { FeatureView, SourcedEffect, StateView } from './features';
 import { advanceMutagen } from './alchemist';
 import { healAbilityDamage } from './afflictions';
@@ -273,15 +273,27 @@ export function modifierLabel(modifier: CustomModifier, skillName?: string): str
 }
 export type { AbilityId };
 
-/** Sets a combat option's state, applying the Total defense exclusions. A disabled option stays as it is. */
-export function setOption(session: TableSession, id: CombatOptionId, state: 'turn' | 'kept' | undefined): TableSession {
+/** Sets a combat option's state and switches off the options it excludes. A disabled option stays as it is. */
+export function setOption(session: TableSession, ctx: OptionContext, id: CombatOptionId, state: 'turn' | 'kept' | undefined): TableSession {
+  const option = ctx.catalog.combatOptions.find((entry) => entry.id === id);
   const options = { ...session.options };
-  if (state && optionDisabled(session, id)) return session;
+  if (state && (!option || optionDisabled(session, ctx, option))) return session;
   if (state) {
     options[id] = state;
-    if (id === 'total-defense') for (const other of ['fighting-defensively', 'charge', 'combat-expertise'] as const) delete options[other];
+    for (const other of option?.excludes ?? []) delete options[other];
   } else delete options[id];
   return { ...session, options };
+}
+
+/** Switches an option and, when it goes from off to on, spends what it costs. */
+export function switchOption(session: TableSession, ctx: OptionContext, id: CombatOptionId, next: 'turn' | 'kept' | undefined): { session: TableSession; note: string } {
+  const changed = setOption(session, ctx, id, next);
+  const spends = ctx.catalog.combatOptions.find((entry) => entry.id === id)?.spends;
+  if (!next || session.options?.[id] || !changed.options?.[id] || !spends) return { session: changed, note: '' };
+  return {
+    session: spendUse(changed, spends.feature, spends.amount, ctx.uses.get(spends.feature) ?? 0),
+    note: `${spends.amount} ${spends.amount === 1 ? 'round' : 'rounds'} spent`,
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -305,6 +317,8 @@ const nameOf = (catalog: Catalog, id: string) => catalog.conditions.find((entry)
 
 export interface StateContext {
   features: readonly Pick<FeatureView, 'id' | 'usesMax'>[];
+  /** Without it, kept options with a cost stay on and nothing is spent. */
+  options?: OptionContext;
   grit?: { active: boolean; noName: boolean };
 }
 const roundSpenders = (catalog: Catalog) => catalog.features.filter((feature) => feature.state && feature.uses?.per === 'rounds');
@@ -560,10 +574,28 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
   }
 
   // 3. This-turn options end.
+  const optionName = (id: string) => catalog.combatOptions.find((option) => option.id === id)?.name ?? id;
   for (const [id, state] of Object.entries(session.options ?? {})) {
-    if (state === 'turn') ended.push(combatOptionNames[id as CombatOptionId]);
+    if (state === 'turn' && catalog.combatOptions.some((option) => option.id === id)) ended.push(optionName(id));
   }
   session = { ...session, options: Object.fromEntries(Object.entries(session.options ?? {}).filter(([, state]) => state === 'kept')) };
+  // A kept option with a cost pays again, or ends when it can't.
+  if (ctx.options) {
+    for (const { id, spends } of activeOptions(session, ctx.options)) {
+      if (!spends) continue;
+      const max = ctx.options.uses.get(spends.feature) ?? 0;
+      // The round the rage itself costs this turn is kept back, so the option can't use up the pool that keeps its state on.
+      const reserve = roundSpenders(catalog).some(({ id: feature, state }) => feature === spends.feature && choices.activeStates?.includes(state!.id)) ? 1 : 0;
+      if (max - spentUseCount(session, spends.feature) >= spends.amount + reserve) {
+        session = spendUse(session, spends.feature, spends.amount, max);
+        notes.push(`${optionName(id)}: ${spends.amount} ${spends.amount === 1 ? 'round' : 'rounds'} spent`);
+      } else {
+        const { [id]: _ended, ...rest } = session.options ?? {};
+        session = { ...session, options: rest };
+        notes.push(`${optionName(id)} ended`);
+      }
+    }
+  }
 
   // 4. Durations count down.
   if (before.grit) {
@@ -665,7 +697,7 @@ export function setTrackTurns(catalog: Catalog, choices: CharacterChoices, on: b
   const session = choices.session ?? emptySession();
   const cleared = dropEffect(session, 'flat-footed');
   const { encounter: _encounter, ...rest } = cleared;
-  const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id, state]) => [id, state && 'kept']));
+  const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id]) => [id, 'kept' as const]));
   const ending = new Set(roundStates(catalog).flatMap(stateIds));
   const activeStates = session.encounter ? clearEncounterStates(catalog, choices.activeStates) : choices.activeStates;
   return endEncounterActivations({

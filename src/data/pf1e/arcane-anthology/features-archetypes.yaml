@@ -33,6 +33,7 @@ entries:
       classId: wizard
       featureId: wizard-sword-binder-sword-of-the-mage
     summary: "Use hand of the apprentice with your bonded sword only, at close range. At 5th level deliver touch spells through the sword, even at range with a use. At 8th level send the sword with ranged touch spells: on a hit it deals damage and delivers the spell. On a miss the spell stays on the sword."
+    combat: { action: "Standard", reach: "Close range", effect: "Strike with your bonded sword as hand of the apprentice; from 5th level deliver touch spells through it" }
     effects: []
     type: Su
     uses:
@@ -49,6 +50,7 @@ entries:
       classId: wizard
       featureId: wizard-sword-binder-telekinetic-sword
     summary: Move your bonded sword as telekinesis's sustained force for 2 rounds per level, and watch through it with clairaudience/clairvoyance as a swift action.
+    combat: { action: "Standard", effect: "Move your bonded sword with telekinesis for 2 rounds per level" }
     effects: []
     type: Sp
     uses:
@@ -93,6 +95,7 @@ entries:
       classId: sorcerer
       featureId: sorcerer-stone-warder-rune-of-warding
     summary: "Store a known spell at least one level below your highest in an invisible rune in an adjacent square for 1 round per level (1 minute per level on stone). The spell must target creatures and take a standard action or less. The first creature to enter is its only target. The rune is a magic trap: Perception and Disable Device DC 25 + the spell's level."
+    combat: { action: "Standard", reach: "Adjacent square", effect: "Store a spell in an invisible rune; the first creature to enter is its target" }
     effects: []
     type: Sp
     uses:

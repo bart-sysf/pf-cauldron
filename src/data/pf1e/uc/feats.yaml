@@ -241,7 +241,8 @@ entries:
       - { kind: feat, id: dodge }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 8 }, { kind: minimum-class-level, id: monk, value: 7 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, when: fighting-defensively }
   - id: crane-style
     name: "Crane Style"
     category: combat
@@ -303,7 +304,8 @@ entries:
     category: combat
     note: "Benefit: Whenever you charge an opponent from higher ground, or from above while flying, you gain a +5 bonus on attack rolls in place of the bonuses from charging and being on higher ground."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, when: [charge, higher-ground] }
   - id: death-or-glory
     name: "Death or Glory"
     category: combat
@@ -388,7 +390,10 @@ entries:
     prerequisites:
       - { kind: feat, id: vital-strike }
       - { kind: minimum-bab, value: 9 }
-    effects: []
+    effects:
+      - { kind: option-modifier, option: vital-strike, dieBonus: { value: 2, max: 6 } }
+      - { kind: option-modifier, option: improved-vital-strike, dieBonus: { value: 2, max: 6 } }
+      - { kind: option-modifier, option: greater-vital-strike, dieBonus: { value: 2, max: 6 } }
   - id: dimensional-agility
     name: "Dimensional Agility"
     category: general
@@ -940,7 +945,9 @@ entries:
     prerequisites:
       - { kind: feat, id: charging-hurler }
       - { kind: feat, id: point-blank-shot }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, vs: within 30 ft, when: charging-hurler }
+      - { kind: option-modifier, option: charging-hurler, note: "any range up to the weapon's maximum" }
   - id: improved-cleaving-finish
     name: "Improved Cleaving Finish"
     category: combat
@@ -961,7 +968,10 @@ entries:
       - { kind: feat, id: devastating-strike }
       - { kind: feat, id: vital-strike }
       - { kind: minimum-bab, value: 13 }
-    effects: []
+    effects:
+      - { kind: option-modifier, option: vital-strike, confirm: true }
+      - { kind: option-modifier, option: improved-vital-strike, confirm: true }
+      - { kind: option-modifier, option: greater-vital-strike, confirm: true }
   - id: improved-feint-partner
     name: "Improved Feint Partner"
     category: combat
@@ -1852,7 +1862,8 @@ entries:
       - { kind: feat, id: improved-grapple }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 3 }, { kind: minimum-class-level, id: monk, value: 3 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 1, bonusType: shield, when: snapping-turtle-style }
   - id: snapping-turtle-shell
     name: "Snapping Turtle Shell"
     category: combat
@@ -2088,7 +2099,8 @@ entries:
     note: "Benefit: Whenever you use two hands to throw a one-handed or two-handed weapon, you gain a bonus on damage rolls equal to 1-1/2 times your Strength bonus. Using two hands to throw any weapon requires only a standard action for you. If you also have the Quick Draw feat, you can throw two-handed weapons at your full normal rate of attacks. Normal: You add your Strength bonus on thrown weapon damage, regardless of available hands. Throwing a two-handed weapon is a full-round action. Prerequisites: Str 15."
     prerequisites:
       - { kind: minimum-ability, ability: str, value: 15 }
-    effects: []
+    effects:
+      - { kind: flag, flag: two-handed-thrower }
   - id: two-weapon-feint
     name: "Two-Weapon Feint"
     category: combat

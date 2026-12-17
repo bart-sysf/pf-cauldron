@@ -102,6 +102,7 @@ entries:
     uses: { amount: { base: 2, level: { multiplier: 2 }, ability: cha }, per: rounds }
     values:
       - { label: Start action, table: [[1, Standard], [7, Move], [13, Swift]] }
+    combat: { action: "{text}", reach: "30 ft", effect: "Start a performance you know; it costs a round each round" }
     effects: []
   - id: bard-countersong
     name: Countersong
@@ -159,6 +160,7 @@ entries:
     type: Ex
     summary: "Take 10 on any trained Knowledge check. Use this ability to take 20 a limited number of times per day."
     uses: { amount: { table: [[5, 1], [11, 2], [17, 3]] }, per: day }
+    combat: { action: "Free", effect: "Take 20 on a Knowledge check" }
     effects: []
   - id: bard-suggestion
     name: Suggestion
@@ -319,6 +321,7 @@ entries:
           - [8, "Huge or Diminutive animal, Medium elemental, Small or Medium plant"]
           - [10, "Large elemental, Large plant"]
           - [12, "Huge elemental, Huge plant"]
+    combat: { action: "Standard", effect: "Turn into a form you know for {amount} hours" }
     effects: []
   - id: druid-venom-immunity
     name: Venom immunity
@@ -333,6 +336,7 @@ entries:
     type: Su
     summary: "Change your appearance at will, as the alter self spell."
     uses: { amount: 1, per: day, atWillFrom: 1 }
+    combat: { action: "Standard", effect: "Change your appearance, as alter self" }
     effects: []
   - id: druid-timeless-body
     name: Timeless body
@@ -461,6 +465,7 @@ entries:
           - [7, "magic, cold iron, silver"]
           - [10, "magic, cold iron, silver, lawful"]
           - [16, "magic, cold iron, silver, lawful, adamantine"]
+    combat: { action: "Swift", effect: "Spend 1 ki: one extra attack in a flurry, +4 dodge AC for 1 round, or +20 ft speed for 1 round" }
     effects: []
   - id: monk-slow-fall
     name: Slow fall
@@ -535,6 +540,7 @@ entries:
     summary: "Set up lethal vibrations in a creature you hit, then slay it at will within a number of days."
     uses: { amount: 1, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Free", reach: "With one unarmed strike", effect: "A hit sets up vibrations; later, the target dies at your will (Fort DC {dc} negates)" }
     effects: []
   - id: monk-timeless-body
     name: Timeless body
@@ -573,6 +579,7 @@ entries:
     type: Sp
     summary: "Detect evil at will, as the spell."
     uses: { amount: 1, per: day, atWillFrom: 1 }
+    combat: { action: "Move", reach: "60-ft cone", effect: "Detect evil" }
     effects: []
   - id: paladin-smite-evil
     name: Smite evil
@@ -603,6 +610,7 @@ entries:
     uses: { amount: { level: { divisor: 2 }, ability: cha, min: 0 }, per: day }
     values:
       - { label: Healing, dice: { count: { level: { divisor: 2 } }, sides: 6 } }
+    combat: { action: "Swift", reach: "Touch", effect: "Heal {dice} on yourself or an ally, or deal it to undead (melee touch, no provoking)" }
     effects: []
   - id: paladin-aura-of-courage
     name: Aura of courage
@@ -641,6 +649,7 @@ entries:
     uses: { amount: { table: [[5, 1], [9, 2], [13, 3], [17, 4]] }, per: day }
     values:
       - { label: Weapon bonus, amount: { table: [[5, 1], [8, 2], [11, 3], [14, 4], [17, 5], [20, 6]] }, format: bonus }
+    combat: { action: "Standard", effect: "Your weapon gains +{amount} in enhancement or weapon abilities for 1 minute per level" }
     effects: []
   - id: paladin-aura-of-resolve
     name: Aura of resolve
@@ -896,6 +905,7 @@ entries:
     uses: { amount: 1, per: day }
     values:
       - { label: Healing, dice: { count: { level: { divisor: 4 } }, sides: 8, bonus: { ability: con } }, text: healing }
+    combat: { action: "Standard", effect: "While raging: heal {dice}" }
     effects: []
   - id: barbarian-rage-power-rolling-dodge
     name: "Rolling dodge"
@@ -948,6 +958,7 @@ entries:
     summary: "Cast a 0-level spell from the wizard list as a spell-like ability."
     uses: { amount: 3, per: day }
     dc: { base: 10, ability: int }
+    combat: { action: "Standard", effect: "Cast your chosen 0-level spell (DC {dc})" }
     effects: []
   - id: rogue-talent-major-magic
     name: "Major magic"
@@ -956,6 +967,7 @@ entries:
     summary: "Cast a 1st-level spell from the wizard list as a spell-like ability."
     uses: { amount: 2, per: day }
     dc: { base: 11, ability: int }
+    combat: { action: "Standard", effect: "Cast your chosen 1st-level spell (DC {dc})" }
     effects: []
   - id: rogue-talent-resiliency
     name: Resiliency
@@ -965,6 +977,7 @@ entries:
     uses: { amount: 1, per: day }
     values:
       - { label: "Temporary hit points", amount: { level: {} } }
+    combat: { action: "Immediate", effect: "Below 0 hp: gain {amount} temporary hp for 1 minute" }
     effects: []
   - id: rogue-talent-defensive-roll
     name: "Defensive roll"
@@ -973,6 +986,7 @@ entries:
     type: Ex
     summary: "Roll with a blow that would drop you to reduce its damage."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Against a blow that would drop you: Reflex DC = damage for half damage" }
     effects: []
   - id: rogue-talent-skill-mastery
     name: "Skill mastery"
@@ -1003,6 +1017,7 @@ entries:
     type: Ex
     summary: "Declare one melee or ranged attack a sneak attack; the target loses its Dex bonus to AC against it. A ranged target must be within 30 feet."
     uses: { amount: { table: [[3, 1], [7, 2]] }, per: day }
+    combat: { action: "Free", effect: "One attack counts as a sneak attack; the target loses its Dex bonus to AC" }
     effects: []
   - id: arcane-trickster-tricky-spells
     name: Tricky spells
@@ -1010,6 +1025,7 @@ entries:
     type: Su
     summary: "Cast a spell without verbal or somatic components, as Silent Spell and Still Spell, without raising its level or casting time."
     uses: { amount: { table: [[5, 3], [7, 4], [9, 5]] }, per: day }
+    combat: { action: "Free", effect: "Cast a spell as Silent and Still, without raising its level" }
     effects: []
   - id: arcane-trickster-invisible-thief
     name: Invisible thief
@@ -1017,6 +1033,7 @@ entries:
     type: Su
     summary: "Become invisible as a free action, as greater invisibility, using your caster level. The rounds need not be consecutive."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Free", effect: "Greater invisibility; rounds need not be consecutive" }
     effects: []
   - id: arcane-trickster-surprise-spells
     name: Surprise spells

@@ -660,7 +660,7 @@ describe('versioned character roster', () => {
         ...session(), rounds: { bless: 8, 'custom:c1': 2, 'ongoing:o1': 3 }, amounts: { bleed: 2 },
         ongoing: [{ id: 'o1', label: 'Acid arrow', amount: '2d4' }, { id: 'o2', label: 'Burning', amount: '1d6+1' }],
         reminders: [{ id: 'r1', label: 'Acid arrow', amount: '2d4' }], encounter: { round: 3, acted: true },
-        options: { 'power-attack': 'kept', charge: 'turn' }, stateRounds: { rage: 2 }, difficultTerrain: true,
+        options: { 'power-attack': 'kept', charge: 'turn', 'gone-option': 'turn' }, stateRounds: { rage: 2 }, difficultTerrain: true,
       };
       const choices = {
         ...draft(), session: combat, house: { freeAmmo: true, fullHpRest: false }, optionTaps: 'turn', trackTurns: false,
@@ -678,7 +678,7 @@ describe('versioned character roster', () => {
       ['ongoing amount "2d"', { session: { ...session(), ongoing: [{ id: 'o', label: 'Acid', amount: '2d' }] } }],
       ['a rounds value of 0', { session: { ...session(), rounds: { bless: 0 } } }],
       ['an option value "on"', { session: { ...session(), options: { charge: 'on' } } }],
-      ['an unknown option id', { session: { ...session(), options: { nope: 'kept' } } }],
+      ['a malformed option id', { session: { ...session(), options: { 'Not An Id': 'kept' } } }],
       ['encounter round 0', { session: { ...session(), encounter: { round: 0, acted: false } } }],
       ['an ongoing label that is too long', { session: { ...session(), ongoing: [{ id: 'o', label: 'x'.repeat(41), amount: '3' }] } }],
       ['an amounts value of 0', { session: { ...session(), amounts: { bleed: 0 } } }],

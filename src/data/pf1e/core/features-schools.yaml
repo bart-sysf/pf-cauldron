@@ -28,6 +28,7 @@ entries:
     type: Su
     summary: "Absorb energy damage dealt to you, up to a daily total."
     uses: { amount: { level: { multiplier: 3 } }, per: points }
+    combat: { action: "Free", effect: "Absorb energy damage dealt to you, paid from this pool" }
     effects: []
   # Conjuration
   - id: school-conjuration-summoners-charm
@@ -55,6 +56,7 @@ entries:
     type: Sp
     summary: "Teleport short distances, in 5-foot steps, up to a daily total."
     uses: { amount: { level: { multiplier: 30 } }, per: feet }
+    combat: { action: "Standard", effect: "Teleport up to the feet you spend, in 5-ft steps" }
     effects: []
   # Divination
   - id: school-divination-forewarned
@@ -74,6 +76,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: insight }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} insight on attacks, skill checks, ability checks and saves for 1 round" }
     effects: []
   - id: school-divination-scrying-adept
     name: "Scrying adept"
@@ -102,6 +105,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: "Maximum Hit Dice", amount: { level: {} } }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "A living creature of up to {amount} HD is dazed for 1 round" }
     effects: []
   - id: school-enchantment-aura-of-despair
     name: "Aura of despair"
@@ -112,6 +116,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: Penalty, text: "-2" }
+    combat: { action: "Free", reach: "30-ft aura", effect: "Enemies take {text} on ability checks, attacks, damage, saves and skill checks" }
     effects: []
   # Evocation
   - id: school-evocation-intense-spells
@@ -130,6 +135,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 }, min: 1 } }, text: force }
+    combat: { action: "Standard", reach: "30 ft", effect: "{dice} force; hits automatically" }
     effects: []
   - id: school-evocation-elemental-wall
     name: "Elemental wall"
@@ -138,6 +144,7 @@ entries:
     type: Sp
     summary: "Create a wall of fire or cold for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "Medium range", effect: "Wall of fire or cold (acid or electricity possible)" }
     effects: []
   # Illusion
   - id: school-illusion-extended-illusions
@@ -154,6 +161,7 @@ entries:
     type: Sp
     summary: "Fire a ray as a ranged touch attack that blinds or dazzles a foe within 30 feet."
     uses: { amount: { base: 3, ability: int }, per: day }
+    combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "Blinded for 1 round (dazzled if it has more HD than your level)" }
     effects: []
   - id: school-illusion-invisibility-field
     name: "Invisibility field"
@@ -162,6 +170,7 @@ entries:
     type: Sp
     summary: "Turn invisible, as greater invisibility, for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Swift", effect: "Greater invisibility; rounds need not be consecutive" }
     effects: []
   # Necromancy
   - id: school-necromancy-power-over-undead
@@ -171,6 +180,7 @@ entries:
     summary: "Command undead, or channel energy to harm or control them."
     uses: { amount: { base: 3, ability: int }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    combat: { action: "Standard", reach: "30 ft", effect: "Channel to command undead, or turn undead (Will DC {dc} negates)" }
     effects: []
   - id: school-necromancy-grave-touch
     name: "Grave touch"
@@ -180,6 +190,7 @@ entries:
     uses: { amount: { base: 3, ability: int }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Shaken for {amount} rounds, frightened if already shaken" }
     effects: []
   - id: school-necromancy-life-sight
     name: "Life sight"
@@ -190,6 +201,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: Blindsight, table: [[8, "10 ft"], [12, "20 ft"], [16, "30 ft"], [20, "40 ft"]] }
+    combat: { action: "Swift", effect: "Blindsight {text} against living and undead creatures" }
     effects: []
   # Transmutation
   - id: school-transmutation-physical-enhancement
@@ -217,6 +229,7 @@ entries:
     type: Sp
     summary: "Take the shape of a beast or an elemental for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", effect: "Beast shape or elemental body for as long as you spend rounds" }
     effects: []
   # Universalist
   - id: school-universalist-hand-of-the-apprentice
@@ -225,6 +238,7 @@ entries:
     type: Su
     summary: "Throw a melee weapon up to 30 feet, using your Intelligence modifier on the attack roll."
     uses: { amount: { base: 3, ability: int }, per: day }
+    combat: { action: "Standard", reach: "30 ft", effect: "Throw your melee weapon, using your Int modifier on the attack" }
     effects: []
   - id: school-universalist-metamagic-mastery
     name: "Metamagic mastery"
@@ -233,4 +247,5 @@ entries:
     type: Su
     summary: "Apply a metamagic feat you know to a spell without preparing it that way."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    combat: { action: "Free", effect: "Apply a metamagic feat you know to a prepared spell as you cast it" }
     effects: []

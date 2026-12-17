@@ -35,6 +35,7 @@ entries:
     source: { kind: feat, featId: wild-vigor }
     summary: "When you wild shape, you can gain temporary HP equal to your BAB until depleted or you leave the form. Use this a number of times per day equal to your Wisdom bonus (minimum 1)."
     uses: { amount: { ability: wis, min: 1 }, per: day }
+    combat: { action: "Free", reach: "When you wild shape", effect: "Gain temporary hp equal to your BAB until they're gone or you leave the form" }
     effects: []
   - id: beastmaster-ire
     name: "Beastmaster Ire"

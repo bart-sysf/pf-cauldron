@@ -80,6 +80,7 @@ entries:
     values:
       - { label: "Goal", text: "Die pursuing your faith's goals and be brought back to life." }
       - { label: "Completion", text: "Once per day as a standard action, allies of your faith get a +2 morale bonus on attacks and saves for 1 minute." }
+    combat: { action: "Free", effect: "After the roll: +2 on an attack, caster level check, save or skill check (+4 at 10 Hit Dice)" }
     effects:
       - { kind: stat-modifier, stat: attack, value: { table: [[1, 2], [10, 4]] }, vs: for one roll per day }
       - { kind: stat-modifier, stat: saves, value: { table: [[1, 2], [10, 4]] }, vs: for one roll per day }
