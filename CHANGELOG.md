@@ -1,3 +1,10 @@
+# [1.74.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.73.0...v1.74.0) (2026-12-17)
+
+
+### Features
+
+* shop filters and specs, session notes in combat, harvest poison on Craft ([95171a2](https://github.com/bart-sysf/pf-cauldron/commit/95171a25ce14030877a30de7f3e24ab7e3b648eb))
+
 # [1.73.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.72.0...v1.73.0) (2026-12-17)
 
 
