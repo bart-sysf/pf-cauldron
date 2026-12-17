@@ -88,6 +88,16 @@ The `races` prerequisite (`ids` of at least two races) passes for any listed rac
 
 The test-only Training source adds [Stone hall practice and Drill routine](../tests/fixtures/catalog/extension/grants.yaml) for Dwarves and Fighters. Its [options](../tests/fixtures/catalog/extension/options.yaml) also add Extra Training to Core's favored class benefit category. A grant points to the race or class that provides the allowance. The manifest identifies the source book for each option.
 
+A combat option is a `combat-options` entry (`src/data/pf1e/<source>/combat-options.yaml`). It is either a switch in the Options panel or, with `action` and `lines`, an action line under a weapon in hand.
+
+- **Who has it.** `feats`, `features` and `choiceOptions` list what gives the option; with none of them everyone has it. `when` lists states or options that must be on ("Needs Raging"), `excludes` switches other options off, `blockedBy` lists conditions, `terrain: true` blocks it on difficult terrain, and `blockedText` is the reason.
+- **Numbers.** `step` is a number that `perStep` effects and damage multiply (`{ base: 1, level: { divisor: 4 }, levelBasis: bab }` is Power Attack's). `levelBasis` also takes `bab` and `caster-level`. An effect in `effects` is a `stat-modifier` that exists while the option is on; `negative` flips its sign, and `ranks` counts it only with that many skill ranks. `damage` adds to weapon damage by attack kind, with `twoHanded` and `offHand` multipliers. `extraAttacks` adds attacks to the line of that kind, `noAttacks` blocks every weapon, and `spends` takes uses of a feature (Raging Brutality spends rage rounds) when it is switched on and again at each Start my turn while kept on.
+- **Text.** The tile writes the numbers itself, then `values` and `notes`. Write notes for what the app does not apply to anyone else (a bleed, a daze).
+- **Action lines.** `action.kind` is `vital-strike` (`dice` 2 to 4), `single-attack` (an `attack` and `damage` change, or `strength` to replace the grip's Strength multiplier) or `note`, where `{hit}` stands for the weapon's first attack. `lines` limits it to attack kinds, a grip, weapon groups or weapon ids, and `replaces` hides actions it supersedes.
+- **Changing an option from a feat or feature.** `option-modifier` replaces the two-handed multiplier (`twoHanded`), frees the first attack of a two-handed weapon (`firstAttack: two-handed`), adds Vital Strike's `dieBonus` and `confirm`, or adds a `note`. A `stat-modifier` with `when: <option id>` counts while that option is on, and shows on its tile as `<source>: <value>`.
+
+The flags `double-slice`, `shield-master` and `two-handed-thrower` change how weapon lines are built.
+
 ## Spell components
 
 A spell's optional `components` holds `df`, `materials`, `foci`, `variants` and a `note`. Item ids are checked when the catalog loads. `df` follows the spell's Components line.

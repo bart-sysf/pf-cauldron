@@ -7,6 +7,9 @@ export interface ScaleContext {
   /** Total character level; `levelBasis: 'character'` and `otherLevels` read it and fall back to `level`. */
   totalLevel?: number;
   modifiers: Record<AbilityId, number | null>;
+  /** Base attack bonus and highest caster level; `levelBasis: 'bab'` and `'caster-level'` read them. */
+  bab?: number;
+  casterLevel?: number;
   /** Levels in each class; `classLevel` reads one of them. */
   classLevels?: ReadonlyMap<string, number>;
   /** Names a class for the explanations. */
@@ -20,7 +23,9 @@ function levels(amount: Exclude<Amount, number>, context: ScaleContext, totalLev
     return { level, owner: level };
   }
   const level = amount.levelBasis === 'since-pick' ? context.level - (context.pickLevel ?? 0)
-    : amount.levelBasis === 'character' ? totalLevel : context.level;
+    : amount.levelBasis === 'character' ? totalLevel
+      : amount.levelBasis === 'bab' ? context.bab ?? 0
+        : amount.levelBasis === 'caster-level' ? context.casterLevel ?? 0 : context.level;
   return { level, owner: context.level };
 }
 
@@ -58,7 +63,8 @@ export function scaleParts(amount: Amount, context: ScaleContext): ScalePart[] {
   if (amount.ability && context.modifiers[amount.ability] === null) return [];
   const totalLevel = context.totalLevel ?? context.level;
   const { level, owner } = levels(amount, context, totalLevel);
-  const name = amount.classLevel && context.className ? `${context.className(amount.classLevel)} level` : 'Level';
+  const name = amount.classLevel && context.className ? `${context.className(amount.classLevel)} level`
+    : amount.levelBasis === 'bab' ? 'BAB' : amount.levelBasis === 'caster-level' ? 'Caster level' : 'Level';
   const parts: ScalePart[] = [];
   const add = (label: string, value: number) => parts.push({ label, value });
   if (amount.base) add('Base', amount.base);

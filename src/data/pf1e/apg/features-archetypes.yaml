@@ -83,7 +83,8 @@ entries:
     source: { kind: class, classId: fighter, featureId: fighter-two-handed-greater-power-attack }
     type: Ex
     summary: "With a two-handed melee weapon, Power Attack increases its damage bonus by 100% instead of 50%."
-    effects: []
+    effects:
+      - { kind: option-modifier, option: power-attack, twoHanded: 2 }
   - id: fighter-two-handed-devastating-blow
     name: "Devastating blow"
     source: { kind: class, classId: fighter, featureId: fighter-two-handed-devastating-blow }

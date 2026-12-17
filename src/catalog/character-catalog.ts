@@ -18,7 +18,7 @@ type Choices = Pick<CharacterChoices, 'disabledSources' | 'homebrew' | 'house'>
 /** Catalog list → the key kind used in `sourceIdByKind` and `turnedOff`. */
 const lists = {
   races: 'races', features: 'features', classes: 'classes', skills: 'skills', feats: 'feats', deities: 'deities',
-  languages: 'languages', spells: 'spells', items: 'items', services: 'services', conditions: 'conditions', companions: 'companions',
+  languages: 'languages', spells: 'spells', items: 'items', services: 'services', conditions: 'conditions', combatOptions: 'combat-options', companions: 'companions',
   materials: 'item-materials', itemAbilities: 'item-abilities', modifications: 'item-modifications', choiceOptions: 'choice-options', choiceGrants: 'choice-grants',
 } as const;
 

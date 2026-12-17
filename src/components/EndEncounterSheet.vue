@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { combatOptionNames } from '../engine/combat';
 import type { CombatOptionId } from '../engine/character';
 import { endEncounter } from '../engine/session';
 import SheetDialog from './SheetDialog.vue';
@@ -13,12 +12,13 @@ const { state } = useTable(props);
 const { apply } = useTableUndo(props);
 
 const round = computed(() => state.value.encounter?.round ?? 0);
-const options = computed(() => Object.entries(state.value.options ?? {}) as [CombatOptionId, 'turn' | 'kept'][]);
-const ending = computed(() => options.value.filter(([, mode]) => mode === 'turn').map(([id]) => combatOptionNames[id]));
+const optionName = (id: CombatOptionId) => props.catalog.combatOptions.find((option) => option.id === id)?.name;
+const options = computed(() => (Object.entries(state.value.options ?? {}) as [CombatOptionId, 'turn' | 'kept'][]).filter(([id]) => optionName(id)));
+const ending = computed(() => options.value.filter(([, mode]) => mode === 'turn').map(([id]) => optionName(id)!));
 /** Timed states that last a number of rounds end with the encounter. */
 const endingStates = computed(() => props.catalog.features.flatMap(({ state }) =>
   state?.duration && 'rounds' in state.duration && (props.choices.activeStates ?? []).includes(state.id) ? [state.name] : []));
-const kept = computed(() => options.value.filter(([, mode]) => mode === 'kept').map(([id]) => combatOptionNames[id]));
+const kept = computed(() => options.value.filter(([, mode]) => mode === 'kept').map(([id]) => optionName(id)!));
 const paused = computed(() => Object.entries(state.value.rounds ?? {}).flatMap(([key, left]) => {
   if (key.startsWith('custom:')) {
     const custom = state.value.custom.find(({ id }) => id === key.slice(7));

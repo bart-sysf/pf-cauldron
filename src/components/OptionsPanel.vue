@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount } from 'vue';
 import type { CombatOptionId } from '../engine/character';
-import {
-  availableOptions, combatOptionNames, nextOptionState, optionDisabled, optionDamage, optionPenalty, type OptionState, type TapMode,
-} from '../engine/combat';
-import { setOption } from '../engine/session';
+import { nextOptionState, optionDisabled, optionText, ownedOptions, type OptionState, type TapMode } from '../engine/combat';
+import { switchOption } from '../engine/session';
 import DayStateBlock from './DayStateBlock.vue';
 import RageBlock from './RageBlock.vue';
 import StanceBlock from './StanceBlock.vue';
@@ -24,41 +22,24 @@ const note = computed(() => !tracked.value ? 'Options stay on until you tap them
     : mode.value === 'turn' ? 'Options end when you start your next turn. Change this in Settings.'
       : 'Options stay on until you tap them off. Change this in Settings.');
 
-const bab = computed(() => props.combat.stats.bab ?? 0);
+const ctx = computed(() => props.combat.optionContext);
 const mainWeapon = computed(() => props.combat.equipment.weapons.find(({ inHand, kind }) => inHand && kind === 'melee'));
-const ranks = computed(() => props.result.skills.find(({ id }) => id === 'acrobatics')?.rank ?? 0);
-const effectText = computed<Record<CombatOptionId, string>>(() => {
-  const p = optionPenalty(bab.value);
-  const defensivePenalty = props.result.progression.ownedFeatIds.has('crane-style') ? -2 : -4;
-  const dodge = (base: number) => `+${ranks.value >= 3 ? base + 1 : base} dodge AC`;
+const tiles = computed(() => ownedOptions(ctx.value).map((option) => {
   const grip = mainWeapon.value?.grip ?? 'main';
   const light = mainWeapon.value ? mainWeapon.value.category === 'light' || mainWeapon.value.category === 'unarmed' : false;
-  const dmg = optionDamage({ ...state.value, options: { 'power-attack': 'kept' } }, bab.value, 'melee', grip, light);
   return {
-    'power-attack': `-${p} melee, +${dmg} damage${grip === 'two-handed' && !light ? ' two-handed' : ''}`,
-    'combat-expertise': `-${p} melee, +${p} dodge AC`,
-    'deadly-aim': `-${p} ranged, +${2 * p} ranged damage`,
-    'rapid-shot': '-2 ranged, one extra shot',
-    'point-blank-shot': '+1 ranged attack and damage within 30 ft',
-    flanking: '+2 melee attack',
-    'fighting-defensively': `${defensivePenalty} attacks, ${dodge(2)}`,
-    'total-defense': `${dodge(4)}, no attacks`,
-    charge: '+2 melee, -2 AC',
-    'higher-ground': '+1 melee',
+    id: option.id, name: option.name, text: optionText(option, ctx.value, grip, light), state: state.value.options?.[option.id] as OptionState,
+    disabled: optionDisabled(state.value, ctx.value, option),
   };
-});
-const tiles = computed(() => availableOptions(props.result.progression.ownedFeatIds).map((id) => ({
-  id, name: combatOptionNames[id], text: effectText.value[id], state: state.value.options?.[id] as OptionState,
-  disabled: optionDisabled(state.value, id),
-})));
+}));
 
 function mainLine() {
   const weapon = props.combat.equipment.weapons.find(({ inHand }) => inHand);
   return weapon ? `${weapon.name} ${signed(weapon.hit)}, ${weapon.damage}` : undefined;
 }
 function change(id: CombatOptionId, next: OptionState) {
-  const name = combatOptionNames[id];
-  const session = setOption(state.value, id, next);
+  const name = ctx.value.catalog.combatOptions.find((option) => option.id === id)?.name ?? id;
+  const { session, note: spent } = switchOption(state.value, ctx.value, id, next);
   commit(session);
   // The next sheet isn't ready yet, so the flash reads the numbers from this change's own evaluation.
   queueMicrotask(() => {
@@ -66,7 +47,7 @@ function change(id: CombatOptionId, next: OptionState) {
     const weapon = mainLine();
     const label = !tracked.value ? `${name} ${next ? 'on' : 'off'}`
       : next === 'kept' ? `${name} kept on` : next === 'turn' ? `${name} on this turn` : `${name} off`;
-    flash(`${label}${id === 'total-defense' && next ? ` · AC ${ac}, no attacks` : weapon ? ` · ${weapon}${ac !== null ? ` · AC ${ac}` : ''}` : ''}`);
+    flash(`${label}${spent && next ? ` · ${spent}` : ''}${id === 'total-defense' && next ? ` · AC ${ac}, no attacks` : weapon ? ` · ${weapon}${ac !== null ? ` · AC ${ac}` : ''}` : ''}`);
   });
 }
 
@@ -78,7 +59,8 @@ function press(id: CombatOptionId) {
   if (!tracked.value || mode.value !== 'cycle') return;
   clearTimeout(timer);
   timer = setTimeout(() => {
-    if (optionDisabled(state.value, id) && !state.value.options?.[id]) return;
+    const option = ctx.value.catalog.combatOptions.find((entry) => entry.id === id);
+    if (option && optionDisabled(state.value, ctx.value, option) && !state.value.options?.[id]) return;
     held = id;
     change(id, 'kept');
   }, 500);

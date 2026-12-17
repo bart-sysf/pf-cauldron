@@ -135,7 +135,7 @@ it('ranks mandatory damage replacements before grip rounding', () => {
   ];
   const view = weaponView([equipped('dagger'), equipped('rapier', 'off')], substitutes, 1, 2, {
     combat: {
-      bab: 1, feats: new Set(), options: undefined, flags: new Set(), includeCarried: true, freeAmmo: false,
+      bab: 1, feats: new Set(), options: undefined, optionContext: { catalog: { combatOptions: [], feats: [], features: [] } as never, bab: 1, casterLevel: 0, classLevels: new Map(), totalLevel: 1, modifiers: { str: 1, dex: 2, con: 0, int: 0, wis: 1, cha: 0 }, ranks: {}, feats: new Set(), features: new Set(), selected: new Set(), states: new Set(), owned: [], uses: new Map() }, flags: new Set(), includeCarried: true, freeAmmo: false,
       mounted: false, mightyCharge: false, supremeCharge: false, attackParts: { melee: [], ranged: [] },
       damageParts: [], meleeDamageParts: [], attackPenalty: 0, abilityLabels: { str: 'Str', dex: 'Dex' },
     },

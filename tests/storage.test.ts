@@ -678,7 +678,7 @@ describe('versioned character roster', () => {
       ['ongoing amount "2d"', { session: { ...session(), ongoing: [{ id: 'o', label: 'Acid', amount: '2d' }] } }],
       ['a rounds value of 0', { session: { ...session(), rounds: { bless: 0 } } }],
       ['an option value "on"', { session: { ...session(), options: { charge: 'on' } } }],
-      ['an unknown option id', { session: { ...session(), options: { nope: 'kept' } } }],
+      ['a malformed option id', { session: { ...session(), options: { 'Not An Id': 'kept' } } }],
       ['encounter round 0', { session: { ...session(), encounter: { round: 0, acted: false } } }],
       ['an ongoing label that is too long', { session: { ...session(), ongoing: [{ id: 'o', label: 'x'.repeat(41), amount: '3' }] } }],
       ['an amounts value of 0', { session: { ...session(), amounts: { bleed: 0 } } }],

@@ -342,7 +342,8 @@ entries:
     prerequisites:
       - { kind: feat, id: quick-draw }
       - { kind: minimum-bab, value: 6 }
-    effects: []
+    effects:
+      - { kind: option-modifier, option: charge, note: "Flinging Charge: throw at +2 during the charge, then a melee attack at -5" }
   - id: foebane-magic
     name: "Foebane Magic"
     category: general

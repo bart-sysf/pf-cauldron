@@ -195,10 +195,8 @@ export interface CustomModifier {
   value: number;
   bonusType: BonusType;
 }
-export type CombatOptionId = 'power-attack' | 'combat-expertise' | 'deadly-aim' | 'rapid-shot' | 'point-blank-shot'
-  | 'flanking' | 'fighting-defensively' | 'total-defense' | 'charge' | 'higher-ground';
-export const combatOptionIds: readonly CombatOptionId[] = ['power-attack', 'combat-expertise', 'deadly-aim', 'rapid-shot',
-  'point-blank-shot', 'flanking', 'fighting-defensively', 'total-defense', 'charge', 'higher-ground'];
+/** A `combat-options` catalog id. */
+export type CombatOptionId = string;
 /** `amount` is a whole number or dice such as `2d4` or `1d6+1`. */
 export interface OngoingDamage { id: string; label: string; amount: string }
 export interface Reminder { id: string; label: string; amount: string }
@@ -243,7 +241,7 @@ export interface TableSession {
   /** Entry key and power → confirmed event keys, to reject a duplicate submission. */
   activationEvents?: Record<string, string[]>;
   /** Absent means off. */
-  options?: Partial<Record<CombatOptionId, 'turn' | 'kept'>>;
+  options?: Record<CombatOptionId, 'turn' | 'kept'>;
   /** State id → rounds spent in the current activation. */
   stateRounds?: Record<string, number>;
   difficultTerrain?: boolean;
@@ -695,6 +693,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
     saveParts: progression.saveParts,
     baseline: progression.baseline,
     equipment: progression.equipment,
+    optionContext: progression.optionContext,
     proficiencies: progression.proficiencies,
     stats: progression.stats,
     conditionals: progression.conditionals,

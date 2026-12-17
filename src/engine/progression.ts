@@ -6,6 +6,7 @@ import { extraAllowance, ownedEffects, sameAllowance, type OwnedEffect } from '.
 import { activeFeatures, evaluateSheet, type FeatureView, type SheetInput, type SourcedEffect } from './features';
 import { maneuverViews, type ManeuverBab } from './maneuvers';
 import { emptySession } from './character';
+import { activeOptions, type OptionContext } from './combat';
 import { hasSessionEffects, sessionEffects } from './session';
 import { mutagenEffects } from './alchemist';
 import { configuredOptions, evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
@@ -1066,6 +1067,15 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const extraGrit = state.purchasedFeats.filter(({ id }) => id === 'extra-grit').length || Number(context.feats?.has('extra-grit') ?? false);
   const ruleChoices = ruleChoiceViews(catalog, choices, context, state);
   state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state)] };
+  // Options count as gates once they are on and what they need is on: first those with no `when`, then those whose `when` holds.
+  const optionContext: OptionContext = {
+    catalog, bab: basis.bab, casterLevel: context.casterLevel ?? 0, classLevels: state.classes, totalLevel,
+    modifiers: { str: null, dex: null, con: null, int: null, wis: null, cha: null }, ranks: state.ranks,
+    feats: context.feats ?? new Set(), features: context.features ?? new Set(), selected: state.selected,
+    states: new Set(choices.activeStates ?? []), owned: context.owned ?? [], uses: new Map(),
+    mountedArchery: Boolean(context.feats?.has('mounted-archery') || context.features?.has('mounted-archer')),
+  };
+  const activeOptionIds = new Set(activeOptions(session, optionContext).map(({ id }) => id));
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, wanderingSpirit: shamanToday?.wanderingSpirit, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
@@ -1074,8 +1084,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     magusEnhancement: combat ? session.magus?.enhancement : undefined,
     tableGrit: session.grit, extraGrit, spentKi: session.spentUses[kiCounter] ?? 0,
     nonproficiencyReductions: state.oracleWeapons,
-    scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, mounted: session.mounted !== undefined,
-    abilityDamage: session.abilityDamage, abilityDrain: session.abilityDrain, sourcedEffects: [...state.effects, ...mutagenEffects(session, context.features ?? new Set()), ...sessionEffects(catalog, session, { bab: basis.bab, acrobaticsRanks: state.ranks.acrobatics ?? 0, mountedArchery: Boolean(context.feats?.has('mounted-archery') || context.features?.has('mounted-archer')) })], base: basis,
+    scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, activeOptionIds, optionContext, mounted: session.mounted !== undefined,
+    abilityDamage: session.abilityDamage, abilityDrain: session.abilityDrain, sourcedEffects: [...state.effects, ...mutagenEffects(session, context.features ?? new Set()), ...sessionEffects(catalog, session, optionContext)], base: basis,
     hasClass, hitDice,
     favoredHp: effectiveAdvancement.filter(({ classId, favoredBenefit }) => favoredBenefit === 'hp' && favored.includes(classId)).length,
     ranks: state.ranks, classSkills,
@@ -1092,7 +1102,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const sheet = evaluateSheet(sheetInput);
   // Only a session with effects needs a second pass to show what the effects change.
   const baseline = hasSessionEffects(session)
-    ? evaluateSheet({ ...sheetInput, options: undefined, mounted: false, sourcedEffects: state.effects,
+    ? evaluateSheet({ ...sheetInput, options: undefined, activeOptionIds: new Set(), mounted: false, sourcedEffects: state.effects,
         tableGrit: session.grit && { points: session.grit.points } })
     : sheet;
   const scoreBonus = (classId: string) => castingScoreBonus(context.owned ?? [], classId,
@@ -1127,7 +1137,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   });
   // The Combat view compares against the character with no states and no table effects at all.
   const plain = combat && (hasSessionEffects(session) || session.magus?.enhancement || (choices.activeStates ?? []).length)
-    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects,
+    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, activeOptionIds: new Set(), mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects,
         tableGrit: session.grit && { points: session.grit.points } })
     : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;
@@ -1197,7 +1207,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, abilitySources: sheet.abilitySources, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
     rangedParts: sheet.rangedParts, damageParts: sheet.damageParts, meleeDamageParts: sheet.meleeDamageParts,
     baseline: { stats: baseline.stats, scores: baseline.scores, skills: baseline.skills, saveParts: baseline.saveParts },
-    automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags, uncannyDodge: sheet.uncannyDodge, acParts: sheet.acParts, speedInfo: sheet.speedInfo,
+    optionContext: sheet.optionContext, automaticLanguages, equipment: sheet.equipment, owned: context.owned ?? [], combatFlags: sheet.combatFlags, uncannyDodge: sheet.uncannyDodge, acParts: sheet.acParts, speedInfo: sheet.speedInfo,
     plain: { stats: plain.stats, weapons: plain.equipment.weapons, twoWeapon: plain.equipment.twoWeapon },
     proficiencies: context.proficiencies ?? new Set<string>(),
     nonproficiencyReductions: state.oracleWeapons,

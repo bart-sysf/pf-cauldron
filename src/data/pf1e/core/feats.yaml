@@ -318,7 +318,8 @@ entries:
     prerequisites:
       - { kind: "feat", id: "two-weapon-fighting" }
       - { kind: "minimum-ability", ability: "dex", value: 15 }
-    effects: []
+    effects:
+      - { kind: flag, flag: double-slice }
   - id: elemental-channel
     name: "Elemental Channel"
     category: general
@@ -1091,7 +1092,8 @@ entries:
       - { kind: "feat", id: "two-weapon-fighting" }
       - { kind: "minimum-bab", value: 11 }
       - { kind: "proficiency", id: "shields" }
-    effects: []
+    effects:
+      - { kind: flag, flag: shield-master }
   - id: shield-proficiency
     name: "Shield Proficiency"
     category: combat

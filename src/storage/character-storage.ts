@@ -1,5 +1,5 @@
 import { pointBuyBudgets, pointBuyCosts, rolledTotal, type AbilityRoll, type PointBuyBudget } from '../engine/ability-generation.ts';
-import { abilities, ageCategories, alignments, characterSteps, combatOptionIds, customStats, handednessOptions, type CharacterChoices, type CharacterSnapshot } from '../engine/character.ts';
+import { abilities, ageCategories, alignments, characterSteps, customStats, handednessOptions, type CharacterChoices, type CharacterSnapshot } from '../engine/character.ts';
 import type { AbilityId } from '../catalog/types.ts';
 import { companionTricks } from '../engine/companion-tricks.ts';
 import { oracleMountIds } from '../engine/companion';
@@ -267,7 +267,7 @@ function isCustomModifier(value: unknown): boolean {
 }
 const positive = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 1;
 const damageAmount = /^(\d{1,3}|\d{1,2}d\d{1,3}([+-]\d{1,3})?)$/;
-const optionIds: readonly string[] = combatOptionIds;
+const optionId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function isDamageList(value: unknown): boolean {
   return Array.isArray(value) && value.every((entry) => object(entry) && typeof entry.id === 'string'
     && typeof entry.label === 'string' && entry.label.length >= 1 && entry.label.length <= 40
@@ -311,7 +311,7 @@ function isCombatSession(value: Record<string, unknown>): boolean {
     && (value.reminders === undefined || isDamageList(value.reminders))
     && (value.encounter === undefined || (object(value.encounter) && positive(value.encounter.round) && typeof value.encounter.acted === 'boolean'))
     && (value.options === undefined || (object(value.options)
-      && Object.entries(value.options).every(([id, state]) => optionIds.includes(id) && (state === 'turn' || state === 'kept'))))
+      && Object.entries(value.options).every(([id, state]) => optionId.test(id) && (state === 'turn' || state === 'kept'))))
     && (value.stateRounds === undefined || (object(value.stateRounds) && Object.values(value.stateRounds).every(count)))
     && (value.difficultTerrain === undefined || typeof value.difficultTerrain === 'boolean')
     && (value.companion === undefined || (object(value.companion) && count(value.companion.damage) && count(value.companion.nonlethal)))

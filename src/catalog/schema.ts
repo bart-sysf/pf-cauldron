@@ -24,7 +24,7 @@ const scale = z.strictObject({
   abilityPositive: z.boolean().optional(),
   min: scaleNumber.optional(),
   max: scaleNumber.optional(),
-  levelBasis: z.enum(['owner', 'since-pick', 'character']).optional(),
+  levelBasis: z.enum(['owner', 'since-pick', 'character', 'bab', 'caster-level']).optional(),
   otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
   /** The level term and `otherLevels` count this class instead of the owner's level (0 without it). */
   classLevel: id.optional(),
@@ -141,7 +141,22 @@ const defense = z.strictObject({
 const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
 const languageEffect = z.strictObject({ kind: z.literal('language'), id });
 const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
-const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed', 'mighty-charge', 'supreme-charge']) });
+const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed', 'mighty-charge', 'supreme-charge', 'double-slice', 'two-handed-thrower', 'shield-master']) });
+/** Changes how a combat option works while its feat or feature is owned (Greater Power Attack, Furious Focus, Devastating Strike). */
+const optionModifier = z.strictObject({
+  kind: z.literal('option-modifier'),
+  option: id,
+  /** Replaces the option's two-handed damage multiplier. */
+  twoHanded: z.number().min(0.5).max(3).optional(),
+  /** The first attack of a two-handed weapon line ignores the option's attack penalty. */
+  firstAttack: z.literal('two-handed').optional(),
+  /** Vital Strike: damage per extra set of dice, and its cap. */
+  dieBonus: z.strictObject({ value: z.number().int(), max: z.number().int() }).optional(),
+  /** Vital Strike: show the die bonus as a bonus to confirm critical hits too. */
+  confirm: z.literal(true).optional(),
+  note: z.string().trim().min(1).optional(),
+}).refine((e) => e.twoHanded !== undefined || e.firstAttack !== undefined || e.dieBonus !== undefined || e.confirm !== undefined || e.note !== undefined,
+  { path: ['option'], error: 'An option modifier needs a change.' });
 const combatFlagId = z.enum(['flat-footed', 'denied-dex', 'half-speed', 'no-run', 'no-move', 'prone', 'no-two-hands', 'no-actions', 'extra-attack']);
 const combatFlag = z.strictObject({ kind: z.literal('combat-flag'), flag: combatFlagId, when: id.optional() });
 const weaponCritical = z.strictObject({ kind: z.literal('weapon-critical'), weapon: id });
@@ -222,7 +237,7 @@ export const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
-  spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe,
+  spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -1099,6 +1114,75 @@ const ruleChoice = z.strictObject({
   effects: z.array(effectTemplate),
 });
 
+const optionStat = z.strictObject({
+  stat: z.enum(['attack', 'melee', 'ranged', 'damage', 'melee-damage', 'cmb', 'cmd', 'ac']),
+  /** A number, or with `perStep` a whole number that multiplies the option's step. */
+  value: amount,
+  perStep: z.literal(true).optional(),
+  negative: z.literal(true).optional(),
+  bonusType: bonusType.optional(),
+  vs: z.string().trim().min(1).optional(),
+  weapon: id.optional(),
+  maneuvers: z.array(maneuverId).min(1).optional(),
+  /** Counts only with this many ranks in the skill. */
+  ranks: z.strictObject({ skill: id, min: z.number().int().min(1).max(40) }).optional(),
+}).refine((e) => !e.perStep || typeof e.value === 'number', { path: ['value'], error: 'perStep needs a whole number.' })
+  .refine((e) => !e.negative || e.perStep || typeof e.value === 'number', { path: ['negative'], error: 'negative needs perStep or a plain number.' });
+const optionDamageEntry = z.strictObject({
+  value: amount, perStep: z.literal(true).optional(),
+  attacks: z.array(z.enum(['melee', 'ranged', 'thrown'])).min(1),
+  /** Multiplier for a two-handed grip on a weapon that isn't light. */
+  twoHanded: z.number().min(0.5).max(3).optional(),
+  /** Multiplier in the off hand. */
+  offHand: z.number().min(0).max(1).optional(),
+}).refine((e) => !e.perStep || typeof e.value === 'number', { path: ['value'], error: 'perStep needs a whole number.' });
+const lineAction = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('vital-strike'), dice: z.union([z.literal(2), z.literal(3), z.literal(4)]) }),
+  z.strictObject({
+    kind: z.literal('single-attack'), attack: amount.optional(), damage: amount.optional(),
+    /** Str multiplier on damage instead of the grip's, such as 2 for Overhand Chop. */
+    strength: z.number().min(1).max(3).optional(),
+  }),
+  z.strictObject({ kind: z.literal('note') }),
+]);
+const combatOption = z.strictObject({
+  ...entity,
+  /** Available when the character owns any of these feats, has any of these features, or picked any of these choice options. None: everyone. */
+  feats: z.array(id).min(1).optional(),
+  features: z.array(id).min(1).optional(),
+  choiceOptions: z.array(id).min(1).optional(),
+  /** States or options that must be on. */
+  when: gate.optional(),
+  excludes: z.array(id).min(1).optional(),
+  blockedBy: z.array(id).min(1).optional(),
+  terrain: z.literal(true).optional(),
+  blockedText: z.string().trim().min(1).optional(),
+  step: amount.optional(),
+  effects: z.array(optionStat).default([]),
+  damage: z.array(optionDamageEntry).optional(),
+  extraAttacks: z.strictObject({ count: z.number().int().min(1).max(4), attacks: z.enum(['melee', 'ranged', 'thrown']), weapon: id.optional() }).optional(),
+  noAttacks: z.literal(true).optional(),
+  spends: z.strictObject({ feature: id, amount: z.number().int().min(1).max(20) }).optional(),
+  values: z.array(featureValue).optional(),
+  notes: z.array(z.string().trim().min(1)).optional(),
+  /** An action line instead of a switch. */
+  action: lineAction.optional(),
+  /** For an action: which weapon lines get it. */
+  lines: z.strictObject({
+    attacks: z.array(z.enum(['melee', 'ranged', 'thrown'])).min(1),
+    grip: z.enum(['two-handed']).optional(),
+    groups: z.array(weaponGroup).min(1).optional(),
+    weapons: z.array(id).min(1).optional(),
+  }).optional(),
+  /** For an action: actions it replaces when both are owned (Great Cleave replaces Cleave). */
+  replaces: z.array(id).min(1).optional(),
+}).refine((e) => (e.action === undefined) === (e.lines === undefined), { path: ['lines'], error: 'action and lines go together.' })
+  .refine((e) => !e.action || (!e.effects.length && !e.damage && !e.extraAttacks && !e.noAttacks && !e.spends && !e.excludes && !e.blockedBy),
+    { path: ['action'], error: 'An action has no effects, damage, extraAttacks, noAttacks, spends, excludes or blockedBy.' })
+  .refine((e) => !(e.effects.some(({ perStep }) => perStep) || e.damage?.some(({ perStep }) => perStep)) || e.step !== undefined,
+    { path: ['step'], error: 'perStep needs a step.' })
+  .refine((e) => e.step === undefined || typeof e.step === 'number' || !e.step.ability, { path: ['step'], error: 'A step takes no ability.' });
+
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
   z.strictObject({
@@ -1141,6 +1225,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('item-abilities'), entries: z.array(itemAbility) }),
   z.strictObject({ kind: z.literal('item-modifications'), entries: z.array(itemModification) }),
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
+  z.strictObject({ kind: z.literal('combat-options'), entries: z.array(combatOption) }),
   z.strictObject({ kind: z.literal('companions'), entries: z.array(companion) }),
   z.strictObject({
     kind: z.literal('spell-levels'),
