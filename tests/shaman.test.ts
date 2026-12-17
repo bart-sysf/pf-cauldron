@@ -108,6 +108,7 @@ describe('hexes', () => {
     expect(free.some((id) => id.startsWith('shaman-hex-battle-'))).toBe(false);
     const blocked = slot.options.filter(({ reason }) => reason).map(({ id }) => id);
     expect(blocked).toContain('shaman-hex-battle-ward');
+    expect(blocked.filter((id) => id.startsWith('shaman-hex-'))).toHaveLength(44);
     expect(blocked).not.toContain('shaman-hex-curse-of-suffering');
     expect(slot.options.some(({ id }) => /witch-hex-(agony|charm|major-healing|death-curse)/.test(id))).toBe(false);
     expect(slot.options.some(({ id }) => id === 'shaman-witch-hex-charm')).toBe(false);
@@ -202,6 +203,7 @@ describe('wandering spirit and hexes', () => {
     const life = sheet(choices).features.find(({ id }) => id === 'shaman-hex-life-sight');
     expect(life).toBeDefined();
     expect(life?.usesMax).toBe(6);
+    expect(life?.usesPer).toBe('rounds');
     const view = wanderingOptions(catalogOf(choices), choices);
     expect(view?.hexes.map(({ id }) => id)).toContain('shaman-hex-battle-ward');
     const changed = withDay(choices, { wanderingSpirit: 'shaman-spirit-flame', wanderingHexes: ['shaman-hex-life-sight'] });
