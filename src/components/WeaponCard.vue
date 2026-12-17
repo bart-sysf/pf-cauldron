@@ -63,10 +63,10 @@ const f = computed(() => props.line.firearm);
     <p v-else-if="without" class="weapon-note">{{ without }}</p>
     <p v-if="ammo" class="weapon-note">{{ ammo }}</p>
     <div v-for="action in actions" :key="action.id" class="weapon-action" data-testid="weapon-action">
-      <p class="weapon-note">
+      <p class="weapon-action-line">
         <strong>{{ action.name }}</strong>
-        <template v-if="action.attack !== undefined"> <component :is="explains ? 'button' : 'span'" :type="explains ? 'button' : undefined" :class="mark" data-testid="action-attack" @click="pressAction(action.id)">{{ signed(action.attack) }}</component></template>
-        <template v-if="action.damage"> · <component :is="explains ? 'button' : 'span'" :type="explains ? 'button' : undefined" :class="mark" data-testid="action-damage" @click="pressAction(action.id)">{{ action.damage }}</component></template>
+        <component :is="explains ? 'button' : 'span'" v-if="action.attack !== undefined" :type="explains ? 'button' : undefined" :class="mark" data-testid="action-attack" @click="pressAction(action.id)">{{ signed(action.attack) }}</component>
+        <component :is="explains ? 'button' : 'span'" v-if="action.damage" :type="explains ? 'button' : undefined" :class="mark" data-testid="action-damage" @click="pressAction(action.id)">{{ action.damage }}</component>
       </p>
       <p v-if="action.note" class="weapon-note">{{ action.note }}</p>
     </div>
