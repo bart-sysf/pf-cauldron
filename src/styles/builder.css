@@ -789,6 +789,8 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .switch-row input[type="checkbox"]::after { content: ''; position: absolute; inset: .15rem auto .15rem .15rem; width: 1.1rem; border-radius: 50%; background: var(--paper); transition: translate .15s; }
 .switch-row input[type="checkbox"]:checked { background: var(--green); }
 .switch-row input[type="checkbox"]:checked::after { translate: 1.1rem 0; }
+.shop-filters { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block-end: .5rem; }
+.shop-pager-bottom { margin-block-start: .75rem; }
 .shop-settings-note { margin-block-start: .75rem; }
 .craft-gold { margin-block: 0 .25rem; }
 .craft-note { margin-block: 0 1rem; }

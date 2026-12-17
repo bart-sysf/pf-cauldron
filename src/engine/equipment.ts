@@ -342,7 +342,7 @@ export interface WeaponLineInput {
 
 const signed = (value: number) => value < 0 ? `-${-value}` : `+${value}`;
 
-function criticalText(weapon: Weapon, doubled: boolean, broken = false) {
+export function criticalText(weapon: Weapon, doubled = false, broken = false) {
   if (!weapon.critical) return '—';
   if (broken) return '×2';
   const { multiplier, secondMultiplier } = weapon.critical;

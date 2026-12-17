@@ -22,10 +22,7 @@ import type { DraftSession } from '../storage/draft-session';
 import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { flash } from './useFlash';
 import { ids, slotNames, useInventory, wornLabels } from './useInventory';
-import HarvestPoisonDialog from './HarvestPoisonDialog.vue';
-import { addAffliction } from '../engine/afflictions';
-import { emptySession } from '../engine/character';
-import { harvest, harvestNote, hasPoisonUse, isPoison, poisonDc, poisonedText, poisonLine, preservePoison, spoiled } from '../engine/poisons';
+import { harvestNote, isPoison, poisonDc, poisonedText, poisonLine, preservePoison, spoiled } from '../engine/poisons';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -174,8 +171,6 @@ function out(entry: InventoryEntry) {
   if (inventory.value) state.commit(takeOut(inventory.value, entry.key));
 }
 // Poisons
-const harvestDialog = ref<InstanceType<typeof HarvestPoisonDialog>>();
-const poisonUse = computed(() => hasPoisonUse(props.result.progression.ownedFeatureIds));
 const hasFeat = (id: string) => props.result.progression.ownedFeatIds.has(id);
 const now = () => new Date().toISOString();
 const poisonNotes = (entry: InventoryEntry, item: Item) => [
@@ -183,22 +178,6 @@ const poisonNotes = (entry: InventoryEntry, item: Item) => [
   ...(entry.harvested ? [harvestNote(props.catalog, entry, now())!] : []),
   ...(entry.poisoned ? [poisonedText(props.catalog, entry)!] : []),
 ];
-function takeHarvest(itemId: string, doses: number) {
-  if (inventory.value) state.commitWithUndo(harvest(inventory.value, props.catalog, itemId, doses, ids()));
-}
-function addExposure(itemId: string, doses: number, saves?: number) {
-  if (props.session.status === 'conflict') return;
-  const name = props.catalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
-  const before = props.session.choices.session ?? emptySession();
-  const next = addAffliction(before, props.catalog, { itemId, doses, ...(saves ? { saves } : {}) }, ids().id);
-  if (next === before) {
-    error.value = `${name} could not be added to Afflictions.`;
-    return;
-  }
-  props.session.choices.session = next;
-  void props.session.flush();
-  flash(`${name} added to Afflictions at the table`);
-}
 /** The Preserve form: which harvested dose, and the Craft (alchemy) total typed so far. */
 const preserving = ref<{ key: string; total: number | string }>();
 const preserveError = ref('');
@@ -315,7 +294,6 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
       <section class="form-section equipment-block panel-carried" aria-labelledby="carried-heading">
         <div class="container-heading">
           <h2 id="carried-heading">Carried</h2>
-          <button type="button" class="button button-secondary" @click="harvestDialog?.open()">Harvest poison</button>
         </div>
         <p v-if="!carried.length" class="section-note">Nothing carried.</p>
         <ul v-else class="equipment-list">
@@ -510,6 +488,4 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
   </div>
   <EquipDialog v-if="inventory" ref="equipDialog" :catalog="catalog" :inventory="inventory" @confirm="equipAtLocation" />
   <ItemCustomizer ref="customizer" :catalog="catalog" :balance="balance" :looting="looting" :debt="debt" @submit="applyCustom" />
-  <HarvestPoisonDialog ref="harvestDialog" :catalog="catalog" :poison-use="poisonUse" :improved="hasFeat('improved-natural-poison-harvester')"
-    @harvest="takeHarvest" @exposed="addExposure" />
 </template>

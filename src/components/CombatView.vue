@@ -17,6 +17,7 @@ import SpecialAttacksPanel from './SpecialAttacksPanel.vue';
 import SpellsPanel from './SpellsPanel.vue';
 import TableCompanion from './TableCompanion.vue';
 import TableInventory from './TableInventory.vue';
+import TableNotes from './TableNotes.vue';
 import TableSaves from './TableSaves.vue';
 import WitchHexes from './WitchHexes.vue';
 import AlchemistPowers from './AlchemistPowers.vue';
@@ -61,6 +62,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
       <TableSaves v-bind="shared" />
       <MovementPanel v-bind="shared" />
       <TableInventory v-bind="shared" quick />
+      <TableNotes v-bind="shared" />
     </aside>
   </div>
   <div v-else class="table-stack">
@@ -85,5 +87,6 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
     <TableSaves v-bind="shared" />
     <MovementPanel v-bind="shared" />
     <TableInventory v-bind="shared" quick />
+    <TableNotes v-bind="shared" />
   </div>
 </template>
