@@ -192,7 +192,7 @@ function take(item: Item, custom?: Customization, asLoot = false, withDebt = fal
   }
   const free = looting.value || asLoot || item.lootOnly === true;
   const quantity = Math.floor(quantityOf(item));
-  const choices = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') }
+  const choices: Record<string, string> | undefined = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') }
     : item.pick ? { pick: itemPicks[item.id]! } : undefined;
   const held = inventory.value;
   const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
