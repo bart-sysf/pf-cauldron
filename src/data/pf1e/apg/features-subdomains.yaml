@@ -8,6 +8,7 @@ entries:
     minLevel: 8
     summary: "Standard action. A 30-ft aura gives allies +2 deflection AC, +2 resistance saves, and protection from evil without duplicating those bonuses."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Allies: +2 deflection AC, +2 resistance on saves, protection from evil" }
     effects: []
   - id: domain-subdomain-ancestors
     name: "Speak With Dead"
@@ -17,6 +18,7 @@ entries:
     summary: "Standard action. Ask a single question using Speak with Dead. A corpse of differing alignment receives no Will save for this power."
     uses: { amount: { level: {} }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "Touch", effect: "Ask a corpse one question, as speak with dead (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-arcane
     name: "Arcane Beacon"
@@ -26,6 +28,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Radius", amount: 15, format: "feet"}
+    combat: { action: "Standard", reach: "{amount}-ft burst", effect: "Until your next turn, arcane casters gain +1 caster level or +1 save DC on each spell" }
     effects: []
   - id: domain-subdomain-archon
     name: "Aura of Menace"
@@ -34,6 +37,7 @@ entries:
     minLevel: 8
     summary: "Standard action. Enemies in a 30-ft aura take −2 to AC, attacks, and saves."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Enemies: −2 on attacks, AC and saves" }
     effects: []
   - id: domain-subdomain-ash
     name: "Wall of Ashes"
@@ -45,6 +49,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
     values:
       - {label: "Maximum wall length", amount: {level: {multiplier: 10}}, format: "feet"}
+    combat: { action: "Standard", reach: "100 ft", effect: "Ash wall up to {amount} ft long: blocks sight; crossing it blinds for 1d4 rounds (Fort DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-azata
     name: "Elysium's Call"
@@ -52,6 +57,7 @@ entries:
     type: Su
     summary: "Touched creature rerolls failed charm or compulsion saves immediately. For half your effective domain level (minimum 1) rounds it has +2 sacred against those saves and to CMB to escape grapples, and ignores 5 ft of difficult terrain per round."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: rounds }
+    combat: { action: "Standard", reach: "Touch", effect: "Reroll a failed charm or compulsion save; +2 sacred against them and on CMB to escape grapples" }
     effects: []
   - id: domain-subdomain-blood
     name: "Wounding Blade"
@@ -60,6 +66,7 @@ entries:
     minLevel: 8
     summary: "Give a touched weapon the wounding property for half your effective domain level, rounded down rounds."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon gains wounding for half your domain level rounds" }
     effects: []
   - id: domain-subdomain-catastrophe
     name: "Deadly Weather"
@@ -70,6 +77,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - {label: "Radius", amount: {level: {multiplier: 5}}, format: "feet"}
+    combat: { action: "Standard", reach: "{amount}-ft radius", effect: "Storm: rain (−4 Perception and ranged attacks), wind (−8 Fly and ranged attacks), snow or a lightning bolt" }
     effects: []
   - id: domain-subdomain-caves
     name: "Tunnel Runner"
@@ -93,6 +101,7 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - {label: "Damage per round", dice: {count: 2, sides: 6}, text: "electricity"}
+    combat: { action: "Standard", reach: "Medium range", effect: "Fog cloud: deafens and deals {dice} electricity each round" }
     effects: []
   - id: domain-subdomain-construct
     name: "Animate Servant"
@@ -101,6 +110,7 @@ entries:
     minLevel: 8
     summary: "Standard action. Animate Objects with caster level your effective domain level."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
+    combat: { action: "Standard", reach: "Close range", effect: "Animate objects" }
     effects: []
   - id: domain-subdomain-curse
     name: "Malign Eye"
@@ -108,6 +118,7 @@ entries:
     type: Su
     summary: "Standard action, target within 30 ft. It takes −2 on saves against your spells for one minute or until it hits you."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "30 ft", effect: "−2 on saves against your spells for 1 minute or until it hits you" }
     effects: []
   - id: domain-subdomain-daemon
     name: "Whispering Evil"
@@ -117,6 +128,7 @@ entries:
     summary: "Standard action. Enemies within 30 ft that hear you save Will or remain fascinated while you continue. Mind-affecting."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30 ft", effect: "Enemies who hear you are fascinated while you continue (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-day
     name: "Day's Resurgence"
@@ -125,6 +137,7 @@ entries:
     minLevel: 8
     summary: "Spend 10 uninterrupted minutes touching a willing creature. Restore overnight-rest HP and allow fresh daily affliction saves without a failure penalty. Grants no extra spell preparation."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    combat: { action: "10 minutes", reach: "Touch", effect: "Restore hp as a night's rest and allow new saves against afflictions" }
     effects: []
   - id: domain-subdomain-decay
     name: "Aura of Decay"
@@ -133,6 +146,7 @@ entries:
     minLevel: 8
     summary: "Standard action. Living creatures besides you take 1d6 damage per round within 30 ft, or 2d6 for plants. Cumulative −1 Strength per round recedes by 1 per round outside the aura."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Living creatures take 1d6 (plants 2d6) and −1 Str each round" }
     effects: []
   - id: domain-subdomain-deception
     name: "Sudden Shift"
@@ -140,6 +154,7 @@ entries:
     type: Sp
     summary: "Immediate action after a melee attack misses you. Teleport up to 10 ft to a visible square still within the attacker's reach."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Immediate", effect: "After a melee attack misses you: teleport 10 ft within its reach" }
     effects: []
   - id: domain-subdomain-defense
     name: "Deflection Aura"
@@ -171,6 +186,7 @@ entries:
     type: Su
     summary: "Melee touch. For half your effective domain level (minimum 1) rounds the target takes −2 on saves and uses the worse of two rolls on opposed skill checks."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "−2 on saves and the worse of two rolls on opposed skill checks, for half your domain level rounds" }
     effects: []
   - id: domain-subdomain-divine
     name: "Divine Vessel"
@@ -178,6 +194,7 @@ entries:
     type: Su
     summary: "Swift action when you are the target of a divine spell. Each ally within 15 ft gains +2 on their next attack, skill, or ability check before the end of their next turn."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Swift", reach: "15 ft", effect: "When a divine spell targets you: allies gain +2 on their next attack, skill or ability check" }
     effects: []
   - id: domain-subdomain-exploration
     name: "Door Sight"
@@ -187,6 +204,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Maximum thickness", amount: {base: 6, level: {}}, text: "in."}
+    combat: { action: "1 minute", reach: "Touch", effect: "See through up to {amount} in of material, as clairvoyance" }
     effects: []
   - id: domain-subdomain-family
     name: "Binding Ties"
@@ -194,6 +212,7 @@ entries:
     type: Su
     summary: "Standard action. Transfer one condition from a touched ally to yourself for your effective domain level rounds or until released as a free action. Ally is immune to that condition while transferred. Restore it to the ally if still ongoing."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "Take one condition from an ally onto yourself" }
     effects: []
   - id: domain-subdomain-fate
     name: "Tugging Strands"
@@ -202,6 +221,7 @@ entries:
     minLevel: 8
     summary: "Force a visible creature to repeat its just-made roll before the result is revealed. The new result stands."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    combat: { action: "Immediate", effect: "A creature you see rerolls its roll; the new result stands" }
     effects: []
   - id: domain-subdomain-feather
     name: "Eyes of the Hawk"
@@ -222,6 +242,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Bonus damage", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    combat: { action: "Free", reach: "With one melee attack", effect: "+{amount} damage on a hit" }
     effects: []
   - id: domain-subdomain-freedom
     name: "Liberty's Blessing"
@@ -229,6 +250,7 @@ entries:
     type: Sp
     summary: "Standard action. Touched willing creature may take a swift action to retry a save at the original DC and end the effect on success. Boon lasts one minute or until it removes an effect."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "The target may retry a save as a swift action, at the original DC, within 1 minute" }
     effects: []
   - id: domain-subdomain-fur
     name: "Predator's Grace"
@@ -248,6 +270,7 @@ entries:
     type: Su
     summary: "Swift action. Apply Enlarge Person to yourself for one round."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Swift", effect: "Enlarge person on yourself for 1 round" }
     effects: []
   - id: domain-subdomain-heroism
     name: "Aura of Heroism"
@@ -256,6 +279,7 @@ entries:
     minLevel: 8
     summary: "Swift action. Grant Heroism to allies within a 30-ft aura."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Swift", reach: "30-ft aura", effect: "Allies gain heroism: +2 morale on attacks, saves and skill checks" }
     effects: []
   - id: domain-subdomain-home
     name: "Guarded Hearth"
@@ -267,6 +291,7 @@ entries:
     values:
       - {label: "Maximum radius", amount: {table: [[8, 20], [10, 25], [12, 30], [14, 35], [16, 40], [18, 45], [20, 50]]}, format: "feet"}
       - {label: "Sacred bonus", amount: {ability: "wis"}, format: "bonus"}
+    combat: { action: "10 minutes", reach: "{amount}-ft radius", effect: "Chosen creatures in the ward: +{amount2} sacred on attacks and saves; intruders alert them" }
     effects: []
   - id: domain-subdomain-honor
     name: "Honor Bound"
@@ -274,6 +299,7 @@ entries:
     type: Su
     summary: "Touched creature retries saves against current charms and compulsions. You may use it on yourself as an immediate action after a failed save. One extra save per creature per effect."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "Retry saves against current charms and compulsions; on yourself as an immediate action after a failed save" }
     effects: []
   - id: domain-ice-icicle
     name: Icicle
@@ -292,6 +318,7 @@ entries:
     minLevel: 8
     summary: "Standard action to transform, free action to end on your turn. During the form, cold immunity, DR 5/—, and double fire damage."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", effect: "Immune to cold, DR 5/—, double damage from fire; end it as a free action" }
     effects: []
   - id: domain-subdomain-inevitable
     name: "Command"
@@ -300,6 +327,7 @@ entries:
     summary: "Standard action. Command with a Will save. Each target may be affected by an attempt only once per day."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "Close range", effect: "Command, as the spell (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-insanity
     name: "Insane Focus"
@@ -307,6 +335,7 @@ entries:
     type: Su
     summary: "Standard action on a willing touched creature. For one minute grant +4 versus mind-affecting saves and immunity to confusion. A failed such save ends the immunity and confuses it for one round."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "For 1 minute: +4 on saves against mind-affecting effects and immune to confusion" }
     effects: []
   - id: domain-subdomain-language
     name: "Rune Shift"
@@ -332,6 +361,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
     values:
       - {label: "Dazzled duration", amount: {level: {divisor: 2}, min: 1}, text: " rounds"}
+    combat: { action: "Standard", reach: "20-ft burst", effect: "Dazzled for {amount} rounds; lower HD than your domain level are also blinded for 1d4 rounds (Fort DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-loss
     name: "Aura of Forgetfulness"
@@ -341,6 +371,7 @@ entries:
     summary: "Selected creatures in 30 ft save Will against loss of memory of time in the aura. Spellcasters separately save each round or lose a preparation or slot, starting at spell level 1."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Chosen creatures forget the time in the aura; casters lose a prepared spell or slot each round (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-love
     name: "Adoration"
@@ -349,6 +380,7 @@ entries:
     summary: "Immediate action before an incoming attack roll. The attacker saves Will against a one-attack Sanctuary effect. Mind-affecting."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Immediate", effect: "Before an attack against you: the attacker must save or can't attack you (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-lust
     name: "Anything to Please"
@@ -358,6 +390,7 @@ entries:
     summary: "Standard action, 30 ft, Will negates. GM chooses an effect from attacking your enemies for one round, yielding the most valuable item, or falling prone for 1d4 rounds. Mind-affecting."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30 ft", effect: "The target attacks your enemies, gives you its best item, or falls prone (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-martyr
     name: "Sacrificial Bond"
@@ -366,6 +399,7 @@ entries:
     minLevel: 8
     summary: "Immediate action when an ally within 30 ft is damaged by an attack. You take the damage and accompanying effects. The transferred damage bypasses reductions."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    combat: { action: "Immediate", reach: "30 ft", effect: "Take the damage and effects of an attack that hit an ally" }
     effects: []
   - id: domain-subdomain-memory
     name: "Recall"
@@ -375,6 +409,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Insight bonus", amount: {ability: "wis"}, format: "bonus"}
+    combat: { action: "Standard", reach: "Touch", effect: "Retry a Knowledge check from the last minute at +{amount} insight" }
     effects: []
   - id: domain-subdomain-metal
     name: "Metal Fist"
@@ -382,6 +417,7 @@ entries:
     type: Su
     summary: "Swift action, one-round duration. Metal-fist unarmed strikes deal 1d6 bludgeoning + Strength modifier, avoid attacks of opportunity, use normal two-weapon rules, and ignore hardness 10 or less."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Swift", effect: "For 1 round your unarmed strikes deal 1d6 + Str, provoke no attacks and ignore hardness 10 or less" }
     effects: []
   - id: domain-subdomain-murder
     name: "Killing Blow"
@@ -392,6 +428,7 @@ entries:
     uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
     values:
       - {label: "Bleed", amount: {level: {divisor: 2}}}
+    combat: { action: "Free", effect: "On a confirmed weapon critical: {amount} bleed" }
     effects: []
   - id: domain-subdomain-night
     name: "Night Hunter"
@@ -399,6 +436,7 @@ entries:
     type: Su
     summary: "Standard action. For half your effective domain level (minimum 1) rounds you are invisible in dim light or darkness to creatures lacking darkvision."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", effect: "Invisible in dim light or darkness to creatures without darkvision, for half your domain level rounds" }
     effects: []
   - id: domain-subdomain-nightmare
     name: "Fearful Touch"
@@ -406,6 +444,7 @@ entries:
     type: Su
     summary: "Standard-action melee touch for one round. Removes immunity to fear, imposes −2 on attacks against you, and imposes −half your effective domain level (minimum 1) Will against fear. Mind-affecting."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "For 1 round: loses fear immunity, −2 on attacks against you, worse saves against fear" }
     effects: []
   - id: domain-subdomain-oceans
     name: "Surge"
@@ -415,6 +454,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Surge CMB", amount: {level: {}, ability: "wis"}, format: "bonus"}
+    combat: { action: "Standard", reach: "30 ft", effect: "Bull rush or drag a creature with CMB {amount}" }
     effects: []
   - id: domain-subdomain-protean
     name: "Aura of Chaos"
@@ -424,6 +464,7 @@ entries:
     summary: "In a 30-ft aura, enemies declare an action type at the start of their turns. A failed Will save forces a different action type, and success binds them to their declaration."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Enemies must take an action type other than the one they declare (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-purity
     name: "Purifying Touch"
@@ -432,6 +473,7 @@ entries:
     minLevel: 8
     summary: "Touch a willing target. It can attempt fresh saves at the original DCs to end current effects."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 6 } }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "Retry saves against current effects at the original DCs" }
     effects: []
   - id: domain-subdomain-rage
     name: "Rage"
@@ -440,6 +482,7 @@ entries:
     minLevel: 8
     summary: "Barbarian-style rage with its printed shared pool rule. Gain one rage power at effective domain levels 12 and 16, with effective barbarian level half your effective domain level, rounded down and exclusion of powers with a level prerequisite."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Free", effect: "Rage, as a barbarian: +4 Str, +4 Con, +2 Will, −2 AC" }
     effects: []
   - id: domain-subdomain-resolve
     name: "Bestow Resolve"
@@ -450,6 +493,7 @@ entries:
     uses: { amount: { base: 1, level: { offset: -8, divisor: 4 } }, per: day }
     values:
       - {label: "Temporary HP", amount: {level: {}, ability: "wis"}}
+    combat: { action: "Standard", reach: "20 ft", effect: "Allies gain {amount} temporary hp for 1 minute" }
     effects: []
   - id: domain-subdomain-restoration
     name: "Restorative Touch"
@@ -457,6 +501,7 @@ entries:
     type: Su
     summary: "Touch to remove one of dazed, fatigued, shaken, sickened, or staggered."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", effect: "Remove dazed, fatigued, shaken, sickened or staggered" }
     effects: []
   - id: domain-subdomain-resurrection
     name: "Gift of Life"
@@ -468,6 +513,7 @@ entries:
     values:
       - {label: "Temporary revival rounds", amount: {level: {}}}
       - {label: "Hit points", amount: {level: {divisor: 2}}}
+    combat: { action: "Standard", reach: "Touch", effect: "A creature dead less than 1 minute revives for {amount} rounds with {amount2} hp" }
     effects: []
   - id: domain-subdomain-revolution
     name: "Powerful Persuader"
@@ -476,6 +522,7 @@ entries:
     minLevel: 8
     summary: "Free action. Roll two dice on Diplomacy or Intimidate and keep the higher result."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    combat: { action: "Free", effect: "Roll Diplomacy or Intimidate twice and keep the higher" }
     effects: []
   - id: domain-subdomain-seasons
     name: "Untouched by the Seasons"
@@ -485,6 +532,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Duration", amount: {level: {}}, text: " hours"}
+    combat: { action: "Standard", reach: "Touch", effect: "Endure elements for {amount} hours" }
     effects: []
   - id: domain-subdomain-smoke
     name: "Cloud of Smoke"
@@ -492,6 +540,7 @@ entries:
     type: Su
     summary: "Standard action, range 30 ft. A 5-ft-radius cloud imposes −2 attacks and Perception inside and for one round after leaving, and provides concealment from nonadjacent attackers."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "30 ft", effect: "5-ft cloud: −2 on attacks and Perception, concealment from nonadjacent foes" }
     effects: []
   - id: domain-subdomain-souls
     name: "Touch the Spirit World"
@@ -501,6 +550,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Duration", amount: {level: {}}, text: " rounds"}
+    combat: { action: "Standard", reach: "Touch", effect: "A weapon hits incorporeal creatures for {amount} rounds (half damage, full if magic)" }
     effects: []
   - id: domain-subdomain-storms
     name: "Gale Aura"
@@ -509,6 +559,7 @@ entries:
     minLevel: 6
     summary: "Standard action. In a 30-ft aura creatures cannot take 5-ft steps, and enemies moving closer treat those squares as difficult terrain."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "No 5-ft steps in the aura; enemies moving closer treat it as difficult terrain" }
     effects: []
   - id: domain-subdomain-tactics
     name: "Seize the Initiative"
@@ -516,6 +567,7 @@ entries:
     type: Su
     summary: "Before initiative results are revealed, one ally within 30 ft rolls twice and chooses either result."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Free", reach: "30 ft", effect: "One ally rolls initiative twice and keeps either result" }
     effects: []
   - id: domain-subdomain-thievery
     name: "Thief of the Gods"
@@ -524,6 +576,7 @@ entries:
     minLevel: 8
     summary: "Free action. Roll twice on Disable Device or Sleight of Hand and use the higher result."
     uses: { amount: { base: 1, level: { offset: -8, divisor: 2 } }, per: day }
+    combat: { action: "Free", effect: "Roll Disable Device or Sleight of Hand twice and keep the higher" }
     effects: []
   - id: domain-subdomain-thought
     name: "Read Minds"
@@ -533,6 +586,7 @@ entries:
     summary: "30-ft Detect Thoughts effect with Will negation. Reach the surface-thought stage after one round of concentration."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft cone", effect: "Detect thoughts (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-toil
     name: "Aura of Repetition"
@@ -542,6 +596,7 @@ entries:
     summary: "Enemies in a 30-ft aura save Will each round or repeat their prior action. They may change target or route. An impossible repeat wastes the action."
     uses: { amount: { level: {} }, per: rounds }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Standard", reach: "30-ft aura", effect: "Enemies repeat their last action each round (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-trade
     name: "Silver-Tongued Haggler"
@@ -551,6 +606,7 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Skill bonus", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
+    combat: { action: "Free", effect: "+{amount} on one Bluff, Diplomacy or Sense Motive check" }
     effects: []
   - id: domain-subdomain-undead
     name: "Death's Kiss"
@@ -558,6 +614,7 @@ entries:
     type: Su
     summary: "Melee touch. For half your effective domain level (minimum 1) rounds the target responds to positive and negative energy as undead for healing and damage. Turn Undead and Command Undead are excluded."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "For half your domain level rounds, positive and negative energy affect the target as undead" }
     effects: []
   - id: domain-subdomain-wards
     name: "Warding Rune"
@@ -567,6 +624,7 @@ entries:
     summary: "Immediate action when a blast rune damages a creature. It saves Will or cannot attack you for half your effective domain level, rounded down rounds, with area attacks unaffected. The printed schedule starts use at level 8."
     uses: { amount: { table: [[8, 1], [14, 2], [20, 3]] }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    combat: { action: "Immediate", effect: "A creature your blast rune damaged can't attack you for half your domain level rounds (Will DC {dc} negates)" }
     effects: []
   - id: domain-subdomain-wind
     name: "Wind Blast"
@@ -574,4 +632,5 @@ entries:
     type: Su
     summary: "Standard action. Check against each target in a 30-ft line as a bull rush, using caster level as BAB and Wisdom in place of Strength."
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
+    combat: { action: "Standard", reach: "30-ft line", effect: "Bull rush each creature in the line, using caster level + Wis" }
     effects: []

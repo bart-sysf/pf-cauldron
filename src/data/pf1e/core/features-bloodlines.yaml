@@ -68,6 +68,7 @@ entries:
     values:
       - { label: "Claw damage", bySize: { small: [[1, "1d3"], [7, "1d4"]], medium: [[1, "1d4"], [7, "1d6"]] } }
       - { label: Special, table: [[5, Magic], [11, "Magic, +1d6 fire"]] }
+    combat: { action: "Free", effect: "Two claws: {text}" }
     effects: []
   - id: bloodline-abyssal-demon-resistances
     name: "Demon resistances"
@@ -125,6 +126,7 @@ entries:
     type: Ex
     summary: "Apply a metamagic feat you know to a spell without raising its casting time."
     uses: { amount: { base: 1, level: { offset: -3, divisor: 4 } }, per: day }
+    combat: { action: "Free", effect: "Apply a metamagic feat without raising the casting time" }
     effects: []
   - id: bloodline-arcane-new-arcana
     name: "New arcana"
@@ -161,6 +163,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } }, text: divine }
+    combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "{dice}: damages evil creatures, heals good ones" }
     effects: []
   - id: bloodline-celestial-celestial-resistances
     name: "Celestial resistances"
@@ -180,6 +183,7 @@ entries:
     uses: { amount: { level: {} }, per: minutes }
     values:
       - { label: "Fly speed", text: "60 ft (good)" }
+    combat: { action: "Free", effect: "Fly {text} for whole minutes" }
     effects: []
   - id: bloodline-celestial-conviction
     name: Conviction
@@ -188,6 +192,7 @@ entries:
     type: Su
     summary: "Reroll a saving throw, attack roll, ability check or skill check."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Reroll an attack, save, ability check or skill check" }
     effects: []
   - id: bloodline-celestial-ascension
     name: Ascension
@@ -216,6 +221,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Bonus, amount: { level: { divisor: 2 }, min: 1 }, format: bonus, text: insight }
+    combat: { action: "Standard", reach: "Touch", effect: "+{amount} insight on attacks, skill checks, ability checks and saves for 1 round" }
     effects: []
   - id: bloodline-destined-fated
     name: Fated
@@ -235,6 +241,7 @@ entries:
     type: Su
     summary: "Reroll an attack roll, critical hit confirmation or caster level check and take the better result."
     uses: { amount: { table: [[9, 1], [17, 2]] }, per: day }
+    combat: { action: "Free", effect: "Reroll an attack, critical confirmation or caster level check before the result" }
     effects: []
   - id: bloodline-destined-within-reach
     name: "Within reach"
@@ -243,6 +250,7 @@ entries:
     type: Su
     summary: "Once a day, a Will save can keep you alive at -1 hit points after a lethal blow."
     uses: { amount: 1, per: day }
+    combat: { action: "Immediate", effect: "After a lethal blow: Will DC 5 + damage dealt to stay at −1 hp" }
     effects: []
   - id: bloodline-destined-destiny-realized
     name: "Destiny realized"
@@ -266,6 +274,7 @@ entries:
     values:
       - { label: "Claw damage", bySize: { small: [[1, "1d3"], [7, "1d4"]], medium: [[1, "1d4"], [7, "1d6"]] } }
       - { label: Special, table: [[5, Magic], [11, "Magic, +1d6 of your energy"]] }
+    combat: { action: "Free", effect: "Two claws: {text}" }
     effects: []
   - id: bloodline-draconic-dragon-resistances
     name: "Dragon resistances"
@@ -287,6 +296,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     values:
       - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: "of your energy" }
+    combat: { action: "Standard", reach: "30-ft cone or 60-ft line", effect: "{dice} of your energy (Reflex DC {dc} half)" }
     effects: []
   - id: bloodline-draconic-wings
     name: Wings
@@ -340,6 +350,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     values:
       - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: "of your energy" }
+    combat: { action: "Standard", reach: "20-ft burst", effect: "{dice} of your element (Reflex DC {dc} half); vulnerable for 1 round on a failed save" }
     effects: []
   - id: bloodline-elemental-elemental-movement
     name: "Elemental movement"
@@ -369,6 +380,7 @@ entries:
     type: Sp
     summary: "Touch a creature so it can only take move actions for 1 round."
     uses: { amount: { base: 3, ability: cha }, per: day }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Laughs for 1 round: move actions only" }
     effects: []
   - id: bloodline-fey-woodland-stride
     name: "Woodland stride"
@@ -384,6 +396,7 @@ entries:
     type: Sp
     summary: "Turn invisible, as greater invisibility, for a number of rounds each day."
     uses: { amount: { level: {} }, per: rounds }
+    combat: { action: "Standard", effect: "Greater invisibility, rounds need not be consecutive" }
     effects: []
   - id: bloodline-fey-fey-magic
     name: "Fey magic"
@@ -415,6 +428,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Shaken for {amount} rounds" }
     effects: []
   - id: bloodline-infernal-infernal-resistances
     name: "Infernal resistances"
@@ -435,6 +449,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     values:
       - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: fire }
+    combat: { action: "Standard", reach: "60 ft", effect: "10-ft burst: {dice} fire; good creatures are also shaken (Reflex DC {dc} half)" }
     effects: []
   - id: bloodline-infernal-on-dark-wings
     name: "On dark wings"
@@ -471,6 +486,7 @@ entries:
     uses: { amount: { base: 3, ability: cha }, per: day }
     values:
       - { label: Duration, amount: { level: { divisor: 2 }, min: 1 }, text: rounds }
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Shaken for {amount} rounds, frightened 1 round if already shaken" }
     effects: []
   - id: bloodline-undead-deaths-gift
     name: "Death's gift"
@@ -491,6 +507,7 @@ entries:
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     values:
       - { label: Damage, dice: { count: { level: {} }, sides: 6 }, text: slashing }
+    combat: { action: "Standard", reach: "60 ft", effect: "20-ft burst: {dice} slashing, and grappled if it fails (Reflex DC {dc} half)" }
     effects: []
   - id: bloodline-undead-incorporeal-form
     name: "Incorporeal form"
@@ -501,6 +518,7 @@ entries:
     uses: { amount: 1, per: day }
     values:
       - { label: Duration, amount: { level: {} }, text: rounds }
+    combat: { action: "Standard", effect: "Incorporeal for {amount} rounds; half damage from corporeal sources" }
     effects: []
   - id: bloodline-undead-one-of-us
     name: "One of us"

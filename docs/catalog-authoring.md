@@ -120,6 +120,21 @@ entries:
 
 Items can set `consumable: true` (spent one at a time and removed at zero) or `uses: { count: 10 }` (a counter that stays at zero; `per: day` restores it on rest). A `type: spell-item` item with `form: potion`, `scroll` or `wand` lets the player pick a spell; code prices it from the spell level and caster level, so its `price` is 0. Spells with `potion: true` are offered as potions. Wands take spells of 4th level or lower and 50 charges.
 
+## Power lines
+
+A feature or feat with `uses` shows in Special attacks. Give it a `combat` line so the player sees what to do at the table:
+
+```yaml
+combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "{dice} force; hits automatically" }
+```
+
+- `action` is one of `Standard`, `Move`, `Swift`, `Immediate`, `Free`, `Full-round`, `1 minute`, `10 minutes`, `1 hour`, or exactly `{text}` when a value names the action. A catalog test checks this and that every power with uses (apart from states, Investigator inspiration and Ninja ki) has a line.
+- `reach` is free text (`30 ft`, `15-ft cone`, `With one melee attack`). `attack` is `melee-touch` or `ranged-touch` and adds the touch bonus. `effect` is the effect with finished numbers.
+- Quote every string. Inside a flow map a plain value can't contain `,` or `{`.
+- Placeholders work in `action`, `reach` and `effect`. `{dice}`, `{amount}` and `{text}` read the record's first value; `{dice2}`, `{amount3}` and so on read the second and third. A value is found by its label, so a table row that isn't reached yet doesn't shift the others and its placeholder shows `—`.
+  - `{dice}` is the leading number or dice of the value's text (`1d6 per round` gives `1d6`). `{amount}` is the same without its sign, so write `+{amount}` for a bonus. `{text}` is the whole text. `{dc}` is the save DC.
+- Values the line doesn't use, and the DC when it doesn't use `{dc}`, show in a details line under the effect. Without a `combat` line, the summary, every value and the DC show.
+
 ## Poisons and antivenom
 
 A poison is `type: gear` with `section: poison` and a `poison` block; each needs the other. The block holds `type` (`contact`, `ingested`, `inhaled` or `injury`), the Fortitude `dc`, an optional `onset` text, `every` (the save interval as `{ count, unit }` with `round`, `minute`, `hour` or `day`; omit it for a single save), `saves` (the number of ongoing saves, or dice text such as `1d6` the player rolls; it needs `every`, and without it the poison lasts until cured), `cure` (consecutive saves to end it; omit for none), the `effect` in plain words and an optional `damage` list. Each damage entry names a `target` ability or `hp`, an `amount` (a number or dice text), `drain: true` for ability drain (not for `hp`), and `when: initial` or `when: secondary` when it applies only on the first or on later failed saves. The Shop and Inventory show the block as one line, the affliction tracker runs the saves, and failed saves ask the player for the rolled damage.

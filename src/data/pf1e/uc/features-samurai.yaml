@@ -64,6 +64,7 @@ entries:
     type: Ex
     summary: "Spend a use to: remove fatigued, shaken or sickened as a standard action (from 8th level also exhausted, frightened, nauseated or staggered); roll a Fortitude or Will save twice and take the better result (immediate action); or stabilize and stay conscious below 0 hit points, staggered (immediate action). Defeating your challenge target regains one use."
     uses: { amount: { level: { offset: 1, divisor: 2 } }, per: day }
+    combat: { action: "Immediate", effect: "Roll a Fort or Will save twice, or stabilize and stay conscious; or remove fatigued, shaken or sickened as a standard action" }
     effects: []
   - id: samurai-weapon-expertise
     name: "Weapon expertise"
@@ -89,6 +90,7 @@ entries:
     type: Ex
     summary: "As a swift action, make an honorable stand against your challenge target. You are immune to shaken, frightened and panicked, you don't fall unconscious below 0 hit points, and once per day you can spend a use of resolve to reroll a failed save. Retreating from the foe costs you your challenge for 24 hours."
     uses: { amount: { table: [[11, 1], [16, 2]] }, per: day }
+    combat: { action: "Swift", effect: "Against your challenge target: immune to fear, stay conscious below 0 hp" }
     effects: []
   - id: samurai-true-resolve
     name: "True resolve"
@@ -102,6 +104,7 @@ entries:
     type: Ex
     summary: "When you issue a challenge, make a last stand. Weapon attacks deal you only minimum damage (except criticals), you stay conscious and unstaggered below 0 hit points, and only the target's weapons can kill you. It ends when the challenge ends or you attack another creature."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "With a challenge: weapon attacks deal you minimum damage, and only the target's weapons can kill you" }
     effects: []
   - id: cavalier-order-warrior-challenge
     name: "Order challenge"
@@ -127,6 +130,7 @@ entries:
     type: Ex
     summary: "As a free action, add a +4 morale bonus on one skill check or saving throw."
     uses: { amount: { table: [[2, 1], [6, 2], [10, 3], [14, 4], [18, 5]] }, per: day }
+    combat: { action: "Free", effect: "+4 morale on one skill check or save" }
     effects:
       - { kind: stat-modifier, stat: saves, value: 4, bonusType: morale, vs: for one save after you spend a use }
   - id: cavalier-order-warrior-way-of-the-samurai
@@ -143,6 +147,7 @@ entries:
     type: Ex
     summary: "Make an attack that is a critical threat if it hits. Confirm it normally; it deals maximum damage (extra dice are rolled), ignores damage reduction, and blinds, deafens, sickens or staggers the target for 1d4 rounds."
     uses: { amount: 1, per: day }
+    combat: { action: "Standard", effect: "A hit is a critical threat; maximum damage, ignores DR, and blinds, deafens, sickens or staggers for 1d4 rounds" }
     effects: []
   - id: cavalier-order-ronin-challenge
     name: "Order challenge"
@@ -181,4 +186,5 @@ entries:
     type: Ex
     summary: "Roll twice on saving throws against charm and compulsion and take the better result. Once per day, treat one d20 roll as a natural 20, declared before rolling."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Treat one d20 roll as a natural 20, declared before rolling" }
     effects: []

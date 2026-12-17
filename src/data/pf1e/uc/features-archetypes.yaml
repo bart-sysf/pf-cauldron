@@ -19,6 +19,7 @@ entries:
     type: Ex
     summary: "As a standard action, grant a teamwork feat you know to allies within 30 ft. who can see and hear you. It lasts 3 rounds plus 1 round per two fighter levels."
     uses: {amount: {table: [[5, 1], [10, 2], [15, 3], [20, 4]]}, per: "day"}
+    combat: { action: "Standard", reach: "30 ft", effect: "Allies who see and hear you gain your teamwork feat for 3 rounds + 1 per 2 fighter levels" }
     effects: []
   - id: fighter-tactician-cooperative-combatant
     name: "Cooperative combatant"
@@ -32,4 +33,5 @@ entries:
     type: Ex
     summary: "As a swift action, give one ally an insight bonus on attacks equal to your Intelligence modifier until your next turn."
     uses: {amount: {base: 3, ability: "int"}, per: "day"}
+    combat: { action: "Swift", effect: "One ally: + Int mod insight on attacks until your next turn" }
     effects: []

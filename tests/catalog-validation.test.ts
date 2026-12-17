@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { coreCatalog } from '../src/catalog/core';
 import { loadCatalog } from '../src/catalog/load';
 import { files, extension } from './catalog-files';
 
@@ -229,5 +230,22 @@ ${lines}`;
     ])('rejects %s', (_name, yaml, error) => {
       expect(() => load(yaml)).toThrow(error);
     });
+  });
+});
+
+describe('power lines', () => {
+  it('gives every power with uses a combat line', () => {
+    const ownPanel = new Set(['investigator-inspiration', 'ninja-ki-pool']);
+    const missing = coreCatalog.features
+      .filter(({ id, uses, state, combat }) => uses && (!state || state.story) && !ownPanel.has(id) && !combat)
+      .map(({ id }) => id);
+    expect(missing, `powers without a combat line: ${missing.join(', ')}`).toEqual([]);
+  });
+  it('uses a known action word', () => {
+    const words = new Set(['Standard', 'Move', 'Swift', 'Immediate', 'Free', 'Full-round', '1 minute', '10 minutes', '1 hour', '{text}']);
+    const odd = [...coreCatalog.features, ...coreCatalog.feats]
+      .filter(({ combat }) => combat && !words.has(combat.action))
+      .map(({ id, combat }) => `${id}: ${combat!.action}`);
+    expect(odd, `unknown actions: ${odd.join('; ')}`).toEqual([]);
   });
 });

@@ -214,6 +214,7 @@ entries:
       levelOf:
         - oracle
     summary: Battlecry gives hearing allies in 100 ft. +1 morale attacks, saves and skills for your Charisma modifier rounds, rising to +2 at oracle level 10.
+    combat: { action: "Standard", reach: "100 ft", effect: "Allies who hear you: +1 morale on attacks, saves and skill checks for Cha mod rounds (+2 at oracle 10)" }
     effects: []
     uses: &a4
       amount:
@@ -230,6 +231,7 @@ entries:
       levelOf:
         - oracle
     summary: Battlefield Clarity uses an immediate action to retry a save against blindness, deafness, fright, panic, paralysis, shaken or stun with +4 insight and keeps the new roll.
+    combat: { action: "Immediate", effect: "Reroll a failed save against blindness, deafness, fear, paralysis, shaken or stun at +4 insight" }
     effects: []
     uses: &a1
       amount:
@@ -250,6 +252,7 @@ entries:
       levelOf:
         - oracle
     summary: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    combat: { action: "Swift", effect: "Spend two spell slots to cast a cure spell" }
     effects: []
     uses: &a2
       amount:
@@ -267,6 +270,7 @@ entries:
       levelOf:
         - oracle
     summary: Iron Skin works as Stoneskin.
+    combat: { action: "Standard", effect: "Stoneskin on yourself: DR 10/adamantine" }
     effects: []
     uses: &a3
       amount:
@@ -332,6 +336,7 @@ entries:
       levelOf:
         - oracle
     summary: Surprising Charge moves up to speed as an immediate action.
+    combat: { action: "Immediate", effect: "Move up to your speed" }
     effects: []
     uses: *a1
   - id: oracle-revelation-battle-war-sight
@@ -482,6 +487,7 @@ entries:
       levelOf:
         - oracle
     summary: Raise the Dead summons a base human skeleton or zombie without a corpse for your Charisma modifier rounds and scales it to your oracle level HD, unlocking bloody skeleton/fast zombie at oracle level 7 and advanced at oracle level 15.
+    combat: { action: "Standard", effect: "Summon a human skeleton or zombie for Cha mod rounds" }
     effects: []
     uses: &a9
       amount:
@@ -538,6 +544,7 @@ entries:
       levelOf:
         - oracle
     summary: Spirit Walk permits only movement while invisible and incorporeal for up to your oracle level rounds.
+    combat: { action: "Standard", effect: "Invisible and incorporeal for up to your oracle level rounds; you can only move" }
     effects: []
     uses: *a3
   - id: oracle-revelation-bones-undead-servitude
@@ -549,6 +556,7 @@ entries:
       levelOf:
         - oracle
     summary: Channel negative energy to command undead using Command Undead and your oracle level. This reserve is limited to commanding undead.
+    combat: { action: "Standard", reach: "30 ft", effect: "Channel to command undead, as Command Undead (Will DC {dc} negates)" }
     effects:
       - kind: grant-feat
         id: command-undead
@@ -580,6 +588,7 @@ entries:
       levelOf:
         - oracle
     summary: Voice of the Grave works as Speak with Dead with a cumulative −2 to the target’s Will save every five Oracle levels.
+    combat: { action: "Standard", reach: "10 ft", effect: "Speak with dead, one question per round (Will DC {dc} negates)" }
     effects: []
     uses:
       amount: &a6
@@ -596,6 +605,7 @@ entries:
       levelOf:
         - oracle
     summary: Cast Bleed or Stabilize as a free action once each round. Cast Animate Dead at will without materials, subject to the usual control limit. Once per day, cast Power Word Kill with a cutoff of 150 hit points.
+    combat: { action: "Standard", reach: "30 ft", effect: "Power word kill: a creature with 150 hp or less dies" }
     effects: []
     minLevel: 20
     uses:
@@ -659,6 +669,7 @@ entries:
       levelOf:
         - oracle
     summary: Fire Breath is a 15 ft. cone for 1d4 per oracle level fire, Reflex half.
+    combat: { action: "Standard", reach: "15-ft cone", effect: "{dice} fire (Reflex DC {dc} half)" }
     effects: []
     uses: *a4
     dc: *a5
@@ -676,6 +687,7 @@ entries:
       levelOf:
         - oracle
     summary: Firestorm creates your oracle level connected 10 ft. cubes at the Oracle for your Charisma modifier rounds, dealing 1d6 per oracle level fire, Reflex half.
+    combat: { action: "Standard", reach: "10-ft cubes", effect: "{dice} fire to each creature in the area, for Cha mod rounds (Reflex DC {dc} half)" }
     effects: []
     uses:
       amount: 1
@@ -695,6 +707,7 @@ entries:
       levelOf:
         - oracle
     summary: Form of Flame lasts up to your oracle level hours as Elemental Body I, improving at oracle level 9/11/13 to II/III/IV.
+    combat: { action: "Standard", effect: "Elemental body (fire) for up to your oracle level hours" }
     effects: []
     uses:
       amount: 1
@@ -718,6 +731,7 @@ entries:
       levelOf:
         - oracle
     summary: See through fire, fog, and smoke in adequate light. At oracle level 7, use clairvoyance through a flame within 10 feet per oracle level.
+    combat: { action: "Standard", effect: "Clairvoyance through a flame within 10 ft per oracle level" }
     effects: []
     minLevel: 7
     uses:
@@ -732,6 +746,7 @@ entries:
       levelOf:
         - oracle
     summary: As a swift action, deal 1d4 fire damage per two oracle levels in a 10-foot burst (minimum 1d4, Reflex half). You gain 20% concealment until your next turn.
+    combat: { action: "Swift", reach: "10-ft burst", effect: "{dice} fire (Reflex DC {dc} half); you gain 20% concealment until your next turn" }
     effects: []
     uses: *a4
     dc: *a5
@@ -800,6 +815,7 @@ entries:
       levelOf:
         - oracle
     summary: Wings of Fire are swift, fly 60 ft. with average maneuverability, and use whole minutes.
+    combat: { action: "Swift", effect: "Fly 60 ft (average) for whole minutes" }
     effects: []
     uses:
       amount: *a6
@@ -863,6 +879,7 @@ entries:
       levelOf:
         - oracle
     summary: Dweller in Darkness works as Phantasmal Killer, or as Weird at oracle level 17.
+    combat: { action: "Standard", reach: "Medium range", effect: "Phantasmal killer (Will DC {dc} disbelief, then Fort DC {dc}); weird at oracle 17" }
     effects: []
     uses:
       amount: 1
@@ -877,6 +894,7 @@ entries:
       levelOf:
         - oracle
     summary: Guiding Star locates the Oracle under a clear night sky, adds Charisma to Wisdom checks there and grants one outdoors nightly Empower, Extend, Silent or Still without increasing level or time.
+    combat: { action: "Free", effect: "Under a clear night sky: add Cha to Wis checks, and one spell per night gains Empower, Extend, Silent or Still for free" }
     effects: []
     uses:
       amount: 1
@@ -890,6 +908,7 @@ entries:
       levelOf:
         - oracle
     summary: Interstellar Void deals 1d6 per oracle level cold to a target in 30 ft., Fortitude half. Failed saves also fatigue at oracle level 10, or exhaust and stun for one round at oracle level 15.
+    combat: { action: "Standard", reach: "30 ft", effect: "{dice} cold (Fort DC {dc} half); a failed save also fatigues at oracle 10, exhausts and stuns 1 round at oracle 15" }
     effects: []
     uses: *a9
     dc: *a5
@@ -917,6 +936,7 @@ entries:
       levelOf:
         - oracle
     summary: Leave no tracks. At oracle level 5, hover 6 inches above surfaces and at level 10 fly in whole minutes.
+    combat: { action: "Free", effect: "Fly for whole minutes" }
     effects: []
     minLevel: 10
     uses:
@@ -944,6 +964,7 @@ entries:
       levelOf:
         - oracle
     summary: Mantle of Moonlight forces a touched lycanthrope into humanoid form for your oracle level rounds and from oracle level 5 can force Rage on one touched creature with no save.
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "The target rages, no save" }
     effects: []
     minLevel: 5
     uses:
@@ -960,6 +981,7 @@ entries:
       levelOf:
         - oracle
     summary: Moonlight Bridge extends 10 feet per oracle level ft., is 10 ft. wide and lasts until crossed or 24 hours. It has Wall of Force durability. Shooting Stars can spend multiple balls in one standard action. Each is a 5 ft. burst within 60 ft. for 1d4 per oracle level fire, Reflex half, with overlapping bursts damaging a creature once.
+    combat: { action: "Standard", effect: "A bridge of force up to {amount} ft long, 10 ft wide, for 24 hours or until you cross it" }
     effects: []
     uses:
       amount:
@@ -981,6 +1003,7 @@ entries:
       levelOf:
         - oracle
     summary: Create one or more balls of fire as a standard action, spending one use per ball. Each creates a 5-foot burst within 60 feet for 1d4 fire damage per oracle level, Reflex half. Overlapping bursts damage each creature once.
+    combat: { action: "Standard", reach: "60 ft", effect: "Per use: a 5-ft burst of {dice} fire (Reflex DC {dc} half)" }
     effects: []
     uses: *a4
     dc: *a5
@@ -998,6 +1021,7 @@ entries:
       levelOf:
         - oracle
     summary: Star Chart takes 10 minutes and functions as Commune.
+    combat: { action: "10 minutes", effect: "Commune" }
     effects: []
     uses:
       amount: 1
@@ -1058,6 +1082,7 @@ entries:
       levelOf:
         - oracle
     summary: Spend two spell slots to cast a cure spell as a swift action at its normal spell level.
+    combat: { action: "Swift", effect: "Spend two spell slots to cast a cure spell" }
     effects: []
     uses: *a2
   - id: oracle-revelation-life-delay-affliction
@@ -1069,6 +1094,7 @@ entries:
       levelOf:
         - oracle
     summary: Delay Affliction uses an immediate action after a failed poison or disease save and delays effects for your oracle level hours.
+    combat: { action: "Immediate", effect: "After a failed poison or disease save: delay its effects for your oracle level hours" }
     effects: []
     uses: *a1
   - id: oracle-revelation-life-energy-body
@@ -1080,6 +1106,7 @@ entries:
       levelOf:
         - oracle
     summary: Energy Body sheds light, deals 1d6 + your oracle level positive energy to undead on contact and can heal an ally crossing the Oracle once per round, or the Oracle as a move action. Reach weapons avoid the contact effect.
+    combat: { action: "Standard", effect: "Undead that touch you take 1d6 + oracle level positive energy; heal an ally passing through you once per round" }
     effects: []
     uses:
       amount: *a6
@@ -1195,6 +1222,7 @@ entries:
       levelOf:
         - oracle
     summary: Arcane Archivist casts a sorcerer/wizard spell out of a spellbook for a slot one level higher and erases that entry.
+    combat: { action: "Standard", effect: "Cast a sorcerer/wizard spell from a spellbook using a slot one level higher" }
     effects: []
     uses:
       amount: 1
@@ -1208,6 +1236,7 @@ entries:
       levelOf:
         - oracle
     summary: Automatic Writing takes one hour and gives 90% Augury, 90% Divination from oracle level 5 or component-free Commune from oracle level 8.
+    combat: { action: "1 hour", effect: "Augury (divination at oracle 5, commune at oracle 8)" }
     effects: []
     uses:
       amount: 1
@@ -1221,6 +1250,7 @@ entries:
       levelOf:
         - oracle
     summary: Brain Drain deals 1d4 per oracle level to an intelligent target within 100 ft., Will negates, followed by an optional full-round Knowledge check with the target’s bonus within your Charisma modifier rounds.
+    combat: { action: "Standard", reach: "100 ft", effect: "{dice} to an intelligent creature (Will DC {dc} negates); then read its Knowledge for Cha mod rounds" }
     effects: []
     uses: *a4
     dc: *a5
@@ -1238,6 +1268,7 @@ entries:
       levelOf:
         - oracle
     summary: Focused Trance lasts 1d6 rounds with move actions only and your oracle level as a sonic/gaze save bonus, then grants +20 competence on one Intelligence skill check.
+    combat: { action: "Standard", effect: "Trance for 1d6 rounds, then +20 competence on one Int-based skill check" }
     effects:
       - { kind: stat-modifier, stat: saves, value: { level: {  } }, vs: against sonic effects and gaze attacks in a trance }
     uses:
@@ -1297,6 +1328,7 @@ entries:
       levelOf:
         - oracle
     summary: Think On It retries a failed Knowledge check at +10 competence.
+    combat: { action: "Free", effect: "Reroll a failed Knowledge check at +10 competence" }
     effects:
       - { kind: skill-modifier, skill: knowledge, value: 10, bonusType: competence, vs: for one retry per day }
     uses:
@@ -1321,6 +1353,7 @@ entries:
       levelOf:
         - oracle
     summary: You can take 20 on Knowledge checks. Once per day, cast Wish without components. It cannot provide ability score bonuses or duplicate spells with expensive materials.
+    combat: { action: "Standard", effect: "Wish without components" }
     effects: []
     minLevel: 20
     uses:
@@ -1381,6 +1414,7 @@ entries:
       levelOf:
         - oracle
     summary: Life Leach deals half-level d6s to a living target within 30 ft. and grants temporary HP for your Charisma modifier hours, bounded by target HP plus Constitution. Fortitude halves both.
+    combat: { action: "Standard", reach: "30 ft", effect: "{dice} to a living creature and as many temporary hp for Cha mod hours (Fort DC {dc} half)" }
     effects: []
     uses: *a2
     dc: *a5
@@ -1400,6 +1434,7 @@ entries:
       levelOf:
         - oracle
     summary: Natural Divination’s ten-minute readings grant one later insight save your Charisma modifier, competence skill +10 or insight initiative +4, declared before the roll within 24 hours.
+    combat: { action: "10 minutes", effect: "One later roll in 24 hours: +Cha insight on a save, +10 competence on a skill check, or +4 insight on initiative" }
     effects:
       - { kind: stat-modifier, stat: saves, value: { ability: cha, abilityPositive: true }, bonusType: insight, vs: for one save after a reading }
       - { kind: stat-modifier, stat: initiative, value: 4, bonusType: insight, vs: for one check after a reading }
@@ -1456,6 +1491,7 @@ entries:
       levelOf:
         - oracle
     summary: Transcendental Bond links up to your Charisma modifier designated allies as Telepathic Bond and can deliver a touch spell remotely from oracle level 10.
+    combat: { action: "Standard", effect: "Telepathic bond with up to Cha mod allies" }
     effects: []
     uses:
       amount: *a6
@@ -1469,6 +1505,7 @@ entries:
       levelOf:
         - oracle
     summary: Transcendental Bond links up to your Charisma modifier designated allies as Telepathic Bond and can deliver a touch spell remotely from oracle level 10.
+    combat: { action: "Standard", effect: "Deliver a touch spell to a bonded ally" }
     effects: []
     minLevel: 10
     uses:
@@ -1483,6 +1520,7 @@ entries:
       levelOf:
         - oracle
     summary: Undo Artifice reverts a nonliving item to raw materials permanently. Fortitude negates, with magical items gaining +1 per 5,000 gp of value.
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "A nonliving item reverts to raw materials (Fort DC {dc} negates)" }
     effects: []
     uses:
       amount:
@@ -1499,6 +1537,7 @@ entries:
       levelOf:
         - oracle
     summary: Once per day, enter a cocoon as a full-round action. You are helpless for eight hours, after which you may change your type to plant, animal, or humanoid.
+    combat: { action: "Full-round", effect: "Cocoon for 8 hours, then change your type to animal, humanoid or plant" }
     effects: []
     minLevel: 20
     uses:
@@ -1549,6 +1588,7 @@ entries:
       levelOf:
         - oracle
     summary: See through one foot of stone or earth per oracle level, or one twelfth that thickness of metal. Spend this reserve in rounds.
+    combat: { action: "Standard", effect: "See through 1 ft of stone per oracle level" }
     effects: []
     uses:
       amount: *a6
@@ -1562,6 +1602,7 @@ entries:
       levelOf:
         - oracle
     summary: Earth Glide opens unworked soil or stone at land speed without a tunnel. Activate as a free action in whole minutes, with each passenger costing one additional reserve minute per minute of travel. Move Earth expels the Oracle 30 ft. and can stun for one round (DC 15 Fortitude negates stun).
+    combat: { action: "Free", effect: "Move through earth and stone at your land speed" }
     effects: []
     uses:
       amount: *a6
@@ -1575,6 +1616,7 @@ entries:
       levelOf:
         - oracle
     summary: Mighty Pebble uses a 20 ft. range increment, +1 enhancement per four levels, half-level d6s (minimum 1d6) and adjacent splash at half damage, Reflex negates the splash.
+    combat: { action: "Standard", reach: "20-ft increment", effect: "Thrown pebble: {dice}, adjacent creatures take half (Reflex DC {dc} negates)" }
     effects: []
     uses: *a4
     dc: *a5
@@ -1605,6 +1647,7 @@ entries:
       levelOf:
         - oracle
     summary: Shard Explosion is a swift 10 ft. burst of half-level d6s (minimum 1d6), Reflex half, with brief difficult terrain.
+    combat: { action: "Swift", reach: "10-ft burst", effect: "{dice} piercing (Reflex DC {dc} half); the area becomes difficult terrain for 1 round" }
     effects: []
     uses: *a4
     dc: *a5
@@ -1625,6 +1668,7 @@ entries:
       levelOf:
         - oracle
     summary: Steelbreaker Skin lasts your oracle level minutes and deals your oracle level damage to a weapon that strikes the Oracle, ignoring 10 hardness from oracle level 15.
+    combat: { action: "Standard", effect: "Weapons that hit you take your oracle level damage, for your oracle level minutes" }
     effects: []
     uses:
       amount: 1
@@ -1712,6 +1756,7 @@ entries:
       levelOf:
         - oracle
     summary: Blizzard creates your oracle level connected 10 ft. cubes at the Oracle, cold damage 1d4 per oracle level with Reflex half, concealment nearby and total concealment beyond 5 ft. It lasts your Charisma modifier rounds and leaves an icy surface.
+    combat: { action: "Standard", reach: "10-ft cubes", effect: "{dice} cold (Reflex DC {dc} half); concealment in the area for Cha mod rounds" }
     effects: []
     uses:
       amount: 1
@@ -1762,6 +1807,7 @@ entries:
       levelOf:
         - oracle
     summary: Fluid Travel walks on liquids, adds water breathing and swim 60 ft. at oracle level 7, and uses whole hours.
+    combat: { action: "Standard", effect: "Walk on liquids; water breathing and swim 60 ft at oracle 7" }
     effects: []
     uses: *a8
   - id: oracle-revelation-waves-freezing-spells
@@ -1838,6 +1884,7 @@ entries:
       levelOf:
         - oracle
     summary: Punitive Transformation functions as Baleful Polymorph for your oracle level rounds with one target at a time.
+    combat: { action: "Standard", reach: "Close range", effect: "Baleful polymorph for your oracle level rounds (Fort DC {dc} negates)" }
     effects: []
     uses:
       amount:
@@ -1854,6 +1901,7 @@ entries:
       levelOf:
         - oracle
     summary: Take the form of a water elemental for up to one hour per oracle level, as Elemental Body I. At oracle levels 9, 11, and 13 this improves to Elemental Body II, III, and IV respectively.
+    combat: { action: "Standard", effect: "Elemental body (water) for up to your oracle level hours" }
     effects: []
     uses:
       amount: 1
@@ -1877,6 +1925,7 @@ entries:
       levelOf:
         - oracle
     summary: Water Sight sees through mist with adequate light and adds Scrying through a calm pool from oracle level 7, then Greater Scrying at oracle level 15.
+    combat: { action: "Standard", effect: "Scrying through a calm pool" }
     effects: []
     minLevel: 7
     uses:
@@ -1952,6 +2001,7 @@ entries:
       levelOf:
         - oracle
     summary: Gaseous Form uses whole minutes and each passenger costs an additional minute per minute of travel.
+    combat: { action: "Standard", effect: "Gaseous form for whole minutes" }
     effects: []
     uses:
       amount: *a6
@@ -1965,6 +2015,7 @@ entries:
       levelOf:
         - oracle
     summary: Invisibility uses whole minutes with Greater Invisibility available at oracle level 9 at one full reserve minute per round.
+    combat: { action: "Standard", effect: "Invisibility for whole minutes; greater invisibility at oracle 9 costs 1 minute per round" }
     effects: []
     uses:
       amount: *a6
@@ -1978,6 +2029,7 @@ entries:
       levelOf:
         - oracle
     summary: Lightning Breath is a 30 ft. line of 1d4 per oracle level electricity, Reflex half.
+    combat: { action: "Standard", reach: "30-ft line", effect: "{dice} electricity (Reflex DC {dc} half)" }
     effects: []
     uses: *a4
     dc: *a5
@@ -2021,6 +2073,7 @@ entries:
       levelOf:
         - oracle
     summary: Thunderburst deals 1d6 per oracle level bludgeoning and deafens for an hour within a radius of 20 ft. plus 5 ft. per four Oracle levels past seven, 100 ft. range. Fortitude halves damage and negates deafness.
+    combat: { action: "Standard", reach: "100 ft", effect: "{dice} bludgeoning and deafened for 1 hour (Fort DC {dc} half, no deafness)" }
     effects: []
     uses: *a2
     dc: *a5
@@ -2080,6 +2133,7 @@ entries:
       levelOf:
         - oracle
     summary: Wind Sight offsets the first 100 ft. of distance and wind penalties to Perception and enables clairaudience/clairvoyance through an unobstructed path of air from oracle level 7.
+    combat: { action: "Standard", effect: "Clairaudience and clairvoyance through open air" }
     effects: []
     minLevel: 7
     uses:
@@ -2094,6 +2148,7 @@ entries:
       levelOf:
         - oracle
     summary: Wings of Air are swift with 60 ft. good flight, or 90 ft. perfect from oracle level 10, and cost whole minutes.
+    combat: { action: "Swift", effect: "Fly 60 ft (good), 90 ft (perfect) at oracle 10, for whole minutes" }
     effects: []
     uses:
       amount: *a6

@@ -63,6 +63,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Immediate", reach: "Adjacent", effect: "An ally rerolls a skill check; the second roll stands" }
     effects: []
   - id: isg-trait-always-threatening
     name: Always Threatening
@@ -107,6 +108,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Cast a divine spell without a divine focus" }
     effects: []
   - id: isg-trait-bestial-wrath
     name: Bestial Wrath
@@ -134,6 +136,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "+1 trait bonus on a save, after the roll" }
     effects:
       - { kind: stat-modifier, stat: saves, value: 1, bonusType: trait, vs: for one save per day }
   - id: isg-trait-broken-mind
@@ -338,6 +341,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Below 0 hp: stabilize at the start of your turn" }
     effects: []
   - id: isg-trait-destructive-blows
     name: Destructive Blows
@@ -446,6 +450,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "+2 trait bonus on a skill check" }
     effects: []
   - id: isg-trait-enchanting-conniver
     name: Enchanting Conniver
@@ -626,6 +631,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "+5 ft on a move action" }
     effects: []
   - id: isg-trait-furious-vengeance
     name: Furious Vengeance
@@ -640,6 +646,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Immediate", effect: "+1 trait bonus on an attack; +1 damage if the target damaged you last round" }
     effects:
       - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, vs: for one attack per day }
   - id: isg-trait-gifted-medium
@@ -743,6 +750,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "+4 trait bonus on a Bluff, Craft, Diplomacy or Perform check, after the roll" }
     effects:
       - { kind: skill-modifier, skill: bluff, value: 4, bonusType: trait, vs: for one check per day }
       - { kind: skill-modifier, skill: craft, value: 4, bonusType: trait, vs: for one check per day }
@@ -837,6 +845,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Reroll a save; the second roll stands" }
     effects: []
   - id: isg-trait-liars-tongue
     name: Liar's Tongue
@@ -866,6 +875,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Standard", reach: "Touch", effect: "Cast light" }
     effects: []
   - id: isg-trait-light-sleeper
     name: Light Sleeper
@@ -1204,6 +1214,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Cast a conjuration or transmutation spell at +1 caster level" }
     effects: []
   - id: isg-trait-shield-trained
     name: Shield-Trained
@@ -1243,6 +1254,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Immediate", effect: "A flanking attack against you gains no flanking bonus" }
     effects: []
   - id: isg-trait-stabilizing-touch
     name: Stabilizing Touch
@@ -1256,6 +1268,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Standard", reach: "Touch", effect: "Cast stabilize" }
     effects: []
   - id: isg-trait-steady-strength
     name: Steady Strength
@@ -1456,6 +1469,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Roll an Acrobatics check twice and keep the better" }
     effects: []
   - id: isg-trait-underlying-principles
     name: Underlying Principles
@@ -1526,6 +1540,7 @@ entries:
     uses:
       amount: 1
       per: day
+    combat: { action: "Free", effect: "Cast an illusion spell at +1 caster level" }
     effects: []
   - id: isg-trait-wedded-bliss
     name: Wedded Bliss

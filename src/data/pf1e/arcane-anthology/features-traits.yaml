@@ -49,6 +49,7 @@ entries:
       optionIds:
         - aan-trait-scholar-of-the-analects
       levelOf: []
+    combat: { action: "Standard", effect: "Cast read magic" }
     effects: []
     type: Sp
     uses:

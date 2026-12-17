@@ -145,6 +145,7 @@ entries:
     summary: "Roll Sense Motive twice and keep the higher result. Once a day, spend 1 inspiration to read the surface thoughts of a creature within 30 feet."
     uses: { amount: 1, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: int }
+    combat: { action: "Standard", reach: "30 ft", effect: "Spend 1 inspiration: read a creature's surface thoughts (Will DC {dc} negates)" }
     effects: []
   - id: investigator-talent-perceptive-tracking
     name: "Perceptive Tracking"

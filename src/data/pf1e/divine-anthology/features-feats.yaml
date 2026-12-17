@@ -6,4 +6,5 @@ entries:
     source: { kind: feat, featId: divine-fighting-technique-urgathoa }
     summary: "Initial: Wis bonus times per day, gain temporary hit points equal to the damage of a scythe hit. Advanced (Heal 10 ranks, BAB +7): Wis bonus times per day, a scythe hit forces extra disease saves. A cleric or inquisitor can instead give up a domain power for the technique."
     uses: { amount: { ability: wis, min: 0 }, per: day }
+    combat: { action: "Free", reach: "With one scythe hit", effect: "Gain temporary hp equal to the damage dealt" }
     effects: []

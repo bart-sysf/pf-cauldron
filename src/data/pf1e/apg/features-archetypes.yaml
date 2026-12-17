@@ -142,6 +142,7 @@ entries:
     type: Ex
     summary: "As an immediate action, reroll your missed attack or failed save, or make an enemy reroll an attack against you. Use the second result."
     uses: {amount: {table: [[9, 1], [14, 2], [19, 3]]}, per: "day"}
+    combat: { action: "Immediate", effect: "Reroll your missed attack or failed save, or make an enemy reroll an attack against you; the second roll stands" }
     effects: []
   - id: ranger-guide-inspired-moment
     name: "Inspired moment"

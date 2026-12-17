@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { PowerCombat } from '../catalog/types';
 import type { FeatureView } from '../engine/features';
 import { ninjaKiFeature } from '../engine/ki';
+import { powerLine } from '../engine/power-line';
 import { spendUse, spentUseCount } from '../engine/session';
 import { icons } from '../icons';
 import ExplainNumber from './ExplainNumber.vue';
@@ -16,17 +17,8 @@ const { state } = useTable(props);
 const { apply } = useTableUndo(props);
 
 const unit = { day: 'today', rounds: 'rounds', minutes: 'minutes', feet: 'ft', points: 'points' } as const;
-const token = (text: string | undefined) => /^[+−-]?\d+(?:d\d+)?(?:[+−-]\d+)?/.exec(text ?? '')?.[0];
-
-/** Fills `{dice}`, `{amount}` and `{dc}` from the power's first value and its DC. */
-function fill(text: string | undefined, view: FeatureView) {
-  if (!text) return '';
-  const first = token(view.values[0]?.text);
-  return text.replaceAll('{dice}', first ?? '').replaceAll('{amount}', first ?? '').replaceAll('{dc}', view.dc === undefined || view.dc === null ? '' : String(view.dc));
-}
-const touch = (power: PowerCombat) => power.attack === 'melee-touch' ? ` · Melee touch ${signed(props.combat.stats.melee)}`
-  : power.attack === 'ranged-touch' ? ` · Ranged touch ${signed(props.combat.stats.ranged)}` : '';
-const actionLine = (power: PowerCombat) => `${power.action}${power.reach ? ` · ${power.reach}` : ''}${touch(power)}`;
+const touchBonus = (attack: PowerCombat['attack']) => attack === 'melee-touch' ? signed(props.combat.stats.melee)
+  : attack === 'ranged-touch' ? signed(props.combat.stats.ranged) : undefined;
 
 const powers = computed(() => props.result.features.flatMap((view) => {
   const owner = props.catalog.features.find(({ id }) => id === view.id);
@@ -40,16 +32,13 @@ const powers = computed(() => props.result.features.flatMap((view) => {
   const alternatives = props.catalog.feats.filter(({ id, spends }) => props.result.progression.ownedFeatIds.has(id)
     && (spends === view.id || (lifeChannel && spends === 'cleric-channel-energy' && id !== 'command-undead')
       || (undeadServitude && id === 'command-undead'))).map((feat) => ({
-    id: feat.id, name: feat.name, action: feat.combat ? actionLine(feat.combat) : '', effect: fill(feat.combat?.effect, view),
+    id: feat.id, name: feat.name, line: powerLine({ combat: feat.combat, values: owner.values }, view, touchBonus(feat.combat?.attack)),
   }));
+  const line = powerLine(owner, view, touchBonus(owner.combat?.attack));
   return [{
     view, id: view.id, name: view.name, max: view.usesMax, left: view.usesMax - spent, per: view.usesPer, noun,
     source: owner.source.kind === 'option' ? view.group : '',
-    action: owner.combat ? actionLine(owner.combat) : '',
-    effect: owner.combat?.effect ? fill(owner.combat.effect, view) : owner.summary,
-    // Without a combat line, the power's own values (damage, penalty) and save DC carry the numbers the table needs.
-    details: owner.combat?.effect ? [] : view.values.map(({ label, text }) => `${label} ${text}`),
-    dc: owner.combat?.effect || view.dc === null ? undefined : view.dc,
+    action: line.action, effect: line.effect, details: line.details, dc: line.dc,
     alternatives,
     perWord: unit[view.usesPer],
   }];
@@ -103,8 +92,8 @@ function step(power: typeof powers.value[number], direction: 1 | -1) {
             <li v-for="alt in power.alternatives" :key="alt.id">
               <div class="power-head"><strong>{{ alt.name }}</strong>
                 <button type="button" class="button button-secondary" :disabled="power.left < 1" :aria-label="`Use ${alt.name}`" @click="use(power, alt.name)">Use</button></div>
-              <p v-if="alt.action" class="power-action">{{ alt.action }}</p>
-              <p class="power-effect">{{ alt.effect }}</p>
+              <p v-if="alt.line.action" class="power-action">{{ alt.line.action }}</p>
+              <p class="power-effect">{{ alt.line.effect }}</p>
             </li>
           </ul>
         </template>

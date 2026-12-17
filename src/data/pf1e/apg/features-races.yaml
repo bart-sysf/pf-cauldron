@@ -110,6 +110,7 @@ entries:
     source: { kind: option, optionIds: [apg-gnome-eternal-hope], levelOf: [] }
     summary: "Resist fear and despair. Once per day, reroll a natural 1 on a d20 and use the second result."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Reroll a natural 1 on a d20" }
     effects:
       - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: "against fear and despair effects" }
   - id: gnome-gift-of-tongues
@@ -308,6 +309,7 @@ entries:
     source: { kind: option, optionIds: [apg-human-heart-of-the-fields], levelOf: [] }
     summary: "Half your character level as a bonus on one Craft or Profession skill. Once per day, ignore an effect that would make you fatigued or exhausted."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Ignore an effect that would make you fatigued or exhausted" }
     effects: []
   - id: human-heart-of-the-streets
     name: Heart of the streets

@@ -62,4 +62,5 @@ entries:
         base: 3
         level: {}
       per: day
+    combat: { action: "Standard", reach: "Touch", effect: "Apply an anointing for 1 minute per alchemist level; provokes attacks of opportunity" }
     effects: []

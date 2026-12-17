@@ -22,6 +22,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast daylight once per day at a caster level equal to your class level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast daylight" }
     effects: []
   - id: aasimar-celestial-resistance
     name: "Celestial resistance"
@@ -45,6 +46,7 @@ entries:
     type: Ex
     uses: { amount: 1, per: day }
     summary: "Once per day, roll a Reflex save twice and take the better result. Decide before rolling."
+    combat: { action: "Free", effect: "Roll a Reflex save twice and keep the better; decide before rolling" }
     effects: []
   - id: catfolk-natural-hunter
     name: "Natural hunter"
@@ -98,6 +100,7 @@ entries:
     type: Sp
     uses: { amount: 3, per: day }
     summary: "Cast detect undead three times per day at a caster level equal to your class level."
+    combat: { action: "Standard", reach: "60-ft cone", effect: "Cast detect undead" }
     effects: []
   - id: dhampir-resist-level-drain
     name: "Resist level drain"
@@ -141,6 +144,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast dancing lights once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Medium range", effect: "Cast dancing lights" }
     effects: []
   - id: drow-darkness
     name: "Darkness"
@@ -148,6 +152,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast darkness once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast darkness" }
     effects: []
   - id: drow-faerie-fire
     name: "Faerie fire"
@@ -155,6 +160,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast faerie fire once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Long range", effect: "Cast faerie fire: outlines creatures, no concealment from darkness or invisibility" }
     effects: []
   - id: drow-light-blindness
     name: "Light blindness"
@@ -209,6 +215,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast disguise self once per day, as any humanoid form, at a caster level equal to your Hit Dice."
+    combat: { action: "Standard", effect: "Cast disguise self" }
     effects: []
   - id: fetchling-shadow-walk
     name: "Shadow walk"
@@ -217,6 +224,7 @@ entries:
     minLevel: 9
     uses: { amount: 1, per: day }
     summary: "From character level 9, cast shadow walk on yourself only once per day."
+    combat: { action: "Standard", effect: "Cast shadow walk on yourself" }
     effects: []
   - id: fetchling-plane-shift
     name: "Plane shift"
@@ -225,6 +233,7 @@ entries:
     minLevel: 13
     uses: { amount: 1, per: day }
     summary: "From character level 13, cast plane shift on yourself once per day, to the Shadow Plane or the Material Plane only."
+    combat: { action: "Standard", effect: "Cast plane shift on yourself, to the Shadow Plane or the Material Plane" }
     effects: []
   # Goblin
   - id: goblin-darkvision
@@ -271,6 +280,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast burning hands once per day at your level (DC 11 + Charisma modifier)."
+    combat: { action: "Standard", reach: "15-ft cone", effect: "Cast burning hands (Reflex DC 11 + Cha half)" }
     effects: []
   - id: ifrit-energy-resistance
     name: "Energy resistance"
@@ -351,6 +361,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast magic stone once per day at your level (DC 11 + Charisma modifier)."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast magic stone: three stones, 1d6+1 each (2d6+2 against undead)" }
     effects: []
   - id: oread-energy-resistance
     name: "Energy resistance"
@@ -404,6 +415,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast feather fall once per day at your level."
+    combat: { action: "Immediate", reach: "Close range", effect: "Cast feather fall" }
     effects: []
   - id: sylph-energy-resistance
     name: "Energy resistance"
@@ -482,6 +494,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast darkness once per day at a caster level equal to your class level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast darkness" }
     effects: []
   - id: tiefling-fiendish-resistance
     name: "Fiendish resistance"
@@ -518,6 +531,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast hydraulic push once per day at your level."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast hydraulic push: bull rush with your caster level + Wis/Int/Cha" }
     effects: []
   - id: undine-energy-resistance
     name: "Energy resistance"
@@ -590,6 +604,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast enlarge person on yourself at a caster level equal to your character level."
+    combat: { action: "Standard", effect: "Cast enlarge person on yourself" }
     effects: []
   - id: duergar-invisibility
     name: Invisibility
@@ -597,6 +612,7 @@ entries:
     type: Sp
     uses: { amount: 1, per: day }
     summary: "Cast invisibility on yourself at a caster level equal to your character level."
+    combat: { action: "Standard", effect: "Cast invisibility on yourself" }
     effects: []
   - id: duergar-light-sensitivity
     name: "Light sensitivity"
@@ -697,6 +713,7 @@ entries:
     trait: kitsune-kitsune-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast dancing lights at a caster level equal to your kitsune level."
+    combat: { action: "Standard", reach: "Medium range", effect: "Cast dancing lights" }
     effects: []
   - id: kitsune-natural-weapons
     name: "Natural weapons"
@@ -790,6 +807,7 @@ entries:
     trait: samsaran-samsaran-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast comprehend languages at a caster level equal to your samsaran level."
+    combat: { action: "Standard", effect: "Cast comprehend languages" }
     effects: []
   - id: samsaran-deathwatch
     name: Deathwatch
@@ -799,6 +817,7 @@ entries:
     trait: samsaran-samsaran-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast deathwatch at a caster level equal to your samsaran level."
+    combat: { action: "Standard", reach: "30-ft cone", effect: "Cast deathwatch" }
     effects: []
   - id: samsaran-stabilize
     name: Stabilize
@@ -808,6 +827,7 @@ entries:
     trait: samsaran-samsaran-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast stabilize at a caster level equal to your samsaran level."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast stabilize" }
     effects: []
   - id: samsaran-shards-of-the-past
     name: "Shards of the past"
@@ -947,6 +967,7 @@ entries:
     uses: { amount: 1, per: day }
     trait: svirfneblin-svirfneblin-magic
     summary: "Cast blindness/deafness at a caster level equal to your class levels. The save DC is 12 + your Charisma modifier."
+    combat: { action: "Standard", reach: "Medium range", effect: "Cast blindness/deafness (Fort DC 12 + Cha negates)" }
     effects: []
   - id: svirfneblin-blur
     name: Blur
@@ -955,6 +976,7 @@ entries:
     uses: { amount: 1, per: day }
     trait: svirfneblin-svirfneblin-magic
     summary: "Cast blur at a caster level equal to your class levels."
+    combat: { action: "Standard", effect: "Cast blur: 20% concealment" }
     effects: []
   - id: svirfneblin-disguise-self
     name: "Disguise self"
@@ -963,6 +985,7 @@ entries:
     uses: { amount: 1, per: day }
     trait: svirfneblin-svirfneblin-magic
     summary: "Cast disguise self at a caster level equal to your class levels."
+    combat: { action: "Standard", effect: "Cast disguise self" }
     effects: []
   # Vanara
   - id: vanara-low-light-vision
@@ -1052,6 +1075,7 @@ entries:
     type: Su
     uses: { amount: 1, per: day }
     summary: "As an immediate action, let positive and negative energy affect you as if you were undead for 1 minute."
+    combat: { action: "Immediate", effect: "For 1 minute, positive and negative energy affect you as if you were undead" }
     effects: []
   - id: wayang-lurker
     name: Lurker
@@ -1074,6 +1098,7 @@ entries:
     trait: wayang-shadow-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast ghost sound at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast ghost sound (Will DC 10 + Cha disbelief)" }
     effects: []
   - id: wayang-pass-without-trace
     name: "Pass without trace"
@@ -1083,6 +1108,7 @@ entries:
     trait: wayang-shadow-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast pass without trace at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast pass without trace" }
     effects: []
   - id: wayang-ventriloquism
     name: Ventriloquism
@@ -1092,6 +1118,7 @@ entries:
     trait: wayang-shadow-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast ventriloquism at a caster level equal to your wayang level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast ventriloquism (Will DC 11 + Cha disbelief)" }
     effects: []
   - id: wayang-shadow-resistance
     name: "Shadow resistance"
@@ -1128,6 +1155,7 @@ entries:
     uses: { amount: 1, per: day }
     minimumAbility: { ability: int, value: 11 }
     summary: "Cast comprehend languages at a caster level equal to your character level."
+    combat: { action: "Standard", effect: "Cast comprehend languages" }
     effects: []
   - id: arg-elf-envoy-detect-magic
     name: "Detect magic"
@@ -1136,6 +1164,7 @@ entries:
     uses: { amount: 1, per: day }
     minimumAbility: { ability: int, value: 11 }
     summary: "Cast detect magic at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "60-ft cone", effect: "Cast detect magic" }
     effects: []
   - id: arg-elf-envoy-detect-poison
     name: "Detect poison"
@@ -1144,6 +1173,7 @@ entries:
     uses: { amount: 1, per: day }
     minimumAbility: { ability: int, value: 11 }
     summary: "Cast detect poison at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast detect poison" }
     effects: []
   - id: arg-elf-envoy-read-magic
     name: "Read magic"
@@ -1152,6 +1182,7 @@ entries:
     uses: { amount: 1, per: day }
     minimumAbility: { ability: int, value: 11 }
     summary: "Cast read magic at a caster level equal to your character level."
+    combat: { action: "Standard", effect: "Cast read magic" }
     effects: []
   - id: arg-elf-fleet-footed
     name: "Fleet-Footed"
@@ -1287,6 +1318,7 @@ entries:
     dc: {"base":10,"ability":"wis"}
     minimumAbility: {"ability":"wis","value":11}
     summary: "Cast bleed once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast bleed: a dying creature loses 1 hp (Will DC {dc} negates)" }
     effects: []
   - id: arg-gnome-fell-magic-chill-touch
     name: "Chill touch"
@@ -1296,6 +1328,7 @@ entries:
     dc: {"base":11,"ability":"wis"}
     minimumAbility: {"ability":"wis","value":11}
     summary: "Cast chill touch once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Cast chill touch: 1d6 negative energy and 1 Str damage (Fort DC {dc} negates the Str)" }
     effects: []
   - id: arg-gnome-fell-magic-detect-poison
     name: "Detect poison"
@@ -1305,6 +1338,7 @@ entries:
     dc: {"base":10,"ability":"wis"}
     minimumAbility: {"ability":"wis","value":11}
     summary: "Cast detect poison once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast detect poison" }
     effects: []
   - id: arg-gnome-fell-magic-touch-of-fatigue
     name: "Touch of fatigue"
@@ -1314,6 +1348,7 @@ entries:
     dc: {"base":10,"ability":"wis"}
     minimumAbility: {"ability":"wis","value":11}
     summary: "Cast touch of fatigue once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Touch", attack: melee-touch, effect: "Cast touch of fatigue: fatigued (Fort DC {dc} negates)" }
     effects: []
   - id: arg-gnome-knack-with-poison
     name: "Knack with Poison"
@@ -1336,6 +1371,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast dancing lights once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Medium range", effect: "Cast dancing lights" }
     effects: []
   - id: arg-half-elf-drow-magic-darkness
     name: "Darkness"
@@ -1343,6 +1379,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast darkness once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast darkness" }
     effects: []
   - id: arg-half-elf-drow-magic-faerie-fire
     name: "Faerie fire"
@@ -1350,6 +1387,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast faerie fire once per day at a caster level equal to your character level."
+    combat: { action: "Standard", reach: "Long range", effect: "Cast faerie fire: outlines creatures, no concealment from darkness or invisibility" }
     effects: []
   - id: arg-half-elf-wary
     name: "Wary"
@@ -1386,6 +1424,7 @@ entries:
     source: { kind: option, optionIds: [arg-halfling-adaptable-luck], levelOf: [] }
     uses: {"amount":3,"per":"day"}
     summary: "Three times per day, add +2 luck to one ability check, attack, save or skill check before you roll, or +1 after. Apply it yourself."
+    combat: { action: "Free", effect: "+2 luck on one ability check, attack, save or skill check before the roll, or +1 after" }
     effects: []
   - id: arg-halfling-ingratiating
     name: "Ingratiating"
@@ -1458,6 +1497,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "+2 Knowledge (history), +2 saves against death effects, and Lesser Age Resistance once per day."
+    combat: { action: "Standard", effect: "Cast lesser age resistance" }
     effects: [{"kind":"skill-modifier","skill":"knowledge-history","value":2,"bonusType":"racial"}, {"kind":"stat-modifier","stat":"saves","value":2,"vs":"against death effects"}]
   - id: arg-aasimar-incorruptible
     name: "Incorruptible"
@@ -1465,6 +1505,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast Corruption Resistance against evil once per day. It lasts one hour per level when cast on yourself; apply that yourself."
+    combat: { action: "Standard", effect: "Cast corruption resistance against evil on yourself, 1 hour per level" }
     effects: []
   - id: arg-dhampir-dayborn
     name: "Dayborn"
@@ -1503,6 +1544,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     minimumAbility: {"ability":"wis","value":15}
     summary: "With Wisdom 15 or higher, cast charm person once per day at a caster level equal to your character level. Your enchantment spells have +1 DC. Add it to your spell-like abilities yourself."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast charm person (Will negates)" }
     effects: []
   - id: arg-drow-surface-infiltrator
     name: "Surface Infiltrator"
@@ -1514,6 +1556,7 @@ entries:
     source: { kind: option, optionIds: [arg-fetchling-emissary], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "Once per day, roll a Bluff or Diplomacy check twice and take the better result. Apply it yourself."
+    combat: { action: "Free", effect: "Roll Bluff or Diplomacy twice and keep the better" }
     effects: []
   - id: arg-fetchling-shadow-magic
     name: "Shadow Magic"
@@ -1602,12 +1645,14 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Once per day, cast enlarge person or reduce person (your choice when you spend the use) at a caster level equal to your character level. It can affect other ifrits."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast enlarge person or reduce person" }
     effects: []
   - id: arg-ifrit-fire-in-the-blood
     name: "Fire in the Blood"
     source: { kind: option, optionIds: [arg-ifrit-fire-in-the-blood], levelOf: [] }
     uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
     summary: "Keep a daily pool of 2 HP per level. When you are exposed to fire damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    combat: { action: "Free", effect: "When fire damages you: fast healing 2 for 1 round, paid from this pool" }
     effects: []
   - id: arg-ifrit-fire-insight
     name: "Fire Insight"
@@ -1631,6 +1676,7 @@ entries:
     source: { kind: option, optionIds: [arg-ifrit-hypnotic], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "Your fascinating effects have +1 DC. Once per day, force a target to reroll its save as an immediate action, declared before you see the result, and use the second roll. Apply it yourself."
+    combat: { action: "Immediate", effect: "A creature rerolls its save against your fascination; the second roll stands" }
     effects: []
   - id: arg-ifrit-wildfire-heart
     name: "Wildfire Heart"
@@ -1677,6 +1723,7 @@ entries:
     source: { kind: option, optionIds: [arg-oread-crystalline-form], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "+2 racial AC against rays. Once per day, deflect a ray as with Deflect Arrows. Apply it yourself."
+    combat: { action: "Free", effect: "Deflect a ray, as Deflect Arrows" }
     effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"racial","vs":"against rays"}]
   - id: arg-oread-earth-insight
     name: "Earth Insight"
@@ -1688,6 +1735,7 @@ entries:
     source: { kind: option, optionIds: [arg-oread-ferrous-growth], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "Once per day, turn touched mundane iron or steel into an object of up to 10 pounds. It holds its shape for up to ten minutes and ends if broken or destroyed. Apply it yourself."
+    combat: { action: "Standard", reach: "Touch", effect: "Shape iron or steel into an object of up to 10 lb for 10 minutes" }
     effects: []
   - id: arg-oread-granite-skin
     name: "Granite Skin"
@@ -1704,12 +1752,14 @@ entries:
     source: { kind: option, optionIds: [arg-oread-stone-in-the-blood], levelOf: [] }
     uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
     summary: "Keep a daily pool of 2 HP per level. When you are exposed to acid damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    combat: { action: "Free", effect: "When acid damages you: fast healing 2 for 1 round, paid from this pool" }
     effects: []
   - id: arg-oread-treacherous-earth
     name: "Treacherous Earth"
     source: { kind: option, optionIds: [arg-oread-treacherous-earth], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "Once per day, turn a touched patch of earth, rough stone or sand within a 10-foot radius into difficult terrain for one minute per level. Apply it yourself."
+    combat: { action: "Standard", reach: "Touch", effect: "Earth or stone in a 10-ft radius becomes difficult terrain for 1 minute per level" }
     effects: []
   - id: arg-ratfolk-cornered-fury
     name: "Cornered Fury"
@@ -1741,6 +1791,7 @@ entries:
     source: { kind: option, optionIds: [arg-sylph-breeze-kissed], levelOf: [] }
     uses: {"amount":1,"per":"day"}
     summary: "+2 racial AC against ranged nonmagical attacks while your winds are active. Once per day, send a gust to bull rush or trip a creature within 30 feet. The winds are a swift-action toggle and fade for 24 hours after the gust. Apply it yourself."
+    combat: { action: "Standard", reach: "30 ft", effect: "A gust bull rushes or trips a creature" }
     effects: [{"kind":"stat-modifier","stat":"ac","value":2,"bonusType":"racial","vs":"ranged nonmagical attacks while your winds are active"}]
   - id: arg-sylph-like-the-wind
     name: "Like the Wind"
@@ -1753,12 +1804,14 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast speak with animals once per day at a caster level equal to your character level, only with birds and other flying animals."
+    combat: { action: "Standard", effect: "Cast speak with animals, birds and flying animals only" }
     effects: []
   - id: arg-sylph-storm-in-the-blood
     name: "Storm in the Blood"
     source: { kind: option, optionIds: [arg-sylph-storm-in-the-blood], levelOf: [] }
     uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
     summary: "Keep a daily pool of 2 HP per level. When you are exposed to electricity damage, even damage resistance stops, you gain fast healing 2 for one round and spend the healed amount from the pool. Apply it yourself."
+    combat: { action: "Free", effect: "When electricity damages you: fast healing 2 for 1 round, paid from this pool" }
     effects: []
   - id: arg-sylph-thunderous-resilience
     name: "Thunderous Resilience"
@@ -1837,6 +1890,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     dc: {"base":10,"level":{"divisor":2},"ability":"con"}
     summary: "Once per day, breathe a 5-foot cone of acid for 1d8 damage per two levels, up to 5d8. Reflex half; you roll the damage and adjudicate targets."
+    combat: { action: "Standard", reach: "5-ft cone", effect: "1d8 acid per two levels, up to 5d8 (Reflex DC {dc} half)" }
     effects: []
   - id: arg-undine-deepsight
     name: "Deepsight"
@@ -1853,6 +1907,7 @@ entries:
     source: { kind: option, optionIds: [arg-undine-hydrated-vitality], levelOf: [] }
     uses: {"amount":{"level":{"multiplier":2}},"per":"points"}
     summary: "Keep a daily pool of 2 HP per level. When you are fully immersed in natural fresh, salt or brackish water, you gain fast healing 2 for one round and spend the healed amount from the pool. Stagnant, poisoned or trapped water does not count. Apply it yourself."
+    combat: { action: "Free", effect: "Immersed in natural water: fast healing 2 for 1 round, paid from this pool" }
     effects: []
   - id: arg-undine-nereid-fascination
     name: "Nereid Fascination"
@@ -1861,6 +1916,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     dc: {"base":10,"level":{"divisor":2},"ability":"cha"}
     summary: "Once per day, as a standard action, fascinate humanoids within 20 feet for half your level in rounds (minimum 1). Will negates. Apply it yourself."
+    combat: { action: "Standard", reach: "20 ft", effect: "Humanoids are fascinated for half your level rounds (Will DC {dc} negates)" }
     effects: []
   - id: arg-undine-ooze-breath
     name: "Ooze Breath"
@@ -1869,6 +1925,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     dc: {"base":10,"level":{"divisor":2},"ability":"con"}
     summary: "Once per day, breathe a 5-foot cone of ooze for 1d4 damage per two levels, up to 5d4, and sicken for three rounds. A successful Reflex save halves the damage and avoids sickened. You roll the damage and adjudicate targets."
+    combat: { action: "Standard", reach: "5-ft cone", effect: "1d4 acid per two levels, up to 5d4, and sickened 3 rounds (Reflex DC {dc} half, no sickened)" }
     effects: []
   - id: arg-undine-terrain-chameleon
     name: "Terrain Chameleon"
@@ -1928,6 +1985,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     dc: {"base":10,"level":{"divisor":2},"ability":"con"}
     summary: "Once per day, make poison as a swift action for a touch or a weapon, or apply it to your body as a standard action to affect the first creature that hits you with an unarmed strike or natural weapon. It lasts one hour and you are immune. Fortitude each round for six rounds; 1d2 Dexterity damage; one save cures. Apply it yourself."
+    combat: { action: "Swift", reach: "Touch", effect: "Poison a touch or weapon: Fort DC {dc}, 1/round for 6 rounds, 1d2 Dex, 1 save" }
     effects: []
   - id: arg-kitsune-fast-shifter
     name: "Fast Shifter"
@@ -1946,6 +2004,7 @@ entries:
     uses: {"amount":1,"per":"day"}
     dc: {"base":11,"ability":"cha"}
     summary: "Once per day, cast hypnotism on one target for one round at a caster level equal to your Hit Dice. Will DC 11 + Charisma modifier."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast hypnotism on one creature for 1 round (Will DC {dc} negates)" }
     effects: []
   - id: arg-strix-dayguard
     name: "Dayguard"
@@ -1989,6 +2048,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast magic stone once per day at a caster level equal to your class level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast magic stone: three stones, 1d6+1 each (2d6+2 against undead)" }
     effects: []
   - id: arg-svirfneblin-stoneseer-stone-shape
     name: "Stone shape"
@@ -1996,6 +2056,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast stone shape once per day at a caster level equal to your class level."
+    combat: { action: "Standard", reach: "Touch", effect: "Cast stone shape" }
     effects: []
   - id: arg-svirfneblin-stoneseer-stone-tell
     name: "Stone tell"
@@ -2003,6 +2064,7 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Cast stone tell once per day at a caster level equal to your class level."
+    combat: { action: "10 minutes", effect: "Cast stone tell" }
     effects: []
   - id: arg-vanara-tree-stranger
     name: "Tree Stranger"
@@ -2030,4 +2092,5 @@ entries:
     type: Sp
     uses: {"amount":1,"per":"day"}
     summary: "Once per day, your shadow disguise works like invisibility for one round per level, up to five. You stay corporeal. Apply it yourself."
+    combat: { action: "Standard", effect: "Invisible for 1 round per level, up to 5" }
     effects: []

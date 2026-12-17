@@ -66,6 +66,7 @@ entries:
     uses: { amount: { base: 1, level: { divisor: 5 } }, per: day }
     values:
       - { label: "Duration", amount: { base: 3, level: { divisor: 2 } }, text: rounds }
+    combat: { action: "Standard", reach: "30 ft", effect: "Allies who see and hear you gain your teamwork feat for {amount} rounds" }
     effects: []
   - id: cavalier-charge
     name: "Cavalier's charge"
@@ -303,6 +304,7 @@ entries:
     uses: { amount: 4, per: day }
     values:
       - { label: "Bonus", amount: { ability: cha }, format: bonus }
+    combat: { action: "Standard", effect: "After a prayer: +{amount} competence on one roll of each type within 1 minute" }
     effects: []
   - id: cavalier-order-star-for-the-faith
     name: "For the faith"

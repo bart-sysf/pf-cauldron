@@ -125,6 +125,7 @@ entries:
     trait: gnome-gnome-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast dancing lights at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "Medium range", effect: "Cast dancing lights" }
     effects: []
   - id: gnome-ghost-sound
     name: "Ghost sound"
@@ -134,6 +135,7 @@ entries:
     trait: gnome-gnome-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast ghost sound at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "Close range", effect: "Cast ghost sound (Will DC 10 + Cha disbelief)" }
     effects: []
   - id: gnome-prestidigitation
     name: Prestidigitation
@@ -143,6 +145,7 @@ entries:
     trait: gnome-gnome-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast prestidigitation at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", reach: "10 ft", effect: "Cast prestidigitation" }
     effects: []
   - id: gnome-speak-with-animals
     name: "Speak with animals"
@@ -152,6 +155,7 @@ entries:
     trait: gnome-gnome-magic
     minimumAbility: { ability: cha, value: 11 }
     summary: "Cast speak with animals at a caster level equal to your gnome level. The save DC is 10 + spell level + your Charisma modifier."
+    combat: { action: "Standard", effect: "Cast speak with animals" }
     effects: []
   - id: gnome-hatred
     name: Hatred
@@ -242,6 +246,7 @@ entries:
     type: Ex
     summary: "Once per day, keep fighting for one more round after being brought below 0 hit points."
     uses: { amount: 1, per: day }
+    combat: { action: "Free", effect: "Below 0 hp: fight on for 1 round, as if disabled" }
     effects: []
   - id: half-orc-weapon-familiarity
     name: Weapon familiarity
