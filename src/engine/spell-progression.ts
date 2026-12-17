@@ -3,6 +3,7 @@ import { opposedSpellReason } from './spell-preparation';
 import { cureSpellId } from './spell-casting';
 import { domainSpellGrants } from './domains';
 import { isExtractCaster } from './extracts';
+import { spiritMagicSpells } from './shaman';
 
 export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
 export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean }
@@ -148,10 +149,21 @@ export function castingModifier(abilities: Record<AbilityId, { score: number | n
   return Math.floor((current.score + casting.scoreBonus - 10) / 2);
 }
 
+export interface SpiritMagicLevel { level: number; spells: { id: string; spirit: string; note?: string }[] }
+
+function shamanSpiritMagic(catalog: Catalog, featureIds: ReadonlySet<string>, slots: readonly SpellSlot[], wanderingSpirit?: string): SpiritMagicLevel[] {
+  const main = catalog.choiceOptions.find(({ id, grantId }) => grantId === 'shaman-spirit' && featureIds.has(id))?.id;
+  if (!main) return [];
+  const spells = spiritMagicSpells(catalog, main, wanderingSpirit);
+  return slots.filter(({ level, accessible }) => level >= 1 && accessible).map(({ level }) => ({
+    level, spells: (spells.get(level) ?? []).map(({ spell, spirit, note }) => ({ id: spell.id, spirit, ...(note ? { note } : {}) })),
+  }));
+}
+
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
   magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0, additions?: ReadonlyMap<string, ListAddition>,
-  featureLevel = level) {
+  featureLevel = level, shaman?: { wanderingSpirit?: string }) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -228,6 +240,8 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
       if (row.note) witchCasting.patronNotes[spell.id] = row.note;
     }
   }
+  // Spirit magic: one spontaneous slot for every castable spell level, cast from the spirit and wandering spirit lists.
+  const spiritMagic = characterClass.id === 'shaman' ? shamanSpiritMagic(catalog, featureIds, slots, shaman?.wanderingSpirit) : undefined;
   const granted = catalog.spells.filter(spell => grantedIds.has(spell.id));
   const magusSpellOrigins: Record<string, MagusSpellOrigin> | undefined = characterClass.id === 'magus' && magusOrigins?.size
     ? Object.fromEntries(magusOrigins) : undefined;
@@ -248,7 +262,7 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
   const hasAdditions = Object.keys(added).length > 0;
   const spellLevels = classLevels || hasAdditions ? { ...classLevels, ...added } : undefined;
   return {
-    casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting, ...witchCasting,
+    casterLevel, ability: casting.ability as AbilityId, slots, learned, granted, ...oracleCasting, ...witchCasting, ...(spiritMagic ? { spiritMagic } : {}),
     ...(borrowed ? { magusSpellOrigins } : {}),
     ...(spellLevels ? { spellLevels } : {}),
     ...(hasAdditions ? { listOrigins } : {}),

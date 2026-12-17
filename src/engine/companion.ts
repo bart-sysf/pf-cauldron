@@ -80,6 +80,7 @@ const familiarContributions = [
   { classId: 'sorcerer', bondId: 'sorcerer-bond-familiar', offset: 0 },
   { classId: 'magus', bondId: 'magus-arcana-familiar', offset: 0 },
   { classId: 'witch', bondId: 'witch-familiar-bond', offset: 0 },
+  { classId: 'shaman', bondId: 'shaman-spirit-animal', offset: 0 },
 ];
 const sources: readonly CompanionSource[] = [
   { grantId: 'druid-companion', kind: 'animal', classId: 'druid', contributions: animalContributions },
@@ -95,6 +96,7 @@ const sources: readonly CompanionSource[] = [
   { grantId: 'sorcerer-familiar', kind: 'familiar', classId: 'sorcerer', contributions: familiarContributions },
   { grantId: 'magus-familiar', kind: 'familiar', classId: 'magus', contributions: familiarContributions },
   { grantId: 'witch-familiar', kind: 'familiar', classId: 'witch', contributions: familiarContributions },
+  { grantId: 'shaman-spirit-animal', kind: 'familiar', classId: 'shaman', contributions: familiarContributions },
   {
     grantId: 'cavalier-mount', kind: 'mount', classId: 'cavalier', subLabel: 'Cavalier mount',
     contributions: [{ classId: 'cavalier', offset: 0 }],
@@ -328,6 +330,11 @@ export function evaluateCompanion(catalog: Catalog, choices: CharacterChoices, r
       ...(band >= 7 ? ['Scry on familiar (1/day)'] : []),
       ...((result.classBreakdown.find(({ id }) => id === 'witch')?.level ?? 0) >= 3 ? ['Deliver touch hexes'] : []),
     ];
+    if (source.grantId === 'shaman-spirit-animal') {
+      const spirit = catalog.choiceOptions.find(({ id, grantId }) => grantId === 'shaman-spirit' && result.progression.ownedFeatureIds.has(id));
+      const animal = spirit && catalog.features.find(({ id }) => id === `${spirit.id}-animal`);
+      if (spirit && animal) special.push(`Spirit (${spirit.name}): ${animal.summary}`);
+    }
     const masterRanks = new Map(result.skills.filter(({ rank }) => rank > 0).map(({ id, rank }) => [id, rank]));
     const familiarClass = [...classSkills.filter((id) => id !== 'fly' || block.speed.fly), ...Object.keys(entry.skills ?? {})];
     const ids = [...new Set([...Object.keys(entry.skills ?? {}), ...familiarClass, ...masterRanks.keys()])]

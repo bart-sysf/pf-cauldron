@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type StateDuration, type SubstituteTarget } from '../catalog/types';
+import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type StateDuration, type SubstituteTarget, type ShamanSpiritTier } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
@@ -152,7 +152,18 @@ interface ActivationInput {
   feats: ReadonlySet<string>;
   /** Race feature ids replaced by alternate racial traits. */
   replaced: ReadonlySet<string>;
+  /** The Shaman's wandering spirit for today, an option id. */
+  wanderingSpirit?: string;
 }
+
+/** The Shaman level at which a spirit's feature applies, for the main spirit and for today's wandering spirit. */
+export const shamanSpiritLevels: Record<ShamanSpiritTier, { main: number; wandering: number }> = {
+  ability: { main: 1, wandering: 4 },
+  greater: { main: 8, wandering: 12 },
+  true: { main: 16, wandering: 20 },
+  manifestation: { main: 20, wandering: Infinity },
+  animal: { main: 1, wandering: Infinity },
+};
 
 /** Features whose source is present and whose level basis reaches `minLevel`. */
 export function activeFeatures(catalog: Catalog, input: ActivationInput): ActiveFeature[] {
@@ -179,6 +190,14 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
   for (const feature of catalog.features) {
     const { source } = feature;
     let level: number | undefined;
+    if (feature.shamanSpirit) {
+      const shaman = input.classLevels.get('shaman') ?? 0;
+      const spirit = source.kind === 'option' ? source.optionIds[0] : undefined;
+      const thresholds = shamanSpiritLevels[feature.shamanSpirit];
+      if (spirit && ((input.selected.has(spirit) && shaman >= thresholds.main)
+        || (input.wanderingSpirit === spirit && shaman >= thresholds.wandering))) result.push({ feature, level: shaman });
+      continue;
+    }
     if (source.kind === 'class') {
       const classLevel = input.classLevels.get(source.classId);
       if (classLevel === undefined) continue;
@@ -228,6 +247,8 @@ export interface SheetInput {
   feats: ReadonlySet<string>;
   /** Race feature ids replaced by alternate racial traits. */
   replaced: ReadonlySet<string>;
+  /** The Shaman's wandering spirit for today, an option id. */
+  wanderingSpirit?: string;
   /** Feats taken through a slot; their effects arrive in `sourcedEffects`. Feats granted by features are added here. */
   purchasedFeats: ReadonlySet<string>;
   scores: Scores;
@@ -370,7 +391,7 @@ export function evaluateSheet(input: SheetInput) {
   const small = size === 'small';
   const active = activeFeatures(catalog, {
     raceId: race?.id ?? '', classLevels, totalLevel, selected: input.selected, feats: input.feats, replaced: input.replaced,
-    oracleCurseLevel: input.oracleCurseLevel,
+    oracleCurseLevel: input.oracleCurseLevel, wanderingSpirit: input.wanderingSpirit,
   });
   const baseModifiers = Object.fromEntries(abilityIds.map((id) => [id, input.scores[id].modifier])) as Modifiers;
   // ARG affinities: a held casting-score effect raises one class's casting ability for that class's own features.

@@ -62,7 +62,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const manifests: Manifest[] = [];
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
-    spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} }, subdomains: [], deitySubdomains: {},
+    spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {}, shaman: {} }, subdomains: [], deitySubdomains: {},
     choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
@@ -81,6 +81,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const spellLevels: { spell: string; levels: Record<string, number>; location: string }[] = [];
   const spellGrantLocations = {
     domains: new Map<string, string>(), bloodlines: new Map<string, string>(), oracle: new Map<string, string>(), witch: new Map<string, string>(),
+    shaman: new Map<string, string>(),
   };
   function addEntity(kind: string, entry: Entity, location: string, source: string) {
     if (entry.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
@@ -162,11 +163,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
             recordManifest(`spell-grants:${key}`, id);
           }
         }
-        for (const key of ['oracle', 'witch'] as const) {
+        for (const key of ['oracle', 'witch', 'shaman'] as const) {
           for (const id of Object.keys(document[key] ?? {})) {
             register(spellGrantLocations[key], id, `${file}: ${key}.${id}`, 'spell grant');
             if (key === 'oracle') catalog.spellGrants.oracle[id] = document.oracle![id];
-            else catalog.spellGrants.witch[id] = document.witch![id];
+            else if (key === 'witch') catalog.spellGrants.witch[id] = document.witch![id];
+            else catalog.spellGrants.shaman[id] = document.shaman![id];
             recordManifest(`spell-grants:${key}`, id);
           }
         }
@@ -757,7 +759,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if ((entry.type === 'animal' || entry.type === 'familiar') && !entry.optionIds.length) fail('companions.yaml', `${entry.id} has no options`);
   }
   const companionOptionGrants = ['druid-companion', 'ranger-companion', 'paladin-mount', 'wizard-familiar', 'sorcerer-familiar',
-    'cavalier-mount', 'samurai-mount', 'magus-familiar', 'cleric-companion', 'inquisitor-companion', 'druid-domain-companion', 'witch-familiar'];
+    'cavalier-mount', 'samurai-mount', 'magus-familiar', 'cleric-companion', 'inquisitor-companion', 'druid-domain-companion', 'witch-familiar', 'shaman-spirit-animal'];
   const companionByOption = new Map<string, string>();
   for (const entry of catalog.companions) {
     const location = entryLocation('companions', entry.id);
@@ -812,6 +814,16 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (!spellIds.has(spell)) fail(at, `unknown reference ${spell}`);
       if (seen.has(spell)) fail(at, `duplicate spell ${spell}`);
       seen.add(spell);
+    }
+  }
+  for (const [id, rows] of Object.entries(catalog.spellGrants.shaman)) {
+    const location = spellGrantLocations.shaman.get(id)!;
+    if (!id.startsWith('shaman-spirit-') || !catalog.choiceOptions.some((option) => option.id === id && option.grantId === 'shaman-spirit')) {
+      fail(location, `unknown Shaman spirit ${id}`);
+    }
+    references(location, rows.map(({ spell }) => spell), spellIds);
+    for (let level = 1; level <= 9; level++) {
+      if (rows.filter((row) => row.level === level).length !== 1) fail(location, `spirit magic needs exactly one spell at level ${level}`);
     }
   }
   for (const [id, rows] of Object.entries(catalog.spellGrants.witch)) {
@@ -871,6 +883,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }
     if (source.kind === 'race') references(`${location}.source.raceId`, [source.raceId], races);
     if (source.kind === 'feat') references(`${location}.source.featId`, [source.featId], feats);
+    if (feature.shamanSpirit) {
+      const spirits = source.kind === 'option' ? source.optionIds.filter((id) => id.startsWith('shaman-spirit-')) : [];
+      if (spirits.length !== 1 || source.kind !== 'option' || source.optionIds.length !== 1) {
+        fail(`${location}.shamanSpirit`, 'a spirit feature needs exactly one shaman-spirit-* option as its source');
+      }
+      if (feature.minLevel !== undefined) fail(`${location}.minLevel`, 'a spirit feature is gated by its tier, not minLevel');
+    }
     if (source.kind === 'option') {
       references(`${location}.source.optionIds`, source.optionIds, optionIds);
       references(`${location}.source.levelOf`, source.levelOf, classes);

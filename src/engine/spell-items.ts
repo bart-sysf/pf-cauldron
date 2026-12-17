@@ -4,7 +4,7 @@ import { isExtractCaster } from './extracts';
 export type SpellItemForm = 'potion' | 'scroll' | 'wand';
 export type SpellKind = 'arcane' | 'divine';
 export const arcaneClasses = ['bard', 'magus', 'sorcerer', 'witch', 'wizard'];
-export const divineClasses = ['cleric', 'druid', 'inquisitor', 'oracle', 'paladin', 'ranger'];
+export const divineClasses = ['cleric', 'druid', 'inquisitor', 'oracle', 'paladin', 'ranger', 'shaman'];
 const rates: Record<SpellItemForm, number> = { potion: 5000, scroll: 2500, wand: 75000 };
 export const wandCharges = 50;
 

@@ -61,3 +61,59 @@ entries:
     note: "Add one formula to the formula book. It must be at least one level below the highest formula level the investigator can make."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: investigator }]
     effects: []
+  - id: acg-favored-dwarf-shaman
+    name: "+1/4 spirit animal natural armor"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1/4 to the natural armor bonus of the spirit animal."
+    prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-elf-shaman
+    name: "+5 ft. range for one hex"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 5 ft. to the range of one chosen hex, to a maximum of 30 ft. added."
+    prerequisites: [{ kind: race, id: elf }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-gnome-shaman
+    name: "+1/6 new hex"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1/6 of a new shaman hex."
+    prerequisites: [{ kind: race, id: gnome }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-half-elf-shaman
+    name: "+1 cleric spell"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one cleric spell that isn't on the shaman list to the shaman's spells. It must be at least one level below the highest shaman spell level she can cast."
+    prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-half-orc-shaman
+    name: "+1 cleric spell"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one cleric spell that isn't on the shaman list to the shaman's spells. It must be at least one level below the highest shaman spell level she can cast."
+    prerequisites: [{ kind: race, id: half-orc }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-halfling-shaman
+    name: "+1/2 level for the spirit animal"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add 1/2 to the effective level of the spirit animal for its natural armor, Intelligence and special abilities."
+    prerequisites: [{ kind: race, id: halfling }, { kind: class, id: shaman }]
+    effects: []
+  - id: acg-favored-human-shaman
+    name: "+1 cleric spell"
+    groupId: favored-benefit
+    grantId: favored-benefit
+    favored: { perPicks: 1 }
+    note: "Add one cleric spell that isn't on the shaman list to the shaman's spells. It must be at least one level below the highest shaman spell level she can cast."
+    prerequisites: [{ kind: race, id: human }, { kind: class, id: shaman }]
+    effects: []

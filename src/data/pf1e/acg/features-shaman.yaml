@@ -1,0 +1,1129 @@
+# Pathfinder RPG Advanced Class Guide Shaman features, hexes and spirit abilities. See PROVENANCE.md.
+# Summaries are original wording. `shamanSpirit` marks a spirit ability; the spirit and the level decide when it applies.
+kind: features
+entries:
+  - id: shaman-orisons
+    name: "Orisons"
+    source: { kind: class, classId: shaman, featureId: shaman-orisons }
+    summary: "Prepare orisons each day and cast them without spending them."
+    effects: []
+  - id: shaman-spirit
+    name: "Spirit"
+    source: { kind: class, classId: shaman, featureId: shaman-spirit }
+    summary: "Bond with a spirit. It grants an ability now, a greater ability at 8th level, a true ability at 16th level and a manifestation at 20th level, adds its spells to spirit magic and its hexes to your hex choices."
+    effects: []
+  - id: shaman-spirit-animal
+    name: "Spirit animal"
+    source: { kind: class, classId: shaman, featureId: shaman-spirit-animal }
+    summary: "Gain a familiar, chosen as a wizard would, shaped by your spirit. You prepare spells by communing with it for an hour each day. If it dies you can't prepare spells or use spirit magic until you replace it in an 8-hour ritual costing 500 gp per shaman level."
+    effects: []
+  - id: shaman-spirit-magic
+    name: "Spirit magic"
+    source: { kind: class, classId: shaman, featureId: shaman-spirit-magic }
+    summary: "Each day, spontaneously cast one spell of each level you can cast from your spirit's list or your wandering spirit's list."
+    effects: []
+  - id: shaman-hex
+    name: "Hex"
+    source: { kind: class, classId: shaman, featureId: shaman-hex }
+    summary: "Learn a hex at 2nd level and at 4th, 8th, 10th, 12th, 16th, 18th and 20th level, from the shaman hexes or your spirit's hexes. Hex DC is 10 + half your level + Wis."
+    effects: []
+  - id: shaman-wandering-spirit
+    name: "Wandering spirit"
+    source: { kind: class, classId: shaman, featureId: shaman-wandering-spirit }
+    summary: "Each day when you prepare spells, bond with a second spirit. Gain its ability, from 12th level its greater ability and from 20th level its true ability, and add its spells to spirit magic. Its hexes don't join your hex choices."
+    effects: []
+  - id: shaman-wandering-hex
+    name: "Wandering hex"
+    source: { kind: class, classId: shaman, featureId: shaman-wandering-hex }
+    summary: "Each day when you prepare spells, gain one hex from your spirit or wandering spirit, two from 14th level. A hex from the wandering spirit ends when you bond with a different one."
+    effects: []
+  - id: shaman-hex-chant
+    name: "Chant"
+    source: { kind: option, optionIds: [shaman-hex-chant], levelOf: [shaman] }
+    type: Su
+    summary: "As a move action, add one round to your Charm, Evil Eye, Fortune, Fury and Misfortune effects on creatures within 30 ft. You can't also have the witch's Cackle."
+    witchHex:
+      tier: basic
+      action: "Move action"
+      range: "30 ft."
+    effects: []
+  - id: shaman-hex-charm
+    name: "Charm"
+    source: { kind: option, optionIds: [shaman-hex-charm], levelOf: [shaman] }
+    type: Su
+    summary: "Improve an animal or humanoid's attitude by one step, two from 8th level, for Wis rounds (minimum 1). Mind-affecting charm. The target can't be charmed this way again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-evil-eye
+    name: "Evil Eye"
+    source: { kind: option, optionIds: [shaman-hex-evil-eye], levelOf: [shaman] }
+    type: Su
+    summary: "A foe takes a −2 penalty (−4 from 8th level) on AC, ability checks, attack rolls, saves or skill checks, your choice, for 3 + Wis rounds. A successful save shortens it to 1 round. Mind-affecting."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will reduces to 1 round"
+    effects: []
+  - id: shaman-hex-fetish
+    name: "Fetish"
+    source: { kind: option, optionIds: [shaman-hex-fetish], levelOf: [shaman] }
+    type: Ex
+    summary: "Gain Craft Wondrous Item as a bonus feat and a +4 insight bonus on Spellcraft checks to identify magic items."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects:
+      - { kind: grant-feat, id: craft-wondrous-item }
+      - { kind: skill-modifier, skill: spellcraft, value: 4, bonusType: insight, vs: "to identify magic items" }
+  - id: shaman-hex-fortune
+    name: "Fortune"
+    source: { kind: option, optionIds: [shaman-hex-fortune], levelOf: [shaman] }
+    type: Su
+    summary: "A creature can roll one ability check, attack roll, save or skill check twice and take the better result, once per round, for 1 round (2 from 8th level, 3 from 16th). It can't benefit again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-fury
+    name: "Fury"
+    source: { kind: option, optionIds: [shaman-hex-fury], levelOf: [shaman] }
+    type: Su
+    summary: "A creature gains a +2 morale bonus on attack rolls and +2 resistance on saves against fear for Wis rounds. Both rise by 1 at 8th and 16th level. It can't benefit again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-healing
+    name: "Healing"
+    source: { kind: option, optionIds: [shaman-hex-healing], levelOf: [shaman] }
+    type: Su
+    summary: "Heal a touched creature as *cure light wounds*, or *cure moderate wounds* from 5th level. It can't benefit again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-misfortune
+    name: "Misfortune"
+    source: { kind: option, optionIds: [shaman-hex-misfortune], levelOf: [shaman] }
+    type: Su
+    summary: "A creature rolls twice and takes the worse result on ability checks, attack rolls, saves and skill checks for 1 round (2 from 8th level, 3 from 16th). It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-secret
+    name: "Secret"
+    source: { kind: option, optionIds: [shaman-hex-secret], levelOf: [shaman] }
+    type: Ex
+    summary: "Gain a metamagic feat you qualify for as a bonus feat. Record it with your feats."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-shapeshift
+    name: "Shapeshift"
+    source: { kind: option, optionIds: [shaman-hex-shapeshift], levelOf: [shaman] }
+    type: Su
+    summary: "Use *alter self* for a number of minutes a day equal to your level, in 1-minute steps. Changing shape is a standard action. *Beast shape* I, II, III and IV join it at 8th, 12th, 16th and 20th level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: minutes }
+    effects: []
+  - id: shaman-hex-tongues
+    name: "Tongues"
+    source: { kind: option, optionIds: [shaman-hex-tongues], levelOf: [shaman] }
+    type: Su
+    summary: "Use *comprehend languages* for a number of minutes a day equal to your level, or *tongues* from 5th level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: minutes }
+    effects: []
+  - id: shaman-hex-ward
+    name: "Ward"
+    source: { kind: option, optionIds: [shaman-hex-ward], levelOf: [shaman] }
+    type: Su
+    summary: "Another creature gains a +2 deflection bonus to AC and +2 resistance on saves until it is hit or fails a save. Both rise by 1 at 8th and 16th level. Only one ward at a time."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "One other creature"
+    effects: []
+  - id: shaman-hex-battle-master
+    name: "Battle Master"
+    source: { kind: option, optionIds: [shaman-hex-battle-master], levelOf: [shaman] }
+    type: Ex
+    summary: "Make one extra attack of opportunity each round. Gain Weapon Specialization at 8th level and Greater Weapon Focus at 16th in a weapon of your choice, ignoring prerequisites. Record the feats with your feats."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-battle-ward
+    name: "Battle Ward"
+    source: { kind: option, optionIds: [shaman-hex-battle-ward], levelOf: [shaman] }
+    type: Su
+    summary: "Ward a touched willing creature. The first attack against it gives +3 deflection AC, dropping by 1 with each later attack until it ends. Starts at +4 from 8th level and +5 from 16th. It can't be warded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-curse-of-suffering
+    name: "Curse of Suffering"
+    source: { kind: option, optionIds: [shaman-hex-curse-of-suffering], levelOf: [shaman] }
+    type: Su
+    summary: "For a number of rounds equal to your level, a creature takes 1 extra bleed damage from each bleed effect and regains only half the hit points from healing. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-eyes-of-battle
+    name: "Eyes of Battle"
+    source: { kind: option, optionIds: [shaman-hex-eyes-of-battle], levelOf: [shaman] }
+    type: Su
+    summary: "As a swift action, gain a +10 insight bonus on Perception to find invisible creatures within 30 ft. for 1 round, or ignore cover (not total cover) on your next attack. Uses a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Swift action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: day }
+    effects: []
+  - id: shaman-hex-hampering-hex
+    name: "Hampering Hex"
+    source: { kind: option, optionIds: [shaman-hex-hampering-hex], levelOf: [shaman] }
+    type: Su
+    summary: "A creature takes a −2 penalty to AC and CMD (−4 from 8th level) for a number of rounds equal to your level, or 1 round on a successful save. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will reduces to 1 round"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-bone-lock
+    name: "Bone Lock"
+    source: { kind: option, optionIds: [shaman-hex-bone-lock], levelOf: [shaman] }
+    type: Su
+    summary: "A creature is staggered for 1 round. From 8th level it lasts a number of rounds equal to your level, with a new save each round. From 16th level there are no saves after the first."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Fortitude negates"
+    effects: []
+  - id: shaman-hex-bone-ward
+    name: "Bone Ward"
+    source: { kind: option, optionIds: [shaman-hex-bone-ward], levelOf: [shaman] }
+    type: Su
+    summary: "A touched willing creature gains +2 deflection AC for a number of rounds equal to your level. +3 for 1 minute from 8th level, +4 for 1 hour from 16th. It can't be warded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-deathly-being
+    name: "Deathly Being"
+    source: { kind: option, optionIds: [shaman-hex-deathly-being], levelOf: [shaman] }
+    type: Su
+    summary: "Positive energy harms you and negative energy heals you as if you were undead (an undead shaman gains channel resistance instead). From 8th level, +4 on saves against death effects and energy drain. From 16th level, negative levels impose no penalties and fade after 24 hours."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, vs: "death effects and energy drain", minLevel: 8 }
+  - id: shaman-hex-fearful-gaze
+    name: "Fearful Gaze"
+    source: { kind: option, optionIds: [shaman-hex-fearful-gaze], levelOf: [shaman] }
+    type: Su
+    summary: "A creature is shaken for 1 round, frightened from 8th level, panicked from 16th. Mind-affecting fear. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-grave-sight
+    name: "Grave Sight"
+    source: { kind: option, optionIds: [shaman-hex-grave-sight], levelOf: [shaman] }
+    type: Su
+    summary: "See whether creatures within 30 ft. are alive, wounded, dying, dead or undead, poisoned or diseased. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-cinder-dance
+    name: "Cinder Dance"
+    source: { kind: option, optionIds: [shaman-hex-cinder-dance], levelOf: [shaman] }
+    type: Ex
+    summary: "Your base speed rises by 10 ft. Gain Nimble Moves at 5th level and Acrobatic Steps at 10th, ignoring prerequisites."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects:
+      - { kind: stat-modifier, stat: speed, value: 10 }
+  - id: shaman-hex-fire-nimbus
+    name: "Fire Nimbus"
+    source: { kind: option, optionIds: [shaman-hex-fire-nimbus], levelOf: [shaman] }
+    type: Su
+    summary: "A creature glows like a torch for a number of rounds equal to your level, can't benefit from concealment or invisibility and takes −2 on saves against fire. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-flame-curse
+    name: "Flame Curse"
+    source: { kind: option, optionIds: [shaman-hex-flame-curse], levelOf: [shaman] }
+    type: Su
+    summary: "A creature becomes vulnerable to fire until the end of your next turn, 1 round longer at 8th and 16th level. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-gaze-of-flames
+    name: "Gaze of Flames"
+    source: { kind: option, optionIds: [shaman-hex-gaze-of-flames], levelOf: [shaman] }
+    type: Su
+    summary: "See through fire, fog and smoke without penalty. From 7th level, look through a flame within 10 ft. per level as *clairvoyance*. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-ward-of-flames
+    name: "Ward of Flames"
+    source: { kind: option, optionIds: [shaman-hex-ward-of-flames], levelOf: [shaman] }
+    type: Su
+    summary: "The next creature to hit a touched willing creature in melee takes 1d6 fire damage + 1 per 2 levels. Lasts 1 minute or until used; one more attack at 8th and 16th level. It can't be warded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-enveloping-void
+    name: "Enveloping Void"
+    source: { kind: option, optionIds: [shaman-hex-enveloping-void], levelOf: [shaman] }
+    type: Su
+    summary: "An enemy sees light as two steps darker for a number of rounds equal to your level. Dim light or darkness becomes supernatural darkness. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-guiding-star
+    name: "Guiding Star"
+    source: { kind: option, optionIds: [shaman-hex-guiding-star], levelOf: [shaman] }
+    type: Su
+    summary: "Under an open night sky, know your location and add Wis to Cha on Charisma-based skill checks. Once a night outdoors, cast one spell as if Empowered, Extended, Silent or Still without changing its level or casting time."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-heavens-leap
+    name: "Heaven's Leap"
+    source: { kind: option, optionIds: [shaman-hex-heavens-leap], levelOf: [shaman] }
+    type: Su
+    summary: "Move yourself or an ally within 30 ft. as with *jester's jaunt*. The creature can't be moved again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-lure-of-the-heavens
+    name: "Lure of the Heavens"
+    source: { kind: option, optionIds: [shaman-hex-lure-of-the-heavens], levelOf: [shaman] }
+    type: Su
+    summary: "Leave no tracks. Hover 6 inches above the ground or liquid from 5th level. Fly for a number of minutes a day equal to your level, in 1-minute steps, from 10th level."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-starburn
+    name: "Starburn"
+    source: { kind: option, optionIds: [shaman-hex-starburn], levelOf: [shaman] }
+    type: Su
+    summary: "A creature takes 1d6 fire damage per 2 levels and glows for 1 round. A successful save halves the damage and prevents the glow. Uses a day equal to Cha (minimum 1), with 1d4 rounds between uses."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Fortitude half"
+    uses: { amount: { ability: cha, min: 1 }, per: day }
+    effects: []
+  - id: shaman-hex-deny-succor
+    name: "Deny Succor"
+    source: { kind: option, optionIds: [shaman-hex-deny-succor], levelOf: [shaman] }
+    type: Su
+    summary: "A creature can't be healed by cure spells or have conditions removed by spells for a number of rounds equal to half your level. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-enhanced-cures
+    name: "Enhanced Cures"
+    source: { kind: option, optionIds: [shaman-hex-enhanced-cures], levelOf: [shaman] }
+    type: Su
+    summary: "Your cure spells use your level, not the spell's cap, for their maximum bonus to healing."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-life-link
+    name: "Life Link"
+    source: { kind: option, optionIds: [shaman-hex-life-link], levelOf: [shaman] }
+    type: Su
+    summary: "Link to a creature within 30 ft. At the start of your turn, if it is 5 or more hit points below its maximum, it heals 5 and you take 5 damage. One link per level. Links end at death, past 100 ft., or as an immediate action."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+    effects: []
+  - id: shaman-hex-life-sight
+    name: "Life Sight"
+    source: { kind: option, optionIds: [shaman-hex-life-sight], levelOf: [shaman] }
+    type: Ex
+    summary: "See whether creatures within 30 ft. are alive, wounded, dying or dead, and whether they are confused, disabled, diseased, nauseated, poisoned, sickened or staggered. From 12th level, sense living creatures within 30 ft. as blindsight. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-arcane-enlightenment
+    name: "Arcane Enlightenment"
+    source: { kind: option, optionIds: [shaman-hex-arcane-enlightenment], levelOf: [shaman] }
+    type: Su
+    summary: "Add a number of sorcerer/wizard spells equal to Cha (minimum 1) to your shaman list, cast as divine spells with Wis-based DCs. They need Int 10 + the spell's level. Record them with the GM."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-benefit-of-wisdom
+    name: "Benefit of Wisdom"
+    source: { kind: option, optionIds: [shaman-hex-benefit-of-wisdom], levelOf: [shaman] }
+    type: Ex
+    summary: "Use Wis instead of Int on Intelligence-based skill checks."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects:
+      - { kind: ability-substitute, ability: wis, from: [int], target: skill, skill: appraise }
+      - { kind: ability-substitute, ability: wis, from: [int], target: skill, skill: craft }
+      - { kind: ability-substitute, ability: wis, from: [int], target: skill, skill: knowledge }
+      - { kind: ability-substitute, ability: wis, from: [int], target: skill, skill: linguistics }
+      - { kind: ability-substitute, ability: wis, from: [int], target: skill, skill: spellcraft }
+  - id: shaman-hex-brain-drain
+    name: "Brain Drain"
+    source: { kind: option, optionIds: [shaman-hex-brain-drain], levelOf: [shaman] }
+    type: Su
+    summary: "An intelligent enemy within 30 ft. takes 1d4 damage per 2 levels and its thoughts are yours for Cha rounds. Mind-affecting. The creature can't be targeted again for 24 hours after a successful use."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+    effects: []
+  - id: shaman-hex-confusion-curse
+    name: "Confusion Curse"
+    source: { kind: option, optionIds: [shaman-hex-confusion-curse], levelOf: [shaman] }
+    type: Ex
+    summary: "An intelligent creature within 30 ft. is confused for Cha rounds (minimum 1). It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-share-knowledge
+    name: "Share Knowledge"
+    source: { kind: option, optionIds: [shaman-hex-share-knowledge], levelOf: [shaman] }
+    type: Su
+    summary: "A willing ally within 30 ft. knows your languages and uses your Knowledge modifiers for Cha minutes. It can't benefit again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-entangling-curse
+    name: "Entangling Curse"
+    source: { kind: option, optionIds: [shaman-hex-entangling-curse], levelOf: [shaman] }
+    type: Su
+    summary: "A creature within 30 ft. is entangled for Cha rounds (minimum 1). It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Reflex negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-erosion-curse
+    name: "Erosion Curse"
+    source: { kind: option, optionIds: [shaman-hex-erosion-curse], levelOf: [shaman] }
+    type: Su
+    summary: "An object or construct within 30 ft. takes 1d6 damage per 2 levels, ignoring hardness and damage reduction. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Reflex half (attended objects)"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-friend-to-animals
+    name: "Friend to Animals"
+    source: { kind: option, optionIds: [shaman-hex-friend-to-animals], levelOf: [shaman] }
+    type: Su
+    summary: "Cast *summon nature's ally* spontaneously as a druid. Animals within 30 ft. gain a sacred bonus on saves equal to Cha."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-speak-with-animals
+    name: "Speak with Animals"
+    source: { kind: option, optionIds: [shaman-hex-speak-with-animals], levelOf: [shaman] }
+    type: Ex
+    summary: "Speak with one kind of animal, and one more kind per 3 levels."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-stormwalker
+    name: "Stormwalker"
+    source: { kind: option, optionIds: [shaman-hex-stormwalker], levelOf: [shaman] }
+    type: Su
+    summary: "Move through natural fog, rain, mist and snow without penalty, and through weather effects you created. From 10th level, see twice as far through them."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-crystal-sight
+    name: "Crystal Sight"
+    source: { kind: option, optionIds: [shaman-hex-crystal-sight], levelOf: [shaman] }
+    type: Ex
+    summary: "See through stone, earth or sand up to a number of feet equal to your level, or 1/12 that through metal. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-lodestone
+    name: "Lodestone"
+    source: { kind: option, optionIds: [shaman-hex-lodestone], levelOf: [shaman] }
+    type: Su
+    summary: "A creature within 30 ft. counts as carrying one load category heavier for a number of rounds equal to your level. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      save: "Will negates"
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-metal-curse
+    name: "Metal Curse"
+    source: { kind: option, optionIds: [shaman-hex-metal-curse], levelOf: [shaman] }
+    type: Su
+    summary: "A creature within 30 ft. takes −2 AC against metal weapons until the end of your next turn. The penalty grows by 2 and lasts 1 round longer at 8th and 16th level. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-stone-stability
+    name: "Stone Stability"
+    source: { kind: option, optionIds: [shaman-hex-stone-stability], levelOf: [shaman] }
+    type: Ex
+    summary: "+4 to CMD against bull rush and trip while standing on the ground. Gain Improved Trip at 5th level and Greater Trip at 10th, ignoring prerequisites."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, maneuvers: [bull-rush, trip], vs: "while standing on the ground" }
+  - id: shaman-hex-ward-of-stone
+    name: "Ward of Stone"
+    source: { kind: option, optionIds: [shaman-hex-ward-of-stone], levelOf: [shaman] }
+    type: Su
+    summary: "The next melee attack against a touched willing creature meets DR 5/adamantine. Lasts 1 minute or until used; one more attack at 8th and 16th level. It can't be warded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-beckoning-chill
+    name: "Beckoning Chill"
+    source: { kind: option, optionIds: [shaman-hex-beckoning-chill], levelOf: [shaman] }
+    type: Su
+    summary: "For 1 minute a creature within 30 ft. is entangled for 1 round whenever it takes cold damage, 1 round longer while already entangled. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-crashing-waves
+    name: "Crashing Waves"
+    source: { kind: option, optionIds: [shaman-hex-crashing-waves], levelOf: [shaman] }
+    type: Su
+    summary: "Water spells gain +1 caster level, +2 from 8th level, and damaging water spells can knock targets prone (Fortitude negates). From 16th level any damaging spell can."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-fluid-magic
+    name: "Fluid Magic"
+    source: { kind: option, optionIds: [shaman-hex-fluid-magic], levelOf: [shaman] }
+    type: Su
+    summary: "Prepare your spirit magic spells in ordinary slots. A prepared spell from a wandering spirit you leave becomes an empty slot. Track this preparation yourself."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-mists-shroud
+    name: "Mist's Shroud"
+    source: { kind: option, optionIds: [shaman-hex-mists-shroud], levelOf: [shaman] }
+    type: Su
+    summary: "A touched willing creature gains concealment as *blur* for 1 minute or until an attack misses it. One more miss at 8th and 16th level. It can't be shrouded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-water-sight
+    name: "Water Sight"
+    source: { kind: option, optionIds: [shaman-hex-water-sight], levelOf: [shaman] }
+    type: Su
+    summary: "See through fog and mist without penalty. Use a calm pool for *scrying* from 7th level and *greater scrying* from 15th. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-air-barrier
+    name: "Air Barrier"
+    source: { kind: option, optionIds: [shaman-hex-air-barrier], levelOf: [shaman] }
+    type: Su
+    summary: "Gain a +4 armor bonus to AC, +6 at 7th level and 2 more every 4 levels after. From 13th level, ranged attacks against you miss 50% of the time. Hours a day equal to your level, in 1-hour steps."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    state: { id: shaman-air-barrier, name: "Air barrier" }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[1, 4], [7, 6], [11, 8], [15, 10], [19, 12]] }, bonusType: armor, when: shaman-air-barrier }
+  - id: shaman-hex-sparking-aura
+    name: "Sparking Aura"
+    source: { kind: option, optionIds: [shaman-hex-sparking-aura], levelOf: [shaman] }
+    type: Su
+    summary: "A creature within 30 ft. sheds torchlight, loses concealment and invisibility, and takes Cha electricity damage when it hits with a metal melee weapon, for 1 round per 2 levels. It can't be targeted again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "30 ft."
+      cooldown: attempt
+    effects: []
+  - id: shaman-hex-vortex-spells
+    name: "Vortex Spells"
+    source: { kind: option, optionIds: [shaman-hex-vortex-spells], levelOf: [shaman] }
+    type: Su
+    summary: "A spell critical hit staggers the target for 1 round, 1d4 rounds from 11th level."
+    witchHex:
+      tier: basic
+      action: "Passive"
+    effects: []
+  - id: shaman-hex-wind-sight
+    name: "Wind Sight"
+    source: { kind: option, optionIds: [shaman-hex-wind-sight], levelOf: [shaman] }
+    type: Su
+    summary: "Ignore Perception penalties from wind and the first 100 ft. of distance. From 7th level, use *clairaudience/clairvoyance* along an open path of air. Rounds a day equal to your level."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Personal"
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-hex-wind-ward
+    name: "Wind Ward"
+    source: { kind: option, optionIds: [shaman-hex-wind-ward], levelOf: [shaman] }
+    type: Su
+    summary: "Ranged attacks against a touched willing creature miss 20% of the time for a number of rounds equal to your level, 1 minute per level from 8th level, 50% from 16th. It can't be warded again for 24 hours."
+    witchHex:
+      tier: basic
+      action: "Standard action"
+      range: "Touch"
+      cooldown: benefit
+    effects: []
+  - id: shaman-hex-cinder-dance-nimble-moves
+    name: "Cinder Dance: Nimble Moves"
+    source: { kind: option, optionIds: [shaman-hex-cinder-dance], levelOf: [shaman] }
+    minLevel: 5
+    summary: "Bonus feat from Cinder Dance."
+    effects: [{ kind: grant-feat, id: nimble-moves }]
+  - id: shaman-hex-cinder-dance-acrobatic-steps
+    name: "Cinder Dance: Acrobatic Steps"
+    source: { kind: option, optionIds: [shaman-hex-cinder-dance], levelOf: [shaman] }
+    minLevel: 10
+    summary: "Bonus feat from Cinder Dance."
+    effects: [{ kind: grant-feat, id: acrobatic-steps }]
+  - id: shaman-hex-stone-stability-improved-trip
+    name: "Stone Stability: Improved Trip"
+    source: { kind: option, optionIds: [shaman-hex-stone-stability], levelOf: [shaman] }
+    minLevel: 5
+    summary: "Bonus feat from Stone Stability."
+    effects: [{ kind: grant-feat, id: improved-trip }]
+  - id: shaman-hex-stone-stability-greater-trip
+    name: "Stone Stability: Greater Trip"
+    source: { kind: option, optionIds: [shaman-hex-stone-stability], levelOf: [shaman] }
+    minLevel: 10
+    summary: "Bonus feat from Stone Stability."
+    effects: [{ kind: grant-feat, id: greater-trip }]
+  - id: shaman-spirit-battle-ability
+    name: "Battle Spirit"
+    source: { kind: option, optionIds: [shaman-spirit-battle], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "You and allies within 30 ft. gain +1 morale on attack and weapon damage rolls, +2 from 8th level and +3 from 16th. Rounds a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: rounds }
+    state: { id: battle-spirit, name: "Battle spirit" }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { table: [[1, 1], [8, 2], [16, 3]] }, bonusType: morale, when: battle-spirit }
+      - { kind: stat-modifier, stat: damage, value: { table: [[1, 1], [8, 2], [16, 3]] }, bonusType: morale, when: battle-spirit }
+  - id: shaman-spirit-battle-greater
+    name: "Enemies' Bane"
+    source: { kind: option, optionIds: [shaman-spirit-battle], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "As a swift action, give a weapon you wield *bane* against a creature type for 1 minute; bane's extra damage becomes 4d6 if it already had that bane. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    effects: []
+  - id: shaman-spirit-battle-true
+    name: "Paragon of Battle"
+    source: { kind: option, optionIds: [shaman-spirit-battle], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "As a standard action, gain the effects of *enlarge person* and *deadly juggernaut* for 1 minute. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    effects: []
+  - id: shaman-spirit-battle-manifestation
+    name: "Battle manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-battle], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "As a full-round action, make a full attack and move your speed. Your critical hits ignore damage reduction, you gain +4 AC against critical confirmations, and you die only below negative hit points equal to twice your Constitution."
+    effects: []
+  - id: shaman-spirit-battle-animal
+    name: "Spirit animal (Battle)"
+    source: { kind: option, optionIds: [shaman-spirit-battle], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "+2 natural armor, or +2 to existing natural armor."
+    effects: []
+  - id: shaman-spirit-bones-ability
+    name: "Touch of the Grave"
+    source: { kind: option, optionIds: [shaman-spirit-bones], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A melee touch deals 1d4 negative energy damage + 1 per 2 levels, or heals an undead creature by as much. From 11th level your weapons count as unholy. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Damage, dice: { count: 1, sides: 4, bonus: { level: { divisor: 2 } } } }]
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "{dice} negative energy damage, or heals undead" }
+    effects: []
+  - id: shaman-spirit-bones-greater
+    name: "Shard Soul"
+    source: { kind: option, optionIds: [shaman-spirit-bones], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain DR 3/magic, 1 more per 4 levels after 8th. Three times a day, with 1d4 rounds between, a 10-ft. burst of bone deals 1d6 piercing damage per 2 levels (Reflex half)."
+    uses: { amount: { base: 3 }, per: day }
+    values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 6 } }]
+    effects:
+      - { kind: defense, defense: dr, label: magic, value: { table: [[8, 3], [12, 4], [16, 5], [20, 6]] } }
+  - id: shaman-spirit-bones-true
+    name: "Shedding Form"
+    source: { kind: option, optionIds: [shaman-spirit-bones], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "As a standard action, become incorporeal, and your weapon attacks gain ghost touch. Rounds a day equal to your level."
+    uses: { amount: { level: { multiplier: 1 } }, per: rounds }
+    effects: []
+  - id: shaman-spirit-bones-manifestation
+    name: "Bones manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-bones], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Cast *bleed* or *stabilize* as a free action once a round, stabilize automatically, cast *animate dead* at will without material components, and once a day use *power word kill* on a creature with 150 hit points or fewer."
+    effects: []
+  - id: shaman-spirit-bones-animal
+    name: "Spirit animal (Bones)"
+    source: { kind: option, optionIds: [shaman-spirit-bones], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Constant *blur* at the shaman's caster level."
+    effects: []
+  - id: shaman-spirit-flame-ability
+    name: "Touch of Flame"
+    source: { kind: option, optionIds: [shaman-spirit-flame], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A melee touch deals 1d6 fire damage + 1 per 2 levels. From 11th level your weapons count as flaming. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } } }]
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "{dice} fire damage" }
+    effects: []
+  - id: shaman-spirit-flame-greater
+    name: "Fiery Soul"
+    source: { kind: option, optionIds: [shaman-spirit-flame], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain fire resistance 10. Three times a day, with 1d4 rounds between, breathe a 15-ft. cone of fire for 1d4 per level (Reflex half)."
+    uses: { amount: { base: 3 }, per: day }
+    values: [{ label: Damage, dice: { count: { level: { multiplier: 1 } }, sides: 4 } }]
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: 10 }
+  - id: shaman-spirit-flame-true
+    name: "Elemental Form"
+    source: { kind: option, optionIds: [shaman-spirit-flame], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Once a day, as a standard action, become a Huge or smaller fire elemental as *elemental body IV* for 1 hour per level."
+    uses: { amount: { base: 1 }, per: day }
+    effects: []
+  - id: shaman-spirit-flame-manifestation
+    name: "Flame manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-flame], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Gain fire resistance 30. Apply Enlarge, Extend, Silent or Still Spell to fire spells without raising their level or casting time."
+    effects:
+      - { kind: defense, defense: resist, label: fire, value: 30 }
+  - id: shaman-spirit-flame-animal
+    name: "Spirit animal (Flame)"
+    source: { kind: option, optionIds: [shaman-spirit-flame], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Sheds candlelight in a harmless nimbus of flame. Immune to fire, vulnerable to cold."
+    effects: []
+  - id: shaman-spirit-heavens-ability
+    name: "Stardust"
+    source: { kind: option, optionIds: [shaman-spirit-heavens], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Sp
+    summary: "A creature within 30 ft. glows like a candle, loses concealment and invisibility, and takes −1 on attack rolls and sight-based Perception, 1 more at 4th level and every 4 levels after, for half your level in rounds. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Penalty, amount: { table: [[1, 1], [4, 2], [8, 3], [12, 4], [16, 5], [20, 6]] } }]
+    effects: []
+  - id: shaman-spirit-heavens-greater
+    name: "Void Adaptation"
+    source: { kind: option, optionIds: [shaman-spirit-heavens], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain darkvision 60 ft. (or 30 ft. more), see in supernatural darkness, stay under *endure elements* and stop needing to breathe."
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+  - id: shaman-spirit-heavens-true
+    name: "Phantasmagoric Display"
+    source: { kind: option, optionIds: [shaman-spirit-heavens], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Sp
+    summary: "Cast *prismatic wall* and *prismatic spray* once a day each at your level."
+    effects: []
+  - id: shaman-spirit-heavens-manifestation
+    name: "Heavens manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-heavens], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Add Wis to all saves, become immune to fear, stabilize automatically and confirm every critical threat. If you die you return 3 days later as a star child."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { ability: wis } }
+      - { kind: defense, defense: immunity, label: fear }
+  - id: shaman-spirit-heavens-animal
+    name: "Spirit animal (Heavens)"
+    source: { kind: option, optionIds: [shaman-spirit-heavens], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Its hide maps the night sky. Fly 5 ft., or +10 ft. to an existing fly speed."
+    effects: []
+  - id: shaman-spirit-life-ability
+    name: "Channel"
+    source: { kind: option, optionIds: [shaman-spirit-life], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "Channel positive energy as a cleric of your shaman level. Uses a day: 1 + Cha."
+    uses: { amount: { base: 1, ability: cha }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: cha }
+    values: [{ label: "Damage or healing", dice: { count: { level: { offset: 1, divisor: 2 } }, sides: 6 } }]
+    combat: { action: Standard, reach: "30-ft burst", effect: "{dice} healing to the living, or {dice} to undead (Will DC {dc} half)" }
+    effects: []
+  - id: shaman-spirit-life-greater
+    name: "Healer's Touch"
+    source: { kind: option, optionIds: [shaman-spirit-life], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "+4 on Heal checks. As a standard action, move up to half your speed and stabilize up to six dying creatures you touch."
+    effects:
+      - { kind: skill-modifier, skill: heal, value: 4 }
+  - id: shaman-spirit-life-true
+    name: "Quick Healing"
+    source: { kind: option, optionIds: [shaman-spirit-life], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Channel energy or cast a cure spell as a swift action. Uses a day: Cha."
+    uses: { amount: { ability: cha, min: 0 }, per: day }
+    effects: []
+  - id: shaman-spirit-life-manifestation
+    name: "Life manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-life], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Immune to bleed, death attacks, negative energy, exhaustion, fatigue, nausea and sickness. Ability damage and drain can't lower a score below 1, you pass massive-damage saves, and you die only below negative hit points equal to twice your Constitution."
+    effects:
+      - { kind: defense, defense: immunity, label: bleed }
+      - { kind: defense, defense: immunity, label: "death attacks" }
+      - { kind: defense, defense: immunity, label: "negative energy" }
+      - { kind: defense, defense: immunity, label: exhausted }
+      - { kind: defense, defense: immunity, label: fatigued }
+      - { kind: defense, defense: immunity, label: nauseated }
+      - { kind: defense, defense: immunity, label: sickened }
+  - id: shaman-spirit-life-animal
+    name: "Spirit animal (Life)"
+    source: { kind: option, optionIds: [shaman-spirit-life], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Fast healing 1, or +1 to existing fast healing."
+    effects: []
+  - id: shaman-spirit-lore-ability
+    name: "Monstrous Insight"
+    source: { kind: option, optionIds: [shaman-spirit-lore], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "As a standard action, identify a creature with a Knowledge check adding your level as insight, and gain +2 insight on attacks and AC against it for 1 minute. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    effects: []
+  - id: shaman-spirit-lore-greater
+    name: "Automatic Writing"
+    source: { kind: option, optionIds: [shaman-spirit-lore], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "After 10 minutes of meditation, receive a *divination* at 90% reliability. Once a day, one more at 12th, 16th and 20th level."
+    uses: { amount: { table: [[8, 1], [12, 2], [16, 3], [20, 4]] }, per: day }
+    effects: []
+  - id: shaman-spirit-lore-true
+    name: "Perfect Knowledge"
+    source: { kind: option, optionIds: [shaman-spirit-lore], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Ex
+    summary: "Gain the permanent benefit of *tongues* and a +10 competence bonus on Knowledge, Linguistics and Spellcraft checks."
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: 10, bonusType: competence }
+      - { kind: skill-modifier, skill: linguistics, value: 10, bonusType: competence }
+      - { kind: skill-modifier, skill: spellcraft, value: 10, bonusType: competence }
+  - id: shaman-spirit-lore-manifestation
+    name: "Lore manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-lore], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Take 20 on all Knowledge checks, trained or not, and cast *wish* once a day without its material component (no ability bonuses or costly spells)."
+    effects: []
+  - id: shaman-spirit-lore-animal
+    name: "Spirit animal (Lore)"
+    source: { kind: option, optionIds: [shaman-spirit-lore], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "+2 on initiative and +4 on Stealth."
+    effects: []
+  - id: shaman-spirit-nature-ability
+    name: "Storm Burst"
+    source: { kind: option, optionIds: [shaman-spirit-nature], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A creature within 30 ft. treats all foes as having concealment for 1 round + 1 per 4 levels. From 11th level your weapons count as thundering. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    effects: []
+  - id: shaman-spirit-nature-greater
+    name: "Spirit of Nature"
+    source: { kind: option, optionIds: [shaman-spirit-nature], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Below 0 hit points you stabilize and gain fast healing 1 for 1d4 rounds, fast healing 3 from 15th level."
+    effects: []
+  - id: shaman-spirit-nature-true
+    name: "Companion Animal"
+    source: { kind: option, optionIds: [shaman-spirit-nature], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Your spirit animal becomes an animal companion of your choice at your level as a druid, keeping its spirit animal abilities and Intelligence."
+    effects: []
+  - id: shaman-spirit-nature-manifestation
+    name: "Nature manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-nature], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Once a day, spin a cocoon for 8 hours and emerge as a plant, animal or humanoid of a new type, fully healed and cured, with your Hit Dice, saves and skills unchanged."
+    effects: []
+  - id: shaman-spirit-nature-animal
+    name: "Spirit animal (Nature)"
+    source: { kind: option, optionIds: [shaman-spirit-nature], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Moves through undergrowth and natural difficult terrain at normal speed. A flyer ignores Fly penalties from wind up to windstorm."
+    effects: []
+  - id: shaman-spirit-stone-ability
+    name: "Touch of Acid"
+    source: { kind: option, optionIds: [shaman-spirit-stone], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A melee touch deals 1d6 acid damage + 1 per 2 levels. From 11th level your weapons count as corrosive. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } } }]
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "{dice} acid damage" }
+    effects: []
+  - id: shaman-spirit-stone-greater
+    name: "Body of Earth"
+    source: { kind: option, optionIds: [shaman-spirit-stone], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain DR 2/adamantine, 1 more per 4 levels after 8th. Three times a day, with 1d4 rounds between, a 10-ft. burst of stone deals 1d6 piercing damage per 2 levels (Reflex half)."
+    uses: { amount: { base: 3 }, per: day }
+    values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 6 } }]
+    effects:
+      - { kind: defense, defense: dr, label: adamantine, value: { table: [[8, 2], [12, 3], [16, 4], [20, 5]] } }
+  - id: shaman-spirit-stone-true
+    name: "Elemental Form"
+    source: { kind: option, optionIds: [shaman-spirit-stone], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Once a day, as a standard action, become a Huge or smaller earth elemental as *elemental body IV* for 1 hour per level."
+    uses: { amount: { base: 1 }, per: day }
+    effects: []
+  - id: shaman-spirit-stone-manifestation
+    name: "Stone manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-stone], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Gain acid resistance 30. Apply Enlarge, Extend, Silent or Still Spell to acid and earth spells without raising their level or casting time."
+    effects:
+      - { kind: defense, defense: resist, label: acid, value: 30 }
+  - id: shaman-spirit-stone-animal
+    name: "Spirit animal (Stone)"
+    source: { kind: option, optionIds: [shaman-spirit-stone], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Looks like earth and gemstones. DR 5/adamantine."
+    effects: []
+  - id: shaman-spirit-waves-ability
+    name: "Wave Strike"
+    source: { kind: option, optionIds: [shaman-spirit-waves], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A melee touch deals 1d6 nonlethal damage + 1 per 2 levels and pushes the target 5 ft. without attacks of opportunity. From 11th level your melee weapons count as quenching. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } } }]
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "{dice} nonlethal damage and a 5-ft. push" }
+    effects: []
+  - id: shaman-spirit-waves-greater
+    name: "Fluid Mastery"
+    source: { kind: option, optionIds: [shaman-spirit-waves], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain a swim speed equal to your land speed and breathe water. Three times a day, with 1d4 rounds between, a 15-ft. cone of ice and water deals 1d4 cold per 2 levels and pushes 5 ft. (Reflex half, no push)."
+    uses: { amount: { base: 3 }, per: day }
+    values: [{ label: Damage, dice: { count: { level: { divisor: 2 } }, sides: 4 } }]
+    effects:
+      - { kind: defense, defense: movement, label: "Swim (land speed)" }
+  - id: shaman-spirit-waves-true
+    name: "Elemental Form"
+    source: { kind: option, optionIds: [shaman-spirit-waves], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Once a day, as a standard action, become a Huge or smaller water elemental as *elemental body IV* for 1 hour per level."
+    uses: { amount: { base: 1 }, per: day }
+    effects: []
+  - id: shaman-spirit-waves-manifestation
+    name: "Waves manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-waves], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Gain cold resistance 30. Apply Enlarge, Extend, Silent or Still Spell to cold and water spells without raising their level or casting time."
+    effects:
+      - { kind: defense, defense: resist, label: cold, value: 30 }
+  - id: shaman-spirit-waves-animal
+    name: "Spirit animal (Waves)"
+    source: { kind: option, optionIds: [shaman-spirit-waves], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Mobility as a bonus feat. Breathes water."
+    effects: []
+  - id: shaman-spirit-wind-ability
+    name: "Shocking Touch"
+    source: { kind: option, optionIds: [shaman-spirit-wind], levelOf: [shaman] }
+    shamanSpirit: ability
+    type: Su
+    summary: "A melee touch deals 1d6 electricity damage + 1 per 2 levels. From 11th level your weapons count as shocking. Uses a day: 3 + Cha."
+    uses: { amount: { base: 3, ability: cha, min: 0 }, per: day }
+    values: [{ label: Damage, dice: { count: 1, sides: 6, bonus: { level: { divisor: 2 } } } }]
+    combat: { action: Standard, reach: Touch, attack: melee-touch, effect: "{dice} electricity damage" }
+    effects: []
+  - id: shaman-spirit-wind-greater
+    name: "Spark Soul"
+    source: { kind: option, optionIds: [shaman-spirit-wind], levelOf: [shaman] }
+    shamanSpirit: greater
+    type: Su
+    summary: "Gain electricity resistance 10. Three times a day, with 1d4 rounds between, a 20-ft. line of sparks deals 1d4 electricity per level (Reflex half)."
+    uses: { amount: { base: 3 }, per: day }
+    values: [{ label: Damage, dice: { count: { level: { multiplier: 1 } }, sides: 4 } }]
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: 10 }
+  - id: shaman-spirit-wind-true
+    name: "Elemental Form"
+    source: { kind: option, optionIds: [shaman-spirit-wind], levelOf: [shaman] }
+    shamanSpirit: "true"
+    type: Su
+    summary: "Once a day, as a standard action, become a Huge or smaller lightning elemental as *elemental body IV* for 1 hour per level."
+    uses: { amount: { base: 1 }, per: day }
+    effects: []
+  - id: shaman-spirit-wind-manifestation
+    name: "Wind manifestation"
+    source: { kind: option, optionIds: [shaman-spirit-wind], levelOf: [shaman] }
+    shamanSpirit: manifestation
+    type: Su
+    summary: "Gain electricity resistance 30. Apply Enlarge, Extend, Silent or Still Spell to air and electricity spells without raising their level or casting time."
+    effects:
+      - { kind: defense, defense: resist, label: electricity, value: 30 }
+  - id: shaman-spirit-wind-animal
+    name: "Spirit animal (Wind)"
+    source: { kind: option, optionIds: [shaman-spirit-wind], levelOf: [shaman] }
+    shamanSpirit: animal
+    summary: "Sheds candlelight and crackles harmlessly. Electricity resistance 10."
+    effects: []

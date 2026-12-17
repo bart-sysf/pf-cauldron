@@ -132,9 +132,12 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
     option.grantId !== undefined && option.grantId !== grantId && animalCompanionGrants.includes(option.grantId) && priorFeatures.has(option.id));
   const result = catalog.choiceGrants.flatMap((grant): LevelGrant[] => {
     if (animalCompanionGrants.includes(grant.id) && companionPicked(grant.id)) return [];
-    if (grant.id === 'witch-familiar' && ['wizard-bond-familiar', 'sorcerer-bond-familiar', 'magus-arcana-familiar']
+    if (grant.id === 'witch-familiar' && ['wizard-bond-familiar', 'sorcerer-bond-familiar', 'magus-arcana-familiar', 'shaman-spirit-animal']
       .some((id) => priorFeatures?.has(id))) return [];
-    if ((grant.id === 'wizard-familiar' || grant.id === 'sorcerer-familiar') && priorFeatures?.has('witch-familiar-bond')) return [];
+    if ((grant.id === 'wizard-familiar' || grant.id === 'sorcerer-familiar')
+      && (priorFeatures?.has('witch-familiar-bond') || priorFeatures?.has('shaman-spirit-animal'))) return [];
+    if (grant.id === 'shaman-spirit-animal' && ['wizard-bond-familiar', 'sorcerer-bond-familiar', 'magus-arcana-familiar', 'witch-familiar-bond']
+      .some((id) => priorFeatures?.has(id))) return [];
     const trigger = grant.trigger;
     if (!trigger || (grant.owner?.kind === 'class' && grant.owner.id !== characterClass.id)) return [];
     const subject = trigger.kind === 'class-level' ? characterClass.id : 'character';

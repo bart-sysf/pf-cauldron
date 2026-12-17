@@ -507,7 +507,7 @@ entries:
     prerequisites:
       - { kind: minimum-ability, ability: int, value: 13 }
       - { kind: minimum-ability, ability: cha, value: 13 }
-      - { kind: any-of, rules: [{ kind: class-feature, id: witch-familiar-bond }, { kind: class-feature, id: wizard-bond-familiar }, { kind: class-feature, id: sorcerer-bond-familiar }, { kind: class-feature, id: magus-arcana-familiar }], label: "a familiar" }
+      - { kind: any-of, rules: [{ kind: class-feature, id: witch-familiar-bond }, { kind: class-feature, id: wizard-bond-familiar }, { kind: class-feature, id: sorcerer-bond-familiar }, { kind: class-feature, id: magus-arcana-familiar }, { kind: class-feature, id: shaman-spirit-animal }], label: "a familiar" }
     effects: []
   - id: extra-arcana
     name: "Extra Arcana"

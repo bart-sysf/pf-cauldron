@@ -470,6 +470,8 @@ const feature = z.strictObject({
     save: z.string().trim().min(1).optional(),
     cooldown: z.enum(['attempt', 'benefit', 'successful-save']).optional(),
   }).optional(),
+  /** A Shaman spirit's ability tier. The spirit and the level that applies decide when it is active. */
+  shamanSpirit: z.enum(['ability', 'greater', 'true', 'manifestation', 'animal']).optional(),
   minLevel: effectLevel.optional(),
   type: z.enum(['Ex', 'Su', 'Sp']).optional(),
   summary: z.string().trim().min(1),
@@ -1000,6 +1002,11 @@ const witchSpellGrant = z.strictObject({
   choice: id.optional(),
   note: z.string().trim().min(1).optional(),
 }).refine(({ at, level }) => at === 2 * level, 'Patron grants unlock at twice their spell level.');
+const shamanSpiritSpell = z.strictObject({
+  level: z.number().int().min(1).max(9),
+  spell: id,
+  note: z.string().trim().min(1).optional(),
+});
 const alignment = z.enum(alignmentNames);
 const deity = z.strictObject({
   ...entity,
@@ -1145,7 +1152,8 @@ export const documentSchema = z.discriminatedUnion('kind', [
     bloodlines: spellGrantMap.optional(),
     oracle: z.record(id, z.array(oracleSpellGrant)).optional(),
     witch: z.record(id, z.array(witchSpellGrant)).optional(),
-  }).refine(({ domains, bloodlines, oracle, witch }) => domains || bloodlines || oracle || witch, {
-    error: 'Expected at least one of domains, bloodlines, oracle, or witch.',
+    shaman: z.record(id, z.array(shamanSpiritSpell)).optional(),
+  }).refine(({ domains, bloodlines, oracle, witch, shaman }) => domains || bloodlines || oracle || witch || shaman, {
+    error: 'Expected at least one of domains, bloodlines, oracle, witch, or shaman.',
   }),
 ]);
