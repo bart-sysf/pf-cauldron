@@ -1,12 +1,13 @@
-import type { Catalog, Item } from '../catalog/types';
+import { abilityNames, type Catalog, type Item } from '../catalog/types';
 import { emptySession, type CharacterChoices, type InventoryEntry, type TableSession } from './character';
 import { use, type Ids, type Outcome } from './inventory';
 import { setRounds, toggleEffect } from './session';
 import { buffForSpell } from './spell-casting';
 
 type TableItemUse = Outcome<
-  | { session?: never; effectName?: never }
-  | { session: TableSession; effectName: string }
+  | { session?: never; effectName?: never; inherentBonuses?: never }
+  | { session: TableSession; effectName: string; inherentBonuses?: never }
+  | { session?: never; inherentBonuses: NonNullable<CharacterChoices['inherentBonuses']>; effectName: string }
 >;
 
 function effectForItem(catalog: Catalog, item: Item, entry: InventoryEntry) {
@@ -33,6 +34,15 @@ export function useTableItem(catalog: Catalog, choices: CharacterChoices, key: s
   const spent = use(inventory, catalog, key, ids);
   if (!spent.ok || !entry || !item) return spent;
 
+  if (item.type === 'gear' && item.inherent) {
+    const { ability, value } = item.inherent;
+    const log = spent.inventory.log.slice();
+    log[log.length - 1] = { ...log[log.length - 1], tableEffect: true };
+    return {
+      ok: true, inventory: { ...spent.inventory, log }, inherentBonuses: [...choices.inherentBonuses ?? [], { itemId: item.id, ability, value }],
+      effectName: `+${value} inherent ${abilityNames[ability]}`,
+    };
+  }
   const effect = effectForItem(catalog, item, entry);
   if (!effect) return spent;
   const { condition: { id, name }, rounds } = effect;

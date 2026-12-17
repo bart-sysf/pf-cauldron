@@ -4,8 +4,8 @@ import { reconcileActivations } from '../engine/activation';
 import { dismiss, flash } from './useFlash';
 import type { TableProps } from './useTable';
 
-type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns' | 'crafting' | 'companion'>;
-const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns', 'crafting', 'companion'] as const;
+type Undoable = Pick<CharacterChoices, 'session' | 'activeStates' | 'inventory' | 'spells' | 'trackTurns' | 'crafting' | 'companion' | 'inherentBonuses'>;
+const keys = ['session', 'activeStates', 'inventory', 'spells', 'trackTurns', 'crafting', 'companion', 'inherentBonuses'] as const;
 
 // One step of undo for the whole table: starting a turn, casting, drawing or an HP change. A newer change replaces it.
 let lastFlash: number | undefined;

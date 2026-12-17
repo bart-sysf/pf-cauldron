@@ -8,6 +8,7 @@ import {
   assignRoll, generateRolls, pointBuyCosts, requiresAbilityMethodConfirmation, resetPointBuy,
   setPointBuyBudget, setPointBuyScore, switchAbilityMethod, type AbilityMethod, type PointBuyBudget,
 } from '../engine/ability-generation';
+import { coreCatalog } from '../catalog/core';
 import { abilities, abilityNames, type CharacterChoices, type evaluateCharacter } from '../engine/character';
 
 const choices = defineModel<CharacterChoices>({ required: true });
@@ -69,6 +70,12 @@ function adjust(ability: AbilityId, change: number, apply: boolean) {
 function setScore(ability: AbilityId, event: Event) {
   const input = event.target as HTMLInputElement;
   choices.value.baseScores[ability] = Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber;
+}
+
+const bookName = (itemId: string) => coreCatalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
+function removeInherent(index: number) {
+  const next = (choices.value.inherentBonuses ?? []).filter((_, at) => at !== index);
+  if (next.length) choices.value.inherentBonuses = next; else delete choices.value.inherentBonuses;
 }
 
 function signed(value: number | null) {
@@ -171,5 +178,14 @@ function signed(value: number | null) {
         </template>
       </tbody>
     </table>
+    <template v-if="choices.inherentBonuses?.length">
+      <h3 class="skill-heading">Inherent bonuses</h3>
+      <ul class="inv-list inherent-list">
+        <li v-for="(bonus, index) in choices.inherentBonuses" :key="`${bonus.itemId}:${index}`">
+          <span class="inv-main">{{ bookName(bonus.itemId) }}: +{{ bonus.value }} {{ abilityNames[bonus.ability] }}</span>
+          <button type="button" class="button button-secondary" :aria-label="`Remove ${bookName(bonus.itemId)}`" @click="removeInherent(index)">Remove</button>
+        </li>
+      </ul>
+    </template>
   </section>
 </template>

@@ -139,7 +139,7 @@ function exposed() {
           <span class="inv-actions">
             <button v-if="appliesToWeapon(item)" type="button" class="button button-secondary" :aria-label="`Apply ${name(entry)} to a weapon`"
               @click="applying = entry">Apply to weapon</button>
-            <button type="button" class="button button-secondary" :aria-label="`Use one ${name(entry)}`" @click="useOne(entry.key)">Use one</button>
+            <button type="button" class="button button-secondary" :aria-label="`${item.type === 'gear' && item.inherent ? 'Read' : 'Use one'} ${name(entry)}`" @click="useOne(entry.key)">{{ item.type === 'gear' && item.inherent ? 'Read' : 'Use one' }}</button>
           </span>
         </li>
       </ul>

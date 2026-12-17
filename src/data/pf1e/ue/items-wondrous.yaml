@@ -35,6 +35,25 @@ entries:
     weight: 1
     note: "Command once per day to summon a hero's spirit that acts like an unseen servant. Its telepathic advice grants +1 insight on saves while it remains active."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: hero
+        name: "Summon the hero's spirit"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "Command once per day to summon a hero's spirit that acts like an unseen servant. Its telepathic advice grants +1 insight on saves while it remains active."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Belt of fallen heroes"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: saves, value: 1, bonusType: insight }
   - id: belt-of-foraging
     name: "Belt of foraging"
     type: wondrous
@@ -174,6 +193,26 @@ entries:
     weight: 2
     note: "Command once per day for merfolk form for up to 12 hours. Breathe water, gain +2 natural armor and swim 30 ft., with land speed reduced to 5 ft."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: merform
+        name: "Merfolk form"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "Command once per day for merfolk form for up to 12 hours. Breathe water, gain +2 natural armor and swim 30 ft., with land speed reduced to 5 ft."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Merform belt"
+                duration: { kind: rounds, rounds: 7200 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: 2, bonusType: natural }
+                  - { kind: defense, defense: movement, label: Swim, value: 30 }
   - id: meridian-belt
     name: "Meridian belt"
     type: wondrous
@@ -361,7 +400,8 @@ entries:
     price: 460000
     weight: 1
     note: "Serve as a divine focus and gain +3 competence on Cha checks to influence creatures of your or your deity's alignment. Use bless and sanctuary (DC 11) once daily each, and gain an extra orison."
-    effects: []
+    effects:
+      - { kind: ability-check, ability: cha, value: 3, bonusType: competence, vs: "to influence creatures of your or your deity's alignment" }
   - id: corset-of-dire-witchcraft
     name: "Corset of dire witchcraft"
     type: wondrous
@@ -379,6 +419,24 @@ entries:
     weight: 1
     note: "As a free action, compress as with squeeze for up to 10 rounds per day, gaining +5 on Escape Artist while compressed."
     effects: []
+    activationResources:
+      rounds: { kind: round-pool, capacity: 10, reset: rest }
+    activations:
+      - id: squeeze
+        name: "Compress"
+        action: { kind: free }
+        placement: worn
+        rules: "As a free action, compress as with squeeze for up to 10 rounds per day, gaining +5 on Escape Artist while compressed."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Corset of the vishkanya"
+                duration: { kind: round-pool, resource: rounds }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: escape-artist, value: 5 }
   - id: eidolon-anchoring-harness
     name: "Eidolon anchoring harness"
     type: wondrous
@@ -421,7 +479,10 @@ entries:
     price: 7500000
     weight: 1
     note: "Disguises armor as clothing as if glamered. A bard also gains SR 18, +4 resistance on saves and +2 enhancement on caster level checks against spell resistance."
-    effects: []
+    effects:
+      - { kind: defense, defense: sr, label: "SR (bards only)", value: 18 }
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: resistance, vs: "as a bard" }
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: enhancement, vs: "as a bard" }
   - id: robe-of-bones
     name: "Robe of bones"
     type: wondrous
@@ -679,7 +740,10 @@ entries:
     price: 600000
     weight: 3
     note: "Gain +1 morale on your first weapon attack and damage against prey tracked in the last 24 hours, or +2 if it is flat-footed. Gain +4 to confirm critical hits against tracked favored enemies."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: morale, vs: "on your first weapon attack against prey tracked in the last 24 hours (+2 when it is flat-footed)" }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: morale, vs: "on your first weapon attack against prey tracked in the last 24 hours (+2 when it is flat-footed)" }
+      - { kind: stat-modifier, stat: attack, value: 4, vs: "to confirm critical hits against tracked favored enemies" }
   - id: arachnid-goggles
     name: "Arachnid goggles"
     type: wondrous
@@ -784,7 +848,8 @@ entries:
     price: 1200000
     weight: 0
     note: "On first seeing a visual figment, immediately attempt any normally allowed disbelief save. If you fail and later interact with it, gain +4 competence on your next disbelief save."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: will, value: 4, bonusType: competence, vs: "on your next disbelief save after failing against a figment you interact with" }
   - id: mindmasters-eyes
     name: "Mindmaster's eyes"
     type: wondrous
@@ -842,7 +907,8 @@ entries:
     price: 300000
     weight: 0
     note: "Read unfamiliar written languages as with comprehend languages. Identify forgeries untrained with +5 on Linguistics checks for that purpose."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 5, vs: "to identify forgeries, even untrained" }
   - id: swordmasters-blindfold
     name: "Swordmaster's blindfold"
     type: wondrous
@@ -917,7 +983,10 @@ entries:
     price: 4600000
     weight: 0.5
     note: "Gain +10 competence on Perception to locate floor traps within 10 ft., and to AC and Reflex against them. Command find traps once per day."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 10, bonusType: competence, vs: "to locate floor traps within 10 ft." }
+      - { kind: stat-modifier, stat: ac, value: 10, bonusType: competence, vs: "against floor traps" }
+      - { kind: stat-modifier, stat: ref, value: 10, bonusType: competence, vs: "against floor traps" }
   - id: burglar-boots-minor
     name: "Burglar boots, minor"
     type: wondrous
@@ -1188,6 +1257,22 @@ entries:
     weight: 0
     note: "Touch a foe with the removed glove to gain +1 morale to hit them and impose −1 on their attacks against you for 1 minute. The duel ends early if anyone else attacks them."
     effects: []
+    activations:
+      - id: challenge
+        name: "Challenge a foe"
+        action: { kind: standard }
+        placement: worn
+        rules: "Touch a foe with the removed glove to gain +1 morale to hit them and impose −1 on their attacks against you for 1 minute. The duel ends early if anyone else attacks them."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Challenger's gloves"
+                duration: { kind: rounds, rounds: 10 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, end-encounter, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: attack, value: 1, bonusType: morale, vs: "against the challenged foe" }
   - id: claws-of-the-ice-bear
     name: "Claws of the ice bear"
     type: wondrous
@@ -1234,7 +1319,9 @@ entries:
     price: 800000
     weight: 0.5
     note: "Gain +2 morale on unarmed or natural attacks and maneuvers against at-will shapeshifters. While grappled, they need a higher concentration check to change, and pinning one can force a natural form."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: morale, vs: "with unarmed or natural attacks against at-will shapeshifters" }
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: morale, vs: "against at-will shapeshifters" }
   - id: gauntlet-of-rust-greater
     name: "Gauntlet of rust, greater"
     type: wondrous
@@ -1251,6 +1338,10 @@ entries:
     weight: 1
     note: "Gain +2 on a single type of combat maneuver chosen when the gauntlets were made."
     effects: []
+    pick:
+      kind: maneuver
+      effects:
+        - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [chosen] }
   - id: gauntlets-of-the-weaponmaster
     name: "Gauntlets of the weaponmaster"
     type: wondrous
@@ -1566,7 +1657,8 @@ entries:
     price: 540000
     weight: 1
     note: "An extra attack bought with ki gains +1 insight to hit, or +2 with a ki focus weapon. Ignore ki block and similar effects that deny use of your ki points."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: insight, vs: "on the extra attack bought with ki (+2 with a ki focus weapon)" }
   - id: headband-of-knucklebones
     name: "Headband of knucklebones"
     type: wondrous
@@ -1612,7 +1704,8 @@ entries:
     price: 4000000
     weight: 1
     note: "Gain +2 competence on Charisma checks with your creature type, or +5 with your own subtype if humanoid. Use unnatural lust once per day for 10 minutes."
-    effects: []
+    effects:
+      - { kind: ability-check, ability: cha, value: 2, bonusType: competence, vs: "with your creature type (+5 with your own humanoid subtype)" }
   - id: headband-of-unshakeable-resolve
     name: "Headband of unshakeable resolve"
     type: wondrous
@@ -1698,7 +1791,9 @@ entries:
     price: 1200000
     weight: 0
     note: "Use this third eye if your ordinary eyes stop working or are closed. When relying on it alone, take −2 on ranged attacks and gain +2 insight on saves against gazes."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: -2, vs: "when relying on the veiled eye alone" }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: insight, vs: "against gazes, when relying on the veiled eye alone" }
   - id: winter-wolf-headband
     name: "Winter wolf headband"
     type: wondrous
@@ -1791,7 +1886,10 @@ entries:
     price: 15000000
     weight: 5
     note: "Speak Celestial, command detect evil at will and tongues 1/day, add +1 CL to good effects and +5 sacred on Knowledge (planes) about good or evil outsiders. Other heaven regalia adds powers."
-    effects: []
+    effects:
+      - { kind: language, id: celestial }
+      - { kind: skill-modifier, skill: knowledge-planes, value: 5, bonusType: sacred, vs: "on good or evil outsiders" }
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "for good effects" }
   - id: crown-of-swords
     name: "Crown of swords"
     type: wondrous
@@ -1853,7 +1951,10 @@ entries:
     price: 850000
     weight: 3
     note: "Gain a magic gore (1d6 Medium, 1d4 Small), cold-weather endure elements and +5 competence on Handle Animal, Ride and wild empathy with elephant-like animals."
-    effects: []
+    effects:
+      - { kind: natural-attack, id: mammoth-gore, name: Gore, damage: { small: "1d4", medium: "1d6" }, damageType: P }
+      - { kind: skill-modifier, skill: handle-animal, value: 5, bonusType: competence, vs: "with elephant-like animals" }
+      - { kind: skill-modifier, skill: ride, value: 5, bonusType: competence, vs: "with elephant-like animals" }
   - id: howling-helm
     name: "Howling helm"
     type: wondrous
@@ -1861,7 +1962,8 @@ entries:
     price: 2260000
     weight: 2
     note: "Speak with canines and gain +2 competence to influence related magical beasts. Howl up to 3/day to demoralize hearing foes within 30 ft. and summon 1d3 wolves next turn for 5 rounds."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: competence, vs: "to influence canine magical beasts" }
   - id: iron-circlet-of-guarded-souls
     name: "Iron circlet of guarded souls"
     type: wondrous
@@ -1898,6 +2000,27 @@ entries:
     weight: 0
     note: "As a swift action, encourage yourself or an ally within 30 ft. for +2 morale on attacks, saves and skill and ability checks until your next turn. Each creature can benefit once per day."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: encourage
+        name: "Encourage yourself"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "As a swift action, encourage yourself or an ally within 30 ft. for +2 morale on attacks, saves and skill and ability checks until your next turn. Each creature can benefit once per day."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Laurel of command"
+                duration: { kind: turn-boundary, boundary: start }
+                clock: owner-turn
+                expiry: [deactivate, lose-placement, end-encounter, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: attack, value: 2, bonusType: morale }
+                  - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale }
+                  - { kind: skill-modifier, skill: all, value: 2, bonusType: morale }
   - id: magicians-hat
     name: "Magician's hat"
     type: wondrous
@@ -1913,7 +2036,8 @@ entries:
     price: 1000000
     weight: 1
     note: "You are blind while wearing the mask. After 10 minutes of wear, gain +10 competence on all Knowledge checks."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: 10, bonusType: competence }
   - id: mask-of-stony-demeanor
     name: "Mask of stony demeanor"
     type: wondrous
@@ -1921,7 +2045,10 @@ entries:
     price: 50000
     weight: 4
     note: "Gain +10 competence on Bluff to lie and +5 to feint, but take −5 on Bluff to pass a secret message."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 10, bonusType: competence, vs: "to lie" }
+      - { kind: skill-modifier, skill: bluff, value: 5, bonusType: competence, vs: "to feint" }
+      - { kind: skill-modifier, skill: bluff, value: -5, vs: "to pass a secret message" }
   - id: mask-of-the-krenshar
     name: "Mask of the krenshar"
     type: wondrous
@@ -1965,7 +2092,9 @@ entries:
     price: 1800000
     weight: 2
     note: "Divine casters gain +5 competence on Diplomacy and Knowledge (religion), and can command one commune question of their deity daily and touch a target to use atonement weekly."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 5, bonusType: competence }
+      - { kind: skill-modifier, skill: knowledge-religion, value: 5, bonusType: competence }
   - id: plague-mask
     name: "Plague mask"
     type: wondrous
@@ -2104,7 +2233,12 @@ entries:
     price: 600000
     weight: 0.5
     note: "Speak Gnome and gain +4 competence on Charisma checks with gnomes, +2 with fey and −2 with others. Nongnomes also gain low-light vision and four daily spell-like abilities."
-    effects: []
+    effects:
+      - { kind: language, id: gnome }
+      - { kind: ability-check, ability: cha, value: 4, bonusType: competence, vs: "with gnomes" }
+      - { kind: ability-check, ability: cha, value: 2, bonusType: competence, vs: "with fey" }
+      - { kind: ability-check, ability: cha, value: -2, vs: "with others" }
+      - { kind: defense, defense: sense, label: Low-light vision }
   - id: forge-fist-amulet
     name: "Forge fist amulet"
     type: wondrous
@@ -2162,7 +2296,8 @@ entries:
     price: 350000
     weight: 0
     note: "Gain +10 on Bluff when imitating a voice. Once per day, use ventriloquism for up to 5 minutes."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 10, vs: "when imitating a voice" }
   - id: necklace-of-netted-stars
     name: "Necklace of netted stars"
     type: wondrous
@@ -2347,6 +2482,26 @@ entries:
     weight: 1
     note: "Feather fall activates after a fall of more than 5 ft. Once daily, spread the cape to take eagle form for 10 minutes, flying at 80 ft. and gaining +5 competence on Perception."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: eagle
+        name: "Eagle form"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "Feather fall activates after a fall of more than 5 ft. Once daily, spread the cape to take eagle form for 10 minutes, flying at 80 ft. and gaining +5 competence on Perception."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Eagle cape"
+                duration: { kind: rounds, rounds: 100 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: Fly, value: 80 }
+                  - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence }
   - id: gunfighters-poncho
     name: "Gunfighter's poncho"
     type: wondrous
@@ -2364,6 +2519,33 @@ entries:
     weight: 1
     note: "Wear bright side out for +5 competence on Bluff or reverse as a move action for +5 competence on Stealth. Both sides grant continuous liberating command."
     effects: []
+    activations:
+      - id: side
+        name: "Wear a side out"
+        action: { kind: move }
+        placement: worn
+        rules: "Wear bright side out for +5 competence on Bluff or reverse as a move action for +5 competence on Stealth. Both sides grant continuous liberating command."
+        outcomes:
+          - id: bright
+            name: "Bright side"
+            effects:
+              - target: self
+                label: "Highwayman's cape: Bright side"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: bluff, value: 5, bonusType: competence }
+          - id: dark
+            name: "Reversed"
+            effects:
+              - target: self
+                label: "Highwayman's cape: Reversed"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: stealth, value: 5, bonusType: competence }
   - id: hunters-cloak
     name: "Hunter's cloak"
     type: wondrous
@@ -2476,7 +2658,8 @@ entries:
     price: 1600000
     weight: 1
     note: "Become a venerable woman of your race without age modifiers. Gain +4 circumstance on Charisma checks to appear harmless or in need (+8 with children), and count as a hag for a covey."
-    effects: []
+    effects:
+      - { kind: ability-check, ability: cha, value: 4, bonusType: circumstance, vs: "to appear harmless or in need (+8 with children)" }
   - id: shield-cloak
     name: "Shield cloak"
     type: wondrous
@@ -2510,6 +2693,24 @@ entries:
     weight: 1
     note: "Freeze as a move action for DR 10/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
     effects: []
+    activations:
+      - id: freeze
+        name: "Freeze"
+        action: { kind: move }
+        placement: worn
+        rules: "Freeze as a move action for DR 10/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Stone cloak, major"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: dr, label: adamantine, value: 10 }
+                  - { kind: skill-modifier, skill: stealth, value: 5, bonusType: circumstance }
+                  - { kind: combat-flag, flag: denied-dex }
   - id: stone-cloak-minor
     name: "Stone cloak, minor"
     type: wondrous
@@ -2518,6 +2719,24 @@ entries:
     weight: 1
     note: "Freeze as a move action for DR 5/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
     effects: []
+    activations:
+      - id: freeze
+        name: "Freeze"
+        action: { kind: move }
+        placement: worn
+        rules: "Freeze as a move action for DR 5/adamantine and +5 circumstance to Stealth. You lose Dex to AC and can only take free actions, including to dismiss it."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Stone cloak, minor"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: dr, label: adamantine, value: 5 }
+                  - { kind: skill-modifier, skill: stealth, value: 5, bonusType: circumstance }
+                  - { kind: combat-flag, flag: denied-dex }
   - id: stonemist-cloak
     name: "Stonemist cloak"
     type: wondrous
@@ -2534,7 +2753,8 @@ entries:
     price: 1400000
     weight: 1
     note: "Command once per day to sprout two tentacles for 1 minute. They have 10-ft. reach and grab, deal 1d6 bludgeoning at Medium size and grant +4 competence to grapple with them."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 4, bonusType: competence, maneuvers: [grapple], vs: "with the tentacles, while they last" }
   - id: treeform-cloak
     name: "Treeform cloak"
     type: wondrous
@@ -2582,6 +2802,10 @@ entries:
     price: 200000
     weight: 1
     note: "While held, gain +5 ft. enhancement to speed and +2 enhancement to CMD and saves against tripping. It can also be wielded as a quarterstaff."
+    heldEffects:
+      - { kind: stat-modifier, stat: speed, value: 5, bonusType: enhancement }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: enhancement, maneuvers: [trip] }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: enhancement, vs: "against being tripped" }
   - id: alluring-golden-apple
     name: "Alluring golden apple"
     type: gear
@@ -2787,6 +3011,7 @@ entries:
     weight: 0
     consumable: true
     note: "Unstopper to grow a pelt for 24 hours that grants cold resistance 5, +2 natural armor and +4 competence to Stealth in ice or snow. Alcohol removes it sooner."
+    onUse: { condition: item-bottled-yeti-fur }
   - id: boundary-chalk
     name: "Boundary chalk"
     type: gear
@@ -2817,6 +3042,7 @@ entries:
     weight: 0
     consumable: true
     note: "Burn up to 5 minutes to exclude clouds and gases of 3rd level or lower within 5 ft. Gain +4 resistance to saves against stronger gases and +4 deflection AC against air creatures."
+    onUse: { condition: item-candle-of-clean-air, rounds: 50 }
   - id: cape-of-bravado
     name: "Cape of bravado"
     type: gear
@@ -2824,6 +3050,9 @@ entries:
     price: 700000
     weight: 1
     note: "Ready in one hand for +1 insight AC and +5 competence on Bluff to feint. Once per day as an immediate action, compel a foe within 30 ft. to attack you next turn (Will DC 11)."
+    heldEffects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: insight }
+      - { kind: skill-modifier, skill: bluff, value: 5, bonusType: competence, vs: "to feint" }
   - id: cautionary-creance
     name: "Cautionary creance"
     type: gear
@@ -2831,6 +3060,8 @@ entries:
     price: 400000
     weight: 2
     note: "Gain +4 circumstance to train flying animals. A leashed flying companion or familiar can receive feather fall at will and, once daily, a shared touch spell up to 3rd level at range."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 4, bonusType: circumstance, vs: "to train flying animals" }
   - id: censer-of-conjuring-air-elementals
     name: "Censer of conjuring air elementals"
     type: gear
@@ -2886,6 +3117,8 @@ entries:
     price: 100000
     weight: 0
     note: "Sew on in 1d4 minutes to hide a magic item as with magic aura and gain +5 competence on Sleight of Hand to conceal it. Remove with Heal or an appropriate Craft check (DC 10)."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 5, bonusType: competence, vs: "to conceal the hidden item" }
   - id: dowsing-syrup
     name: "Dowsing syrup"
     type: gear
@@ -2901,6 +3134,8 @@ entries:
     price: 640000
     weight: 1
     note: "Use as a divine focus for augury and add 5% to success with augury or divination. Carry for +3 luck on one randomly determined save type each day."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 3, bonusType: luck, vs: "on the save type rolled today" }
   - id: drinking-horn-of-bottomless-valor
     name: "Drinking horn of bottomless valor"
     type: gear
@@ -2908,6 +3143,36 @@ entries:
     price: 2400000
     weight: 2
     note: "Refills to three charges daily and produces mead while charged. Spend 1 for 1d8 temp hp (1 min.), 2 for 1d8+5 temp hp and enlarge person (5 min.), or 3 for 1d8+10, enlargement and heroism (10 min.)."
+    activationResources:
+      charges: { kind: charges, capacity: 3, reset: event, event: "Refills at dawn" }
+    activations:
+      - id: drink
+        name: "Drink"
+        action: { kind: standard }
+        placement: held
+        rules: "Refills to three charges daily and produces mead while charged. Spend 1 for 1d8 temp hp (1 min.), 2 for 1d8+5 temp hp and enlarge person (5 min.), or 3 for 1d8+10, enlargement and heroism (10 min.)."
+        outcomes:
+          - id: one
+            name: "One charge"
+            spend: { resource: charges, amount: 1 }
+            rules: "Record 1d8 temporary hp for 1 minute."
+            effects: []
+          - id: two
+            name: "Two charges"
+            spend: { resource: charges, amount: 2 }
+            rules: "Record 1d8+5 temporary hp; enlarge person for 5 minutes."
+            effects: []
+          - id: three
+            name: "Three charges"
+            spend: { resource: charges, amount: 3 }
+            rules: "Record 1d8+10 temporary hp; enlarge person and heroism for 10 minutes."
+            effects:
+              - target: self
+                condition: heroism
+                label: "Drinking horn of bottomless valor: Three charges"
+                duration: { kind: rounds, rounds: 100 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
   - id: drum-of-advance-and-retreat
     name: "Drum of advance and retreat"
     type: gear
@@ -3053,6 +3318,8 @@ entries:
     price: 250000
     weight: 1
     note: "Carrying the doll imposes −4 on saves against witch hexes. A witch who fills it with a target's hair raises her hex DCs against them by 2 instead."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: -4, vs: "against witch hexes" }
   - id: horn-of-battle-clarity
     name: "Horn of battle clarity"
     type: gear
@@ -3081,6 +3348,8 @@ entries:
     price: 1200000
     weight: 5
     note: "The mount gains +5 competence on Acrobatics and the rider's teamwork feats. The rider gains +5 competence on Ride."
+    effects:
+      - { kind: skill-modifier, skill: ride, value: 5, bonusType: competence, vs: "on a mount wearing the saddle" }
   - id: hourglass-of-last-chances
     name: "Hourglass of last chances"
     type: gear
@@ -3247,6 +3516,23 @@ entries:
     price: 660000
     weight: 0
     note: "Command onto skin for +4 natural armor, darkvision 60 ft. and a poisonous bite (1d4 Medium, Fort DC 19). Poison and extra powers vary with the naga type chosen at creation."
+    activations:
+      - id: bindi
+        name: "Apply the bindi"
+        action: { kind: standard }
+        rules: "Command onto skin for +4 natural armor, darkvision 60 ft. and a poisonous bite (1d4 Medium, Fort DC 19). Poison and extra powers vary with the naga type chosen at creation."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Naga-scale bindi"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: 4, bonusType: natural }
+                  - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+                  - { kind: natural-attack, id: naga-bite, name: Bite, damage: { small: "1d3", medium: "1d4" }, damageType: P }
   - id: needles-of-fleshgraving
     name: "Needles of fleshgraving"
     type: gear
@@ -3262,6 +3548,7 @@ entries:
     weight: 0
     consumable: true
     note: "Apply a dose to a willing creature's eyes for low-light vision for 1 hour, with light sensitivity and −2 on saves against light-based effects. Five doses per vial."
+    onUse: { condition: item-nightdrops, rounds: 600 }
   - id: nobles-vigilant-pillbox
     name: "Noble's vigilant pillbox"
     type: gear
@@ -3298,6 +3585,9 @@ entries:
     price: 6000000
     weight: 1
     note: "Gain +4 deflection AC against chaotic foes and +4 resistance to saves against chaos, polymorph and confusion. Detect law or chaos at will, with daily dispel chaos and arrow of law for lawful bearers."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: deflection, vs: "against chaotic foes" }
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: resistance, vs: "against chaos, polymorph and confusion" }
   - id: orb-of-utter-chaos
     name: "Orb of utter chaos"
     type: gear
@@ -3768,7 +4058,12 @@ entries:
     price: 200000
     weight: 2
     note: "Gain +5 competence whenever you take 20 on a skill check that primarily uses your arms and hands."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 5, bonusType: competence, vs: "when taking 20 with your arms and hands" }
+      - { kind: skill-modifier, skill: craft, value: 5, bonusType: competence, vs: "when taking 20 with your arms and hands" }
+      - { kind: skill-modifier, skill: disable-device, value: 5, bonusType: competence, vs: "when taking 20 with your arms and hands" }
+      - { kind: skill-modifier, skill: escape-artist, value: 5, bonusType: competence, vs: "when taking 20 with your arms and hands" }
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 5, bonusType: competence, vs: "when taking 20 with your arms and hands" }
   - id: bracers-of-sworn-vengeance
     name: "Bracers of sworn vengeance"
     type: wondrous
@@ -3777,6 +4072,26 @@ entries:
     weight: 1
     note: "When hurt, swear vengeance as an immediate action for 24 hours or until you slay your attacker, with +1 competence to hit and +2d6 weapon damage against it, −2 to hit others. Reuse 1/day, or after 7 days on failure."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: vengeance
+        name: "Swear vengeance"
+        action: { kind: immediate }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "When hurt, swear vengeance as an immediate action for 24 hours or until you slay your attacker, with +1 competence to hit and +2d6 weapon damage against it, −2 to hit others. Reuse 1/day, or after 7 days on failure."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Sworn vengeance (+2d6 damage against the foe)"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: attack, value: 1, bonusType: competence, vs: "against your sworn foe" }
+                  - { kind: stat-modifier, stat: attack, value: -2, vs: "against others" }
   - id: bracers-of-the-avenging-knight
     name: "Bracers of the avenging knight"
     type: wondrous
@@ -3792,7 +4107,8 @@ entries:
     price: 790000
     weight: 1
     note: "Gain +5 competence on Perform checks and command glibness once per day."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perform, value: 5, bonusType: competence }
   - id: bracers-of-the-merciful-knight
     name: "Bracers of the merciful knight"
     type: wondrous
@@ -3841,7 +4157,9 @@ entries:
     price: 400000
     weight: 3
     note: "While an inquisitor's protection judgment is active, gain its sacred AC bonus on CMD and checks to cast defensively."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: { base: 1, level: { divisor: 5 }, classLevel: inquisitor }, bonusType: sacred, when: judgment-protection }
+      - { kind: spell-modifier, stat: concentration, value: { base: 1, level: { divisor: 5 }, classLevel: inquisitor }, bonusType: sacred, defensive: true, when: judgment-protection }
   - id: longarm-bracers
     name: "Longarm bracers"
     type: wondrous

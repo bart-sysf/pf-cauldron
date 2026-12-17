@@ -2,7 +2,7 @@
 import { abilityNames, type AbilityId, type BonusType, type Catalog, type Effect, type ManeuverId } from '../catalog/types';
 import { ageAdjustment, type CharacterChoices } from './character';
 import { characterHref, homebrewHref, levelEditHref, type CharacterView } from './character-sections';
-import { acCmdTypes, conditionalAmount, matchesSkill, partsOf, situationalLines, vsText, type TraceModifier } from './features';
+import { acCmdTypes, conditionalAmount, matchesSkill, panelLine, partsOf, situationalLines, vsText, type TraceModifier } from './features';
 import { maneuverLines, ownItems, type ManeuverBab } from './maneuvers';
 import type { characterProgression } from './progression';
 import { scaleParts } from './scale';
@@ -425,6 +425,11 @@ function situationalFor(input: ExplainInput, key: ExplainKey) {
   }
   const { trace } = input.sheet;
   // A maneuver lists the general lines and its own conditions; the bonuses it counts are not situational.
+  // Ability checks have no total to add to, so Explain lists every line, `always` included.
+  if (kind === 'ability') {
+    return situationalLines(trace.conditionals, [`check:${classId}`], { always: true }).map((entry) => ({
+      text: panelLine(entry), sources: entry.sources }));
+  }
   const lines = kind === 'maneuver'
     ? [...situationalLines(trace.conditionals.filter(({ maneuvers }) => !maneuvers), [stat!]),
       ...maneuverLines(trace, classId as ManeuverId).filter(({ target }) => target === stat)]

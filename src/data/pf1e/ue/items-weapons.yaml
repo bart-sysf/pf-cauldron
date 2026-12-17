@@ -48,6 +48,9 @@ entries:
     groups: [monk]
     made: [metal]
     note: "Unarmed strikes deal lethal damage, bludgeoning or piercing. –2 on precision tasks with that hand. Can't be disarmed."
+    heldEffects:
+      - { kind: skill-modifier, skill: disable-device, value: -2, vs: "on precise tasks with that hand" }
+      - { kind: skill-modifier, skill: sleight-of-hand, value: -2, vs: "on precise tasks with that hand" }
   - id: wooden-stake
     name: "Wooden stake"
     type: weapon
@@ -111,6 +114,8 @@ entries:
     groups: [spears]
     made: [metal, wood]
     note: "Readied against a charge and hits: +2 shield bonus to AC against that creature until your next turn."
+    heldEffects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: shield, vs: "against a charging creature it hit while readied, until your next turn" }
   - id: underwater-heavy-crossbow
     name: "Underwater heavy crossbow"
     type: weapon
@@ -212,6 +217,8 @@ entries:
     groups: [close]
     made: [metal]
     note: "+2 Sleight of Hand to conceal it."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to conceal it" }
   - id: jutte
     name: "Jutte"
     type: weapon
@@ -243,6 +250,8 @@ entries:
     groups: [light-blades]
     made: [metal]
     note: "+2 Sleight of Hand to conceal it."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to conceal it" }
   - id: lungchuan-tamo
     name: "Lungchuan tamo"
     type: weapon
@@ -415,6 +424,8 @@ entries:
     groups: [axes, pole-arms]
     made: [metal, haft]
     note: "+2 CMD against sunder attempts on the bardiche."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmd, value: 2, maneuvers: [sunder], vs: "of this weapon" }
   - id: bec-de-corbin
     name: "Bec de corbin"
     type: weapon
@@ -431,6 +442,8 @@ entries:
     groups: [pole-arms]
     made: [metal, haft]
     note: "+2 on sunder checks against medium or heavy armor."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [sunder], vs: "against medium or heavy armor" }
   - id: bill
     name: "Bill"
     type: weapon
@@ -447,6 +460,9 @@ entries:
     groups: [pole-arms]
     made: [metal, haft]
     note: "Fighting defensively or total defense: +1 shield bonus to AC. A mounted target it hits takes –1 on Ride to stay mounted."
+    heldEffects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: shield, when: fighting-defensively }
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: shield, when: total-defense }
   - id: earth-breaker
     name: "Earth breaker"
     type: weapon
@@ -525,6 +541,8 @@ entries:
     groups: [pole-arms]
     made: [metal, haft]
     note: "+2 on sunder checks against medium or heavy armor."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [sunder], vs: "against medium or heavy armor" }
   - id: mattock
     name: "Mattock"
     type: weapon
@@ -778,6 +796,8 @@ entries:
     groups: [crossbows]
     made: [metal]
     note: "+2 Sleight of Hand to conceal it. Reload as a full-round action."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to conceal it" }
   - id: aklys
     name: "Aklys"
     type: weapon
@@ -811,6 +831,8 @@ entries:
     groups: [close, monk]
     made: [wood]
     note: "+2 on combat maneuver checks to grapple."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [grapple] }
   - id: emei-piercer
     name: "Emei piercer"
     type: weapon
@@ -874,6 +896,8 @@ entries:
     groups: [axes, light-blades]
     made: [metal]
     note: "+10 CMD against disarm. You can't use that hand for anything else."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmd, value: 10, maneuvers: [disarm], vs: "of this weapon" }
   - id: quadrens
     name: "Quadrens"
     type: weapon
@@ -922,6 +946,8 @@ entries:
     groups: [light-blades]
     made: [metal]
     note: "+1 attack against opponents with a buckler, light or heavy shield."
+    heldEffects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "against opponents with a buckler, light or heavy shield" }
   - id: swordbreaker-dagger
     name: "Swordbreaker dagger"
     type: weapon
@@ -938,6 +964,8 @@ entries:
     groups: [light-blades]
     made: [metal]
     note: "+4 on disarm and sunder checks against bladed weapons if proficient."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmb, value: 4, maneuvers: [disarm, sunder], vs: "against bladed weapons, when proficient" }
   - id: tekko-kagi
     name: "Tekko-kagi"
     type: weapon
@@ -954,6 +982,9 @@ entries:
     groups: [close]
     made: [metal]
     note: "+2 on disarm and sunder checks against slender blades. Disarm without provoking."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmb, value: 2, maneuvers: [disarm, sunder], vs: "against slender blades" }
+      - { kind: maneuver-safe, maneuvers: [disarm] }
   - id: wakizashi
     name: "Wakizashi"
     type: weapon
@@ -1109,6 +1140,8 @@ entries:
     groups: [heavy-blades]
     made: [metal]
     note: "+1 attack against opponents with a buckler, light or heavy shield."
+    heldEffects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "against opponents with a buckler, light or heavy shield" }
   - id: taiaha
     name: "Taiaha"
     type: weapon
@@ -1255,6 +1288,9 @@ entries:
     groups: [flails]
     made: [metal]
     note: "–2 attack, but +2 on attacks of opportunity provoked by movement."
+    heldEffects:
+      - { kind: stat-modifier, stat: attack, value: -2, weapon: flying-blade }
+      - { kind: stat-modifier, stat: attack, value: 2, vs: "on attacks of opportunity provoked by movement, with the flying blade" }
   - id: harpoon
     name: "Harpoon"
     type: weapon

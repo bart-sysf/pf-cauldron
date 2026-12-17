@@ -252,7 +252,45 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#belt-of-dwarvenkind"
   ],
-  "block": "Belt of Dwarvenkind"
+  "block": "Belt of Dwarvenkind",
+  "effects": [
+   {
+    "kind": "language",
+    "id": "dwarven"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 4,
+    "bonusType": "competence",
+    "vs": "with dwarves (also Charisma-based skills)"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 2,
+    "bonusType": "competence",
+    "vs": "with gnomes or halflings (also Charisma-based skills)"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": -2,
+    "vs": "with others (also Charisma-based skills)"
+   },
+   {
+    "kind": "defense",
+    "defense": "sense",
+    "label": "Darkvision",
+    "value": 60
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 2,
+    "vs": "against poison, spells and spell-like abilities, as a nondwarf"
+   }
+  ]
  },
  {
   "id": "blessed-book",
@@ -2953,7 +2991,33 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#robe-of-the-archmagi"
   ],
-  "block": "Robe of the Archmagi"
+  "block": "Robe of the Archmagi",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "ac",
+    "value": 5,
+    "bonusType": "armor"
+   },
+   {
+    "kind": "defense",
+    "defense": "sr",
+    "label": "SR",
+    "value": 18
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 4,
+    "bonusType": "resistance"
+   },
+   {
+    "kind": "spell-modifier",
+    "stat": "spell-resistance",
+    "value": 2,
+    "bonusType": "enhancement"
+   }
+  ]
  },
  {
   "id": "robe-of-blending",
@@ -3721,7 +3785,16 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#book-of-the-loremaster"
   ],
-  "block": "Book of the Loremaster"
+  "block": "Book of the Loremaster",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "knowledge",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 10 or 20 with lore master, three times a day"
+   }
+  ]
  },
  {
   "id": "boots-of-friendly-terrain",
@@ -4532,10 +4605,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
+    "bonusType": "competence",
     "maneuvers": [
      "grapple"
-    ],
-    "bonusType": "competence"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/belts.html#anaconda's-coils",
@@ -5184,7 +5257,16 @@
   "price": 460000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#cassock-of-the-clergy",
-  "block": "Cassock of the Clergy"
+  "block": "Cassock of the Clergy",
+  "effects": [
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 3,
+    "bonusType": "competence",
+    "vs": "to influence creatures of your or your deity's alignment"
+   }
+  ]
  },
  {
   "id": "corset-of-dire-witchcraft",
@@ -5292,7 +5374,29 @@
   "price": 7500000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#resplendent-robe-of-the-thespian",
-  "block": "Resplendent Robe of the Thespian"
+  "block": "Resplendent Robe of the Thespian",
+  "effects": [
+   {
+    "kind": "defense",
+    "defense": "sr",
+    "label": "SR (bards only)",
+    "value": 18
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 4,
+    "bonusType": "resistance",
+    "vs": "as a bard"
+   },
+   {
+    "kind": "spell-modifier",
+    "stat": "spell-resistance",
+    "value": 2,
+    "bonusType": "enhancement",
+    "vs": "as a bard"
+   }
+  ]
  },
  {
   "id": "robe-of-bones",
@@ -5664,7 +5768,29 @@
   "price": 600000,
   "weight": 3,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html#vest-of-the-vengeful-tracker",
-  "block": "Vest of the Vengeful Tracker"
+  "block": "Vest of the Vengeful Tracker",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 1,
+    "bonusType": "morale",
+    "vs": "on your first weapon attack against prey tracked in the last 24 hours (+2 when it is flat-footed)"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "damage",
+    "value": 1,
+    "bonusType": "morale",
+    "vs": "on your first weapon attack against prey tracked in the last 24 hours (+2 when it is flat-footed)"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 4,
+    "vs": "to confirm critical hits against tracked favored enemies"
+   }
+  ]
  },
  {
   "id": "arachnid-goggles",
@@ -5864,7 +5990,16 @@
   "price": 1200000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/eyes.html#lenses-of-figment-piercing",
-  "block": "Lenses of Figment Piercing"
+  "block": "Lenses of Figment Piercing",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "will",
+    "value": 4,
+    "bonusType": "competence",
+    "vs": "on your next disbelief save after failing against a figment you interact with"
+   }
+  ]
  },
  {
   "id": "mindmasters-eyes",
@@ -5955,7 +6090,15 @@
   "price": 300000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/eyes.html#spectacles-of-understanding",
-  "block": "Spectacles of Understanding"
+  "block": "Spectacles of Understanding",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "linguistics",
+    "value": 5,
+    "vs": "to identify forgeries, even untrained"
+   }
+  ]
  },
  {
   "id": "swordmasters-blindfold",
@@ -6041,10 +6184,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
+    "bonusType": "enhancement",
     "maneuvers": [
      "overrun"
-    ],
-    "bonusType": "enhancement"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/feet.html#boots-of-the-mastodon",
@@ -6079,7 +6222,30 @@
   "price": 4600000,
   "weight": 0.5,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/feet.html#Burglar-Boots-Major",
-  "block": "Burglar Boots, Major"
+  "block": "Burglar Boots, Major",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "perception",
+    "value": 10,
+    "bonusType": "competence",
+    "vs": "to locate floor traps within 10 ft."
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "ac",
+    "value": 10,
+    "bonusType": "competence",
+    "vs": "against floor traps"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "ref",
+    "value": 10,
+    "bonusType": "competence",
+    "vs": "against floor traps"
+   }
+  ]
  },
  {
   "id": "burglar-boots-minor",
@@ -6490,7 +6656,23 @@
   "price": 800000,
   "weight": 0.5,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/hands.html#form-fixing-gauntlets",
-  "block": "Form-Fixing Gauntlets"
+  "block": "Form-Fixing Gauntlets",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 2,
+    "bonusType": "morale",
+    "vs": "with unarmed or natural attacks against at-will shapeshifters"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "cmb",
+    "value": 2,
+    "bonusType": "morale",
+    "vs": "against at-will shapeshifters"
+   }
+  ]
  },
  {
   "id": "gauntlet-of-rust-greater",
@@ -6959,7 +7141,16 @@
   "price": 540000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-ki-focus",
-  "block": "Headband of KI Focus"
+  "block": "Headband of KI Focus",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 1,
+    "bonusType": "insight",
+    "vs": "on the extra attack bought with ki (+2 with a ki focus weapon)"
+   }
+  ]
  },
  {
   "id": "headband-of-knucklebones",
@@ -7023,10 +7214,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 2,
+    "bonusType": "competence",
     "maneuvers": [
      "reposition"
-    ],
-    "bonusType": "competence"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-ninjitsu",
@@ -7060,7 +7251,16 @@
   "price": 4000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-seduction",
-  "block": "Headband of Seduction"
+  "block": "Headband of Seduction",
+  "effects": [
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 2,
+    "bonusType": "competence",
+    "vs": "with your creature type (+5 with your own humanoid subtype)"
+   }
+  ]
  },
  {
   "id": "headband-of-unshakeable-resolve",
@@ -7222,7 +7422,22 @@
   "price": 1200000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#veiled-eye",
-  "block": "Veiled Eye"
+  "block": "Veiled Eye",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "ranged",
+    "value": -2,
+    "vs": "when relying on the veiled eye alone"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 2,
+    "bonusType": "insight",
+    "vs": "against gazes, when relying on the veiled eye alone"
+   }
+  ]
  },
  {
   "id": "winter-wolf-headband",
@@ -7348,7 +7563,26 @@
   "price": 15000000,
   "weight": 5,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#crown-of-heaven",
-  "block": "Crown of Heaven"
+  "block": "Crown of Heaven",
+  "effects": [
+   {
+    "kind": "language",
+    "id": "celestial"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "knowledge-planes",
+    "value": 5,
+    "bonusType": "sacred",
+    "vs": "on good or evil outsiders"
+   },
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "vs": "for good effects"
+   }
+  ]
  },
  {
   "id": "crown-of-swords",
@@ -7423,7 +7657,33 @@
   "price": 850000,
   "weight": 3,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#helm-of-the-mammoth-lord",
-  "block": "Helm of the Mammoth Lord"
+  "block": "Helm of the Mammoth Lord",
+  "effects": [
+   {
+    "kind": "natural-attack",
+    "id": "mammoth-gore",
+    "name": "Gore",
+    "damage": {
+     "small": "1d4",
+     "medium": "1d6"
+    },
+    "damageType": "P"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "handle-animal",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "with elephant-like animals"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "ride",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "with elephant-like animals"
+   }
+  ]
  },
  {
   "id": "howling-helm",
@@ -7434,7 +7694,16 @@
   "price": 2260000,
   "weight": 2,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#howling-helm",
-  "block": "Howling Helm"
+  "block": "Howling Helm",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "diplomacy",
+    "value": 2,
+    "bonusType": "competence",
+    "vs": "to influence canine magical beasts"
+   }
+  ]
  },
  {
   "id": "iron-circlet-of-guarded-souls",
@@ -7529,7 +7798,15 @@
   "price": 1000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#mask-of-a-thousand-tomes",
-  "block": "Mask Of A Thousand Tomes"
+  "block": "Mask Of A Thousand Tomes",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "knowledge",
+    "value": 10,
+    "bonusType": "competence"
+   }
+  ]
  },
  {
   "id": "mask-of-stony-demeanor",
@@ -7540,7 +7817,29 @@
   "price": 50000,
   "weight": 4,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#mask-of-stony-demeanor",
-  "block": "Mask of Stony Demeanor"
+  "block": "Mask of Stony Demeanor",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "bluff",
+    "value": 10,
+    "bonusType": "competence",
+    "vs": "to lie"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "bluff",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "to feint"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "bluff",
+    "value": -5,
+    "vs": "to pass a secret message"
+   }
+  ]
  },
  {
   "id": "mask-of-the-krenshar",
@@ -7627,7 +7926,21 @@
   "price": 1800000,
   "weight": 2,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/head.html#mitre-of-the-hierophant",
-  "block": "Mitre of the Hierophant"
+  "block": "Mitre of the Hierophant",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "diplomacy",
+    "value": 5,
+    "bonusType": "competence"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "knowledge-religion",
+    "value": 5,
+    "bonusType": "competence"
+   }
+  ]
  },
  {
   "id": "plague-mask",
@@ -7850,7 +8163,38 @@
   "price": 600000,
   "weight": 0.5,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#feychild-necklace",
-  "block": "Feychild Necklace"
+  "block": "Feychild Necklace",
+  "effects": [
+   {
+    "kind": "language",
+    "id": "gnome"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 4,
+    "bonusType": "competence",
+    "vs": "with gnomes"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 2,
+    "bonusType": "competence",
+    "vs": "with fey"
+   },
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": -2,
+    "vs": "with others"
+   },
+   {
+    "kind": "defense",
+    "defense": "sense",
+    "label": "Low-light vision"
+   }
+  ]
  },
  {
   "id": "forge-fist-amulet",
@@ -7944,7 +8288,15 @@
   "price": 350000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#Mummer's-Ruff",
-  "block": "Mummer's Ruff"
+  "block": "Mummer's Ruff",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "bluff",
+    "value": 10,
+    "vs": "when imitating a voice"
+   }
+  ]
  },
  {
   "id": "necklace-of-netted-stars",
@@ -8331,10 +8683,10 @@
     "kind": "stat-modifier",
     "stat": "cmd",
     "value": 2,
+    "bonusType": "enhancement",
     "maneuvers": [
      "bull-rush"
-    ],
-    "bonusType": "enhancement"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html#pauldrons-of-the-bull",
@@ -8443,7 +8795,16 @@
   "price": 1600000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html#shawl-of-the-crone",
-  "block": "Shawl of the Crone"
+  "block": "Shawl of the Crone",
+  "effects": [
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 4,
+    "bonusType": "circumstance",
+    "vs": "to appear harmless or in need (+8 with children)"
+   }
+  ]
  },
  {
   "id": "shield-cloak",
@@ -8537,7 +8898,19 @@
   "price": 1400000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/shoulders.html#tentacle-cloak",
-  "block": "Tentacle Cloak"
+  "block": "Tentacle Cloak",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "cmb",
+    "value": 4,
+    "bonusType": "competence",
+    "maneuvers": [
+     "grapple"
+    ],
+    "vs": "with the tentacles, while they last"
+   }
+  ]
  },
  {
   "id": "treeform-cloak",
@@ -8963,7 +9336,16 @@
   "price": 400000,
   "weight": 2,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#cautionary-creance",
-  "block": "Cautionary Creance"
+  "block": "Cautionary Creance",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "handle-animal",
+    "value": 4,
+    "bonusType": "circumstance",
+    "vs": "to train flying animals"
+   }
+  ]
  },
  {
   "id": "censer-of-conjuring-air-elementals",
@@ -9029,7 +9411,16 @@
   "price": 100000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#concealing-pocket",
-  "block": "Concealing Pocket"
+  "block": "Concealing Pocket",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "sleight-of-hand",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "to conceal the hidden item"
+   }
+  ]
  },
  {
   "id": "dowsing-syrup",
@@ -9052,7 +9443,16 @@
   "price": 640000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#dragonbone-divination-sticks",
-  "block": "Dragonbone Divination Sticks"
+  "block": "Dragonbone Divination Sticks",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 3,
+    "bonusType": "luck",
+    "vs": "on the save type rolled today"
+   }
+  ]
  },
  {
   "id": "drinking-horn-of-bottomless-valor",
@@ -9310,7 +9710,15 @@
   "price": 250000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#hexing-doll",
-  "block": "Hexing Doll"
+  "block": "Hexing Doll",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": -4,
+    "vs": "against witch hexes"
+   }
+  ]
  },
  {
   "id": "horn-of-battle-clarity",
@@ -9355,7 +9763,16 @@
   "price": 1200000,
   "weight": 5,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#Horsemaster's-Saddle",
-  "block": "Horsemaster's Saddle"
+  "block": "Horsemaster's Saddle",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "ride",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "on a mount wearing the saddle"
+   }
+  ]
  },
  {
   "id": "hourglass-of-last-chances",
@@ -9656,7 +10073,23 @@
   "price": 6000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#orb-of-pure-law",
-  "block": "Orb of pure Law"
+  "block": "Orb of pure Law",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "ac",
+    "value": 4,
+    "bonusType": "deflection",
+    "vs": "against chaotic foes"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "saves",
+    "value": 4,
+    "bonusType": "resistance",
+    "vs": "against chaos, polymorph and confusion"
+   }
+  ]
  },
  {
   "id": "orb-of-utter-chaos",
@@ -10272,10 +10705,10 @@
     "kind": "stat-modifier",
     "stat": "cmb",
     "value": 1,
+    "bonusType": "competence",
     "maneuvers": [
      "grapple"
-    ],
-    "bonusType": "competence"
+    ]
    }
   ],
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#armbands-of-the-brawler",
@@ -10380,7 +10813,44 @@
   "price": 200000,
   "weight": 2,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#bracers-of-steadiness",
-  "block": "Bracers of Steadiness"
+  "block": "Bracers of Steadiness",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "climb",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 20 with your arms and hands"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "craft",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 20 with your arms and hands"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "disable-device",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 20 with your arms and hands"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "escape-artist",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 20 with your arms and hands"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "sleight-of-hand",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when taking 20 with your arms and hands"
+   }
+  ]
  },
  {
   "id": "bracers-of-sworn-vengeance",
@@ -10413,7 +10883,15 @@
   "price": 790000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#bracers-of-the-glib-entertainer",
-  "block": "Bracers of the Glib Entertainer"
+  "block": "Bracers of the Glib Entertainer",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "perform",
+    "value": 5,
+    "bonusType": "competence"
+   }
+  ]
  },
  {
   "id": "bracers-of-the-merciful-knight",
@@ -10488,7 +10966,36 @@
   "price": 400000,
   "weight": 3,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#Inquisitor's-Bastion-Vambraces",
-  "block": "Inquisitor's Bastion Vambraces"
+  "block": "Inquisitor's Bastion Vambraces",
+  "effects": [
+   {
+    "kind": "stat-modifier",
+    "stat": "cmd",
+    "value": {
+     "base": 1,
+     "level": {
+      "divisor": 5
+     },
+     "classLevel": "inquisitor"
+    },
+    "bonusType": "sacred",
+    "when": "judgment-protection"
+   },
+   {
+    "kind": "spell-modifier",
+    "stat": "concentration",
+    "value": {
+     "base": 1,
+     "level": {
+      "divisor": 5
+     },
+     "classLevel": "inquisitor"
+    },
+    "bonusType": "sacred",
+    "defensive": true,
+    "when": "judgment-protection"
+   }
+  ]
  },
  {
   "id": "longarm-bracers",
@@ -10748,7 +11255,16 @@
   "price": 250000,
   "weight": 7,
   "link": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Coat+of+Pockets",
-  "block": "Coat of Pockets"
+  "block": "Coat of Pockets",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "sleight-of-hand",
+    "value": 5,
+    "bonusType": "circumstance",
+    "vs": "to conceal small objects"
+   }
+  ]
  },
  {
   "id": "coat-of-the-undercity",
@@ -10904,7 +11420,15 @@
   "price": 195000,
   "weight": 0,
   "link": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Ink+of+Mimicry",
-  "block": "Ink of Mimicry"
+  "block": "Ink of Mimicry",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "linguistics",
+    "value": 20,
+    "vs": "to forge the stored handwriting"
+   }
+  ]
  },
  {
   "id": "magnificent-map",
@@ -10915,7 +11439,16 @@
   "price": 780000,
   "weight": 0,
   "link": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Magnificent+Map",
-  "block": "Magnificent Map"
+  "block": "Magnificent Map",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "survival",
+    "value": 2,
+    "bonusType": "circumstance",
+    "vs": "to navigate with the projected map"
+   }
+  ]
  },
  {
   "id": "mask-of-stolen-mien",
@@ -10948,7 +11481,37 @@
   "price": 875000,
   "weight": 0,
   "link": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Monocle+of+Flawlessness",
-  "block": "Monocle of Flawlessness"
+  "block": "Monocle of Flawlessness",
+  "effects": [
+   {
+    "kind": "skill-modifier",
+    "skill": "craft",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "when trained"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "linguistics",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "to spot forgeries"
+   },
+   {
+    "kind": "skill-modifier",
+    "skill": "perception",
+    "value": 5,
+    "bonusType": "competence",
+    "vs": "to see through disguises"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "will",
+    "value": 2,
+    "bonusType": "competence",
+    "vs": "to disbelieve illusions"
+   }
+  ]
  },
  {
   "id": "murderers-silence",
@@ -10994,7 +11557,15 @@
   "price": 1800000,
   "weight": 1,
   "link": "https://aonprd.com/MagicWondrousDisplay.aspx?FinalName=Planar+Parchment",
-  "block": "Planar Parchment"
+  "block": "Planar Parchment",
+  "effects": [
+   {
+    "kind": "ability-check",
+    "ability": "cha",
+    "value": 2,
+    "vs": "when negotiating with called outsiders"
+   }
+  ]
  },
  {
   "id": "polish-of-inconspicuous-armor",

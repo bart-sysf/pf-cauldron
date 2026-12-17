@@ -985,6 +985,8 @@ entries:
                 clock: owner-round
                 expiry:
                   - end-encounter
+    heldEffects:
+      - { kind: skill-modifier, skill: perform, value: 5, vs: "with the staff as an instrument" }
   - type: gear
     section: adventuring
     id: staff-of-accompaniment
@@ -1056,6 +1058,8 @@ entries:
                 expiry:
                   - dismiss
                   - end-encounter
+    heldEffects:
+      - { kind: skill-modifier, skill: perform, value: 2, vs: "with bardic performance" }
   - type: gear
     section: adventuring
     id: staff-of-acid

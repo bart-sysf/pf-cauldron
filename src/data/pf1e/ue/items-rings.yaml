@@ -8,13 +8,72 @@ entries:
   - {"id": "ring-of-spell-knowledge-2", "name": "Ring of spell knowledge II", "type": "wondrous", "slot": "ring", "price": 600000, "weight": 0.0, "note": "A spontaneous arcane caster can teach it one spell up to 2nd level by studying a written, active or cast example and passing Spellcraft DC 20. A spell off the caster's list counts one level higher for storage and casting.", "effects": []}
   - {"id": "ring-of-swarming-stabs", "name": "Ring of swarming stabs", "type": "wondrous", "slot": "ring", "price": 600000, "weight": 0.0, "note": "Twice per day as a swift action, add 1d6 sneak attack damage to a successful melee attack against a foe you flank.", "effects": []}
   - {"id": "ring-of-grit-mastery", "name": "Ring of grit mastery", "type": "wondrous", "slot": "ring", "price": 684000, "weight": 0.0, "note": "Twice per day as a free action, bank recovered grit in the ring instead of your own pool, up to 2 points. Once daily per option, spend 1 for +2 insight to initiative without an action or 2 as a standard action for bullet shield. Stored points expire at the start of the day.", "effects": []}
-  - {"id": "ring-of-strength-sapping", "name": "Ring of strength sapping", "type": "wondrous", "slot": "ring", "price": 800000, "weight": 0.0, "note": "Once per day as a swift action after hitting a living creature unarmed, deal 1d4 Strength damage on a failed DC 20 Fortitude save. If any Strength damage lands, gain +2 enhancement to Strength for 1 minute.", "effects": []}
+  - id: "ring-of-strength-sapping"
+    name: "Ring of strength sapping"
+    type: "wondrous"
+    slot: "ring"
+    price: 800000
+    weight: 0
+    note: "Once per day as a swift action after hitting a living creature unarmed, deal 1d4 Strength damage on a failed DC 20 Fortitude save. If any Strength damage lands, gain +2 enhancement to Strength for 1 minute."
+    effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: sap
+        name: "Sap Strength"
+        action: { kind: swift }
+        placement: worn
+        trigger: "Strength damage lands after an unarmed hit"
+        spend: { resource: uses, amount: 1 }
+        rules: "Once per day as a swift action after hitting a living creature unarmed, deal 1d4 Strength damage on a failed DC 20 Fortitude save. If any Strength damage lands, gain +2 enhancement to Strength for 1 minute."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Ring of strength sapping"
+                duration: { kind: rounds, rounds: 10 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: ability-bonus, ability: str, value: 2, bonusType: enhancement }
   - {"id": "scholars-ring", "name": "Scholar's ring", "type": "wondrous", "slot": "ring", "price": 870000, "weight": 0.0, "note": "Understand speech and writing as comprehend languages and gain +5 competence on Knowledge (history). Once per five days, use legend lore on a subject studied during the last week with an assisted Knowledge (history) check.", "effects": [{"kind": "skill-modifier", "skill": "knowledge-history", "value": 5, "bonusType": "competence"}]}
   - {"id": "ring-of-curing", "name": "Ring of curing", "type": "wondrous", "slot": "ring", "price": 1000000, "weight": 0.0, "note": "Raises the maximum effective caster level for level-dependent healing by 2 on conjuration (healing) spells. Use actual caster level up to the revised cap.", "effects": []}
-  - {"id": "ring-of-foe-focus", "name": "Ring of foe focus", "type": "wondrous", "slot": "ring", "price": 1000000, "weight": 0.0, "note": "Mark one visible opponent at will for +2 AC and saves against that opponent's attacks. Choosing another opponent replaces the mark.", "effects": []}
+  - id: "ring-of-foe-focus"
+    name: "Ring of foe focus"
+    type: "wondrous"
+    slot: "ring"
+    price: 1000000
+    weight: 0
+    note: "Mark one visible opponent at will for +2 AC and saves against that opponent's attacks. Choosing another opponent replaces the mark."
+    effects: []
+    activations:
+      - id: mark
+        name: "Mark a foe"
+        action: { kind: free }
+        placement: worn
+        rules: "Mark one visible opponent at will for +2 AC and saves against that opponent's attacks. Choosing another opponent replaces the mark."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Ring of foe focus"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: 2, vs: "against the marked foe" }
+                  - { kind: stat-modifier, stat: saves, value: 2, vs: "against the marked foe" }
   - {"id": "ring-of-ki-mastery", "name": "Ring of ki mastery", "type": "wondrous", "slot": "ring", "price": 1000000, "weight": 0.0, "note": "A swift action banks up to 2 ki. Stored ki can pay normal costs. At one stored point gain +2 CMD against grapple, reposition and trip. At two, reduce ki costs by 1, to a minimum of 1.", "effects": []}
   - {"id": "ring-of-transposition", "name": "Ring of transposition", "type": "wondrous", "slot": "ring", "price": 1080000, "weight": 0.0, "note": "On command, touch another ring to bind it, replacing any previous bond. Once per day, exchange places and rings with its willing wearer within 800 feet, ending the bond. The bond can be dispelled.", "effects": []}
-  - {"id": "ring-of-tactical-precision", "name": "Ring of tactical precision", "type": "wondrous", "slot": "ring", "price": 1100000, "weight": 0.0, "note": "+5 competence on Profession (soldier) and increase a numeric teamwork or aid another bonus you give or receive by 1. A wearer can imprint a known teamwork feat by wearing the ring for an hour. For 24 hours, its wearer can use that feat when cooperating with the person who imprinted it.", "effects": []}
+  - id: "ring-of-tactical-precision"
+    name: "Ring of tactical precision"
+    type: "wondrous"
+    slot: "ring"
+    price: 1100000
+    weight: 0
+    note: "+5 competence on Profession (soldier) and increase a numeric teamwork or aid another bonus you give or receive by 1. A wearer can imprint a known teamwork feat by wearing the ring for an hour. For 24 hours, its wearer can use that feat when cooperating with the person who imprinted it."
+    effects:
+      - { kind: skill-modifier, skill: profession-soldier, value: 5, bonusType: competence }
   - {"id": "ring-of-the-sophisticate", "name": "Ring of the sophisticate", "type": "wondrous", "slot": "ring", "price": 1100000, "weight": 0.0, "note": "+4 competence on Sense Motive and Knowledge (local). Once per day, use locate creature or locate object. On command at will, learn the direction to the nearest tavern in a settlement of at least village size within 20 miles.", "effects": [{"kind": "skill-modifier", "skill": "sense-motive", "value": 4, "bonusType": "competence"}, {"kind": "skill-modifier", "skill": "knowledge-local", "value": 4, "bonusType": "competence"}], "activationResources": {"daily-uses": {"kind": "uses", "capacity": 1, "reset": "rest"}}, "activations": [{"id": "locate", "name": "Locate", "action": {"kind": "standard"}, "placement": "worn", "spend": {"resource": "daily-uses", "amount": 1}, "rules": "Locate Creature and Locate Object share one daily use. Resolve the chosen spell at caster level 8 at the table.", "outcomes": [{"id": "locate-creature", "name": "Locate Creature", "effects": []}, {"id": "locate-object", "name": "Locate Object", "effects": []}]}]}
   - id: decoy-ring
     name: "Decoy ring"
@@ -50,4 +109,12 @@ entries:
   - {"id": "ring-of-inner-fortitude-major", "name": "Ring of inner fortitude, major", "type": "wondrous", "slot": "ring", "price": 4200000, "weight": 0.0, "note": "Reduce ability damage and temporary ability penalties by 4, and ability drain by 2, separately for each affected ability. Other effects of a condition still apply.", "effects": []}
   - {"id": "ring-of-continuation", "name": "Ring of continuation", "type": "wondrous", "slot": "ring", "price": 5600000, "weight": 0.0, "note": "A personal spell with duration at least 10 minutes per level persists up to 24 hours or until the next personal spell. Apply longer normal durations, ordinary dispelling and any earlier one-use expiry.", "effects": []}
   - {"id": "ring-of-inner-fortitude-greater", "name": "Ring of inner fortitude, greater", "type": "wondrous", "slot": "ring", "price": 6600000, "weight": 0.0, "note": "Reduce ability damage and temporary ability penalties by 6, and ability drain by 3, separately for each affected ability. Other effects of a condition still apply.", "effects": []}
-  - {"id": "spiritualist-rings", "name": "Spiritualist rings", "type": "wondrous", "slot": "ring", "price": 7000000, "weight": 0.0, "note": "Four physical rings worn together take one ring slot. Speak with dead and spectral hand each three times daily. Wielded weapons gain ghost touch. Saves against positive and negative energy gain +4 sacred for good or profane for evil. A neutral user chooses permanently on first wear.", "effects": []}
+  - id: "spiritualist-rings"
+    name: "Spiritualist rings"
+    type: "wondrous"
+    slot: "ring"
+    price: 7000000
+    weight: 0
+    note: "Four physical rings worn together take one ring slot. Speak with dead and spectral hand each three times daily. Wielded weapons gain ghost touch. Saves against positive and negative energy gain +4 sacred for good or profane for evil. A neutral user chooses permanently on first wear."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: sacred, vs: "against positive and negative energy (profane for an evil wearer)" }

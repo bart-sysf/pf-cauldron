@@ -126,6 +126,7 @@ export function durationText(duration: ActivationDuration, casterLevel?: number)
     }
     case 'round-pool': return 'rounds from the pool';
     case 'charges-left': return 'rounds equal to charges left';
+    case 'until-dismissed': return 'until dismissed';
   }
 }
 const resourceUnit = (definition: ActivationResource, id?: string) =>
@@ -303,6 +304,7 @@ function recordFor(ref: PowerRef, outcome: ActivationOutcome, effect: Activation
     }
     case 'round-pool': return { ...base, pool: resourceKey(propertyId, duration.resource) };
     case 'charges-left': return extra.chargesLeft ? { ...base, rounds: extra.chargesLeft } : undefined;
+    case 'until-dismissed': return base;
   }
 }
 
@@ -320,16 +322,18 @@ export function activate(catalog: Catalog, choices: CharacterChoices, request: A
   const session = sessionOf(choices);
   const events = eventKeyOf(entry.key, request.propertyId, activation.id);
   if (session.activationEvents?.[events]?.includes(request.eventKey)) return refuse('That was already recorded.');
-  const records = session.itemActivations ?? [];
-  const mine = records.filter((record) => record.entryKey === entry.key && record.propertyId === request.propertyId && record.power === activation.id);
+  const allRecords = session.itemActivations ?? [];
+  const mine = allRecords.filter((record) => record.entryKey === entry.key && record.propertyId === request.propertyId && record.power === activation.id);
   const cooldown = mine.find(({ kind }) => kind === 'cooldown');
   if (cooldown) return refuse(`${activation.name} is ready again in ${plural(cooldown.rounds ?? 0, 'round')}.`);
 
   const outcome = activation.outcomes.length === 1 ? activation.outcomes[0]! : activation.outcomes.find(({ id }) => id === request.outcome);
   if (!outcome) return refuse('Choose what happened.');
-  const sustained = outcome.effects.some(({ duration }) => duration.kind === 'round-pool' || duration.kind === 'concentration');
+  const sustained = outcome.effects.some(({ duration }) => duration.kind === 'round-pool' || duration.kind === 'concentration' || duration.kind === 'until-dismissed');
   if (sustained && mine.some(({ kind, outcome: other }) => kind === 'active' && other === outcome.id)) return refuse(`${activation.name} is already active.`);
 
+  // Another outcome of the same power that lasts until dismissed ends first.
+  const records = allRecords.filter((record) => !(mine.includes(record) && record.kind === 'active' && record.duration.kind === 'until-dismissed' && record.outcome !== outcome.id));
   const dice = outcome.effects.map(({ duration }) => duration).find((duration) => duration.kind === 'dice');
   let roll: number | undefined;
   if (dice?.kind === 'dice') {
@@ -648,7 +652,7 @@ export function rebaseActivations(session: TableSession): TableSession {
 export function restActivations(catalog: Catalog, choices: CharacterChoices, restHours: number): CharacterChoices {
   const elapsed = Math.max(0, restHours * 600);
   const kept = recordsOf(choices).flatMap((record): ActivationRecord[] => {
-    if (record.pool || record.concentrating || record.boundary) return [];
+    if (record.pool || record.concentrating || record.boundary || record.duration.kind === 'until-dismissed') return [];
     if (record.rounds === undefined) return [record];
     const left = record.rounds - elapsed;
     return left > 0 ? [{ ...record, rounds: left }] : [];

@@ -28,6 +28,8 @@ entries:
     groups: []
     made: [metal]
     note: "With Cleave or Great Cleave, +1 on each attack after the first."
+    heldEffects:
+      - { kind: stat-modifier, stat: attack, value: 1, vs: "on each attack after the first with Cleave or Great Cleave" }
   - id: dwarven-longaxe
     name: "Dwarven longaxe"
     type: weapon
@@ -75,6 +77,9 @@ entries:
     made: [metal]
     wornAttack: head
     note: "A head-butting helmet. +2 circumstance bonus on bull rush, after which you are staggered until your next turn. +2 AC against critical hit confirmation. 20% arcane spell failure."
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: circumstance, maneuvers: [bull-rush], vs: "with the helmet; you are staggered until your next turn" }
+      - { kind: stat-modifier, stat: ac, value: 2, vs: "against rolls to confirm a critical hit on you" }
   - id: jolting-dart
     name: "Jolting dart"
     type: weapon

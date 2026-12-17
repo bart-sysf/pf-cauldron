@@ -104,6 +104,8 @@ entries:
     price: 2000
     weight: 30
     note: "+2 circumstance on Ride checks to stay in the saddle. If you are knocked unconscious, you stay in the saddle 75% of the time."
+    effects:
+      - { kind: skill-modifier, skill: ride, value: 2, bonusType: circumstance, vs: "to stay in the saddle" }
   - id: saddle-pack
     name: "Saddle, pack"
     type: gear

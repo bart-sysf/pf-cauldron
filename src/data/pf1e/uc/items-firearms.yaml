@@ -78,6 +78,8 @@ entries:
     made: [metal, wood]
     firearm: { kind: early, misfire: 1, burst: 5, capacity: 1 }
     note: "+2 on Sleight of Hand checks to conceal it on your body."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, vs: "to conceal it on your body" }
   - id: dagger-pistol
     name: "Dagger pistol"
     type: weapon

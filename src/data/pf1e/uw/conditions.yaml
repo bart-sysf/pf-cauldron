@@ -8,3 +8,12 @@ entries:
     summary: "+8 alchemical on Fortitude saves against the poison it was made for, dropping by 1 each hour for 8 hours."
     effects:
       - { kind: stat-modifier, stat: fort, value: 8, bonusType: alchemical, vs: "the antivenom's poison" }
+  - id: item-alchemical-resin
+    name: "Alchemical Resin"
+    category: buff
+    itemOnly: true
+    summary: "+2 alchemical on CMD against disarm, grapple checks and Climb for 1 hour."
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: alchemical, maneuvers: [disarm] }
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: alchemical, maneuvers: [grapple] }
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: alchemical }

@@ -178,3 +178,5 @@ Activated powers were added on 2026-12-04 to existing records, following the wor
 `languages.yaml` entries carry `spokenBy` and `summary` text; the summaries are original Cauldron text.
 
 `classes.yaml` and `features-classes.yaml` hold the Core Rulebook Arcane Trickster prestige class ([Arcane Trickster](https://legacy.aonprd.com/coreRulebook/prestigeClasses/arcaneTrickster.html)) with original feature summaries.
+
+Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.

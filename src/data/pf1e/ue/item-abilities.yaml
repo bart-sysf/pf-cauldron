@@ -336,6 +336,8 @@ entries:
     price: { bonus: 1 }
     requires: { armorCategories: [medium, heavy], notBuckler: true }
     note: "After you damage a creature, +2 competence on saves against its abilities until your next turn."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "against the abilities of a creature you damaged, until your next turn" }
   - id: brawling
     name: "Brawling"
     appliesTo: [armor]

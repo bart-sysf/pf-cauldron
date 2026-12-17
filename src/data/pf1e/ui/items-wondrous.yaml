@@ -8,6 +8,7 @@ entries:
     weight: 0
     consumable: true
     note: "Coat with a living creature's blood or saliva before swallowing to copy its voice for 24 hours. Gain +15 on Disguise checks against listeners who cannot see you."
+    onUse: { condition: item-accent-pill }
   - id: best-friend-pendant
     name: "Best friend pendant"
     type: wondrous
@@ -39,6 +40,7 @@ entries:
     weight: 1
     consumable: true
     note: "Burn up to 8 hours in 1-hour increments. Creatures within 10 ft. gain +5 Diplomacy and Sense Motive and take −5 Bluff and Intimidate against others in the area."
+    onUse: { condition: item-candle-of-comity }
   - id: candle-of-drowsiness
     name: "Candle of drowsiness"
     type: gear
@@ -54,7 +56,8 @@ entries:
     price: 250000
     weight: 7
     note: "Items placed in a pocket shift to another random pocket. Gain +5 circumstance to Sleight of Hand to conceal small objects, and retrieve anything from the coat as a standard action."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 5, bonusType: circumstance, vs: "to conceal small objects" }
   - id: coat-of-the-undercity
     name: "Coat of the undercity"
     type: wondrous
@@ -129,6 +132,24 @@ entries:
     price: 5300000
     weight: 40
     note: "Command to collect up to 12 reflections from within 20 ft. for up to 24 hours. Up to 3/day, use one reflection as a mirrored veil for 24 hours with +20 to Disguise."
+    activationResources:
+      uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: veil
+        name: "Wear a mirrored veil"
+        action: { kind: standard }
+        spend: { resource: uses, amount: 1 }
+        rules: "Command to collect up to 12 reflections from within 20 ft. for up to 24 hours. Up to 3/day, use one reflection as a mirrored veil for 24 hours with +20 to Disguise."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Glass of veils"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: disguise, value: 20 }
   - id: glittering-trinket
     name: "Glittering trinket"
     type: gear
@@ -160,6 +181,8 @@ entries:
     weight: 0
     consumable: true
     note: "Command before someone writes with the ink to store their handwriting. Write with it to copy that hand, gaining +20 on Linguistics to forge without stacking a sample-handwriting bonus."
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 20, vs: "to forge the stored handwriting" }
   - id: magnificent-map
     name: "Magnificent map"
     type: gear
@@ -167,6 +190,8 @@ entries:
     price: 780000
     weight: 0
     note: "Tap the runes to project a 3D map that marks your location and grants +2 circumstance on Survival to navigate. A different sequence remaps within 30 ft. as you move up to 500 ft. from the start."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to navigate with the projected map" }
   - id: mask-of-stolen-mien
     name: "Mask of stolen mien"
     type: wondrous
@@ -175,6 +200,22 @@ entries:
     weight: 0.5
     note: "Press to a willing, pinned or helpless humanoid's face as a full-round action. For 24 hours, a humanoid wearer copies their form (+10 Disguise), languages, alignment and auras."
     effects: []
+    activations:
+      - id: mien
+        name: "Steal a face"
+        action: { kind: full-round }
+        placement: worn
+        rules: "Press to a willing, pinned or helpless humanoid's face as a full-round action. For 24 hours, a humanoid wearer copies their form (+10 Disguise), languages, alignment and auras."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Mask of stolen mien"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: disguise, value: 10 }
   - id: memory-box
     name: "Memory box"
     type: gear
@@ -189,7 +230,11 @@ entries:
     price: 875000
     weight: 0
     note: "Gain +5 competence on trained Craft, spotting forgeries and seeing through disguises, and +2 competence to disbelieve illusions. Halve the time to craft masterwork components."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft, value: 5, bonusType: competence, vs: "when trained" }
+      - { kind: skill-modifier, skill: linguistics, value: 5, bonusType: competence, vs: "to spot forgeries" }
+      - { kind: skill-modifier, skill: perception, value: 5, bonusType: competence, vs: "to see through disguises" }
+      - { kind: stat-modifier, stat: will, value: 2, bonusType: competence, vs: "to disbelieve illusions" }
   - id: murderers-silence
     name: "Murderer's silence"
     type: gear
@@ -220,6 +265,8 @@ entries:
     weight: 1
     consumable: true
     note: "Gain +2 on Charisma checks when negotiating with called outsiders. For long planar ally missions, increase the term from one day to one week per caster level at the same price."
+    effects:
+      - { kind: ability-check, ability: cha, value: 2, vs: "when negotiating with called outsiders" }
   - id: polish-of-inconspicuous-armor
     name: "Polish of inconspicuous armor"
     type: gear
@@ -283,3 +330,20 @@ entries:
     weight: 5
     note: "Command as a standard action to imitate clergy (+10 Disguise, +5 competence on eligible UMD checks) and mask alignment. Once daily, assume the imitated alignment through your next turn."
     effects: []
+    activations:
+      - id: imitate
+        name: "Imitate clergy"
+        action: { kind: standard }
+        placement: worn
+        rules: "Command as a standard action to imitate clergy (+10 Disguise, +5 competence on eligible UMD checks) and mask alignment. Once daily, assume the imitated alignment through your next turn."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Vestments of false faith"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: disguise, value: 10, vs: "to imitate clergy" }
+                  - { kind: skill-modifier, skill: use-magic-device, value: 5, bonusType: competence, vs: "on eligible checks while imitating clergy" }

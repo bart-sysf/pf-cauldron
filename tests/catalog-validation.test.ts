@@ -249,3 +249,52 @@ describe('power lines', () => {
     expect(odd, `unknown actions: ${odd.join('; ')}`).toEqual([]);
   });
 });
+
+describe('item bonuses (R11)', () => {
+  const item = (extra: string) => `kind: items
+entries:
+  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0, ${extra} }
+`;
+  it.each([
+    ['inherent without consumable', 'inherent: { ability: int, value: 2 }', /inherent needs consumable/],
+    ['inherent value above 5', 'consumable: true, inherent: { ability: int, value: 6 }', /inherent/],
+    ['an unknown ability in an ability check', 'wornOnly: true, effects: [{ kind: ability-check, ability: luck, value: 2 }]', /ability/],
+    ['a pick whose filled effect is invalid', 'pick: { kind: skill, effects: [{ kind: stat-modifier, stat: chosen, value: 2 }] }', /pick/],
+  ])('rejects %s', (_name, fields, error) => {
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': item(fields) })).toThrow(error);
+  });
+  it('rejects until-dismissed mixed with another duration in one outcome', () => {
+    const yaml = item(`activations: [{ id: p, name: P, action: { kind: standard }, rules: x, outcomes: [{ id: o, effects: [
+      { target: self, label: A, duration: { kind: until-dismissed }, clock: owner-round, expiry: [dismiss], sheet: [{ kind: stat-modifier, stat: ac, value: 1 }] },
+      { target: self, label: B, duration: { kind: rounds, rounds: 3 }, clock: owner-round, expiry: [deactivate], sheet: [{ kind: stat-modifier, stat: ac, value: 1 }] }] }] }]`);
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).toThrow(/until-dismissed/);
+  });
+  it('accepts a valid pick, inherent bonus and ability check', () => {
+    const yaml = `kind: items
+entries:
+  - { id: test-pick, name: Pick, type: gear, section: tool, price: 1, weight: 0, pick: { kind: skill, effects: [{ kind: skill-modifier, skill: chosen, value: 2, bonusType: circumstance }] } }
+  - { id: test-tome, name: Tome, type: gear, section: substance, price: 1, weight: 0, consumable: true, inherent: { ability: wis, value: 1 } }
+  - { id: test-check, name: Check, type: gear, section: tool, price: 1, weight: 0, wornOnly: true, effects: [{ kind: ability-check, ability: cha, value: 2 }] }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).not.toThrow();
+  });
+  const changed: Record<string, string[]> = {
+    effects: ['dan-bong', 'war-razor', 'softpaw-boots', 'belt-of-dwarvenkind', 'breastplate-of-command', 'robe-of-the-archmagi', 'locked-gauntlet', 'swim-fins', 'inquisitors-bastion-vambraces'],
+    onUse: ['elixir-of-hiding', 'elixir-of-swimming', 'elixir-of-tumbling', 'elixir-of-vision', 'salve-of-slipperiness', 'candle-of-invocation', 'candle-of-clean-air',
+      'alchemical-grease', 'chill-cream', 'bottled-yeti-fur', 'nightdrops', 'accent-pill', 'candle-of-comity', 'alchemical-resin'],
+    activations: ['boots-winged', 'broom-of-flying', 'carpet-of-flying-5-ft-by-5-ft', 'wings-of-flying', 'highwaymans-cape', 'stone-cloak-major', 'stone-cloak-minor', 'ring-of-force-shield',
+      'ring-of-chameleon-power', 'merform-belt', 'eagle-cape', 'perfume-kit', 'glass-of-veils', 'blue-book', 'hanging-board', 'rootsense-boots'],
+    pick: ['masterwork-tool', 'gauntlets-of-the-skilled-maneuver'],
+    inherent: ['manual-of-gainful-exercise-1', 'manual-of-quickness-of-action-5', 'manual-of-bodily-health-3', 'tome-of-clear-thought-2', 'tome-of-understanding-4', 'tome-of-leadership-and-influence-5'],
+  };
+  it.each(Object.entries(changed).flatMap(([field, list]) => list.map((id) => [field, id] as const)))('gives %s to %s', (field, id) => {
+    const found = coreCatalog.items.find((entry) => entry.id === id) as unknown as Record<string, unknown> | undefined;
+    expect(found, id).toBeDefined();
+    const value = found![field === 'effects' ? 'effects' : field];
+    const alt = field === 'effects' ? found!.heldEffects : undefined;
+    expect(Boolean(value && (!Array.isArray(value) || value.length)) || Boolean(alt), `${id}.${field}`).toBe(true);
+  });
+  it('keeps the six tome families at five levels each', () => {
+    expect(coreCatalog.items.filter((entry) => 'inherent' in entry && entry.inherent)).toHaveLength(30);
+  });
+});

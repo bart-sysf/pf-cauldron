@@ -124,3 +124,5 @@ Conventions: a printed range uses its midpoint, ounces are converted to pounds a
 ## Item activations, batch 1
 
 Activated powers were added on 2026-12-04 to existing records, following the workspace item activations batch 1 ledger, which re-read the rules from the legacy PRD on 2026-12-03. Records, prices and notes are unchanged. `items-wondrous.yaml` and `items-rings.yaml` add powers to 23 wondrous items and the Decoy ring. `item-abilities.yaml` adds the expeditious, adhesive, righteous, unrighteous, unbound and vigilant powers, and `conditions.yaml` adds the item-only *righteous might* condition. The Decoy ring record moved from one-line to block form.
+
+Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.

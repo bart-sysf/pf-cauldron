@@ -394,7 +394,7 @@ export function normalizeCustom(catalog: Catalog, custom: Customization): Custom
     result.second = { ...(secondEnhancement >= 1 ? { enhancement: secondEnhancement } : {}), ...(secondAbilities.length ? { abilities: secondAbilities } : {}) };
   }
   const choices = Object.entries(custom.choices ?? {}).filter(([id, value]) =>
-    value && (id === 'abilities' || abilities.includes(id) || secondAbilities.includes(id)));
+    value && (id === 'abilities' || id === 'pick' || abilities.includes(id) || secondAbilities.includes(id)));
   if (choices.length) result.choices = Object.fromEntries(choices);
   if (custom.spikes) result.spikes = true;
   if (custom.throwing) result.throwing = true;

@@ -201,6 +201,7 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
           : effect.flag === 'two-handed-thrower' ? 'Thrown with two hands, a weapon adds 1½ × Strength to damage'
             : effect.flag === 'shield-master' ? 'No penalty on shield attacks beside another weapon; the shield\'s enhancement counts'
               : 'Keeps Dexterity bonus when flat-footed';
+    case 'ability-check': return `${amountText(effect.value)} ${abilityNames[effect.ability]} checks${vs}`;
     case 'option-modifier': return `Changes the ${effect.option.replaceAll('-', ' ')} option`;
     case 'combat-flag': return `Combat rule: ${effect.flag.replaceAll('-', ' ')}`;
     case 'extra-feat': return `+${effect.count} bonus ${effect.category} ${effect.count === 1 ? 'feat' : 'feats'}`;

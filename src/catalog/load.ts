@@ -670,6 +670,10 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         const where = `${at}.outcomes.${outcomeIndex}`;
         if (outcomeIds.has(outcome.id)) fail(`${where}.id`, `duplicate outcome ${outcome.id}`);
         outcomeIds.add(outcome.id);
+        if (outcome.effects.some(({ duration }) => duration.kind === 'until-dismissed')
+          && outcome.effects.some(({ duration }) => duration.kind !== 'until-dismissed')) {
+          fail(`${where}.effects`, 'an until-dismissed effect cannot share an outcome with another duration');
+        }
         for (const [effectIndex, effect] of outcome.effects.entries()) {
           const here = `${where}.effects.${effectIndex}`;
           if (effect.condition) references(`${here}.condition`, [effect.condition], conditionIds);
@@ -707,6 +711,18 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   for (const entry of catalog.items) {
     const location = entryLocation('items', entry.id);
     if (entry.heldEffects) checkEffects(`${location}.heldEffects`, entry.heldEffects);
+    if (entry.pick) {
+      // Every value of the pool must give valid effects, as for a rule choice.
+      const pool = entry.pick.kind === 'skill' ? catalog.skills.map(({ id }) => id) : Object.keys(maneuverNames);
+      for (const value of pool) {
+        const filled = entry.pick.effects.map((template) => fillEffect(template, value, 'sample'));
+        for (const [index, effect] of filled.entries()) {
+          const parsed = characterEffect.safeParse(effect);
+          if (!parsed.success) fail(`${location}.pick.effects.${index}`, parsed.error.issues[0].message);
+        }
+        checkEffects(`${location}.pick.effects`, filled.map((effect) => characterEffect.parse(effect) as Effect));
+      }
+    }
     const fixed = entry.type === 'weapon' || entry.type === 'ammunition' || entry.type === 'armor' || entry.type === 'shield' ? entry.fixed : undefined;
     if (entry.type === 'weapon' && entry.hidesPropertyPowers && !fixed) fail(`${location}.hidesPropertyPowers`, 'requires fixed properties');
     if (fixed) {

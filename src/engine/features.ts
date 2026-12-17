@@ -97,6 +97,8 @@ export function maneuverText(stat: 'cmb' | 'cmd', maneuvers: readonly ManeuverId
 export const targetLabels: Record<string, string> = {
   saves: 'Saves', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', attack: 'Attack', melee: 'Melee attack',
   ranged: 'Ranged attack', damage: 'Damage', 'melee-damage': 'Melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
+  'check:str': 'Strength checks', 'check:dex': 'Dexterity checks', 'check:con': 'Constitution checks',
+  'check:int': 'Intelligence checks', 'check:wis': 'Wisdom checks', 'check:cha': 'Charisma checks',
 };
 
 /** One line of a panel: `Attack +4 circumstance to confirm critical hits · Critical Focus`. */
@@ -104,9 +106,9 @@ export const panelLine = (entry: Conditional, label: string | undefined = target
   `${label ? `${label} ` : ''}${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} · ${entry.sources.join(', ')}`;
 
 /** The situational lines of some targets: no `always` group, and with `skipWeaponBound` no bonus a weapon line already counts. */
-export function situationalLines(groups: readonly ConditionalGroup[], targets: readonly string[], { skipWeaponBound = false } = {}): Conditional[] {
+export function situationalLines(groups: readonly ConditionalGroup[], targets: readonly string[], { skipWeaponBound = false, always = false } = {}): Conditional[] {
   return groups.flatMap(({ target, vs, items, maneuvers, extra }) => {
-    if (vs === 'always' || !targets.includes(target)) return [];
+    if ((vs === 'always' && !always) || !targets.includes(target)) return [];
     const left = skipWeaponBound
       ? items.filter(({ effect }) => !(effect?.kind === 'stat-modifier' && (effect.weapon || effect.weaponGroup))) : items;
     const value = stack(left);
@@ -543,10 +545,15 @@ export function evaluateSheet(input: SheetInput) {
   const maneuverItems: { stat: 'cmb' | 'cmd'; maneuvers: ManeuverId[]; vs?: string; item: Modifier }[] = [];
   const weaponEffects: WeaponEffect[] = [];
   for (const { effect, level, pickLevel, source, session, item: fromItem } of entries) {
+    if (effect.kind === 'ability-check') {
+      const amount = evaluateScale(effect.value, { level, pickLevel, modifiers, classLevels });
+      if (amount) addConditional(`check:${effect.ability}`, effect.vs ?? 'always', { value: amount, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) });
+      continue;
+    }
     if (effect.kind !== 'stat-modifier' && effect.kind !== 'skill-modifier') continue;
     const trained = effect.kind === 'skill-modifier' && effect.atTenRanks !== undefined
       && Object.hasOwn(input.ranks, effect.skill) && input.ranks[effect.skill]! >= 10;
-    const value = evaluateScale(trained ? (effect as { atTenRanks: number }).atTenRanks : effect.value, { level, pickLevel, modifiers });
+    const value = evaluateScale(trained ? (effect as { atTenRanks: number }).atTenRanks : effect.value, { level, pickLevel, modifiers, classLevels });
     if (!value) continue;
     const item: Modifier = { value, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) };
     if (effect.kind === 'stat-modifier' && effect.maneuvers && (effect.stat === 'cmb' || effect.stat === 'cmd')) {
@@ -594,7 +601,7 @@ export function evaluateSheet(input: SheetInput) {
   const spellNames = (ids: string[]) => ids.map((id) => catalog.spells.find((spell) => spell.id === id)?.name.toLowerCase() ?? id);
   const spellModifiers = entries.flatMap(({ effect, level, pickLevel, source, session, feat }): SpellModifier[] => {
     if (effect.kind !== 'spell-modifier') return [];
-    const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
+    const value = evaluateScale(effect.value, { level, pickLevel, modifiers, classLevels });
     if (!value) return [];
     const { kind: _kind, value: _value, when: _when, minLevel: _minLevel, ...rest } = effect;
     return [{
