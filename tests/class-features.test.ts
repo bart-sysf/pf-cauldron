@@ -42,7 +42,7 @@ const rows: Row[] = [
     uses: (level) => level >= 20 ? 'At will' : `${table([[4, 1], [6, 2], [8, 3], [10, 4], [12, 5], [14, 6], [16, 7], [18, 8]], level)}/day`,
     values: { Duration: (level) => `${level} hours` } },
   { classId: 'fighter', id: 'fighter-armor-training', from: 3, values: { Adjustment: (level) => String(table([[3, 1], [7, 2], [11, 3], [15, 4]], level)) } },
-  { classId: 'monk', id: 'monk-stunning-fist', from: 1, uses: (level) => `${level}/day`, dc },
+  { classId: 'monk', id: 'stunning-fist', from: 1, uses: (level) => `${level}/day`, dc },
   { classId: 'monk', id: 'monk-ki-pool', from: 4, uses: (level) => `${half(level) + mod} points` },
   { classId: 'monk', id: 'monk-unarmed-strike', from: 1,
     values: { 'Unarmed damage': (level) => ['1d6', '1d8', '1d10', '2d6', '2d8', '2d10'][[1, 4, 8, 12, 16, 20].filter((at) => at <= level).length - 1] } },

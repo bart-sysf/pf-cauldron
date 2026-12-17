@@ -505,7 +505,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       }
       for (const [field, gates] of [
         ['when', 'when' in effect ? effect.when : undefined],
-        ['unless', effect.kind === 'natural-attack' ? effect.unless : undefined],
+        ['unless', 'unless' in effect ? effect.unless : undefined],
       ] as const) {
         for (const gate of gateIds(gates)) {
           if (!stateLocations.has(gate) && !equipmentStates.has(gate) && !optionGates.has(gate)) {
@@ -876,6 +876,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.source.levelOf`, source.levelOf, classes);
     }
     checkEffects(`${location}.effects`, feature.effects);
+    if (feature.state?.spends) references(`${location}.state.spends.features`, feature.state.spends.features, featureIds);
+    if (feature.state?.duration && feature.uses?.per === 'rounds') fail(`${location}.state.duration`, 'a state that spends rounds has no duration');
+    if (feature.state?.spends && feature.uses) fail(`${location}.state.spends`, 'spends needs a feature without uses');
+    const duration = feature.state?.duration;
+    for (const [field, amount] of [['uses.amount', feature.uses?.amount], ['dc', feature.dc],
+      ['state.duration', duration && !('hours' in duration) ? ('rounds' in duration ? duration.rounds : duration.minutes) : undefined]] as const) {
+      if (amount && typeof amount !== 'number' && amount.classLevel) references(`${location}.${field}.classLevel`, [amount.classLevel], classes);
+    }
     if (feature.state?.blockedBy) references(`${location}.state.blockedBy`, feature.state.blockedBy, conditionIds);
     if (feature.state?.after) references(`${location}.state.after.effect`, [feature.state.after.effect], conditionIds);
   }

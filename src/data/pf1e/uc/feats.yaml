@@ -544,7 +544,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: djinni-style
     name: "Djinni Style"
     category: combat
@@ -555,7 +556,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: domain-strike
     name: "Domain Strike"
     category: combat
@@ -602,7 +604,8 @@ entries:
       - { kind: feat, id: dragon-style }
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: acrobatics, value: 8 }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: dragon-style
     name: "Dragon Style"
     category: combat
@@ -674,7 +677,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: efreeti-style
     name: "Efreeti Style"
     category: combat
@@ -685,7 +689,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: efreeti-touch
     name: "Efreeti Touch"
     category: combat
@@ -1138,7 +1143,7 @@ entries:
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: heal, value: 3 }
     effects:
-      - { kind: feature-modifier, features: [monk-stunning-fist], uses: 1 }
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: mantis-torment
     name: "Mantis Torment"
     category: combat
@@ -1149,7 +1154,8 @@ entries:
       - { kind: feat, id: mantis-style }
       - { kind: feat, id: mantis-wisdom }
       - { kind: feat, id: stunning-fist }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: mantis-wisdom
     name: "Mantis Wisdom"
     category: combat
@@ -1185,7 +1191,8 @@ entries:
       - { kind: feat, id: marid-style }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: marid-style
     name: "Marid Style"
     category: combat
@@ -1196,7 +1203,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: master-combat-performer
     name: "Master Combat Performer"
     category: combat
@@ -1252,7 +1260,8 @@ entries:
       - { kind: feat, id: monkey-style }
       - { kind: skill-ranks, id: acrobatics, value: 8 }
       - { kind: skill-ranks, id: climb, value: 8 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: { ability: wis, abilityPositive: true }, when: monkey-style }
   - id: monkey-shine
     name: "Monkey Shine"
     category: combat
@@ -1729,7 +1738,8 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: feat, id: shaitan-style }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: shaitan-style
     name: "Shaitan Style"
     category: combat
@@ -1740,7 +1750,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: shake-it-off
     name: "Shake It Off"
     category: general

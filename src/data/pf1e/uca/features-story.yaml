@@ -276,3 +276,18 @@ entries:
       - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "untyped", vs: "against your chosen foe and its minions" }
       - { kind: "stat-modifier", stat: "damage", value: 1, bonusType: "untyped", vs: "against your chosen foe and its minions" }
       - { kind: "stat-modifier", stat: "saves", value: 1, bonusType: "untyped", when: "vengeance-story-goal" }
+  - id: champion-story-challenge
+    name: "Champion's challenge"
+    source: { kind: feat, featId: champion-story }
+    summary: "Swift action: challenge a foe within 50 feet to single combat for +1 on attack rolls and +1 dodge bonus to AC against it. If anyone else attacks the foe, the challenge ends."
+    state: { id: champion-challenge, name: "Challenging a foe", encounter: true }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, when: champion-challenge }
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: against the challenged foe, when: champion-challenge }
+  - id: prophet-story-favor
+    name: "Prophet's favor"
+    source: { kind: feat, featId: prophet-story }
+    summary: "When you cast a beneficial spell on an ally (nonevil) or a harmful spell on an enemy (evil), gain +1 sacred bonus to AC for 1 round per spell level; the bonus is profane for an evil character."
+    state: { id: prophet-favor, name: "Favored by your deity", encounter: true }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: sacred, when: prophet-favor }

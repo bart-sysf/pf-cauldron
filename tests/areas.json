@@ -55,6 +55,8 @@
         "tests/maneuvers.test.ts",
         "tests/rule-choices.test.ts",
         "tests/situational-bonuses.test.ts",
+        "tests/timed-states.test.ts",
+        "tests/feat-counters.test.ts",
         "tests/sheet-stats.test.ts",
         "tests/combat-sheet.test.ts",
         "tests/combat.test.ts",
@@ -157,6 +159,8 @@
       "tests": [
         "tests/arcane-trickster.test.ts",
         "tests/class-features.test.ts",
+        "tests/timed-states.test.ts",
+        "tests/feat-counters.test.ts",
         "tests/class-powers.test.ts",
         "tests/class-powers-bloodlines.test.ts",
         "tests/class-powers-domains-a-f.test.ts",

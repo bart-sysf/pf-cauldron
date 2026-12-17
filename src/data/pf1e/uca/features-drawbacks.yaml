@@ -88,7 +88,15 @@ entries:
     name: "Vain"
     source: { kind: "option", optionIds: ["uca-drawback-vain"], levelOf: [] }
     summary: "When you fail an opposed Charisma-based check, –2 on all Charisma-based checks for the next 24 hours."
-    effects: []
+    state: { id: vain, name: "Wounded vanity", duration: { hours: true } }
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: diplomacy, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: disguise, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: handle-animal, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: intimidate, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: perform, value: -2, bonusType: untyped, when: vain }
+      - { kind: skill-modifier, skill: use-magic-device, value: -2, bonusType: untyped, when: vain }
   - id: "uca-drawback-xenophobic"
     name: "Xenophobic"
     source: { kind: "option", optionIds: ["uca-drawback-xenophobic"], levelOf: [] }

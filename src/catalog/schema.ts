@@ -26,6 +26,8 @@ const scale = z.strictObject({
   max: scaleNumber.optional(),
   levelBasis: z.enum(['owner', 'since-pick', 'character']).optional(),
   otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
+  /** The level term and `otherLevels` count this class instead of the owner's level (0 without it). */
+  classLevel: id.optional(),
 });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
@@ -35,6 +37,8 @@ const weaponGroup = z.enum([
 ]);
 const gate = z.union([id, z.array(id).min(2)]);
 const qualifiers = {
+  /** Skips the effect while any of these states is on. */
+  unless: gate.optional(),
   bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: gate.optional(),
   minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
 };
@@ -484,10 +488,20 @@ const feature = z.strictObject({
     after: z.strictObject({ effect: id, roundsPerRound: z.number().int().min(1).max(10) }).optional(),
     /** A story feat's goal: persists until switched off, and is not a stat-block toggle. */
     story: z.literal(true).optional(),
+    /** How long the state lasts once on. Rounds and minutes (10 rounds each) count down; hours last until rest. */
+    duration: z.union([
+      z.strictObject({ rounds: amount }),
+      z.strictObject({ minutes: amount }),
+      z.strictObject({ hours: z.literal(true) }),
+    ]).optional(),
+    /** Switching on spends one use of the first listed feature that has uses left. */
+    spends: z.strictObject({ features: z.array(id).min(1) }).optional(),
   }).refine((state) => state.choose === undefined || state.choices !== undefined, {
     error: 'choose requires choices', path: ['choose'],
   }).refine((state) => !state.story || (!state.encounter && !state.stance && !state.choices), {
     error: 'a story state cannot be an encounter state, a stance or have choices', path: ['story'],
+  }).refine((state) => !state.story || !state.duration, {
+    error: 'a story state has no duration', path: ['duration'],
   }).optional(),
   combatNote: z.string().trim().min(1).optional(),
   combat: powerCombat.optional(),

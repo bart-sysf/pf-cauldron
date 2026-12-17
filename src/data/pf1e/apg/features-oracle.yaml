@@ -379,7 +379,10 @@ entries:
       levelOf:
         - oracle
     summary: Armor of Bones grants +4 armor, rising by +2 at oracle level 7/11/15/19, with DR 5/bludgeoning at oracle level 13. Spend the reserve in whole hours.
-    effects: []
+    state: { id: armor-of-bones, name: "Armor of bones", duration: { hours: true } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[1, 4], [7, 6], [11, 8], [15, 10], [19, 12]] }, bonusType: armor, when: armor-of-bones }
+      - { kind: defense, defense: dr, label: bludgeoning, value: 5, minLevel: 13, when: armor-of-bones }
     uses: &a8
       amount:
         level:
@@ -831,7 +834,10 @@ entries:
       levelOf:
         - oracle
     summary: Conjure starry armor that grants a +4 armor bonus, increasing by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/slashing. Spend the reserve in whole hours.
-    effects: []
+    state: { id: coat-of-many-stars, name: "Coat of many stars", duration: { hours: true } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[1, 4], [7, 6], [11, 8], [15, 10], [19, 12]] }, bonusType: armor, when: coat-of-many-stars }
+      - { kind: defense, defense: dr, label: slashing, value: 5, minLevel: 13, when: coat-of-many-stars }
     uses: *a8
     values:
       - label: Armor bonus
@@ -1777,7 +1783,10 @@ entries:
       levelOf:
         - oracle
     summary: Conjure ice armor with a +4 armor bonus that increases by 2 at oracle levels 7, 11, 15, and 19. At level 13 it adds DR 5/piercing. Cold or very hot surroundings adjust the armor bonus and DR by 2. Spend the reserve in whole hours.
-    effects: []
+    state: { id: ice-armor, name: "Ice armor", duration: { hours: true } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[1, 4], [7, 6], [11, 8], [15, 10], [19, 12]] }, bonusType: armor, when: ice-armor }
+      - { kind: defense, defense: dr, label: piercing, value: 5, minLevel: 13, when: ice-armor }
     uses: *a8
     values:
       - label: Armor bonus
@@ -1915,7 +1924,9 @@ entries:
       levelOf:
         - oracle
     summary: Conjure armor of air. Its +4 armor bonus increases by 2 at oracle levels 7, 11, 15, and 19. At level 13, ranged attacks requiring an attack roll have a 50% miss chance. Spend the reserve in whole hours.
-    effects: []
+    state: { id: air-barrier, name: "Air barrier", duration: { hours: true } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { table: [[1, 4], [7, 6], [11, 8], [15, 10], [19, 12]] }, bonusType: armor, when: air-barrier }
     uses: *a8
     values:
       - label: Armor bonus

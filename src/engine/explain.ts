@@ -328,7 +328,10 @@ function featureSections(input: ExplainInput, id: string) {
   if (!view || !feature || !traced) return undefined;
   const { trace } = sheet;
   const to = links(input);
-  const context = { level: traced.level, totalLevel: sheet.totalLevel, modifiers: traced.modifiers };
+  const context = {
+    level: traced.level, totalLevel: sheet.totalLevel, modifiers: traced.modifiers, classLevels: traced.classLevels,
+    className: (classId: string) => catalog.classes.find(({ id }) => id === classId)?.name ?? classId,
+  };
   const terms = (amount: Parameters<typeof scaleParts>[0]): Draft[] => scaleParts(amount, context).map(({ label, value }) => {
     const ability = typeof amount === 'number' ? undefined : amount.ability;
     if (!ability || label !== abilityCaps(ability)) return part(label, value, label === 'Base' ? { keep: true } : {});

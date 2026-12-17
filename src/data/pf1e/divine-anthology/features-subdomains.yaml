@@ -94,7 +94,9 @@ entries:
         - cleric
         - druid
         - inquisitor
-    effects: []
+    state: { id: exoskeleton, name: "Exoskeleton", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: natural-enhancement, when: exoskeleton }
     uses:
       amount:
         base: 3
@@ -200,7 +202,9 @@ entries:
         - cleric
         - druid
         - inquisitor
-    effects: []
+    state: { id: fossil-form, name: "Fossil form", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { base: 2, level: { divisor: 4 } }, vs: against petrification, when: fossil-form }
     uses:
       amount:
         base: 3

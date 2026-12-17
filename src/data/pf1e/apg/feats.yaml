@@ -919,7 +919,8 @@ entries:
     prerequisites:
       - { kind: "class-feature", id: "rage" }
       - { kind: "minimum-ability", ability: "con", value: 15 }
-    effects: []
+    effects:
+      - { kind: ability-bonus, ability: con, value: 2, bonusType: untyped, when: rage }
   - id: ray-shield
     name: "Ray Shield"
     category: combat

@@ -7,16 +7,30 @@ export interface ScaleContext {
   /** Total character level; `levelBasis: 'character'` and `otherLevels` read it and fall back to `level`. */
   totalLevel?: number;
   modifiers: Record<AbilityId, number | null>;
+  /** Levels in each class; `classLevel` reads one of them. */
+  classLevels?: ReadonlyMap<string, number>;
+  /** Names a class for the explanations. */
+  className?: (id: string) => string;
+}
+
+/** The level the `level` term reads, and the level `otherLevels` counts from. */
+function levels(amount: Exclude<Amount, number>, context: ScaleContext, totalLevel: number) {
+  if (amount.classLevel) {
+    const level = context.classLevels?.get(amount.classLevel) ?? 0;
+    return { level, owner: level };
+  }
+  const level = amount.levelBasis === 'since-pick' ? context.level - (context.pickLevel ?? 0)
+    : amount.levelBasis === 'character' ? totalLevel : context.level;
+  return { level, owner: context.level };
 }
 
 /** Evaluate a catalog number. Returns `null` when a required ability score is unresolved. */
 export function evaluateScale(amount: Amount, context: ScaleContext): number | null {
   if (typeof amount === 'number') return amount;
   const totalLevel = context.totalLevel ?? context.level;
-  const level = amount.levelBasis === 'since-pick' ? context.level - (context.pickLevel ?? 0)
-    : amount.levelBasis === 'character' ? totalLevel : context.level;
+  const { level, owner } = levels(amount, context, totalLevel);
   let total = amount.base ?? 0;
-  if (amount.otherLevels) total += Math.floor(Math.max(0, totalLevel - context.level) / amount.otherLevels.divisor);
+  if (amount.otherLevels) total += Math.floor(Math.max(0, totalLevel - owner) / amount.otherLevels.divisor);
   if (amount.level) {
     const { multiplier = 1, divisor = 1, offset = 0 } = amount.level;
     total += Math.max(0, Math.floor((level + offset) * multiplier / divisor));
@@ -43,20 +57,20 @@ export function scaleParts(amount: Amount, context: ScaleContext): ScalePart[] {
   if (typeof amount === 'number') return [{ label: 'Base', value: amount }];
   if (amount.ability && context.modifiers[amount.ability] === null) return [];
   const totalLevel = context.totalLevel ?? context.level;
-  const level = amount.levelBasis === 'since-pick' ? context.level - (context.pickLevel ?? 0)
-    : amount.levelBasis === 'character' ? totalLevel : context.level;
+  const { level, owner } = levels(amount, context, totalLevel);
+  const name = amount.classLevel && context.className ? `${context.className(amount.classLevel)} level` : 'Level';
   const parts: ScalePart[] = [];
   const add = (label: string, value: number) => parts.push({ label, value });
   if (amount.base) add('Base', amount.base);
-  if (amount.otherLevels) add('Other class levels', Math.floor(Math.max(0, totalLevel - context.level) / amount.otherLevels.divisor));
+  if (amount.otherLevels) add('Other class levels', Math.floor(Math.max(0, totalLevel - owner) / amount.otherLevels.divisor));
   if (amount.level) {
     const { multiplier = 1, divisor = 1, offset = 0 } = amount.level;
-    add(`Level ${level}`, Math.max(0, Math.floor((level + offset) * multiplier / divisor)));
+    add(`${name} ${level}`, Math.max(0, Math.floor((level + offset) * multiplier / divisor)));
   }
   if (amount.table) {
     let best: [number, number] | undefined;
     for (const row of amount.table) if (row[0] <= level && (!best || row[0] > best[0])) best = row;
-    add(`Level ${level}`, best?.[1] ?? 0);
+    add(`${name} ${level}`, best?.[1] ?? 0);
   }
   if (amount.ability) {
     const modifier = context.modifiers[amount.ability]!;

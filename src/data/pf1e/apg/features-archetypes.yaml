@@ -148,7 +148,12 @@ entries:
     type: Ex
     summary: "As a free action, gain +10 ft. speed, an extra move or swift action, and +4 to AC, attacks, and checks until the end of your next turn. Critical threats confirm automatically for the duration."
     uses: {amount: {table: [[11, 1], [19, 2]]}, per: "day"}
-    effects: []
+    state: { id: inspired-moment, name: "Inspired moment", duration: { rounds: 2 } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, when: inspired-moment }
+      - { kind: stat-modifier, stat: attack, value: 4, when: inspired-moment }
+      - { kind: skill-modifier, skill: all, value: 4, when: inspired-moment }
+      - { kind: stat-modifier, stat: speed, value: 10, when: inspired-moment }
   - id: ranger-guide-improved-luck
     name: "Improved ranger's luck"
     source: { kind: class, classId: ranger, featureId: ranger-guide-improved-luck }

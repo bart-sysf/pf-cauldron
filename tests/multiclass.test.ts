@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { barbarian, entry, evaluate, rogue } from './seeds';
 
 const views = (result: ReturnType<typeof evaluate>, name: string) => result.features.filter((view) => view.name.toLowerCase() === name.toLowerCase());
-const stunning = (result: ReturnType<typeof evaluate>) => views(result, 'Stunning fist')[0];
+const stunning = (result: ReturnType<typeof evaluate>) => result.features.find(({ id }) => id === 'stunning-fist');
 
 describe('merged class features (R1)', () => {
   it('shows Evasion once for Rogue 2 / Monk 2', () => {

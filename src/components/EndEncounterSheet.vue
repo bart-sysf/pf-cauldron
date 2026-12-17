@@ -15,6 +15,9 @@ const { apply } = useTableUndo(props);
 const round = computed(() => state.value.encounter?.round ?? 0);
 const options = computed(() => Object.entries(state.value.options ?? {}) as [CombatOptionId, 'turn' | 'kept'][]);
 const ending = computed(() => options.value.filter(([, mode]) => mode === 'turn').map(([id]) => combatOptionNames[id]));
+/** Timed states that last a number of rounds end with the encounter. */
+const endingStates = computed(() => props.catalog.features.flatMap(({ state }) =>
+  state?.duration && 'rounds' in state.duration && (props.choices.activeStates ?? []).includes(state.id) ? [state.name] : []));
 const kept = computed(() => options.value.filter(([, mode]) => mode === 'kept').map(([id]) => combatOptionNames[id]));
 const paused = computed(() => Object.entries(state.value.rounds ?? {}).flatMap(([key, left]) => {
   if (key.startsWith('custom:')) {
@@ -22,6 +25,10 @@ const paused = computed(() => Object.entries(state.value.rounds ?? {}).flatMap((
     return custom ? [`${custom.label} (${left})`] : [];
   }
   if (key.startsWith('ongoing:')) return [];
+  if (key.startsWith('state:')) {
+    const name = props.catalog.features.find(({ state }) => state?.id === key.slice(6))?.state;
+    return name && !name.duration || name && 'rounds' in name.duration! ? [] : name ? [`${name.name} (${left})`] : [];
+  }
   const condition = props.catalog.conditions.find(({ id }) => id === key);
   return condition && state.value.effects.includes(key) ? [`${condition.name} (${left})`] : [];
 }));
@@ -43,6 +50,7 @@ function confirm() {
       <ul class="change-list">
         <li>The round counter stops at round {{ round }}</li>
         <li v-if="ending.length">{{ ending.join(', ') }} {{ ending.length === 1 ? 'ends' : 'end' }}</li>
+        <li v-if="endingStates.length">Ends: {{ endingStates.join(', ') }}</li>
         <li v-if="flat">Flat-footed ends</li>
         <li v-if="paused.length">Paused with rounds left: {{ paused.join(', ') }}</li>
         <li v-if="kept.length">Kept on: {{ kept.join(', ') }}. They stay on.</li>

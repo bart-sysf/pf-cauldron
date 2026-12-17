@@ -138,9 +138,11 @@ export function removeReminder(session: TableSession, id: string): TableSession 
   return { ...session, reminders: (session.reminders ?? []).filter((entry) => entry.id !== id) };
 }
 
+const legacyStunningFist = 'monk-stunning-fist';
 /** Barbarian Rage draws on the same rounds as any previously spent domain Rage. */
 export function spentUseCount(session: TableSession, featureId: string) {
-  const inherited = featureId === 'barbarian-rage' ? session.spentUses[subdomainRageId] ?? 0 : 0;
+  const inherited = featureId === 'barbarian-rage' ? session.spentUses[subdomainRageId] ?? 0
+    : featureId === 'stunning-fist' ? session.spentUses[legacyStunningFist] ?? 0 : 0;
   return (session.spentUses[featureId] ?? 0) + inherited;
 }
 
@@ -154,6 +156,8 @@ export function spendUse(session: TableSession, featureId: string, delta: number
     spentUses[subdomainRageId] = Math.min(spent, spentUses[subdomainRageId]);
     spentUses[featureId] = spent - spentUses[subdomainRageId];
   } else spentUses[featureId] = spent;
+  // A Stunning Fist attempt a monk spent before the feat owned the counter joins the new key.
+  if (featureId === 'stunning-fist') delete spentUses[legacyStunningFist];
   return { ...session, spentUses };
 }
 /** Spends one razor-sharp edge (`razor-sharp:<entry key>`), up to `max`; rest restores them. */
@@ -187,6 +191,17 @@ const clearCombat = (session: TableSession): TableSession => {
 };
 
 const encounterStates = (catalog: Catalog) => catalog.features.flatMap(({ state }) => state?.encounter ? [state] : []);
+const stateKey = (id: string) => `state:${id}`;
+const stateIds = (state: { id: string; choices?: { id: string }[] }) => [state.id, ...state.choices?.map(({ id }) => id) ?? []];
+/** Active states that last a number of rounds, such as Fury of the Abyss. */
+const roundStates = (catalog: Catalog) => catalog.features.flatMap(({ state }) => state?.duration && 'rounds' in state.duration ? [state] : []);
+
+/** A rest ends every state that has a duration. */
+function clearTimedStates(catalog: Catalog, active: CharacterChoices['activeStates']) {
+  if (!active?.length) return active;
+  const ending = new Set(catalog.features.flatMap(({ state }) => state?.duration ? stateIds(state) : []));
+  return active.filter((id) => !ending.has(id));
+}
 
 function clearEncounterStates(catalog: Catalog, active: CharacterChoices['activeStates']) {
   if (!active?.length) return active;
@@ -207,7 +222,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
     key.startsWith('custom:') ? true : effects.includes(key)));
   const next: CharacterChoices = {
     ...choices,
-    activeStates: clearEncounterStates(catalog, choices.activeStates),
+    activeStates: clearTimedStates(catalog, clearEncounterStates(catalog, choices.activeStates)),
     session: {
       ...advanceMutagen(combatless, restHours * 600), damage: Math.max(0, session.damage - Math.max(0, healed)), nonlethal: 0, temp: 0,
       ...(companionDamage > 0 ? { companion: { damage: companionDamage, nonlethal: 0 } } : {}),
@@ -371,7 +386,7 @@ export function toggleStateIds(states: readonly StateView[], active: readonly st
 export function dayStateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
   const session = choices.session ?? emptySession();
   return stateCondition(catalog, session, featureId)
-    ?? ((session.spentUses[featureId] ?? 0) >= maxUses(ctx, featureId) ? 'No uses left today' : undefined);
+    ?? (spentUseCount(session, featureId) >= maxUses(ctx, featureId) ? 'No uses left today' : undefined);
 }
 
 export function startDayState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext,
@@ -386,15 +401,90 @@ export function startDayState(catalog: Catalog, choices: CharacterChoices, featu
     return { choices, note: '' };
   }
   const session = choices.session ?? emptySession();
-  const spent = (session.spentUses[featureId] ?? 0) + 1;
+  const spent = spentUseCount(session, featureId) + 1;
   const max = maxUses(ctx, featureId);
+  const started = spendUse(session, featureId, 1, max);
   return {
     choices: {
       ...choices, activeStates: toggleStateIds(states, active, choiceId ?? state.id).active,
-      session: { ...session, spentUses: { ...session.spentUses, [featureId]: spent } },
+      session: tracked(choices) && parent.rounds ? setRounds(started, stateKey(state.id), parent.rounds) : started,
     },
-    note: [state.name, ...(choice ? [choice.name] : []), `${max - spent} of ${max} uses left today`].join(' · '),
+    note: [state.name, ...(choice ? [choice.name] : []), ...(tracked(choices) && parent.rounds ? [`${parent.rounds} ${parent.rounds === 1 ? 'round' : 'rounds'}`] : []),
+      `${max - spent} of ${max} uses left today`].join(' · '),
   };
+}
+
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const reserveLeft = (session: TableSession, ctx: StateContext, featureId: string) => maxUses(ctx, featureId) - spentUseCount(session, featureId);
+
+/** Why a state without uses can't start: it spends a use of another feature that has none left. */
+export function freeStateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext): string | undefined {
+  const session = choices.session ?? emptySession();
+  const spends = catalog.features.find(({ id }) => id === featureId)?.state?.spends;
+  const spender = spends?.features.find((id) => ctx.features.some((entry) => entry.id === id && maxUses(ctx, id) > spentUseCount(session, id)));
+  return stateCondition(catalog, session, featureId) ?? (spends && !spender ? 'No channel energy left' : undefined);
+}
+
+/** Switches on a state of a feature without uses, such as a triggered buff, and starts its duration. */
+export function startFreeState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext,
+  states: readonly StateView[]): { choices: CharacterChoices; note: string } {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const state = feature?.state;
+  const view = states.find(({ id }) => id === state?.id);
+  if (!state || !view || feature.uses || view.active || freeStateBlocked(catalog, choices, featureId, ctx)) return { choices, note: '' };
+  let session = choices.session ?? emptySession();
+  if (state.spends) {
+    const spender = state.spends.features.find((id) => ctx.features.some((entry) => entry.id === id && maxUses(ctx, id) > spentUseCount(session, id)))!;
+    session = spendUse(session, spender, 1, maxUses(ctx, spender));
+  }
+  const rounds = tracked(choices) ? view.rounds : undefined;
+  if (rounds) session = setRounds(session, stateKey(state.id), rounds);
+  return {
+    choices: { ...choices, activeStates: toggleStateIds(states, choices.activeStates ?? [], state.id).active, session },
+    note: [state.name, ...(rounds ? [plural(rounds, 'round')] : [])].join(' · '),
+  };
+}
+
+/** Why a minute or hour reserve state, or its extension, can't start: too little is left today. */
+export function reserveStateBlocked(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext, view: StateView): string | undefined {
+  const session = choices.session ?? emptySession();
+  return stateCondition(catalog, session, featureId)
+    ?? (reserveLeft(session, ctx, featureId) < (view.spend ?? 1) ? 'Not enough left today' : undefined);
+}
+
+/** Switches on a state of a feature whose uses are minutes: it spends the duration from the reserve. */
+export function startReserveState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext,
+  states: readonly StateView[]): { choices: CharacterChoices; note: string } {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const state = feature?.state;
+  const view = states.find(({ id }) => id === state?.id);
+  if (!state || !view || feature.uses?.per !== 'minutes' || view.active || reserveStateBlocked(catalog, choices, featureId, ctx, view)) return { choices, note: '' };
+  const session = choices.session ?? emptySession();
+  const max = maxUses(ctx, featureId);
+  const spent = spendUse(session, featureId, view.spend ?? 1, max);
+  const rounds = tracked(choices) ? view.rounds : undefined;
+  return {
+    choices: {
+      ...choices, activeStates: toggleStateIds(states, choices.activeStates ?? [], state.id).active,
+      session: rounds ? setRounds(spent, stateKey(state.id), rounds) : spent,
+    },
+    note: `${state.name} · ${reserveLeft(spent, ctx, featureId)} of ${max} minutes left today`,
+  };
+}
+
+/** Spends the same again from the reserve and, for minutes, adds the rounds. */
+export function extendReserveState(catalog: Catalog, choices: CharacterChoices, featureId: string, ctx: StateContext,
+  states: readonly StateView[]): { choices: CharacterChoices; note: string } {
+  const feature = catalog.features.find(({ id }) => id === featureId);
+  const state = feature?.state;
+  const view = states.find(({ id }) => id === state?.id);
+  if (!state || !view?.active || feature.uses?.per !== 'minutes' || reserveStateBlocked(catalog, choices, featureId, ctx, view)) return { choices, note: '' };
+  const session = choices.session ?? emptySession();
+  const spent = spendUse(session, featureId, view.spend ?? 1, maxUses(ctx, featureId));
+  const key = stateKey(state.id);
+  const extended = tracked(choices) && view.rounds
+    ? setRounds(spent, key, (session.rounds?.[key] ?? 0) + view.rounds) : spent;
+  return { choices: { ...choices, session: extended }, note: `${state.name} · another ${view.hours ? 'hour' : 'minute'}` };
 }
 
 /** Ends a state and adds any condition that follows it. */
@@ -404,8 +494,9 @@ export function endState(catalog: Catalog, choices: CharacterChoices, stateId: s
   const state = feature?.state;
   const session = choices.session ?? emptySession();
   const { [stateId]: raged = 0, ...stateRounds } = session.stateRounds ?? {};
+  const { [stateKey(stateId)]: _left, ...otherRounds } = session.rounds ?? {};
   const removed = new Set([stateId, ...state?.choices?.map(({ id }) => id) ?? []]);
-  const base: CharacterChoices = { ...choices, activeStates: (choices.activeStates ?? []).filter((id) => !removed.has(id)), session: { ...session, stateRounds } };
+  const base: CharacterChoices = { ...choices, activeStates: (choices.activeStates ?? []).filter((id) => !removed.has(id)), session: { ...session, stateRounds, rounds: otherRounds } };
   if (!state?.after || session.effects.includes('exhausted') && state.after.effect === 'fatigued') {
     return { choices: base, note: `${feature?.name ?? stateId} ended` };
   }
@@ -498,10 +589,16 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
       ? { ...magus, enhancement: { ...enhancement, rounds: enhancement.rounds - 1 } } : magus };
   }
   const { paused } = activationSuspended(session);
+  const lapsed: string[] = [];
   for (const [key, left] of Object.entries(session.rounds ?? {})) {
     if (paused.has(key)) continue;
+    if (key.startsWith('state:') && !choices.activeStates?.includes(key.slice(6))) { session = setRounds(session, key, null); continue; }
     if (left > 1) { session = setRounds(session, key, left - 1); continue; }
-    if (key.startsWith('custom:')) {
+    if (key.startsWith('state:')) {
+      // The state ends after the countdown, once the turn's other changes are in place.
+      session = setRounds(session, key, null);
+      lapsed.push(key.slice(6));
+    } else if (key.startsWith('custom:')) {
       const custom = session.custom.find(({ id }) => id === key.slice(7));
       if (custom) { session = removeCustom(session, custom.id); ended.push(custom.label); }
     } else if (key.startsWith('ongoing:')) {
@@ -515,6 +612,12 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
 
   // 5. Round-spending states pay one round each, or end.
   next = { ...choices, session };
+  for (const id of lapsed) {
+    const owner = catalog.features.find(({ state }) => state?.id === id);
+    if (!owner || !next.activeStates?.includes(id)) continue;
+    next = endState(catalog, next, id).choices;
+    ended.push(owner.state!.name);
+  }
   for (const feature of roundSpenders(catalog)) {
     const state = feature.state!;
     if (!next.activeStates?.includes(state.id)) continue;
@@ -548,7 +651,7 @@ export function endEncounter(catalog: Catalog, choices: CharacterChoices, { endS
   const rounds = session.encounter?.round ?? 0;
   let next: CharacterChoices = endEncounterActivations({ ...choices, session: { ...clearCombat(dropEffect(session, 'flat-footed')), ongoing: session.ongoing, stateRounds: session.stateRounds } });
   const notes = [`Encounter ended after ${rounds} ${rounds === 1 ? 'round' : 'rounds'}`];
-  const ending = encounterStates(catalog).map(({ id }) => id).filter((id) => next.activeStates?.includes(id));
+  const ending = [...encounterStates(catalog), ...roundStates(catalog)].map(({ id }) => id).filter((id) => next.activeStates?.includes(id));
   if (stateId && !ending.includes(stateId)) ending.push(stateId);
   for (const id of ending) {
     const result = endState(catalog, next, id);
@@ -564,9 +667,11 @@ export function setTrackTurns(catalog: Catalog, choices: CharacterChoices, on: b
   const cleared = dropEffect(session, 'flat-footed');
   const { encounter: _encounter, ...rest } = cleared;
   const options = Object.fromEntries(Object.entries(session.options ?? {}).map(([id, state]) => [id, state && 'kept']));
+  const ending = new Set(roundStates(catalog).flatMap(stateIds));
+  const activeStates = session.encounter ? clearEncounterStates(catalog, choices.activeStates) : choices.activeStates;
   return endEncounterActivations({
     ...choices, trackTurns: on,
-    activeStates: session.encounter ? clearEncounterStates(catalog, choices.activeStates) : choices.activeStates,
+    activeStates: on ? activeStates : activeStates?.filter((id) => !ending.has(id)),
     session: { ...rest, rounds: {}, ongoing: [], reminders: [], stateRounds: {}, options },
   });
 }

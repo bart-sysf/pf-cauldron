@@ -405,8 +405,6 @@ entries:
     source: { kind: class, classId: monk, featureId: stunning-fist }
     type: Ex
     summary: "Declare a stunning attack before you roll. A hit may stun the target, with extra conditions as you level."
-    uses: { amount: { level: {}, otherLevels: { divisor: 4 } }, per: day }
-    dc: { base: 10, level: { divisor: 2 }, levelBasis: character, ability: wis }
     values:
       - label: Extra conditions
         table:
@@ -749,7 +747,9 @@ entries:
     summary: "Mark a foe as your quarry to get an insight bonus on attacks and automatic critical confirmation."
     values:
       - { label: Attack bonus, amount: 2, format: bonus }
-    effects: []
+    state: { id: quarry, name: "Quarry marked", encounter: true }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: insight, when: quarry }
   - id: ranger-camouflage
     name: Camouflage
     source: { kind: class, classId: ranger, featureId: camouflage }
@@ -775,7 +775,8 @@ entries:
     summary: "Your quarry bonus grows and works faster."
     values:
       - { label: Attack bonus, amount: 4, format: bonus }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 4, bonusType: insight, when: quarry }
   - id: ranger-master-hunter
     name: Master hunter
     source: { kind: class, classId: ranger, featureId: master-hunter }
@@ -875,7 +876,9 @@ entries:
     values:
       - { label: "Dodge bonus", amount: { base: 1, level: { divisor: 6 } }, format: bonus }
       - { label: Duration, amount: { ability: con }, text: rounds }
-    effects: []
+    state: { id: guarded-stance, name: "Guarded stance", duration: { rounds: { ability: con, min: 1 } } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 6 } }, bonusType: dodge, vs: against melee attacks, when: [rage, guarded-stance] }
   - id: barbarian-rage-power-powerful-blow
     name: "Powerful blow"
     source: { kind: option, optionIds: [barbarian-rage-power-powerful-blow], levelOf: [barbarian] }
@@ -902,7 +905,9 @@ entries:
     values:
       - { label: "Dodge bonus", amount: { base: 1, level: { divisor: 6 } }, format: bonus }
       - { label: Duration, amount: { ability: con }, text: rounds }
-    effects: []
+    state: { id: rolling-dodge, name: "Rolling dodge", duration: { rounds: { ability: con, min: 1 } } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 6 } }, bonusType: dodge, vs: against ranged attacks, when: [rage, rolling-dodge] }
   - id: barbarian-rage-power-strength-surge
     name: "Strength surge"
     source: { kind: option, optionIds: [barbarian-rage-power-strength-surge], levelOf: [barbarian] }

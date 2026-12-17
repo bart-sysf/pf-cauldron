@@ -25,8 +25,11 @@ export interface Scale {
   levelBasis?: 'owner' | 'since-pick' | 'character';
   /** Adds one per `divisor` levels the character has beyond the owner's level. */
   otherLevels?: { divisor: number };
+  /** The level term and `otherLevels` count this class's levels instead of the owner's. */
+  classLevel?: string;
 }
 export type Amount = number | Scale;
+export type StateDuration = { rounds: Amount } | { minutes: Amount } | { hours: true };
 
 export type WeaponGroup = 'axes' | 'heavy-blades' | 'light-blades' | 'bows' | 'close' | 'crossbows' | 'double' | 'flails'
   | 'hammers' | 'monk' | 'natural' | 'pole-arms' | 'spears' | 'thrown' | 'firearms';
@@ -52,6 +55,8 @@ interface Qualifiers {
   weapon?: string;
   weaponGroup?: WeaponGroup;
   when?: string | string[];
+  /** The effect is skipped while any of these states is on. */
+  unless?: string | string[];
   minLevel?: number;
   maxLevel?: number;
 }
@@ -369,6 +374,10 @@ export interface Feature extends Entity {
     after?: { effect: string; roundsPerRound: number };
     /** A story feat's goal: persists, and is switched on the Features list rather than the stat block. */
     story?: true;
+    /** How long the state lasts once on. Rounds and minutes (10 rounds each) count down; hours last until rest. */
+    duration?: StateDuration;
+    /** Switching on spends one use of the first listed feature that has uses left. */
+    spends?: { features: string[] };
   };
   /** Text after the first dice value on attack cards. */
   combatNote?: string;

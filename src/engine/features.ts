@@ -1,7 +1,7 @@
 import { abilityAbbr, chooseAbility } from './ability-substitution';
 import { traitGrant } from './character-traits';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
-import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type SubstituteTarget } from '../catalog/types';
+import { abilityNames, combatOptionGates, gateIds, maneuverNames, weaponGroupNames, type AbilityId, type ManeuverId, type Amount, type BonusType, type Catalog, type CombatFlag, type Effect, type Feature, modifiesFeature, type FeatureValue, type Race, type Skill, type StateDuration, type SubstituteTarget } from '../catalog/types';
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
@@ -68,7 +68,15 @@ export interface FeatureView {
   summary: string;
   state?: { id: string; name: string; active: boolean; story?: true };
 }
-export interface StateView { id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number; story?: true }
+export interface StateView {
+  id: string; name: string; active: boolean; parent?: string; choose?: number; stanceLimit?: number; story?: true;
+  /** Rounds the state lasts when it starts; absent for hours and for states without a duration. */
+  rounds?: number;
+  /** True for an hours duration. */
+  hours?: true;
+  /** Reserve units one start or extension spends (1 for minutes, 60 for hours), for features with uses per minutes. */
+  spend?: number;
+}
 export interface Conditional {
   target: string; value: number; vs: string; sources: string[]; bonusType?: BonusType;
   /** The bonus counts for these maneuvers only. */
@@ -306,11 +314,11 @@ const usesUnit: Record<NonNullable<Feature['uses']>['per'], string> = {
   day: '/day', rounds: ' rounds/day', minutes: ' minutes/day', feet: ' ft/day', points: ' points',
 };
 
-function renderUses(feature: Feature, level: number, modifiers: Modifiers, totalLevel: number, extra = 0): { text: string; max?: number } | undefined {
+function renderUses(feature: Feature, level: number, modifiers: Modifiers, totalLevel: number, extra = 0, classLevels?: ReadonlyMap<string, number>): { text: string; max?: number } | undefined {
   const { uses } = feature;
   if (!uses) return undefined;
   if (uses.atWillFrom !== undefined && level >= uses.atWillFrom) return { text: 'At will' };
-  const base = evaluateScale(uses.amount, { level, totalLevel, modifiers });
+  const base = evaluateScale(uses.amount, { level, totalLevel, modifiers, classLevels });
   if (base === null) return { text: '—' };
   const amount = base + extra;
   switch (uses.per) {
@@ -387,11 +395,13 @@ export function evaluateSheet(input: SheetInput) {
   const activeStances = new Set([...new Set(input.activeStates.filter((id) => ownedStances.has(id)))].slice(-stanceLimit));
   const states: StateView[] = [];
   const stateChoices: StateView[] = [];
+  const timedStates: { view: StateView; feature: Feature; duration: StateDuration; level: number }[] = [];
   for (const { feature, level } of active) {
     const state = feature.state;
     if (!state) continue;
     const on = state.stance ? activeStances.has(state.id) : input.activeStates.includes(state.id);
     const parent: StateView = { id: state.id, name: state.name, active: on, ...(state.stance ? { stanceLimit } : {}), ...(state.story ? { story: true as const } : {}) };
+    if (state.duration) timedStates.push({ view: parent, feature, duration: state.duration, level });
     states.push(parent);
     if (!state.choices) continue;
     const choose = evaluateScale(state.choose ?? 1, { level, totalLevel, modifiers: baseModifiers }) ?? 1;
@@ -453,6 +463,13 @@ export function evaluateSheet(input: SheetInput) {
     current[id] = { score, modifier: modifier === null ? null : modifier - Math.floor((input.abilityDamage?.[id] ?? 0) / 2) };
   }
   const modifiers = Object.fromEntries(abilityIds.map((id) => [id, current[id].modifier])) as Modifiers;
+  // Durations read the finished sheet, so Guarded Stance counts the Constitution that rage raises.
+  for (const { view, feature, duration, level } of timedStates) {
+    const length = (amount: Amount) => Math.max(1, evaluateScale(amount, { level, totalLevel, modifiers, classLevels }) ?? 1);
+    if ('hours' in duration) view.hours = true;
+    else view.rounds = 'rounds' in duration ? length(duration.rounds) : 10 * length(duration.minutes);
+    if (feature.uses?.per === 'minutes') view.spend = 'hours' in duration ? 60 : length((duration as { minutes: Amount }).minutes);
+  }
 
   const gear = equippedGear(inventory, catalog, equipment?.wielder);
   const gunslingerLevel = classLevels.get('gunslinger') ?? 0;
@@ -871,7 +888,7 @@ export function evaluateSheet(input: SheetInput) {
   const openStories = active.filter(({ feature }) => feature.state?.story && !activeStates.has(feature.state.id)).length;
   const sharedRageLevel = active.some(({ feature }) => feature.id === 'barbarian-rage')
     ? active.find(({ feature }) => feature.id === subdomainRageId)?.level : undefined;
-  const featureTrace = new Map<string, { level: number; modifiers: Modifiers; uses: TraceModifier[]; dc: TraceModifier[]; sharedRage: number }>();
+  const featureTrace = new Map<string, { level: number; modifiers: Modifiers; uses: TraceModifier[]; dc: TraceModifier[]; sharedRage: number; classLevels: ReadonlyMap<string, number> }>();
   const views = active.map(({ feature, level }) => {
     const { source } = feature;
     const alternate = source.kind === 'option' && source.optionIds.some((id) =>
@@ -934,7 +951,7 @@ export function evaluateSheet(input: SheetInput) {
       if (effect.note) notes.push({ label: source, text: effect.note });
     }
     const featureMods = featureModifiers(feature);
-    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, totalLevel, modifiers: featureMods });
+    const base = feature.dc === undefined ? undefined : evaluateScale(feature.dc, { level, totalLevel, modifiers: featureMods, classLevels });
     const dc = base === undefined || base === null ? base : base + extraDc;
     const rendered = (feature.values ?? []).flatMap((value) => {
       const extra = adjustedValues[value.label];
@@ -944,14 +961,14 @@ export function evaluateSheet(input: SheetInput) {
       return renderValue(adjusted, level, featureMods, size, totalLevel) ?? [];
     });
     const sharedRage = sharedRageLevel && feature.id === 'barbarian-rage' ? sharedRageLevel : 0;
-    featureTrace.set(feature.id, { level, modifiers: featureMods, uses: usesTrace, dc: dcTrace, sharedRage });
+    featureTrace.set(feature.id, { level, modifiers: featureMods, uses: usesTrace, dc: dcTrace, sharedRage, classLevels });
     const minimum = feature.minimumAbility;
     const score = minimum ? input.scores[minimum.ability].score : null;
     const unavailable = minimum && (score === null || score < minimum.value)
       ? `Needs ${abilityNames[minimum.ability]} ${minimum.value} (yours is ${score ?? '—'}).` : undefined;
     const uses = kiFeature ? (feature.id === kiTarget && ki ? { text: `${ki.maximum} points`, max: ki.maximum } : undefined)
       : unavailable || (sharedRageLevel && feature.id === subdomainRageId)
-        ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage);
+        ? undefined : renderUses(feature, level, featureMods, totalLevel, extraUses + sharedRage, classLevels);
     if (kiFeature && feature.id === kiTarget && ki && ninjaLevel) {
       notes.push({ label: 'Ki ability', text: abilityNames[ki.ability] });
     }

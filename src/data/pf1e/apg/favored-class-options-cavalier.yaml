@@ -14,7 +14,9 @@ entries:
     name: "+1/4 banner bonus"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 4 }
     note: "Add +1/4 to the cavalier's banner bonus."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: cavalier }]
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, vs: against fear, minLevel: 5 }
+      - { kind: stat-modifier, stat: melee, value: 1, when: charge, minLevel: 5 }

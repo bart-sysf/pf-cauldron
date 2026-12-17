@@ -145,10 +145,11 @@ entries:
     name: "+1/2 use of 1st-level school powers"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Add +1/2 to the number of uses per day of arcane school powers. This increase only applies to arcane school powers available at 1st level and normally usable a number of times per day equal to 3 + the wizard's Intelligence modifier."
     prerequisites: [{ kind: race, id: gnome }, { kind: class, id: wizard }]
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [school-abjuration-protective-ward, school-conjuration-acid-dart, school-divination-diviners-fortune, school-enchantment-dazing-touch, school-evocation-force-missile, school-illusion-blinding-ray, school-necromancy-grave-touch, school-transmutation-telekinetic-fist, school-universalist-hand-of-the-apprentice], uses: 1 }
   - id: apg-favored-half-elf-bard
     name: "+1 bardic performance round"
     groupId: favored-benefit

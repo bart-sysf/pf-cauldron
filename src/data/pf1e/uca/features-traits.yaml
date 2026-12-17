@@ -89,7 +89,9 @@ entries:
     name: "Indelible Ire"
     source: { kind: "option", optionIds: ["uca-trait-indelible-ire"], levelOf: [] }
     summary: "Each time a critical hit is confirmed against you, gain a +1 trait bonus on attack rolls for 1 round."
-    effects: []
+    state: { id: indelible-ire, name: "Indelible ire", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, when: indelible-ire }
   - id: "uca-trait-just-like-new"
     name: "Just Like New"
     source: { kind: "option", optionIds: ["uca-trait-just-like-new"], levelOf: [] }
@@ -187,7 +189,10 @@ entries:
     name: "Blessed"
     source: { kind: "option", optionIds: ["uca-trait-blessed"], levelOf: [] }
     summary: "Once per day as a swift action, +1 trait bonus on all saving throws for 1 round."
-    effects: []
+    state: { id: blessed, name: "Blessed", duration: { rounds: 1 } }
+    uses: { amount: 1, per: day }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: trait, when: blessed }
   - id: "uca-trait-disdainful-defender"
     name: "Disdainful Defender"
     source: { kind: "option", optionIds: ["uca-trait-disdainful-defender"], levelOf: [] }

@@ -111,7 +111,8 @@ entries:
     name: "Sacred Conduit"
     source: { kind: "option", optionIds: ["apg-trait-sacred-conduit"], levelOf: [] }
     summary: "+1 trait bonus to the save DC of your channeled energy."
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy, paladin-channel-positive-energy, oracle-revelation-life-channel], dc: 1 }
   - id: "trait-sacred-touch"
     name: "Sacred Touch"
     source: { kind: "option", optionIds: ["apg-trait-sacred-touch"], levelOf: [] }
