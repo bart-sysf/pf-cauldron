@@ -92,12 +92,4 @@ const f = computed(() => props.line.firearm);
     <p v-if="sneak" class="weapon-note">{{ sneak }}</p>
     <ul v-if="line.notes.length && !carried" class="weapon-note-list"><li v-for="note in line.notes" :key="note">{{ note }}</li></ul>
   </li>
-      </ul>
-      <p v-if="line.breakdown.attack.some(({ ignored }) => ignored)" class="section-note">Same-type bonuses don't stack</p>
-      <h4>Damage</h4>
-      <ul>
-        <li v-for="part in line.breakdown.damage" :key="part.label"><span>{{ part.label }}</span><span>{{ signed(part.value) }}</span></li>
-      </ul>
-    </div>
-  </li>
 </template>
