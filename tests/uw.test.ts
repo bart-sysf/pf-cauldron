@@ -30,7 +30,7 @@ it('bundles Ultimate Wilderness and the complete selected catalog by default', (
   expect(owned('items')).toHaveLength(67);
   expect(owned('item-abilities')).toHaveLength(3);
   expect(owned('features')).toHaveLength(7);
-  expect(owned('choice-options')).toHaveLength(396);
+  expect(owned('choice-options')).toHaveLength(453);
 });
 
 it('keeps the distinct spell and feat records and uses the Wilderness spell variants', () => {

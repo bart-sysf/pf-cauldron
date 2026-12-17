@@ -252,7 +252,8 @@ it('loads the anthology records', () => {
   for (const [id, pack, levels] of spells) {
     expect(coreCatalog.sourceIdByKind.spells[id]).toBe(pack);
     const derived = 'alchemist' in levels ? { investigator: levels.alchemist } : {};
-    expect(coreCatalog.spells.find((entry) => entry.id === id)?.levels).toEqual({ ...levels, ...derived });
+    const { shaman: _shaman, ...own } = coreCatalog.spells.find((entry) => entry.id === id)?.levels ?? {};
+    expect(own).toEqual({ ...levels, ...derived });
     expect(texts.get(id)?.description[0]).toBeTruthy();
   }
   expect(anthologyIds('feats').sort()).toEqual(feats.sort());

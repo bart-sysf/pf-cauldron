@@ -126,6 +126,19 @@ const emptyLabel = (row: Row) => {
 const kind = computed(() => spontaneousKind(ctx.value));
 const lowerWord = computed(() => kind.value === 'positive' ? 'cure' : kind.value === 'negative' ? 'inflict' : 'summon');
 const spontaneousNote = (level: number) => spontaneousSpell(level, ctx.value);
+const day = computed(() => props.api.wandering.value);
+const pickedHexes = computed(() => day.value?.day.wanderingHexes ?? []);
+function chooseSpirit(event: Event) {
+  const value = (event.target as HTMLSelectElement).value;
+  props.api.setWandering({ ...(value ? { wanderingSpirit: value } : {}), wanderingHexes: pickedHexes.value });
+}
+function chooseHex(index: number, event: Event) {
+  const value = (event.target as HTMLSelectElement).value;
+  const list = [...pickedHexes.value];
+  if (value) list[index] = value;
+  else list.splice(index, 1);
+  props.api.setWandering({ ...(day.value?.day.wanderingSpirit ? { wanderingSpirit: day.value.day.wanderingSpirit } : {}), wanderingHexes: list });
+}
 const status = computed(() => props.api.basedOnName.value
   ? `Based on “${props.api.basedOnName.value}”${props.api.changed.value ? ' · changed' : ''}` : '');
 </script>
@@ -139,6 +152,25 @@ const status = computed(() => props.api.basedOnName.value
       <button type="button" class="button button-secondary" @click="api.clearSlots">Clear all</button>
       <span v-if="status" class="board-status" role="status">{{ status }}</span>
     </div>
+    <section v-if="day && day.level >= 4" class="shaman-day" aria-labelledby="spirits-today-heading">
+      <h3 id="spirits-today-heading" class="skill-heading">Spirits today</h3>
+      <p class="section-note">Your {{ day.mainSpirit?.name }} spirit is always with you. Each day you bond with a second spirit, and a rest clears the choice.</p>
+      <div class="field">
+        <label for="wandering-spirit">Wandering spirit</label>
+        <select id="wandering-spirit" :value="day.day.wanderingSpirit ?? ''" @change="chooseSpirit">
+          <option value="">Choose a spirit</option>
+          <option v-for="spirit in day.spirits" :key="spirit.id" :value="spirit.id">{{ spirit.name }}</option>
+        </select>
+      </div>
+      <div v-for="index in day.hexCount" :key="index" class="field">
+        <label :for="`wandering-hex-${index}`">Wandering hex<template v-if="day.hexCount > 1"> {{ index }}</template></label>
+        <select :id="`wandering-hex-${index}`" :value="pickedHexes[index - 1] ?? ''" @change="chooseHex(index - 1, $event)">
+          <option value="">Choose a hex</option>
+          <option v-for="hex in day.hexes.filter(({ id }) => id === pickedHexes[index - 1] || !pickedHexes.includes(id))" :key="hex.id" :value="hex.id">{{ hex.name }} · {{ hex.spirit }}</option>
+        </select>
+      </div>
+      <p v-if="day.missing" class="section-note" role="status">{{ day.missing }}</p>
+    </section>
     <p v-if="ctx.missingFamiliar" class="section-note">Choose a familiar before preparing Witch spells.</p>
     <p v-if="kind === 'unchosen'" class="section-note">
       <a :href="channelHref">Choose positive or negative energy</a> to see spontaneous spells.

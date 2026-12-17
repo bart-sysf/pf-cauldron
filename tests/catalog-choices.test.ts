@@ -122,10 +122,16 @@ entries:
     expect(texts.get('acid-arrow')?.description.length).toBeGreaterThan(0);
   });
   describe('APG schema support', () => {
-    const apgFiles = () => ({
-      ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(umRoot, 'um/'),
-      ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
-    });
+    // The Shaman's Witch Hex and familiar options belong to the Advanced Class Guide, which this subset leaves out.
+    const apgFiles = () => {
+      const input: Record<string, string> = {
+        ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(umRoot, 'um/'),
+        ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
+      };
+      delete input['apg/class-choice-options-shaman.yaml'];
+      delete input['um/class-choice-options-shaman.yaml'];
+      return input;
+    };
     it('rejects an unknown replaces id', () => {
       const input = apgFiles();
       input['apg/alternate-racial-traits.yaml'] = input['apg/alternate-racial-traits.yaml'].replace('replaces: [dwarf-hatred]', 'replaces: [dwarf-nope]');

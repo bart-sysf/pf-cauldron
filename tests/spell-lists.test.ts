@@ -150,7 +150,7 @@ it('loads the expanded spell records', () => {
     const record = spell(row.id);
     expect(record, row.id).toBeDefined();
     expect(coreCatalog.sourceIdByKind.spells[row.id], row.id).toBe(row.pack);
-    const { investigator, ...own } = record!.levels;
+    const { investigator, shaman: _shaman, ...own } = record!.levels;
     expect(own, row.id).toEqual(row.levels);
     expect(investigator, row.id).toBe(row.levels.alchemist);
     expect(texts.get(row.id)?.description.length, row.id).toBeGreaterThan(0);

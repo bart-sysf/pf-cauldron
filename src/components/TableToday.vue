@@ -94,8 +94,10 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const stored = props.choices.spells?.classes[entry.id]?.prepared ?? [];
   const available = stored.flatMap((spell, index) =>
     turnedOffExpansionSpell(props.catalog, spell.spellId, undefined, entry.id) ? [] : [{ spell, index }]);
+  // Shaman spirit magic: one slot for each castable spell level.
+  const spirit = (casting.spiritMagic ?? []).map(({ level }) => ({ level, spent: (state.value.slotsUsed['shaman-spirit-magic']?.[level] ?? 0) > 0 }));
   return [{
-    id: entry.id, name: entry.name, prepares, levels, orisons,
+    id: entry.id, name: entry.name, prepares, levels, orisons, spirit,
     prepared: [...new Set(available.filter(({ spell }) => spell.slotLevel >= 1).map(({ spell }) => spell.slotLevel))].sort((a, b) => a - b)
       .map((level) => ({ level, entries: available.filter(({ spell }) => spell.slotLevel === level) })),
     cantrips: available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => spell),
@@ -108,6 +110,9 @@ function cast(classId: string, level: number, total: number, spellId: string, na
 }
 function slotPip(classId: string, level: number, total: number, index: number, left: number) {
   commit(useSlot(state.value, classId, level, index < left ? 1 : -1, total));
+}
+function spiritPip(level: number, spent: boolean) {
+  commit(useSlot(state.value, 'shaman-spirit-magic', level, spent ? -1 : 1, 1));
 }
 function setCast(classId: string, index: number, value: boolean, box?: HTMLInputElement) {
   if (locked.value) return;
@@ -346,6 +351,17 @@ function applyRest() {
             </ul>
           </div>
         </template>
+        <div v-if="caster.spirit.length" class="slot-group">
+          <div class="slot-head">
+            <span class="use-name">Spirit magic</span>
+            <span class="pips" role="group" aria-label="Spirit magic slots">
+              <button v-for="slot in caster.spirit" :key="slot.level" type="button" class="pip" :class="{ spent: slot.spent }" :aria-pressed="slot.spent"
+                :aria-label="slot.spent ? `Restore the level ${slot.level} spirit magic slot` : `Use the level ${slot.level} spirit magic slot`"
+                @click="spiritPip(slot.level, slot.spent)" />
+            </span>
+            <span class="use-count">{{ caster.spirit.filter(({ spent }) => !spent).length }} of {{ caster.spirit.length }} left</span>
+          </div>
+        </div>
       </template>
     </template>
   </section>

@@ -343,7 +343,7 @@ it.each([2, 10, 18])('offers all eligible printed hexes at Witch %i', (level) =>
   const draft = evaluateAdvancement(catalog, choices, sheet(choices), entry('witch'));
   const options = draft.groups.flatMap(({ slots }) => slots).find(({ id }) => id === `witch-hex:witch:${level}`)?.options;
   const tiers = level === 2 ? ['basic'] : level === 10 ? ['basic', 'major'] : ['basic', 'major', 'grand'];
-  const published = catalog.features.filter(({ witchHex }) => witchHex && tiers.includes(witchHex.tier)).map(({ id }) => id);
+  const published = catalog.features.filter(({ id, witchHex }) => witchHex && id.startsWith('witch-hex-') && tiers.includes(witchHex.tier)).map(({ id }) => id);
   expect(new Set(options?.filter(({ reason, id }) => !reason || id === 'witch-hex-cauldron').map(({ id }) => id))).toEqual(new Set(published));
 });
 

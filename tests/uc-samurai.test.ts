@@ -32,7 +32,7 @@ const expertiseOptions = (choices: CharacterChoices) =>
 
 it('loads the UC class in name order and rejects the reverse alternate-class advancement', () => {
   const classes = coreCatalog.classes.map(({ name }) => name);
-  expect(classes.slice(classes.indexOf('Rogue'), classes.indexOf('Rogue') + 3)).toEqual(['Rogue', 'Samurai', 'Sorcerer']);
+  expect(classes.slice(classes.indexOf('Rogue'), classes.indexOf('Rogue') + 3)).toEqual(['Rogue', 'Samurai', 'Shaman']);
   expect(coreCatalog.sourceIdByKind.classes.samurai).toBe('uc');
   const choices = samurai(2);
   const result = sheet(choices);

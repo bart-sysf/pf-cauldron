@@ -53,8 +53,8 @@ const time = (value: number) => {
 </script>
 
 <template>
-  <section v-if="rows.length" class="table-panel witch-hexes" aria-label="Witch hexes">
-    <h2>Witch hexes</h2>
+  <section v-if="rows.length" class="table-panel witch-hexes" aria-label="Hexes">
+    <h2>Hexes</h2>
     <p v-if="error" role="alert">{{ error }}</p>
     <details v-for="row in rows" :key="row.id">
       <summary>{{ row.name }}<template v-if="row.save"> · {{ row.save }} DC {{ row.dc }}</template></summary>
