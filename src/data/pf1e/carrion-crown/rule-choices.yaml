@@ -1,0 +1,14 @@
+kind: rule-choices
+entries:
+  - id: inspired-by-greatness-spell
+    name: "Spell"
+    source: { kind: "feature", id: "trait-inspired-by-greatness" }
+    pool: { kind: "spell", castable: true }
+    effects:
+      - { kind: "spell-modifier", stat: "caster-level", value: 1, spells: ["chosen"] }
+  - id: subject-of-study-type
+    name: "Creature type"
+    source: { kind: "feature", id: "trait-subject-of-study" }
+    pool: { kind: "grant", grant: "ranger-favored-enemy", except: ["ranger-favored-enemy-humanoid-"] }
+    effects:
+      - { kind: "stat-modifier", stat: "damage", value: 1, vs: "against {chosen} creatures" }

@@ -1,0 +1,10 @@
+# The feat benefit that Cauldron tracks as a daily use, from the Advanced Player's Guide feats collected 2026-11-28
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: greater-shield-specialization-negate
+    name: "Greater Shield Specialization"
+    source: { kind: feat, featId: greater-shield-specialization }
+    summary: "Turn a critical hit against you into a normal hit. Use it with your chosen shield."
+    uses: { amount: 1, per: day }
+    effects: []

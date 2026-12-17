@@ -12,6 +12,7 @@ import { configuredOptions, evaluateGrants, featPool, levelGrants, type LevelGra
 import { classEligibility, featSubject, firstPrerequisite, prerequisiteReason, ruleId, type RuleContext } from './prerequisites';
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
+import { ruleChoiceEffects, ruleChoiceValues, ruleChoiceViews, type RuleChoiceView } from './rule-choices';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
 import { castingLevel, castingScoreBonus, classCasting, listAdditions, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type ListAddition, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
@@ -198,7 +199,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     level, skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes, advances),
     castingLevels: new Map([...classes].map(([id, level]) => [id, castingLevel(level, advances.get(id) ?? 0)])),
-    features, feats, proficiencies, owned, selected,
+    features, feats, proficiencies, owned, selected, active,
     listAdditions: new Map([...classes.keys()].map((id) => [id, listAdditions(owned, id, picked.get(id))])),
     deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
   };
@@ -1023,6 +1024,12 @@ export function characterProgression(catalog: Catalog, choices: CharacterChoices
   return { ...summarize(catalog, choices, state), state };
 }
 
+/** A feature list entry with the line for each choice its feature or favored class option asks for. */
+function withRuleChoices(view: FeatureView, views: readonly RuleChoiceView[], kind: 'feature' | 'favored'): FeatureView {
+  const extra = ruleChoiceValues(views, kind, view.id);
+  return extra.length ? { ...view, values: [...view.values, ...extra] } : view;
+}
+
 function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressState, combat = false) {
   const recordedClasses = rawClasses(choices);
   const classes = state.classes;
@@ -1047,7 +1054,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const session = choices.session ?? emptySession();
   const extraGrit = state.purchasedFeats.filter(({ id }) => id === 'extra-grit').length || Number(context.feats?.has('extra-grit') ?? false);
-  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices)] };
+  const ruleChoices = ruleChoiceViews(catalog, choices, context, state);
+  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state)] };
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
@@ -1169,10 +1177,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     trace,
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures, grit: sheet.grit, ki: sheet.ki,
-    conditionals: sheet.conditionals, spellModifiers: sheet.spellModifiers, defenses: sheet.defenses, features: [
-      ...sheet.features, ...favoredViews(catalog, choices, {
+    conditionals: sheet.conditionals, spellModifiers: sheet.spellModifiers, defenses: sheet.defenses, ruleChoices, features: [
+      ...sheet.features.map((view) => withRuleChoices(view, ruleChoices, 'feature')), ...favoredViews(catalog, choices, {
         curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
-      }), ...featViews,
+      }).map((view) => withRuleChoices(view, ruleChoices, 'favored')), ...featViews,
     ], states: sheet.states, stateChoices: sheet.stateChoices, maneuvers: maneuverViews({ stats, trace: sheet.trace }, maneuverBab),
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, abilitySources: sheet.abilitySources, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,

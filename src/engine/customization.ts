@@ -540,6 +540,13 @@ export function customName(catalog: Catalog, entry: CustomEntry): string {
 
 /** Armor or shield with enhancement, masterwork and material applied; proficiency stays with the base item. */
 export function effectiveGear<T extends Armor | Shield>(catalog: Catalog, item: T, stored: CustomEntry, wielder?: Wielder): T {
+  const result = customizedGear(catalog, item, stored, wielder);
+  if (item.type !== 'shield') return result;
+  const type = item.handsFree ? 'buckler' : item.proficiency === 'tower-shields' ? 'tower' : item.bash?.category === 'light' || item.bonus === 1 ? 'light' : 'heavy';
+  return { ...result, baseBonus: item.bonus, shieldType: type };
+}
+
+function customizedGear<T extends Armor | Shield>(catalog: Catalog, item: T, stored: CustomEntry, wielder?: Wielder): T {
   const entry = forWielder(item, stored, wielder);
   const overrides = item.fixed?.overrides;
   if (!isCustomized(entry)) {

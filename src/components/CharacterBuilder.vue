@@ -39,6 +39,8 @@ import CharacterReview from './CharacterReview.vue';
 import { revealElement } from './useSkillFamilies';
 import DashboardStats from './DashboardStats.vue';
 import ChoiceEditor from './ChoiceEditor.vue';
+import RuleChoices from './RuleChoices.vue';
+import { setRuleChoice } from '../engine/rule-fill';
 import ProfileContext from './ProfileContext.vue';
 import SkillsEditor from './SkillsEditor.vue';
 import LevelUp from './LevelUp.vue';
@@ -252,6 +254,12 @@ function distinguishingId(row: { id: string; name: string }) {
 
 function title(text: string) {
   document.title = `${text} · Cauldron`;
+}
+
+function chooseRule(id: string, index: number, value: string) {
+  const next = setRuleChoice(choices.value.ruleChoices, id, index, value);
+  if (next) choices.value.ruleChoices = next;
+  else delete choices.value.ruleChoices;
 }
 
 function focusHeading() {
@@ -965,6 +973,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
 
           <SkillsEditor v-else-if="section === 'skills'"
             :catalog="catalog" :choices="choices" :result="current" :character-id="activeId" @toggle="toggleSkill" @favorite="toggleFavorite" />
+          <RuleChoices v-if="section === 'feats'" :views="current.progression.ruleChoices" @choose="chooseRule" />
           <ChoiceEditor v-if="sectionGroups.length" ref="choiceEditor" v-model:active-group="activeGroup"
             :catalog="catalog" :sources-href="sourcesHref"
             :groups="sectionGroups" :inspector-target="inspectorTarget" @select="selectChoice" />

@@ -1,0 +1,8 @@
+kind: rule-choices
+entries:
+  - id: master-craftsman-skill
+    name: "Skill"
+    source: { kind: "feat", id: "master-craftsman" }
+    pool: { kind: "skill", groups: ["craft", "profession"], minRanks: 5 }
+    effects:
+      - { kind: "skill-modifier", skill: "chosen", value: 2 }

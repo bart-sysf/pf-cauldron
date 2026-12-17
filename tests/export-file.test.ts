@@ -19,6 +19,13 @@ describe('export file', () => {
     });
   });
 
+  it('keeps the rule choices of a character', () => {
+    const choices = { ...createCharacter(), ruleChoices: { 'elemental-focus-energy': ['fire'] } };
+    const record = { schemaVersion: 4 as const, id: 'a', rulesetVersion: 'r', sourceVersions: { core: '2.0.0' }, choices };
+    const document = exportDocument(record, '1.13.0', new Date('2026-11-26T17:05:00.000Z'));
+    expect(JSON.parse(JSON.stringify(document)).record.choices.ruleChoices).toEqual({ 'elemental-focus-energy': ['fire'] });
+  });
+
   it('names and wraps a roster export', () => {
     expect(rosterFileName(new Date(2026, 10, 27))).toBe('cauldron-roster-2026-11-27.json');
     const record = { schemaVersion: 4 as const, id: 'a', rulesetVersion: 'r', sourceVersions: { core: '2.0.0' }, choices: createCharacter() };

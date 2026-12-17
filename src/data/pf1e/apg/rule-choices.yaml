@@ -1,0 +1,129 @@
+kind: rule-choices
+entries:
+  - id: elemental-focus-energy
+    name: "Energy type"
+    source: { kind: "feat", id: "elemental-focus" }
+    pool: { kind: "energy" }
+    effects:
+      - { kind: "spell-modifier", stat: "dc", value: 1, descriptors: ["chosen"] }
+  - id: greater-elemental-focus-energy
+    name: "Energy type"
+    source: { kind: "feat", id: "greater-elemental-focus" }
+    pool: { kind: "energy" }
+    pickedFor: "elemental-focus-energy"
+    effects:
+      - { kind: "spell-modifier", stat: "dc", value: 1, descriptors: ["chosen"] }
+  - id: spell-perfection-spell
+    name: "Spell"
+    source: { kind: "feat", id: "spell-perfection" }
+    pool: { kind: "spell", castable: true }
+    effects:
+      - { kind: "spell-perfection", spells: ["chosen"] }
+  - id: gifted-adept-spell
+    name: "Spell"
+    source: { kind: "feature", id: "trait-gifted-adept" }
+    pool: { kind: "spell" }
+    effects:
+      - { kind: "spell-modifier", stat: "caster-level", value: 1, spells: ["chosen"] }
+  - id: magical-knack-class
+    name: "Class"
+    source: { kind: "feature", id: "trait-magical-knack" }
+    pool: { kind: "casting-class" }
+    limit: "hit-dice"
+    effects:
+      - { kind: "spell-modifier", stat: "caster-level", value: 2, bonusType: "trait", classId: "chosen" }
+  - id: by-my-honor-save
+    name: "Saving throw"
+    source: { kind: "feature", id: "cavalier-order-sword-by-my-honor" }
+    pool: { kind: "options", options: [{ id: "fort", name: "Fortitude", effects: [{ kind: "stat-modifier", stat: "fort", value: 2, bonusType: "morale" }] }, { id: "ref", name: "Reflex", effects: [{ kind: "stat-modifier", stat: "ref", value: 2, bonusType: "morale" }] }, { id: "will", name: "Will", effects: [{ kind: "stat-modifier", stat: "will", value: 2, bonusType: "morale" }] }] }
+    effects: []
+  - id: shield-specialization-shield
+    name: "Shield type"
+    source: { kind: "feat", id: "shield-specialization" }
+    pool: { kind: "shield" }
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 2, vs: "against rolls to confirm critical hits", when: "chosen" }
+      - { kind: "shield-cmd", when: "chosen" }
+  - id: greater-shield-specialization-shield
+    name: "Shield type"
+    source: { kind: "feat", id: "greater-shield-specialization" }
+    pool: { kind: "shield" }
+    pickedFor: "shield-specialization-shield"
+    effects:
+      - { kind: "stat-modifier", stat: "ac", value: 2, vs: "against rolls to confirm critical hits", when: "chosen" }
+  - id: favored-defense-enemy
+    name: "Favored enemy"
+    source: { kind: "feat", id: "favored-defense" }
+    pool: { kind: "grant", grant: "ranger-favored-enemy", owned: true }
+    scale: "half-favored-enemy"
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 1, vs: "against {chosen} creatures" }
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "dodge", vs: "against {chosen} creatures" }
+  - id: aspect-of-the-beast-manifestation
+    name: "Manifestation"
+    source: { kind: "feat", id: "aspect-of-the-beast" }
+    pool: { kind: "options", options: [{ id: "night-senses", name: "Night Senses", nightSenses: true, effects: [] }, { id: "claws", name: "Claws of the Beast", effects: [{ kind: "natural-attack", id: "claw", name: "Claws", damage: { small: "1d3", medium: "1d4" }, damageType: "B/S", count: 2 }] }, { id: "leap", name: "Predator's Leap", note: "Running jumps need no 10-foot run.", effects: [] }, { id: "instinct", name: "Wild Instinct", effects: [{ kind: "stat-modifier", stat: "initiative", value: 2 }, { kind: "skill-modifier", skill: "survival", value: 2 }] }] }
+    effects: []
+  - id: favored-elf-sorcerer-power
+    name: "Bloodline power"
+    source: { kind: "favored", id: "apg-favored-elf-sorcerer" }
+    pool: { kind: "power", classId: "sorcerer" }
+    effects:
+      - { kind: "feature-modifier", features: ["chosen"], uses: 1 }
+  - id: favored-elf-wizard-power
+    name: "School power"
+    source: { kind: "favored", id: "apg-favored-elf-wizard" }
+    pool: { kind: "power", classId: "wizard" }
+    effects:
+      - { kind: "feature-modifier", features: ["chosen"], uses: 1 }
+  - id: favored-dwarf-cleric-power
+    name: "Domain power"
+    source: { kind: "favored", id: "apg-favored-dwarf-cleric" }
+    pool: { kind: "power", classId: "cleric" }
+    effects:
+      - { kind: "feature-modifier", features: ["chosen"], uses: 1 }
+  - id: favored-halfling-cleric-power
+    name: "Domain power"
+    source: { kind: "favored", id: "apg-favored-halfling-cleric" }
+    pool: { kind: "power", classId: "cleric" }
+    effects:
+      - { kind: "feature-modifier", features: ["chosen"], uses: 1 }
+  - id: favored-half-elf-druid-power
+    name: "Domain power"
+    source: { kind: "favored", id: "apg-favored-half-elf-druid" }
+    pool: { kind: "power", classId: "druid" }
+    effects:
+      - { kind: "feature-modifier", features: ["chosen"], uses: 1 }
+  - id: favored-human-paladin-energy
+    name: "Energy type"
+    source: { kind: "favored", id: "apg-favored-human-paladin" }
+    slotPer: 10
+    pool: { kind: "energy" }
+    effects:
+      - { kind: "defense", defense: "resist", label: "{chosen}", value: 1 }
+  - id: favored-gnome-druid-energy
+    name: "Energy type"
+    source: { kind: "favored", id: "apg-favored-gnome-druid" }
+    slotPer: 10
+    pool: { kind: "energy" }
+    effects:
+      - { kind: "defense", defense: "resist", label: "{chosen}", value: 1 }
+  - id: favored-elf-ranger-weapon
+    name: "Weapon"
+    source: { kind: "favored", id: "apg-favored-elf-ranger" }
+    pool: { kind: "weapon", ids: ["longbow", "longsword", "rapier", "shortbow", "short-sword"], nameIncludes: "elven" }
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "circumstance", vs: "to confirm critical hits with your {chosen} (not with Critical Focus)" }
+  - id: favored-halfling-rogue-weapon
+    name: "Weapon"
+    source: { kind: "favored", id: "apg-favored-halfling-rogue" }
+    pool: { kind: "weapon", ids: ["sling", "dagger"], nameIncludes: "halfling" }
+    effects:
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "circumstance", vs: "to confirm critical hits with your {chosen} (not with Critical Focus)" }
+  - id: favored-human-fighter-maneuvers
+    name: "Maneuver"
+    source: { kind: "favored", id: "apg-favored-human-fighter" }
+    count: 2
+    pool: { kind: "maneuver" }
+    effects:
+      - { kind: "stat-modifier", stat: "cmd", value: 1, maneuvers: ["chosen"] }

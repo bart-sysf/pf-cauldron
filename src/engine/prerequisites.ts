@@ -4,7 +4,7 @@ import { castingScoreBonus, highestCastableLevel, learnableSpellLevel, type List
 import { arcaneClasses } from './spell-items';
 import { evaluateScale } from './scale';
 import { subdomainRagePowerPrefix } from './domains';
-import { abilityNames, modifiesFeature, type AbilityId, type Catalog, type CharacterClass, type Feat, type Prerequisite } from '../catalog/types';
+import { abilityNames, modifiesFeature, type AbilityId, type Catalog, type CharacterClass, type Feat, type Feature, type Prerequisite } from '../catalog/types';
 import { isExtractCaster } from './extracts';
 
 export interface RuleContext {
@@ -29,6 +29,8 @@ export interface RuleContext {
   listAdditions?: ReadonlyMap<string, ReadonlyMap<string, ListAddition>>;
   /** Effective casting level of each class: its level plus the levels prestige classes advance. */
   castingLevels?: ReadonlyMap<string, number>;
+  /** Features the character has now, with the level that gates them. */
+  active?: readonly { feature: Feature; level: number }[];
 }
 
 export const ruleId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -51,7 +53,7 @@ export function featSubject(feat: Feat): FeatSubject {
   return parameter?.kind === 'weapon' ? { feat: true, weapon: parameter.target } : { feat: true };
 }
 
-function castingClasses(catalog: Catalog, context: RuleContext) {
+export function castingClasses(catalog: Catalog, context: RuleContext) {
   return [...(context.classLevels ?? new Map<string, number>())].flatMap(([classId, level]) => {
     const cls = catalog.classes.find(({ id }) => id === classId);
     const casting = cls?.progression?.casting;

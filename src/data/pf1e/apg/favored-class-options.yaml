@@ -16,7 +16,7 @@ entries:
     name: "+1/2 use of a 1st-level domain power"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Select one domain power granted at 1st level that is normally usable for a number of times per day equal to 3 + the cleric's Wisdom modifier. The cleric adds 1/2 to the number of uses per day of that domain power."
     prerequisites: [{ kind: race, id: dwarf }, { kind: class, id: cleric }]
     effects: []
@@ -89,13 +89,12 @@ entries:
     favored: { perPicks: 2, max: 4 }
     note: "Choose a weapon from the following list: longbow, longsword, rapier, shortbow, short sword, or any weapon with \"elven\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: ranger }]
-    effects:
-      - { kind: stat-modifier, stat: attack, value: 1, bonusType: circumstance, vs: "to confirm critical hits with your chosen weapon (not with Critical Focus)" }
+    effects: []
   - id: apg-favored-elf-sorcerer
     name: "+1/2 use of a 1st-level bloodline power"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Select one bloodline power at 1st level that is normally usable a number of times per day equal to 3 + the sorcerer's Charisma modifier. The sorcerer adds +1/2 to the number of uses per day of that bloodline power."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: sorcerer }]
     effects: []
@@ -103,7 +102,7 @@ entries:
     name: "+1/2 use of a 1st-level school power"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Select one arcane school power at 1st level that is normally usable a number of times per day equal to 3 + the wizard's Intelligence modifier. The wizard adds +1/2 to the number of uses per day of that arcane school power."
     prerequisites: [{ kind: race, id: elf }, { kind: class, id: wizard }]
     effects: []
@@ -163,7 +162,7 @@ entries:
     name: "+1/2 domain power use or +1 companion skill rank"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Select one cleric domain power at 1st level that is normally usable a number of times per day equal to 3 + the druid's Wisdom modifier. The druid adds 1/2 to the number of uses per day of that domain power. For half-elf druids whose nature bond gives them an animal companion, add +1 skill rank to the animal companion. If the half-elf ever replaces her animal companion, the new companion gains these bonus skill ranks."
     prerequisites: [{ kind: race, id: half-elf }, { kind: class, id: druid }]
     effects: []
@@ -242,7 +241,7 @@ entries:
     name: "+1/2 use of a 1st-level domain power"
     groupId: favored-benefit
     grantId: favored-benefit
-    favored: { perPicks: 1 }
+    favored: { perPicks: 2 }
     note: "Select one domain power granted at 1st level that is normally usable for a number of times per day equal to 3 + the cleric's Wisdom modifier. The cleric adds 1/2 to the number of uses per day of that domain power."
     prerequisites: [{ kind: race, id: halfling }, { kind: class, id: cleric }]
     effects: []
@@ -288,8 +287,7 @@ entries:
     favored: { perPicks: 2, max: 4 }
     note: "Choose a weapon from the following list: sling, dagger, or any weapon with \"halfling\" in its name. Add a +1/2 circumstance bonus on critical hit confirmation rolls with that weapon (maximum bonus of +4). This bonus does not stack with Critical Focus."
     prerequisites: [{ kind: race, id: halfling }, { kind: class, id: rogue }]
-    effects:
-      - { kind: stat-modifier, stat: attack, value: 1, bonusType: circumstance, vs: "to confirm critical hits with your chosen weapon (not with Critical Focus)" }
+    effects: []
   - id: apg-favored-human-barbarian
     name: "+1/2 trap sense"
     groupId: favored-benefit
@@ -334,8 +332,7 @@ entries:
     favored: { perPicks: 1 }
     note: "Add +1 to the fighter's CMD when resisting two combat maneuvers of the character's choice."
     prerequisites: [{ kind: race, id: human }, { kind: class, id: fighter }]
-    effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against your two chosen combat maneuvers" }
+    effects: []
   - id: apg-favored-human-monk
     name: "+1/4 ki point"
     groupId: favored-benefit

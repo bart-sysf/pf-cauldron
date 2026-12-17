@@ -1,0 +1,10 @@
+kind: rule-choices
+entries:
+  - id: beast-hunter-terrain
+    name: "Terrain"
+    source: { kind: "feat", id: "beast-hunter" }
+    pool: { kind: "grant", grant: "ranger-favored-terrain" }
+    effects:
+      - { kind: "skill-modifier", skill: "survival", value: 2, vs: "to track {chosen} animals" }
+      - { kind: "stat-modifier", stat: "ac", value: 1, bonusType: "dodge", vs: "against larger {chosen} animals" }
+      - { kind: "stat-modifier", stat: "attack", value: 1, bonusType: "insight", vs: "against larger {chosen} animals" }

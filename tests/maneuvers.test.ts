@@ -150,6 +150,7 @@ describe('state-gated and capped bonuses', () => {
     const ranger = (picks: number) => base({
       raceId: 'elf', classId: 'ranger', favoredClassIds: ['ranger'], baseScores: { str: 12, dex: 14, con: 12, int: 10, wis: 12, cha: 10 },
       advancement: Array.from({ length: picks }, () => level('ranger', { favoredBenefit: 'apg-favored-elf-ranger' })),
+      ruleChoices: { 'favored-elf-ranger-weapon': ['longbow'] },
     });
     const value = (picks: number) => evaluate(ranger(picks)).conditionals.find(({ target }) => target === 'attack')?.value;
     expect(value(3)).toBe(1);

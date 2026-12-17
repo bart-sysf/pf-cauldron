@@ -34,15 +34,16 @@ export function favoredPicks(catalog: Catalog, choices: CharacterChoices): Map<s
   return counts;
 }
 
-function steps(option: ChoiceOption, count: number) {
+export function steps(option: ChoiceOption, count: number) {
   return Math.min(option.favored?.max ?? Infinity, Math.floor(count / (option.favored?.perPicks ?? 1)));
 }
 
-function scaled(effect: Effect, factor: number): Effect {
+export function scaled(effect: Effect, factor: number): Effect {
   if (effect.kind === 'stat-modifier' || effect.kind === 'skill-modifier' || effect.kind === 'spell-modifier') {
     return { ...effect, value: (effect.value as number) * factor };
   }
   if (effect.kind === 'feature-modifier') return { ...effect, uses: (effect.uses as number) * factor };
+  if (effect.kind === 'defense' && typeof effect.value === 'number') return { ...effect, value: effect.value * factor };
   return effect;
 }
 
@@ -76,7 +77,8 @@ export function favoredViews(catalog: Catalog, choices: CharacterChoices,
     const needed = option.favored?.perPicks ?? 1;
     const parts = [
       `Picked ${count} ${count === 1 ? 'time' : 'times'}.`,
-      option.effects.length ? (factor ? `${bonuses}.` : `No bonus until ${needed} picks.`) : '',
+      option.effects.length ? (factor ? `${bonuses}.` : `No bonus until ${needed} picks.`)
+        : !factor && catalog.ruleChoices.some(({ source }) => source.kind === 'favored' && source.id === id) ? `No bonus until ${needed} picks.` : '',
       option.note ?? '',
     ].filter(Boolean);
     views.push({ id, name: option.name, group: favoredGroupName, adjustments: [], values: [], summary: parts.join(' ') });

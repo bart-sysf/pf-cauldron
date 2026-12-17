@@ -907,15 +907,7 @@
   },
   "apg-favored-elf-ranger": {
     "file": "apg/favored-class-options.yaml",
-    "effects": [
-      {
-        "kind": "stat-modifier",
-        "stat": "attack",
-        "value": 1,
-        "bonusType": "circumstance",
-        "vs": "to confirm critical hits with your chosen weapon (not with Critical Focus)"
-      }
-    ],
+    "effects": [],
     "favored": {
       "perPicks": 2,
       "max": 4
@@ -923,15 +915,7 @@
   },
   "apg-favored-halfling-rogue": {
     "file": "apg/favored-class-options.yaml",
-    "effects": [
-      {
-        "kind": "stat-modifier",
-        "stat": "attack",
-        "value": 1,
-        "bonusType": "circumstance",
-        "vs": "to confirm critical hits with your chosen weapon (not with Critical Focus)"
-      }
-    ],
+    "effects": [],
     "favored": {
       "perPicks": 2,
       "max": 4
@@ -1135,14 +1119,7 @@
   },
   "trait-subject-of-study": {
     "file": "carrion-crown/features-traits.yaml",
-    "effects": [
-      {
-        "kind": "stat-modifier",
-        "stat": "damage",
-        "value": 1,
-        "vs": "against your chosen creature type"
-      }
-    ]
+    "effects": []
   },
   "divine-fighting-technique-torag": {
     "file": "divine-anthology/feats.yaml",

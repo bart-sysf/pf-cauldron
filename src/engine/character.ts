@@ -7,6 +7,7 @@ import { abilityIds, evaluateAbilityGeneration, type AbilityGeneration } from '.
 import { characterProgression, favoredClasses, oldLevelPicks, startingLevelGrants, startingRuleContext, type StartingState } from './progression';
 import { classEligibility } from './prerequisites';
 import { alternateTraits, favoredClassLimit, raceEffects } from './racial-traits';
+import { ruleChoiceIssues } from './rule-choices';
 import { spellIssues } from './spell-preparation';
 import { inventoryIssues } from './source-issues';
 import { turnedOffMessage } from '../catalog/character-catalog';
@@ -395,6 +396,8 @@ export interface CharacterChoices {
   returnComponents?: boolean;
   /** Skill ids, in the order they were favorited. */
   favoriteSkills?: string[];
+  /** Rule choice id → one value per slot, such as `{ "elemental-focus-energy": ["fire"] }`. An empty slot before a filled one is `''`. */
+  ruleChoices?: Record<string, string[]>;
   /** Source ids turned off for this character: bundled manifest ids other than `core`, or homebrew source ids. Absent means all on. */
   disabledSources?: string[];
   /** The character's own homebrew sources, in the order the player created or imported them. */
@@ -637,7 +640,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
   const { evaluated, spentRanks, inactiveSkills, grants, progression } = result!;
   const mechanicalIssues = [...issues, ...evaluated.issues, ...grants.issues, ...progression.state.issues,
-    ...spellIssues(catalog, choices, progression), ...inventoryIssues(catalog, choices)];
+    ...spellIssues(catalog, choices, progression), ...inventoryIssues(catalog, choices), ...ruleChoiceIssues(progression.ruleChoices)];
   const groups = new Map(evaluated.choiceGroups.map((group) => [group.id, group]));
   if (grants.favoredSpellReason) {
     const favored = groups.get('favored-benefit')?.slots.find(({ id }) => id === 'favored-benefit');

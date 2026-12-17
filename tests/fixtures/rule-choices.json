@@ -1,0 +1,969 @@
+{
+ "apg": [
+  {
+   "id": "elemental-focus-energy",
+   "name": "Energy type",
+   "source": {
+    "kind": "feat",
+    "id": "elemental-focus"
+   },
+   "pool": {
+    "kind": "energy"
+   },
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "dc",
+     "value": 1,
+     "descriptors": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greater-elemental-focus-energy",
+   "name": "Energy type",
+   "source": {
+    "kind": "feat",
+    "id": "greater-elemental-focus"
+   },
+   "pool": {
+    "kind": "energy"
+   },
+   "pickedFor": "elemental-focus-energy",
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "dc",
+     "value": 1,
+     "descriptors": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spell-perfection-spell",
+   "name": "Spell",
+   "source": {
+    "kind": "feat",
+    "id": "spell-perfection"
+   },
+   "pool": {
+    "kind": "spell",
+    "castable": true
+   },
+   "effects": [
+    {
+     "kind": "spell-perfection",
+     "spells": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gifted-adept-spell",
+   "name": "Spell",
+   "source": {
+    "kind": "feature",
+    "id": "trait-gifted-adept"
+   },
+   "pool": {
+    "kind": "spell"
+   },
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 1,
+     "spells": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magical-knack-class",
+   "name": "Class",
+   "source": {
+    "kind": "feature",
+    "id": "trait-magical-knack"
+   },
+   "pool": {
+    "kind": "casting-class"
+   },
+   "limit": "hit-dice",
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 2,
+     "bonusType": "trait",
+     "classId": "chosen"
+    }
+   ]
+  },
+  {
+   "id": "by-my-honor-save",
+   "name": "Saving throw",
+   "source": {
+    "kind": "feature",
+    "id": "cavalier-order-sword-by-my-honor"
+   },
+   "pool": {
+    "kind": "options",
+    "options": [
+     {
+      "id": "fort",
+      "name": "Fortitude",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "fort",
+        "value": 2,
+        "bonusType": "morale"
+       }
+      ]
+     },
+     {
+      "id": "ref",
+      "name": "Reflex",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "ref",
+        "value": 2,
+        "bonusType": "morale"
+       }
+      ]
+     },
+     {
+      "id": "will",
+      "name": "Will",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "will",
+        "value": 2,
+        "bonusType": "morale"
+       }
+      ]
+     }
+    ]
+   },
+   "effects": []
+  },
+  {
+   "id": "shield-specialization-shield",
+   "name": "Shield type",
+   "source": {
+    "kind": "feat",
+    "id": "shield-specialization"
+   },
+   "pool": {
+    "kind": "shield"
+   },
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "vs": "against rolls to confirm critical hits",
+     "when": "chosen"
+    },
+    {
+     "kind": "shield-cmd",
+     "when": "chosen"
+    }
+   ]
+  },
+  {
+   "id": "greater-shield-specialization-shield",
+   "name": "Shield type",
+   "source": {
+    "kind": "feat",
+    "id": "greater-shield-specialization"
+   },
+   "pool": {
+    "kind": "shield"
+   },
+   "pickedFor": "shield-specialization-shield",
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "vs": "against rolls to confirm critical hits",
+     "when": "chosen"
+    }
+   ]
+  },
+  {
+   "id": "favored-defense-enemy",
+   "name": "Favored enemy",
+   "source": {
+    "kind": "feat",
+    "id": "favored-defense"
+   },
+   "pool": {
+    "kind": "grant",
+    "grant": "ranger-favored-enemy",
+    "owned": true
+   },
+   "scale": "half-favored-enemy",
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 1,
+     "vs": "against {chosen} creatures"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "dodge",
+     "vs": "against {chosen} creatures"
+    }
+   ]
+  },
+  {
+   "id": "aspect-of-the-beast-manifestation",
+   "name": "Manifestation",
+   "source": {
+    "kind": "feat",
+    "id": "aspect-of-the-beast"
+   },
+   "pool": {
+    "kind": "options",
+    "options": [
+     {
+      "id": "night-senses",
+      "name": "Night Senses",
+      "nightSenses": true,
+      "effects": []
+     },
+     {
+      "id": "claws",
+      "name": "Claws of the Beast",
+      "effects": [
+       {
+        "kind": "natural-attack",
+        "id": "claw",
+        "name": "Claws",
+        "damage": {
+         "small": "1d3",
+         "medium": "1d4"
+        },
+        "damageType": "B/S",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "id": "leap",
+      "name": "Predator's Leap",
+      "note": "Running jumps need no 10-foot run.",
+      "effects": []
+     },
+     {
+      "id": "instinct",
+      "name": "Wild Instinct",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "initiative",
+        "value": 2
+       },
+       {
+        "kind": "skill-modifier",
+        "skill": "survival",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   },
+   "effects": []
+  },
+  {
+   "id": "favored-elf-sorcerer-power",
+   "name": "Bloodline power",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-elf-sorcerer"
+   },
+   "pool": {
+    "kind": "power",
+    "classId": "sorcerer"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "chosen"
+     ],
+     "uses": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-elf-wizard-power",
+   "name": "School power",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-elf-wizard"
+   },
+   "pool": {
+    "kind": "power",
+    "classId": "wizard"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "chosen"
+     ],
+     "uses": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-dwarf-cleric-power",
+   "name": "Domain power",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-dwarf-cleric"
+   },
+   "pool": {
+    "kind": "power",
+    "classId": "cleric"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "chosen"
+     ],
+     "uses": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-halfling-cleric-power",
+   "name": "Domain power",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-halfling-cleric"
+   },
+   "pool": {
+    "kind": "power",
+    "classId": "cleric"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "chosen"
+     ],
+     "uses": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-half-elf-druid-power",
+   "name": "Domain power",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-half-elf-druid"
+   },
+   "pool": {
+    "kind": "power",
+    "classId": "druid"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "chosen"
+     ],
+     "uses": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-human-paladin-energy",
+   "name": "Energy type",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-human-paladin"
+   },
+   "slotPer": 10,
+   "pool": {
+    "kind": "energy"
+   },
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "resist",
+     "label": "{chosen}",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-gnome-druid-energy",
+   "name": "Energy type",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-gnome-druid"
+   },
+   "slotPer": 10,
+   "pool": {
+    "kind": "energy"
+   },
+   "effects": [
+    {
+     "kind": "defense",
+     "defense": "resist",
+     "label": "{chosen}",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "favored-elf-ranger-weapon",
+   "name": "Weapon",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-elf-ranger"
+   },
+   "pool": {
+    "kind": "weapon",
+    "ids": [
+     "longbow",
+     "longsword",
+     "rapier",
+     "shortbow",
+     "short-sword"
+    ],
+    "nameIncludes": "elven"
+   },
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "circumstance",
+     "vs": "to confirm critical hits with your {chosen} (not with Critical Focus)"
+    }
+   ]
+  },
+  {
+   "id": "favored-halfling-rogue-weapon",
+   "name": "Weapon",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-halfling-rogue"
+   },
+   "pool": {
+    "kind": "weapon",
+    "ids": [
+     "sling",
+     "dagger"
+    ],
+    "nameIncludes": "halfling"
+   },
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "circumstance",
+     "vs": "to confirm critical hits with your {chosen} (not with Critical Focus)"
+    }
+   ]
+  },
+  {
+   "id": "favored-human-fighter-maneuvers",
+   "name": "Maneuver",
+   "source": {
+    "kind": "favored",
+    "id": "apg-favored-human-fighter"
+   },
+   "count": 2,
+   "pool": {
+    "kind": "maneuver"
+   },
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 1,
+     "maneuvers": [
+      "chosen"
+     ]
+    }
+   ]
+  }
+ ],
+ "um": [
+  {
+   "id": "spell-specialization-spell",
+   "name": "Spell",
+   "source": {
+    "kind": "feat",
+    "id": "spell-specialization"
+   },
+   "pool": {
+    "kind": "spell",
+    "castable": true,
+    "focused": true
+   },
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 2,
+     "spells": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prodigy-skills",
+   "name": "Skill",
+   "source": {
+    "kind": "feat",
+    "id": "prodigy"
+   },
+   "count": 2,
+   "pool": {
+    "kind": "skill",
+    "groups": [
+     "craft",
+     "perform",
+     "profession"
+    ]
+   },
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "chosen",
+     "value": 2,
+     "atTenRanks": 4
+    }
+   ]
+  },
+  {
+   "id": "favored-judgment-enemy",
+   "name": "Favored enemy",
+   "source": {
+    "kind": "feat",
+    "id": "favored-judgment"
+   },
+   "pool": {
+    "kind": "grant",
+    "grant": "ranger-favored-enemy"
+   },
+   "effects": [
+    {
+     "kind": "feature-modifier",
+     "features": [
+      "inquisitor-judgment"
+     ],
+     "note": "Judgment bonuses +1 against {chosen} creatures"
+    }
+   ]
+  }
+ ],
+ "carrion-crown": [
+  {
+   "id": "inspired-by-greatness-spell",
+   "name": "Spell",
+   "source": {
+    "kind": "feature",
+    "id": "trait-inspired-by-greatness"
+   },
+   "pool": {
+    "kind": "spell",
+    "castable": true
+   },
+   "effects": [
+    {
+     "kind": "spell-modifier",
+     "stat": "caster-level",
+     "value": 1,
+     "spells": [
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subject-of-study-type",
+   "name": "Creature type",
+   "source": {
+    "kind": "feature",
+    "id": "trait-subject-of-study"
+   },
+   "pool": {
+    "kind": "grant",
+    "grant": "ranger-favored-enemy",
+    "except": [
+     "ranger-favored-enemy-humanoid-"
+    ]
+   },
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "damage",
+     "value": 1,
+     "vs": "against {chosen} creatures"
+    }
+   ]
+  }
+ ],
+ "core": [
+  {
+   "id": "master-craftsman-skill",
+   "name": "Skill",
+   "source": {
+    "kind": "feat",
+    "id": "master-craftsman"
+   },
+   "pool": {
+    "kind": "skill",
+    "groups": [
+     "craft",
+     "profession"
+    ],
+    "minRanks": 5
+   },
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "chosen",
+     "value": 2
+    }
+   ]
+  }
+ ],
+ "divine-anthology": [
+  {
+   "id": "gemstone-collector-skill",
+   "name": "Skill",
+   "source": {
+    "kind": "feature",
+    "id": "dan-trait-gemstone-collector"
+   },
+   "pool": {
+    "kind": "skill",
+    "ability": "cha"
+   },
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "chosen",
+     "value": 2,
+     "bonusType": "trait",
+     "vs": "while you carry jewels worth 200 gp × your level"
+    }
+   ]
+  }
+ ],
+ "uca": [
+  {
+   "id": "knowing-the-enemy-skill",
+   "name": "Knowledge skill",
+   "source": {
+    "kind": "feature",
+    "id": "uca-trait-knowing-the-enemy"
+   },
+   "pool": {
+    "kind": "skill",
+    "ids": [
+     "knowledge-arcana",
+     "knowledge-dungeoneering",
+     "knowledge-local",
+     "knowledge-nature",
+     "knowledge-planes",
+     "knowledge-religion"
+    ]
+   },
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "chosen",
+     "value": 1,
+     "bonusType": "trait"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "chosen"
+    }
+   ]
+  }
+ ],
+ "uc": [
+  {
+   "id": "defensive-weapon-training-group",
+   "name": "Weapon group",
+   "source": {
+    "kind": "feat",
+    "id": "defensive-weapon-training"
+   },
+   "pool": {
+    "kind": "grant",
+    "grant": "fighter-weapon-training",
+    "except": [
+     "fighter-weapon-training-natural"
+    ]
+   },
+   "heldValue": 3,
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 2,
+     "bonusType": "dodge",
+     "vs": "against weapons from the {chosen} group"
+    }
+   ]
+  }
+ ],
+ "uw": [
+  {
+   "id": "beast-hunter-terrain",
+   "name": "Terrain",
+   "source": {
+    "kind": "feat",
+    "id": "beast-hunter"
+   },
+   "pool": {
+    "kind": "grant",
+    "grant": "ranger-favored-terrain"
+   },
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "survival",
+     "value": 2,
+     "vs": "to track {chosen} animals"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "ac",
+     "value": 1,
+     "bonusType": "dodge",
+     "vs": "against larger {chosen} animals"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "insight",
+     "vs": "against larger {chosen} animals"
+    }
+   ]
+  }
+ ],
+ "adventurers-armory": [
+  {
+   "id": "heirloom-weapon-benefit",
+   "name": "Benefit",
+   "source": {
+    "kind": "feature",
+    "id": "aa-trait-heirloom-weapon"
+   },
+   "pool": {
+    "kind": "options",
+    "options": [
+     {
+      "id": "proficiency",
+      "name": "Proficiency",
+      "note": "Apply the proficiency yourself.",
+      "effects": []
+     },
+     {
+      "id": "opportunity",
+      "name": "Attacks of opportunity",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "attack",
+        "value": 1,
+        "bonusType": "trait",
+        "vs": "on attacks of opportunity with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "bull-rush",
+      "name": "Bull rush",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "bull-rush"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "dirty-trick",
+      "name": "Dirty trick",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "dirty-trick"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "disarm",
+      "name": "Disarm",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "disarm"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "drag",
+      "name": "Drag",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "drag"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "grapple",
+      "name": "Grapple",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "grapple"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "overrun",
+      "name": "Overrun",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "overrun"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "reposition",
+      "name": "Reposition",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "reposition"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "steal",
+      "name": "Steal",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "steal"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "sunder",
+      "name": "Sunder",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "sunder"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     },
+     {
+      "id": "trip",
+      "name": "Trip",
+      "effects": [
+       {
+        "kind": "stat-modifier",
+        "stat": "cmb",
+        "value": 2,
+        "bonusType": "trait",
+        "maneuvers": [
+         "trip"
+        ],
+        "vs": "with your heirloom weapon"
+       }
+      ]
+     }
+    ]
+   },
+   "effects": []
+  }
+ ]
+}

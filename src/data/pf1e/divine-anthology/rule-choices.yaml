@@ -1,0 +1,8 @@
+kind: rule-choices
+entries:
+  - id: gemstone-collector-skill
+    name: "Skill"
+    source: { kind: "feature", id: "dan-trait-gemstone-collector" }
+    pool: { kind: "skill", ability: "cha" }
+    effects:
+      - { kind: "skill-modifier", skill: "chosen", value: 2, bonusType: "trait", vs: "while you carry jewels worth 200 gp × your level" }

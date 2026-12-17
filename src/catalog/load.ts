@@ -2,10 +2,11 @@ import { parseDocument } from 'yaml';
 import { spellItemBasis } from '../engine/spell-items';
 import { domainGrants, subdomainKey } from '../engine/domains';
 import { creatureTypes, customKind, elementTypes, energyTypes } from '../engine/customization';
-import { documentSchema } from './schema';
+import { fillEffect } from '../engine/rule-fill';
+import { characterEffect, documentSchema } from './schema';
 import {
-  abilityNames, combatOptionGates, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
-  type ActivationResource, type Entity, type Effect, type GrantOwner, type Item, type ItemActivation, type Manifest, type Prerequisite,
+  abilityNames, combatOptionGates, maneuverNames, gateIds, sessionGates, standardGroups, weaponGroupNames, type AbilityId, type Catalog, type ChoiceGrant, type ChoiceOption,
+  type ActivationResource, type Entity, type Effect, type GrantOwner, type Item, type ItemActivation, type Manifest, type Prerequisite, type RuleChoice,
 } from './types';
 
 function fail(location: string, message: string): never {
@@ -62,7 +63,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {} }, subdomains: [], deitySubdomains: {},
-    choiceGroups: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], companions: [],
+    choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], companions: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -230,6 +231,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         case 'deities': catalog.deities.push(...document.entries); break;
         case 'languages': catalog.languages.push(...document.entries); break;
         case 'choice-groups': catalog.choiceGroups.push(...document.entries); break;
+        case 'rule-choices': catalog.ruleChoices.push(...document.entries as unknown as RuleChoice[]); break;
       }
     }
   }
@@ -446,7 +448,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const substituteSkills = new Set([...skills, 'knowledge', 'craft', 'perform']);
   const skillTargets = new Set([...substituteSkills, 'profession', 'all']);
-  const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy', 'equipment-armored', 'equipment-two-weapons']);
+  const shieldStates = ['buckler', 'light', 'heavy', 'tower'].map((type) => `equipment-shield-${type}`);
+  const equipmentStates = new Set(['equipment-unarmored', 'equipment-not-heavy', 'equipment-armored', 'equipment-two-weapons', ...shieldStates]);
   const spellSchools = new Set(catalog.spells.map(({ school }) => school));
   const spellDescriptors = new Set(catalog.spells.flatMap(({ descriptors }) => descriptors ?? []));
   const optionGates = new Set<string>([...combatOptionGates, ...sessionGates]);
@@ -958,6 +961,62 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         || effect.kind === 'spell-modifier' && typeof effect.value === 'number');
       if (option.groupId !== standardGroups.favored) fail(`${location}.favored`, 'favored options belong to the favored-benefit group');
       if (!numeric) fail(`${location}.favored`, 'favored options take numeric stat, skill or feature-use effects');
+    }
+  }
+
+  const ruleChoiceIds = new Map(catalog.ruleChoices.map((choice) => [choice.id, choice]));
+  const sourceChecks = { feat: feats, feature: featureIds, favored: optionIds } as const;
+  for (const choice of catalog.ruleChoices) {
+    const location = entryLocation('rule-choices', choice.id);
+    if (choice.id === 'chosen') fail(`${location}.id`, 'the id chosen is reserved');
+    references(`${location}.source.id`, [choice.source.id], sourceChecks[choice.source.kind]);
+    if (choice.slotPer !== undefined && choice.source.kind !== 'favored') fail(`${location}.slotPer`, 'slotPer applies to favored sources only');
+    if (choice.limit && choice.pool.kind !== 'casting-class') fail(`${location}.limit`, 'limit applies to a casting-class pool only');
+    if (choice.pickedFor !== undefined) {
+      references(`${location}.pickedFor`, [choice.pickedFor], ruleChoiceIds);
+      if (choice.pickedFor === choice.id) fail(`${location}.pickedFor`, 'a rule choice cannot be picked for itself');
+    }
+    const pool = choice.pool;
+    if (pool.kind === 'grant') references(`${location}.pool.grant`, [pool.grant], grantIds);
+    if (pool.kind === 'power') references(`${location}.pool.classId`, [pool.classId], classes);
+    if (pool.kind === 'weapon') references(`${location}.pool.ids`, pool.ids, itemIds);
+    if (pool.kind === 'skill') {
+      if (pool.ids) references(`${location}.pool.ids`, pool.ids, skills);
+      if (!pool.ids && !pool.groups && !pool.ability) fail(`${location}.pool`, 'a skill pool needs groups, ability or ids');
+    }
+    if (pool.kind === 'options') {
+      const seen = new Set<string>();
+      for (const [index, option] of pool.options.entries()) {
+        if (option.id === 'chosen') fail(`${location}.pool.options.${index}.id`, 'the id chosen is reserved');
+        if (seen.has(option.id)) fail(`${location}.pool.options.${index}.id`, `duplicate option ${option.id}`);
+        seen.add(option.id);
+      }
+    }
+    const skillGroup = (prefix: string) => catalog.skills.filter(({ id }) => id.startsWith(`${prefix}-`)).map(({ id }) => id);
+    const samples: { value: string; effects: typeof choice.effects }[] = (() => {
+      const all = (values: readonly string[]) => values.map((value) => ({ value, effects: choice.effects }));
+      switch (pool.kind) {
+        case 'options': return pool.options.map(({ id: value, effects }) => ({ value, effects }));
+        case 'energy': return all(elementTypes);
+        case 'maneuver': return all(Object.keys(maneuverNames));
+        case 'shield': return all(shieldStates);
+        case 'weapon': return all(pool.ids);
+        case 'skill': return all(pool.ids ?? [...(pool.groups ?? []).flatMap(skillGroup),
+          ...(pool.ability ? catalog.skills.filter(({ ability }) => ability === pool.ability).map(({ id }) => id) : [])]);
+        case 'grant': return all(catalog.choiceOptions.filter(({ grantId }) => grantId === pool.grant).map(({ id }) => id));
+        case 'spell': return all(catalog.spells.slice(0, 1).map(({ id }) => id));
+        case 'casting-class': return all(catalog.classes.filter(({ progression }) => progression?.casting).slice(0, 1).map(({ id }) => id));
+        case 'power': return all(catalog.features.slice(0, 1).map(({ id }) => id));
+      }
+    })();
+    if (!samples.length) fail(`${location}.pool`, 'the pool has no values');
+    for (const { value, effects } of samples) {
+      const filled = effects.map((template) => fillEffect(template, value, 'sample'));
+      for (const [index, effect] of filled.entries()) {
+        const parsed = characterEffect.safeParse(effect);
+        if (!parsed.success) fail(`${location}.effects.${index}`, parsed.error.issues[0].message);
+      }
+      checkEffects(`${location}.effects`, filled.map((effect) => characterEffect.parse(effect) as Effect));
     }
   }
 

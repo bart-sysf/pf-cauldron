@@ -654,7 +654,7 @@ entries:
     name: "Prodigy"
     category: general
     repeatable: true
-    note: "Choose two Craft, Perform or Profession skills: +2 on each, or +4 with 10 or more ranks. Each further copy names two more. Add the bonus at the table."
+    note: "Choose two Craft, Perform or Profession skills: +2 on each, or +4 with 10 or more ranks. Each further copy names two more."
     prerequisites: []
     effects: []
   - id: prophetic-visionary

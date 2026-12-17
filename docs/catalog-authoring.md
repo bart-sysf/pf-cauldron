@@ -184,6 +184,28 @@ The APG Alchemist keeps a class-specific formula book, mixes extracts and brews 
 
 The Ultimate Combat Gunslinger advances through level 20, with firearm training and deed choices on the character sheet. In emerging or commonplace gun settings, claim the battered starting firearm in Inventory. You can sell it for the rolled scrap value or restore it through Gunsmithing in Craft. In At the table, use **Grit and deeds** to track the Gunslinger or Amateur Gunslinger pool, record recoveries, and spend grit on deeds. Undo restores grit together with any recorded change to your character or inventory.
 
+## Choices inside a rule
+
+A `rule-choices` document (`src/data/pf1e/<source>/rule-choices.yaml`) lets a feat, a trait or class feature, or a favored class option ask the player for one value. The pick is saved in `CharacterChoices.ruleChoices`, from the rule choice id to one value per slot, and can change at any time.
+
+```yaml
+kind: rule-choices
+entries:
+  - id: elemental-focus-energy
+    name: Energy type
+    source: { kind: feat, id: elemental-focus }
+    pool: { kind: energy }
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [chosen] }
+```
+
+- `source` is a `feat`, a `feature` or a `favored` option. `count` gives more slots per copy; `slotPer` (favored only) gives one slot for every that many steps.
+- `pool` lists the values: `options` (listed with their own effects), `energy`, `spell` (`castable`, `focused`), `casting-class`, `skill` (`groups`, `ability`, `ids`, `minRanks`), `maneuver`, `shield`, `weapon`, `grant` (the options of another choice, `owned`, `except`) and `power`.
+- In `effects`, an id or list entry that is exactly `chosen` becomes the picked value, and `{chosen}` in `vs`, `label` or `note` becomes its text. The filled effect must still be valid; the loader checks it for every value it knows.
+- `pickedFor` limits the values to those picked for another rule choice, `limit: hit-dice` caps a caster level bonus at the character level, `heldValue` replaces the value when the character also owns the picked option, and `scale: half-favored-enemy` uses half the favored enemy bonus.
+- New effects: `{ kind: shield-cmd, when: equipment-shield-heavy }` adds the worn shield's base bonus and its feat bonuses to CMD, and `{ kind: spell-perfection, spells: [fireball] }` counts feat bonuses to that spell twice. A `spell-modifier` takes `spells: [fireball]` for one spell.
+- A rule choice stays while its source feat, feature or option is in the catalog. Picks of a rule the character no longer has stay saved and do nothing.
+
 ## Substitute an ability
 
 Use `ability-substitute` when a rule uses a different ability modifier for an existing statistic.

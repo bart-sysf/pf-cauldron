@@ -460,13 +460,15 @@ function unappliedFor(input: ExplainInput, key: ExplainKey, counted: readonly st
     || (effect.kind === 'shield-bonus' && (key === 'ac' || key === 'flat'))
     || (effect.kind === 'stat-modifier' && targets.includes(effect.stat))
     || (effect.kind === 'skill-modifier' && key.startsWith('skill:') && matchesSkill(effect.skill, key.slice('skill:'.length))));
+  // A feat or feature whose choices are all made is counted by the sheet, so nothing is left to apply by hand.
+  const chosen = new Set(sheet.ruleChoices.filter(({ slots }) => slots.every(({ value, reason }) => value && !reason)).map(({ source }) => source.id));
   const candidates = [
-    ...sheet.features.map(({ id, name, summary }) => ({ name, text: summary, effects: catalog.features.find((entry) => entry.id === id)?.effects ?? [] })),
-    ...sheet.feats.map(({ name, note, effects }) => ({ name, text: note ?? '', effects })),
+    ...sheet.features.map(({ id, name, summary }) => ({ id, name, text: summary, effects: catalog.features.find((entry) => entry.id === id)?.effects ?? [] })),
+    ...sheet.feats.map(({ id, name, note, effects }) => ({ id, name, text: note ?? '', effects })),
   ];
   const seen = new Set<string>();
-  return candidates.flatMap(({ name, text, effects }) => {
-    if (seen.has(name) || applies(effects) || counted.some((label) => label === name || label.startsWith(`${name} (`))) return [];
+  return candidates.flatMap(({ id, name, text, effects }) => {
+    if (seen.has(name) || chosen.has(id) || applies(effects) || counted.some((label) => label === name || label.startsWith(`${name} (`))) return [];
     const sentence = text.split(/(?<=[.;!?])\s+/).find((entry) => about(entry) && /(?:[+−–-]\s?\d|\bbonus|\bpenalt)/i.test(entry));
     if (!sentence) return [];
     seen.add(name);

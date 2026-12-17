@@ -167,7 +167,7 @@ entries:
     source: { kind: option, optionIds: [wizard-school-necromancy], levelOf: [wizard] }
     type: Su
     summary: "Command undead, or channel energy to harm or control them."
-    uses: { amount: { base: 3, ability: cha }, per: day }
+    uses: { amount: { base: 3, ability: int }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     effects: []
   - id: school-necromancy-grave-touch

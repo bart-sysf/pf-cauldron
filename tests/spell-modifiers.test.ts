@@ -10,7 +10,7 @@ import { combatSummary } from '../src/engine/progression';
 import { printSheet } from '../src/engine/print-sheet';
 import { buffForSpell } from '../src/engine/spell-casting';
 import {
-  concentrationFor, dcNotes, situationalSpellLines, spellBonus, spellNumbers, spellResistanceFor, type SpellModifier,
+  casterLevelFor, concentrationFor, dcNotes, situationalSpellLines, spellBonus, spellNumbers, spellResistanceFor, type SpellModifier,
 } from '../src/engine/spell-modifiers';
 import { casterClasses, staffCasting } from '../src/engine/staves';
 import { inventory, worn } from './seeds';
@@ -44,6 +44,28 @@ function evaluate(choices: CharacterChoices) {
 const printed = (choices: CharacterChoices, classId: string) =>
   printSheet(characterCatalog(coreCatalog, choices), choices, { spells: true, gear: false, companion: false, spellText: false }, texts)
     .casters.find((entry) => entry.classId === classId)!;
+
+describe('modifiers for single spells and the class caster level', () => {
+  const mods: SpellModifier[] = [
+    { stat: 'caster-level', value: 2, source: 'Spell Specialization (Fireball)', spells: ['fireball'], feat: true },
+    { stat: 'caster-level', value: 2, source: 'Magical Knack (Wizard)', classId: 'wizard', bonusType: 'trait' },
+    { stat: 'concentration', value: 2, source: 'Test', classId: 'wizard' },
+  ];
+  it('counts a bonus for one spell on that spell only', () => {
+    expect(spellBonus(mods, 'caster-level', 'wizard', spell('fireball'))).toBe(4);
+    expect(spellBonus(mods, 'caster-level', 'wizard', spell('haste'))).toBe(2);
+    expect(spellNumbers(mods, 'wizard', spell('haste')).casterLevel).toBe(2);
+  });
+  it('gives the class caster level without single spell bonuses, and never twice', () => {
+    expect(casterLevelFor(mods, 'wizard', 5)).toBe(7);
+    expect(casterLevelFor(mods, 'cleric', 5)).toBe(5);
+  });
+  it('raises concentration and spell resistance with the class caster level', () => {
+    const cl = casterLevelFor(mods, 'wizard', 5);
+    expect(concentrationFor(mods, 'wizard', cl, 4).value).toBe(7 + 4 + 2);
+    expect(spellResistanceFor([{ stat: 'spell-resistance', value: 2, source: 'T' }], 'wizard', cl)).toBe(9);
+  });
+});
 
 describe('matching and stacking', () => {
   const mods: SpellModifier[] = [

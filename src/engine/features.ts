@@ -9,7 +9,7 @@ import {
 } from './equipment';
 import type { Wielder } from './customization';
 import { stack, vsText, type TypedValue } from './modifiers';
-import type { SpellModifier } from './spell-modifiers';
+import { fitsSpell, type SpellModifier } from './spell-modifiers';
 import { mergeClassFeatures } from './multiclass';
 import { evaluateScale } from './scale';
 import { enhancedInventory } from './magus';
@@ -35,6 +35,8 @@ export interface SourcedEffect {
   pickLevel?: number;
   /** A condition, buff or custom modifier toggled at the table. */
   session?: true;
+  /** The effect comes from a feat. */
+  feat?: true;
 }
 
 /** One contribution to a skill or save, with the stacking outcome. */
@@ -109,6 +111,14 @@ export function situationalLines(groups: readonly ConditionalGroup[], targets: r
   });
 }
 export interface DefenseView { kind: string; label: string; sources: string[] }
+
+const featEffectSets = new WeakMap<Catalog, Set<Effect>>();
+/** The effects that belong to catalog feats. */
+function featEffectsOf(catalog: Catalog) {
+  let set = featEffectSets.get(catalog);
+  if (!set) featEffectSets.set(catalog, set = new Set(catalog.feats.flatMap(({ effects }) => effects)));
+  return set;
+}
 
 const rowLevels = new WeakMap<Catalog, Map<string, number>>();
 function featureRow(catalog: Catalog, classId: string, featureId: string) {
@@ -243,7 +253,7 @@ export interface SheetInput {
   };
 }
 
-interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true; item?: true }
+interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true; item?: true; feat?: true }
 export const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
 const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
 export const conditionalAmount = ({ value, bonusType }: Conditional) =>
@@ -403,9 +413,9 @@ export function evaluateSheet(input: SheetInput) {
   // Feats granted by features, other feats and items; a purchased feat arrives through `sourcedEffects`.
   const grantedFeats = catalog.feats.filter(({ id }) => input.feats.has(id) && !input.purchasedFeats.has(id));
   const raw: Entry[] = [
-    ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel }))),
+    ...grantedFeats.flatMap((feat) => feat.effects.map((effect) => ({ effect, source: feat.name, level: totalLevel, feat: true as const }))),
     ...active.flatMap(({ feature, level }) => feature.effects.map((effect) => ({ effect, source: feature.name, level }))),
-    ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session }) => ({ effect, source, level: levelOf(classId), pickLevel, session })),
+    ...input.sourcedEffects.map(({ effect, source, classId, pickLevel, session, feat }) => ({ effect, source, level: levelOf(classId), pickLevel, session, feat })),
   ].filter(({ effect }) => !suspendedGritEffects?.has(effect));
   const gatesFor = (states: ReadonlySet<string>) => (entry: Entry) => {
     const effect = entry.effect as { when?: string | string[]; unless?: string; minLevel?: number; maxLevel?: number };
@@ -459,6 +469,7 @@ export function evaluateSheet(input: SheetInput) {
     ...(!gear.armor && !gear.shield && load.category === 'light' ? ['equipment-unarmored'] : []),
     ...(gear.armor?.category !== 'heavy' && (load.category === 'light' || load.category === 'medium') ? ['equipment-not-heavy'] : []),
     ...(gear.armor || gear.shield ? ['equipment-armored'] : []),
+    ...(gear.shield?.shieldType ? [`equipment-shield-${gear.shield.shieldType}`] : []),
     ...(wieldsTwoWeapons(inventory, catalog) ? ['equipment-two-weapons'] : []),
   ];
   const itemEntries = itemEffects.filter(({ effect }) => effect.kind !== 'ability-bonus');
@@ -531,13 +542,39 @@ export function evaluateSheet(input: SheetInput) {
     ...(shieldBonuses.length ? { note: `includes ${shieldBonuses.map(({ source, value }) => `${source} ${signed(value)}`).join(', ')}` } : {}),
   };
   if (wornShield) byStat.set('ac', [wornShield, ...byStat.get('ac') ?? []]);
-  const spellModifiers = entries.flatMap(({ effect, level, pickLevel, source, session }): SpellModifier[] => {
+  // Shield Specialization: the shield's base bonus and its feat bonuses count for CMD, never its enhancement.
+  const shieldCmd = gear.shield && entries.find(({ effect }) => effect.kind === 'shield-cmd');
+  if (gear.shield && shieldCmd) {
+    const total = (gear.shield.baseBonus ?? gear.shield.bonus) + shieldBonuses.reduce((sum, { value }) => sum + value, 0);
+    if (total) byStat.set('cmd', [...byStat.get('cmd') ?? [], { value: total, bonusType: 'shield', source: shieldCmd.source }]);
+  }
+  const featEffects = featEffectsOf(catalog);
+  const spellNames = (ids: string[]) => ids.map((id) => catalog.spells.find((spell) => spell.id === id)?.name.toLowerCase() ?? id);
+  const spellModifiers = entries.flatMap(({ effect, level, pickLevel, source, session, feat }): SpellModifier[] => {
     if (effect.kind !== 'spell-modifier') return [];
     const value = evaluateScale(effect.value, { level, pickLevel, modifiers });
     if (!value) return [];
     const { kind: _kind, value: _value, when: _when, minLevel: _minLevel, ...rest } = effect;
-    return [{ ...rest, value, source, ...(session ? { session } : {}) }];
+    return [{
+      ...rest, value, source, ...(session ? { session } : {}), ...(rest.spells ? { spellNames: spellNames(rest.spells) } : {}),
+      ...(feat || featEffects.has(effect) ? { feat: true as const } : {}),
+    }];
   });
+  for (const { effect } of entries) {
+    if (effect.kind !== 'spell-perfection') continue;
+    for (const id of effect.spells) {
+      const spell = catalog.spells.find((candidate) => candidate.id === id);
+      if (!spell) continue;
+      const name = `Spell Perfection (${spell.name})`;
+      const feats = spellModifiers.filter((modifier) => modifier.feat && modifier.vs === undefined && !modifier.defensive && !modifier.classId && fitsSpell(modifier, spell));
+      for (const stat of ['dc', 'caster-level', 'spell-resistance'] as const) {
+        const value = stack(feats.filter((modifier) => modifier.stat === stat));
+        if (!value) continue;
+        spellModifiers.push(stat === 'spell-resistance'
+          ? { stat, value, source: name, vs: `with ${spell.name.toLowerCase()}` } : { stat, value, source: name, spells: [id], spellNames: spellNames([id]) });
+      }
+    }
+  }
   const stat = (...targets: string[]) => stack(targets.flatMap((target) => byStat.get(target) ?? []));
   const flatFootedKept = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'uncanny-dodge');
   const combatFlags = new Set<CombatFlag>(entries.flatMap(({ effect }) => effect.kind === 'combat-flag' ? [effect.flag] : []));
