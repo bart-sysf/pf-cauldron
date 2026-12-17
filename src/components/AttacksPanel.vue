@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { equip, setBroken } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import type { WeaponLine } from '../engine/equipment';
@@ -115,7 +115,6 @@ const twoNote = computed(() => {
   return `Full attack · ${t.feat ? 'Two-Weapon Fighting' : 'no Two-Weapon Fighting feat'}${t.light ? ', light off-hand' : ''}`;
 });
 const twoDamage = (line: WeaponLine) => `${line.damage} · ${line.critical}`;
-const twoOpen = ref(false);
 </script>
 
 <template>
@@ -133,20 +132,15 @@ const twoOpen = ref(false);
         @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @broken="(on, cause) => setBrokenLine(line, on, cause)"
         @edge-used="useEdge(line)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
-        <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
+        <div class="weapon-main">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>
           <span class="weapon-attack">{{ two.blocked ? 'Unavailable' : two.attacks.map(signed).join('/') }}</span>
           <span class="weapon-damage">{{ two.main.name }} + {{ two.off.name }}</span>
-        </button>
+        </div>
         <p v-if="two.blocked" class="weapon-note">{{ two.blocked }}</p>
         <p class="weapon-note">Main: {{ two.main.name }} {{ twoDamage(two.main) }} {{ two.main.attacks.map(signed).join('/') }}</p>
         <p class="weapon-note">Off: {{ two.off.name }} {{ twoDamage(two.off) }} {{ two.off.attacks.map(signed).join('/') }}</p>
         <p class="weapon-note">Penalties {{ signed(two.penalties[0]) }} main, {{ signed(two.penalties[1]) }} off hand · off hand adds ½ Str to damage</p>
-        <div v-if="twoOpen" class="weapon-breakdown">
-          <ul>
-            <li v-for="row in two.rows" :key="row.label"><span>{{ row.label }}</span><span>{{ signed(row.main) }} / {{ signed(row.off) }}</span></li>
-          </ul>
-        </div>
       </li>
     </ul>
     <template v-if="carried.length">

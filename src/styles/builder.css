@@ -1095,10 +1095,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .skill-total.blocked { font: 600 .8125rem/1.3 var(--sans); color: var(--muted); white-space: normal; text-align: end; }
 .skill-without, .skill-situational { margin: 0 0 .35rem; font-size: .8125rem; color: var(--muted); }
 .skill-situational { list-style: none; padding: 0; display: grid; gap: .15rem; }
-.skill-breakdown { margin: 0 0 .5rem; padding: .5rem .75rem; border-radius: .375rem; background: var(--selected); font-size: .875rem; }
-.skill-breakdown ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
-.skill-breakdown li.session { color: var(--buff); font-weight: 600; }
-.skill-breakdown li.ignored { color: var(--muted); text-decoration: line-through; }
 .other-row { display: flex; justify-content: space-between; gap: .75rem; padding: .6rem .25rem .6rem 2.75rem; color: var(--muted); }
 .heart-button { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; background: none; border: 0; border-radius: .375rem; color: var(--muted); cursor: pointer; }
 .heart-button.on { color: var(--error); }
@@ -1309,11 +1305,6 @@ mark { background: var(--mark); color: inherit; font-weight: 700; border-radius:
 .weapon.blocked .weapon-attack { color: var(--error); font-size: 1.05rem; }
 .weapon-note { font-size: .8125rem; color: var(--muted); }
 .weapon-note-list { margin: 0; padding-inline-start: 1.1rem; font-size: .8125rem; color: var(--muted); }
-.weapon-breakdown { border-block-start: 1px solid var(--line); padding-block-start: .4rem; display: grid; gap: .2rem; font-size: .875rem; }
-.weapon-breakdown h4 { margin: .2rem 0 0; color: var(--muted); font: 650 .75rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
-.weapon-breakdown ul { list-style: none; margin: 0; padding: 0; }
-.weapon-breakdown li { display: flex; justify-content: space-between; gap: .75rem; }
-.weapon-breakdown li.ignored { color: var(--muted); text-decoration: line-through; }
 .option-grid { list-style: none; margin: .5rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 @container (min-width: 34rem) { .option-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .options-panel, .attacks-panel { container-type: inline-size; }
