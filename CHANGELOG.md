@@ -1,3 +1,11 @@
+# [1.73.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.72.0...v1.73.0) (2026-12-17)
+
+
+### Features
+
+* add the Shaman class with spirits, hexes, spirit magic and the spirit animal ([be73eaa](https://github.com/bart-sysf/pf-cauldron/commit/be73eaaa183aae4839f74b7504119a9fd8bcba73))
+* show Shaman spirit magic and the daily wandering picks, and document the Shaman ([021ab3a](https://github.com/bart-sysf/pf-cauldron/commit/021ab3afe77426b0ab3b3b78df56db3cb4828b68))
+
 # [1.72.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.71.0...v1.72.0) (2026-12-17)
 
 
