@@ -1311,5 +1311,5 @@ entries:
     category: general
     repeatable: true
     note: Choose one additional hex for which you qualify each time you take this feat.
-    prerequisites: [{ kind: class-feature, id: witch-hex }]
+    prerequisites: [{ kind: any-of, rules: [{ kind: class-feature, id: witch-hex }, { kind: class-feature, id: shaman-hex }], label: "the hex class feature" }]
     effects: []

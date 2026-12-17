@@ -186,9 +186,20 @@
         "tests/ninja.test.ts",
         "tests/gunslinger.test.ts",
         "tests/investigator.test.ts",
+        "tests/shaman.test.ts",
         "tests/magus-combat.test.ts",
         "tests/sheet-stats.test.ts",
         "tests/combat-sheet.test.ts"
+      ]
+    },
+    {
+      "name": "shaman",
+      "paths": [
+        "src/engine/shaman.ts",
+        "src/data/pf1e/acg/*shaman*"
+      ],
+      "tests": [
+        "tests/shaman.test.ts"
       ]
     },
     {

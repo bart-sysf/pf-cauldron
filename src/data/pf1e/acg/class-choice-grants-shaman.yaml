@@ -1,0 +1,27 @@
+# Pathfinder RPG Advanced Class Guide Shaman choice grants. See PROVENANCE.md.
+kind: choice-grants
+entries:
+  - id: shaman-spirit
+    name: Spirit
+    groupId: class-features
+    owner: { kind: class, id: shaman }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: shaman, levels: [1] }
+  - id: shaman-spirit-animal
+    name: Spirit animal
+    groupId: class-features
+    owner: { kind: class, id: shaman }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: shaman, levels: [1] }
+  - id: shaman-hex
+    name: Hex
+    groupId: class-features
+    owner: { kind: class, id: shaman }
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+    trigger: { kind: class-level, classId: shaman, levels: [2, 4, 8, 10, 12, 16, 18, 20] }

@@ -1,0 +1,103 @@
+# Pathfinder RPG Advanced Class Guide Shaman spirit magic. See PROVENANCE.md.
+kind: spell-grants
+shaman:
+  shaman-spirit-battle:
+    - { level: 1, spell: enlarge-person }
+    - { level: 2, spell: fog-cloud }
+    - { level: 3, spell: magic-vestment }
+    - { level: 4, spell: wall-of-fire }
+    - { level: 5, spell: righteous-might }
+    - { level: 6, spell: bull-s-strength-mass }
+    - { level: 7, spell: control-weather }
+    - { level: 8, spell: earthquake }
+    - { level: 9, spell: storm-of-vengeance }
+  shaman-spirit-bones:
+    - { level: 1, spell: cause-fear }
+    - { level: 2, spell: false-life }
+    - { level: 3, spell: animate-dead }
+    - { level: 4, spell: fear }
+    - { level: 5, spell: slay-living }
+    - { level: 6, spell: circle-of-death }
+    - { level: 7, spell: control-undead }
+    - { level: 8, spell: horrid-wilting }
+    - { level: 9, spell: wail-of-the-banshee }
+  shaman-spirit-flame:
+    - { level: 1, spell: burning-hands }
+    - { level: 2, spell: resist-energy }
+    - { level: 3, spell: fireball }
+    - { level: 4, spell: wall-of-fire }
+    - { level: 5, spell: summon-monster-v, note: "Fire elementals only" }
+    - { level: 6, spell: fire-seeds }
+    - { level: 7, spell: fire-storm }
+    - { level: 8, spell: incendiary-cloud }
+    - { level: 9, spell: fiery-body }
+  shaman-spirit-heavens:
+    - { level: 1, spell: color-spray }
+    - { level: 2, spell: hypnotic-pattern }
+    - { level: 3, spell: daylight }
+    - { level: 4, spell: rainbow-pattern }
+    - { level: 5, spell: overland-flight }
+    - { level: 6, spell: chain-lightning }
+    - { level: 7, spell: prismatic-spray }
+    - { level: 8, spell: sunburst }
+    - { level: 9, spell: meteor-swarm }
+  shaman-spirit-life:
+    - { level: 1, spell: detect-undead }
+    - { level: 2, spell: restoration-lesser }
+    - { level: 3, spell: neutralize-poison }
+    - { level: 4, spell: restoration }
+    - { level: 5, spell: breath-of-life }
+    - { level: 6, spell: heal }
+    - { level: 7, spell: restoration-greater }
+    - { level: 8, spell: heal-mass }
+    - { level: 9, spell: true-resurrection }
+  shaman-spirit-lore:
+    - { level: 1, spell: identify }
+    - { level: 2, spell: tongues }
+    - { level: 3, spell: locate-object }
+    - { level: 4, spell: legend-lore }
+    - { level: 5, spell: contact-other-plane }
+    - { level: 6, spell: owl-s-wisdom-mass }
+    - { level: 7, spell: vision }
+    - { level: 8, spell: moment-of-prescience }
+    - { level: 9, spell: time-stop }
+  shaman-spirit-nature:
+    - { level: 1, spell: charm-animal }
+    - { level: 2, spell: barkskin }
+    - { level: 3, spell: speak-with-plants }
+    - { level: 4, spell: grove-of-respite }
+    - { level: 5, spell: awaken }
+    - { level: 6, spell: stone-tell }
+    - { level: 7, spell: creeping-doom }
+    - { level: 8, spell: animal-shapes }
+    - { level: 9, spell: world-wave }
+  shaman-spirit-stone:
+    - { level: 1, spell: magic-stone }
+    - { level: 2, spell: stone-call }
+    - { level: 3, spell: meld-into-stone }
+    - { level: 4, spell: wall-of-stone }
+    - { level: 5, spell: stoneskin }
+    - { level: 6, spell: stone-tell }
+    - { level: 7, spell: statue }
+    - { level: 8, spell: repel-metal-or-stone }
+    - { level: 9, spell: clashing-rocks }
+  shaman-spirit-waves:
+    - { level: 1, spell: hydraulic-push }
+    - { level: 2, spell: slipstream }
+    - { level: 3, spell: water-breathing }
+    - { level: 4, spell: wall-of-ice }
+    - { level: 5, spell: geyser }
+    - { level: 6, spell: fluid-form }
+    - { level: 7, spell: vortex }
+    - { level: 8, spell: seamantle }
+    - { level: 9, spell: tsunami }
+  shaman-spirit-wind:
+    - { level: 1, spell: alter-winds }
+    - { level: 2, spell: gust-of-wind }
+    - { level: 3, spell: cloak-of-winds }
+    - { level: 4, spell: river-of-wind }
+    - { level: 5, spell: control-winds }
+    - { level: 6, spell: sirocco }
+    - { level: 7, spell: control-weather }
+    - { level: 8, spell: whirlwind }
+    - { level: 9, spell: winds-of-vengeance }

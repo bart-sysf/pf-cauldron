@@ -338,6 +338,11 @@ function isWitchHexSession(value: unknown): boolean {
     && (value.dreamTargets === undefined || (Array.isArray(value.dreamTargets) && value.dreamTargets.length <= 256
       && value.dreamTargets.every(witchHexLabel)));
 }
+function isShamanSession(value: unknown): boolean {
+  return object(value) && Object.keys(value).every((key) => key === 'wanderingSpirit' || key === 'wanderingHexes')
+    && (value.wanderingSpirit === undefined || idText(value.wanderingSpirit))
+    && (value.wanderingHexes === undefined || (Array.isArray(value.wanderingHexes) && value.wanderingHexes.length <= 2 && value.wanderingHexes.every(idText)));
+}
 function isSession(value: unknown): boolean {
   return object(value) && isCombatSession(value) && count(value.damage) && count(value.nonlethal) && count(value.temp)
     && stringList(value.effects) && Array.isArray(value.custom) && value.custom.every(isCustomModifier)
@@ -348,6 +353,7 @@ function isSession(value: unknown): boolean {
       && whole(value.grit.points, 0) && (value.grit.signatureUsed === undefined || value.grit.signatureUsed === true)
       && (value.grit.noNameRounds === undefined || whole(value.grit.noNameRounds, 1))))
     && (value.magus === undefined || isMagusSession(value.magus))
+    && (value.shaman === undefined || isShamanSession(value.shaman))
     && (value.alchemist === undefined || (object(value.alchemist)
       && Object.keys(value.alchemist).every((key) => key === 'dose' || key === 'active')
       && (value.alchemist.dose === undefined || validMutagenDose(value.alchemist.dose))

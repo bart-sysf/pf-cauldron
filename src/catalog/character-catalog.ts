@@ -136,7 +136,7 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
   const labels = new Map(base.manifests.map((manifest) => [manifest.id, manifest.book ?? manifest.name]));
   const catalog: Catalog = { ...base, spellGrants: {
     domains: { ...base.spellGrants.domains }, bloodlines: { ...base.spellGrants.bloodlines }, oracle: { ...base.spellGrants.oracle },
-    witch: { ...base.spellGrants.witch },
+    witch: { ...base.spellGrants.witch }, shaman: { ...base.spellGrants.shaman },
   } };
   // An entry that another source reprints stays while any of its sources is on.
   const off = (kind: string, id: string) => {
@@ -221,7 +221,7 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     }
     return enabled.length === levels.length ? spell : { ...spell, levels: Object.fromEntries(enabled) };
   });
-  for (const key of ['domains', 'bloodlines', 'oracle', 'witch'] as const) {
+  for (const key of ['domains', 'bloodlines', 'oracle', 'witch', 'shaman'] as const) {
     const kind = `spell-grants:${key}`;
     for (const id of Object.keys(base.spellGrants[key])) {
       const manifest = off(kind, id) ?? (key === 'witch' && disabled.has('apg') ? 'apg' : undefined);

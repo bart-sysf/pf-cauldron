@@ -11,6 +11,7 @@ import type { DraftSession } from '../storage/draft-session';
 import { flash } from './useFlash';
 import { isExtractCaster } from '../engine/extracts';
 import { dcNotes } from '../engine/spell-modifiers';
+import { setShamanDay, wanderingOptions } from '../engine/shaman';
 
 export interface SpellsProps {
   catalog: Catalog;
@@ -32,6 +33,15 @@ export function useSpells(props: SpellsProps) {
     return entry.casting && characterClass
       ? [{ id: entry.id, name: entry.name, level: entry.level, casting: entry.casting, characterClass, prepares: isPreparedCaster(characterClass) }] : [];
   }));
+  /** The Shaman's wandering spirit and hexes for today. */
+  const wandering = computed(() => classId.value === 'shaman' ? wanderingOptions(props.catalog, props.choices, props.result) : undefined);
+  function setWandering(day: { wanderingSpirit?: string; wanderingHexes?: string[] }) {
+    if (props.session.status === 'conflict') return;
+    const result = setShamanDay(props.catalog, props.choices, day);
+    if (!result.ok) { flash(result.message); return; }
+    props.session.choices.session = result.choices.session;
+    void props.session.flush();
+  }
   const storageKey = computed(() => `cauldron:spells-class:${props.session.id}`);
   const chosenClass = ref('');
   try {
@@ -197,7 +207,7 @@ export function useSpells(props: SpellsProps) {
   }
 
   return {
-    casters, classId, caster, chooseClass, dcNotes: notes, ctx, state, prepared, favorites, changed, basedOnName, texts, textsFailed, toggleFavorite,
+    casters, classId, caster, chooseClass, wandering, setWandering, dcNotes: notes, ctx, state, prepared, favorites, changed, basedOnName, texts, textsFailed, toggleFavorite,
     active: active as Ref<ActiveSlot | undefined>, sheetOpen, activate, prepareSpell, removeAt, domainAt, fillSlots, fillable,
     clearSlots, saveSet, updateSet, loadSet, renameSet, deleteSet, spellName: (id: string) => spellName(props.catalog, id),
     spell: (id: string): Spell | undefined => findSpell(props.catalog, id),

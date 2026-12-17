@@ -1,5 +1,5 @@
 import type { SpellText } from '../catalog/spell-texts';
-import type { Catalog, WitchHex } from '../catalog/types';
+import type { Catalog, Feature, WitchHex } from '../catalog/types';
 import type { CharacterChoices, evaluateCharacter, TableSession, WitchHexSession, WitchLearning } from './character';
 import { spendUse } from './session';
 import { spellbookIds, use, type Ids, type Outcome } from './inventory';
@@ -70,38 +70,61 @@ export interface WitchHexRow extends Omit<WitchHex, 'cooldown'> {
   touchAttack?: boolean;
   qualifyingSave?: boolean;
   uses: HexUse[];
+  /** The class whose level and ability the hex uses. */
+  classId: 'witch' | 'shaman';
 }
 
+const unitNames: Partial<Record<NonNullable<Feature['uses']>['per'], string>> = { rounds: 'rounds', minutes: 'minutes', day: 'uses' };
+
 export function witchHexRows(catalog: Catalog, result: Result, spellTexts?: ReadonlyMap<string, SpellText>): WitchHexRow[] {
-  const level = result.classBreakdown.find(({ id }) => id === 'witch')?.level ?? 0;
-  if (!level) return [];
-  const modifier = result.progression.currentAbilities.int.modifier;
-  const dc = 10 + Math.floor(level / 2) + (modifier ?? 0);
+  const levelOf = (classId: string) => result.classBreakdown.find(({ id }) => id === classId)?.level ?? 0;
+  const witchLevel = levelOf('witch');
+  const shamanLevel = levelOf('shaman');
+  if (!witchLevel && !shamanLevel) return [];
+  const abilities = result.progression.currentAbilities;
+  const dcFor = (level: number, modifier: number | null | undefined) => 10 + Math.floor(level / 2) + (modifier ?? 0);
   const owned = result.progression.ownedFeatureIds;
+  const selected = result.progression.state.selected;
+  const shamanWitchHexes = new Set(catalog.choiceOptions.flatMap(({ id, featuresOf }) =>
+    featuresOf && id.startsWith('shaman-witch-hex-') && selected.has(id) ? [featuresOf] : []));
   const rows = catalog.features.flatMap((feature): WitchHexRow[] => {
     if (!feature.witchHex || !owned.has(feature.id)) return [];
     const id = feature.id;
-    const suffix = id.slice('witch-hex-'.length);
+    // A Witch keeps a hex she took herself; a Shaman's Witch Hex pick works at shaman level with Wisdom.
+    const classId: 'witch' | 'shaman' | undefined = id.startsWith('shaman-hex-') ? 'shaman'
+      : selected.has(id) && witchLevel ? 'witch' : shamanWitchHexes.has(id) && shamanLevel ? 'shaman' : witchLevel ? 'witch' : undefined;
+    if (!classId) return [];
+    const level = classId === 'witch' ? witchLevel : shamanLevel;
+    const modifier = (classId === 'witch' ? abilities.int : abilities.wis).modifier;
+    const dc = dcFor(level, modifier);
+    const view = result.features.find((entry) => entry.id === id);
     const uses: HexUse[] = [];
-    if (['tongues', 'hags-eye', 'beast-eye', 'prehensile-hair'].includes(suffix)) {
-      uses.push({ id, name: feature.name, maximum: level, unit: 'minutes' });
+    if (id.startsWith('witch-hex-')) {
+      const suffix = id.slice('witch-hex-'.length);
+      if (['tongues', 'hags-eye', 'beast-eye', 'prehensile-hair'].includes(suffix)) {
+        uses.push({ id, name: feature.name, maximum: level, unit: 'minutes' });
+      }
+      if (suffix === 'disguise') uses.push({ id, name: feature.name, maximum: level, unit: 'hours' });
+      if (suffix === 'flight' && level >= 3) uses.push({ id: `${id}-levitate`, name: 'Levitate', maximum: 1, unit: 'uses' });
+      if (suffix === 'flight' && level >= 5) uses.push({ id: `${id}-fly`, name: 'Fly', maximum: level, unit: 'minutes' });
+      if (['weather-control', 'life-giver', 'natural-disaster'].includes(suffix)) {
+        uses.push({ id, name: feature.name, maximum: 1, unit: 'uses' });
+      }
+      if (suffix === 'speak-in-dreams') uses.push({ id, name: feature.name, maximum: Math.max(0, modifier ?? 0), unit: 'creatures' });
+    } else if (view?.usesMax !== undefined && view.usesPer) {
+      uses.push({ id, name: feature.name, maximum: view.usesMax, unit: unitNames[view.usesPer] ?? 'uses' });
     }
-    if (suffix === 'disguise') uses.push({ id, name: feature.name, maximum: level, unit: 'hours' });
-    if (suffix === 'flight' && level >= 3) uses.push({ id: `${id}-levitate`, name: 'Levitate', maximum: 1, unit: 'uses' });
-    if (suffix === 'flight' && level >= 5) uses.push({ id: `${id}-fly`, name: 'Fly', maximum: level, unit: 'minutes' });
-    if (['weather-control', 'life-giver', 'natural-disaster'].includes(suffix)) {
-      uses.push({ id, name: feature.name, maximum: 1, unit: 'uses' });
-    }
-    if (suffix === 'speak-in-dreams') uses.push({ id, name: feature.name, maximum: Math.max(0, modifier ?? 0), unit: 'creatures' });
-    const view = result.features.find(({ id }) => feature.id === id);
+    const values = view?.values.map(({ label, text }) => `${label} ${text}`) ?? [];
     return [{
-      ...feature.witchHex, id, name: feature.name, summary: feature.summary,
+      ...feature.witchHex, id, name: feature.name, summary: feature.summary, classId,
       source: catalog.sourceByKind.features[id], dc: feature.witchHex.save ? dc : undefined,
-      values: view?.values.map(({ label, text }) => `${label} ${text}`) ?? [], uses,
+      values: id.startsWith('witch-hex-') && classId === 'shaman' ? ['Shaman: Wisdom and shaman level', ...values] : values, uses,
     }];
   });
   const choices = [...owned].filter((id) => id.startsWith('witch-spell-hex-'));
-  if (result.progression.ownedFeatIds.has('spell-hex')) for (const id of choices) {
+  const level = witchLevel;
+  const dc = dcFor(witchLevel, abilities.int.modifier);
+  if (witchLevel && result.progression.ownedFeatIds.has('spell-hex')) for (const id of choices) {
     const spellId = id.slice('witch-spell-hex-'.length);
     const spell = catalog.spells.find(({ id }) => id === spellId);
     const witch = result.progression.classHistory.find(({ id }) => id === 'witch')?.casting;
@@ -115,7 +138,7 @@ export function witchHexRows(catalog: Catalog, result: Result, spellTexts?: Read
       qualifyingSave: !!save && /negates|partial|half|disbelief/i.test(save) && !/harmless/i.test(save),
       source: catalog.sourceByKind.feats['spell-hex'], values: [`Caster level ${level}`],
       summary: text?.description.join(' ') ?? 'Resolve this spell-like ability at the table.',
-      uses: [{ id, name: spell.name, maximum: 3, unit: 'uses' }],
+      uses: [{ id, name: spell.name, maximum: 3, unit: 'uses' }], classId: 'witch',
     });
   }
   return rows;
@@ -140,7 +163,7 @@ export function changeWitchHexes(catalog: Catalog, result: Result, session: Tabl
   spellTexts?: ReadonlyMap<string, SpellText>): HexResult {
   const state = witchHexState(session);
   const rows = witchHexRows(catalog, result, spellTexts);
-  if (!rows.length) return hexRefuse('No Witch hex is available.');
+  if (!rows.length) return hexRefuse('No hex is available.');
   const update = (witchHexes: WitchHexSession, current = session): HexResult =>
     ({ ok: true, session: { ...current, witchHexes } });
   if (action.kind === 'advance') {

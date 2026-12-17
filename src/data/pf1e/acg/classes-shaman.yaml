@@ -1,0 +1,147 @@
+# Pathfinder RPG Advanced Class Guide Shaman. See PROVENANCE.md.
+kind: classes
+entries:
+  - id: shaman
+    name: Shaman
+    hitDie: 8
+    skillRanks: 4
+    bab: 0
+    fort: 0
+    ref: 0
+    will: 2
+    classSkills:
+      - craft-alchemy
+      - craft-armor
+      - craft-baskets
+      - craft-books
+      - craft-bows
+      - craft-calligraphy
+      - craft-carpentry
+      - craft-cloth
+      - craft-clothing
+      - craft-glass
+      - craft-jewelry
+      - craft-leather
+      - craft-locks
+      - craft-paintings
+      - craft-pottery
+      - craft-sculptures
+      - craft-ships
+      - craft-shoes
+      - craft-stonemasonry
+      - craft-traps
+      - craft-weapons
+      - diplomacy
+      - fly
+      - handle-animal
+      - heal
+      - knowledge-nature
+      - knowledge-planes
+      - knowledge-religion
+      - profession-architect
+      - profession-baker
+      - profession-barrister
+      - profession-brewer
+      - profession-butcher
+      - profession-clerk
+      - profession-cook
+      - profession-courtesan
+      - profession-driver
+      - profession-engineer
+      - profession-farmer
+      - profession-fisherman
+      - profession-gambler
+      - profession-gardener
+      - profession-herbalist
+      - profession-hunter
+      - profession-innkeeper
+      - profession-librarian
+      - profession-merchant
+      - profession-midwife
+      - profession-miller
+      - profession-miner
+      - profession-porter
+      - profession-sailor
+      - profession-scribe
+      - profession-shepherd
+      - profession-soldier
+      - profession-stable-master
+      - profession-tanner
+      - profession-trapper
+      - profession-warden
+      - profession-woodcutter
+      - ride
+      - spellcraft
+      - survival
+    effects: []
+    features: [Orisons, Spirit, Spirit animal, Spirit magic, Hex, Wandering spirit, Wandering hex, Manifestation]
+    proficiencies: [simple-weapons, light-armor, medium-armor]
+    progression:
+      bab: medium
+      goodSaves: [will]
+      casting: { ability: wis, firstLevel: 1, casterLevelOffset: 0, mode: list, atWill: true }
+      levels:
+        - level: 1
+          features: [Orisons, Spirit, Spirit animal, Spirit magic]
+          featureIds: [shaman-orisons, shaman-spirit, shaman-spirit-animal, shaman-spirit-magic]
+          slots: [3, 1]
+        - level: 2
+          features: [Hex]
+          featureIds: [shaman-hex]
+          slots: [4, 2]
+        - level: 3
+          features: []
+          slots: [4, 2, 1]
+        - level: 4
+          features: [Hex, Wandering spirit]
+          featureIds: [shaman-wandering-spirit]
+          slots: [4, 3, 2]
+        - level: 5
+          features: []
+          slots: [4, 3, 2, 1]
+        - level: 6
+          features: [Wandering hex]
+          featureIds: [shaman-wandering-hex]
+          slots: [4, 3, 3, 2]
+        - level: 7
+          features: []
+          slots: [4, 4, 3, 2, 1]
+        - level: 8
+          features: [Hex, Spirit (greater)]
+          slots: [4, 4, 3, 3, 2]
+        - level: 9
+          features: []
+          slots: [4, 4, 4, 3, 2, 1]
+        - level: 10
+          features: [Hex]
+          slots: [4, 4, 4, 3, 3, 2]
+        - level: 11
+          features: []
+          slots: [4, 4, 4, 4, 3, 2, 1]
+        - level: 12
+          features: [Hex, Wandering spirit (greater)]
+          slots: [4, 4, 4, 4, 3, 3, 2]
+        - level: 13
+          features: []
+          slots: [4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 14
+          features: [Wandering hex (2 hexes)]
+          slots: [4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 15
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 16
+          features: [Hex, Spirit (true)]
+          slots: [4, 4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 17
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 4, 3, 2, 1]
+        - level: 18
+          features: [Hex]
+          slots: [4, 4, 4, 4, 4, 4, 4, 3, 3, 2]
+        - level: 19
+          features: []
+          slots: [4, 4, 4, 4, 4, 4, 4, 4, 3, 3]
+        - level: 20
+          features: [Hex, Manifestation, Wandering spirit (true)]
+          slots: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]

@@ -1,0 +1,125 @@
+# Pathfinder RPG Ultimate Magic options for the Shaman: Witch Hex picks and spirit animal copies. See PROVENANCE.md (ACG).
+kind: choice-options
+entries:
+  - id: shaman-witch-hex-beast-of-ill-omen
+    name: "Witch hex: Beast of Ill-Omen"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-beast-of-ill-omen
+    note: "Enchant your familiar. The nearest eligible enemy within 60 ft. of it triggers Bane. Record the creature that triggers the effect."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-child-scent
+    name: "Witch hex: Child-Scent"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-child-scent
+    note: "Use scent to detect children and immature humanoids."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-feral-speech
+    name: "Witch hex: Feral Speech"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-feral-speech
+    note: "Speak with amphibians, birds, fish, mammals or reptiles. At Witch 12 you may also choose vermin."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-nails
+    name: "Witch hex: Nails"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-nails
+    note: "Gain secondary claw attacks with your nails. Damage is 1d3 for Medium or 1d2 for Small."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-poison-steep
+    name: "Witch hex: Poison Steep"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-poison-steep
+    note: "Requires Cauldron. Resolve making a fictional Poison spell preparation at the table."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-prehensile-hair
+    name: "Witch hex: Prehensile Hair"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-prehensile-hair
+    note: "Use the hair with Intelligence in place of its Strength. Its secondary attack deals 1d3 damage for Medium or 1d2 for Small. Use in one-minute increments."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-scar
+    name: "Witch hex: Scar"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-scar
+    note: "Mark up to your positive Intelligence modifier in creatures. Your hexes can affect scarred creatures at up to one mile."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-swamp-hag
+    name: "Witch hex: Swamp Hag"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-swamp-hag
+    note: "Apply swamp travel and tracking benefits at the table."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-unnerve-beasts
+    name: "Witch hex: Unnerve Beasts"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-unnerve-beasts
+    note: "Unnerve the targets for Intelligence modifier hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-water-lung
+    name: "Witch hex: Water Lung"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-water-lung
+    note: "Provide one minute of water breathing. Apply the sleeping self-use exception at the table."
+    prerequisites: []
+    effects: []
+  - id: shaman-familiar-donkey-rat
+    companion: donkey-rat
+    name: "Donkey rat"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: shaman-familiar-goat
+    companion: goat
+    name: "Goat"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: survival, value: 3 }]
+  - id: shaman-familiar-hedgehog
+    companion: hedgehog
+    name: "Hedgehog"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: will, value: 2 }]
+  - id: shaman-familiar-pig
+    companion: pig
+    name: "Pig"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: diplomacy, value: 3 }]
+  - id: shaman-familiar-thrush
+    companion: thrush
+    name: "Thrush"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: diplomacy, value: 3 }]
+  - id: shaman-familiar-turtle
+    companion: turtle
+    name: "Turtle"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ac, value: 1, bonusType: natural }]

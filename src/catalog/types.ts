@@ -275,6 +275,14 @@ export interface WitchSpellGrant {
   note?: string;
 }
 
+export interface ShamanSpiritSpell {
+  level: number;
+  spell: string;
+  note?: string;
+}
+
+export type ShamanSpiritTier = 'ability' | 'greater' | 'true' | 'manifestation' | 'animal';
+
 export interface CharacterClass extends Entity {
   archetypeChanges?: {
     removedGrants: { id: string; levels?: number[]; by: string }[];
@@ -348,6 +356,7 @@ export interface WitchHex {
 
 export interface Feature extends Entity {
   witchHex?: WitchHex;
+  shamanSpirit?: ShamanSpiritTier;
   source: FeatureSource;
   /** Race feature ID whose replacement also removes this feature. */
   trait?: string;
@@ -1010,7 +1019,7 @@ export interface Catalog {
   feats: Feat[];
   deities: Deity[];
   spells: Spell[];
-  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]>; witch: Record<string, WitchSpellGrant[]> };
+  spellGrants: { domains: SpellGrantMap; bloodlines: SpellGrantMap; oracle: Record<string, OracleSpellGrant[]>; witch: Record<string, WitchSpellGrant[]>; shaman: Record<string, ShamanSpiritSpell[]> };
   subdomains: Subdomain[];
   deitySubdomains: Record<string, Record<string, string[]>>;
   languages: Language[];

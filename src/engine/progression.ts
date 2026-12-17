@@ -14,6 +14,7 @@ import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
 import { ruleChoiceEffects, ruleChoiceValues, ruleChoiceViews, type RuleChoiceView } from './rule-choices';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
+import { shamanDay } from './shaman';
 import { castingLevel, castingScoreBonus, classCasting, listAdditions, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type ListAddition, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
 import { domainPowerLevels, subdomainRageId, subdomainRagePowerPrefix } from './domains';
@@ -139,7 +140,7 @@ export function startingRuleContext(catalog: Catalog, choices: CharacterChoices,
 function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: Map<string, number>,
   scores: AbilityScores, ranks: Record<string, number>, selected: ReadonlySet<string>, featIds: string[],
   oracleWeapons: ReadonlyMap<string, number> = new Map(), picked: ReadonlyMap<string, ReadonlyMap<string, ListAddition>> = new Map(),
-  advances: ReadonlyMap<string, number> = new Map()): RuleContext {
+  advances: ReadonlyMap<string, number> = new Map(), wanderingSpirit?: string): RuleContext {
   const features = classFeatures(catalog, classes, selected);
   const level = [...classes.values()].reduce((sum, value) => sum + value, 0);
   const feats = new Set<string>();
@@ -171,7 +172,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     }
   }
   const replaced = new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys());
-  const activation = () => activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats, replaced });
+  const activation = () => activeFeatures(catalog, { raceId: choices.raceId, classLevels: classes, totalLevel: level, selected, feats, replaced, wanderingSpirit });
   const ownedNow = (active: ReturnType<typeof activation>) => ownedEffects(catalog, {
     activeFeatures: active, selectedOptionIds: selected, featIds: feats, inventory: choices.inventory,
   });
@@ -283,7 +284,7 @@ function magusChoices(catalog: Catalog, entry: CharacterClass, level: number, co
         id: `magus-study-${id}`, name, source: catalog.sourceByKind.classes[id], detail: [], effects: [], prerequisites: [],
       })),
   });
-  if (took('familiar') && !['wizard-bond-familiar', 'sorcerer-bond-familiar', 'witch-familiar-bond'].some((id) => context.features?.has(id))) {
+  if (took('familiar') && !['wizard-bond-familiar', 'sorcerer-bond-familiar', 'witch-familiar-bond', 'shaman-spirit-animal'].some((id) => context.features?.has(id))) {
     const grant = catalog.choiceGrants.find(({ id }) => id === 'magus-familiar');
     if (grant) result.push({
       id: `magus-familiar:magus:${level}`, name: grant.name, source, groupId, count: 1, options: configuredOptions(catalog, grant),
@@ -544,16 +545,21 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
       });
     }
     const witchLevel = context.classLevels?.get('witch') ?? 0;
-    if (witchLevel) {
-      const witchHex = catalog.choiceGrants.find(({ id }) => id === 'witch-hex');
+    const shamanLevel = context.classLevels?.get('shaman') ?? 0;
+    if (witchLevel || shamanLevel) {
+      // Extra Hex adds a slot for the class with more levels, the Witch on a tie.
+      const hexClass = shamanLevel > witchLevel ? 'shaman' : 'witch';
+      const hexGrant = catalog.choiceGrants.find(({ id }) => id === `${hexClass}-hex`);
       const extras = (step.startingExtraHex ?? 0) + features.selected.filter(({ option }) => option.featId === 'extra-hex').length;
-      const extraPrefix = `witch-extra-hex:character:${totalLevel}:`;
+      const extraPrefix = `${hexClass}-extra-hex:character:${totalLevel}:`;
       const extraIds = new Set(Object.keys(picks).filter((id) => id.startsWith(extraPrefix)));
       for (let ordinal = 1; ordinal <= extras; ordinal++) extraIds.add(extraPrefix + ordinal);
-      if (witchHex) for (const id of [...extraIds].sort()) secondary.push({
+      if (hexGrant) for (const id of [...extraIds].sort()) secondary.push({
         id, groupId: 'class-features', name: 'Extra Hex', source: catalog.sourceByKind.feats['extra-hex'],
-        count: Number(Number(id.slice(extraPrefix.length)) <= extras), options: configuredOptions(catalog, witchHex),
+        count: Number(Number(id.slice(extraPrefix.length)) <= extras), options: configuredOptions(catalog, hexGrant),
       });
+    }
+    if (witchLevel) {
       const spellHexId = `witch-spell-hex:character:${totalLevel}`;
       const spellHex = features.selected.some(({ option }) => option.featId === 'spell-hex');
       if (spellHex || picks[spellHexId]?.length) {
@@ -1036,8 +1042,12 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const basis = baseTotals(catalog, classes);
   const startingEntry = startingClass(catalog, choices);
   const totalLevel = 1 + choices.advancement.length;
+  // Today's wandering hexes act like picked hexes for the sheet, but never reach the grants or their prerequisites.
+  const shamanLevel = classes.get('shaman') ?? 0;
+  const shamanToday = shamanLevel ? shamanDay(catalog, choices, shamanLevel, undefined, state.selected) : undefined;
+  if (shamanToday?.wanderingHexes.length) state = { ...state, selected: new Set([...state.selected, ...shamanToday.wanderingHexes]) };
   const context = makeRuleContext(catalog, choices, state.classes, permanentScores(state), state.ranks, state.selected,
-    state.purchasedFeats.map(({ id }) => id), state.oracleWeapons, state.listAdditions, state.castingAdvances);
+    state.purchasedFeats.map(({ id }) => id), state.oracleWeapons, state.listAdditions, state.castingAdvances, shamanToday?.wanderingSpirit);
   const classBreakdown = [...recordedClasses.entries()].map(([id, level]) => ({
     id, name: catalog.classes.find((entry) => entry.id === id)?.name ?? id, level,
   }));
@@ -1058,7 +1068,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state)] };
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
-    selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
+    selected: state.selected, wanderingSpirit: shamanToday?.wanderingSpirit, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
     oracleCurseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards),
     deityFavoredWeapon: catalog.deities.find(({ id }) => id === choices.deityId)?.favoredWeapon,
     magusEnhancement: combat ? session.magus?.enhancement : undefined,
@@ -1111,7 +1121,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
         boosted(slotScores(id)[casting.ability].score, scoreBonus(id)), context.features ?? new Set(),
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
         id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id),
-        listAdditions(context.owned ?? [], id, state.listAdditions.get(id)), level),
+        listAdditions(context.owned ?? [], id, state.listAdditions.get(id)), level,
+        id === 'shaman' ? { wanderingSpirit: shamanToday?.wanderingSpirit } : undefined),
     }];
   });
   // The Combat view compares against the character with no states and no table effects at all.

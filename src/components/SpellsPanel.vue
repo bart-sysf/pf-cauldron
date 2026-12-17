@@ -49,15 +49,15 @@ onMounted(async () => {
 });
 
 // The full spell text, opened by its name.
-const reading = ref<{ spellId: string; classId: string }>();
+const reading = ref<{ spellId: string; classId: string; level?: number }>();
 const read = computed(() => {
   const target = reading.value;
   if (!target) return undefined;
   const spell = findSpell(props.catalog, target.spellId);
   const casting = props.result.progression.classHistory.find(({ id }) => id === target.classId)?.casting;
-  return spell && casting ? { ...target, spell, level: spellLevelFor(spell, target.classId, casting) } : undefined;
+  return spell && casting ? { ...target, spell, level: target.level ?? spellLevelFor(spell, target.classId, casting) } : undefined;
 });
-const openText = (spellId: string, classId: string) => { reading.value = { spellId, classId }; };
+const openText = (spellId: string, classId: string, level?: number) => { reading.value = { spellId, classId, level }; };
 
 const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th'}`;
 /** Spell names read as sentence case here: Cure light wounds, Shield of faith. */
@@ -79,6 +79,8 @@ function detail(spellId: string, casterLevel: number, dc: number) {
   return { line, duration: durationLabel(text.duration, casterLevel) };
 }
 
+const spiritMagicKey = 'shaman-spirit-magic';
+const spiritNames = computed(() => new Map(props.catalog.choiceOptions.filter(({ grantId }) => grantId === 'shaman-spirit').map(({ id, name }) => [id, name])));
 const casters = computed(() => props.result.progression.classHistory.flatMap((entry) => {
   if (isExtractCaster(entry.id)) return [];
   const characterClass = props.catalog.classes.find(({ id }) => id === entry.id);
@@ -110,12 +112,20 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
       ? available.filter(({ spell }) => spell.slotLevel === slot.level)
       : [];
     const preparedCount = rows.length;
+    const spiritMagic = casting.spiritMagic?.find((entry) => entry.level === slot.level);
+    const spiritLeft = spiritMagic ? 1 - Math.min(1, state.value.slotsUsed[spiritMagicKey]?.[slot.level] ?? 0) : 0;
     const used = prepares ? rows.filter(({ spell }) => spell.cast).length : Math.min(total, state.value.slotsUsed[entry.id]?.[slot.level] ?? 0);
     const count = prepares ? preparedCount : total;
     return {
       level: slot.level, total, count, left: count - used, dc, defensive: 15 + 2 * slot.level, rows,
       known: prepares ? [] : unique(known.filter((spell) => spellLevelFor(spell, entry.id, casting) === slot.level))
         .map((spell) => ({ ...spell, ...numbers(entry.id, spell.id, cl, dc) })),
+      spirit: spiritMagic && {
+        left: spiritLeft,
+        spells: spiritMagic.spells.map(({ id, spirit, note }) => ({
+          id, note, name: spellName(id), spirit: spiritNames.value.get(spirit) ?? spirit, ...numbers(entry.id, id, cl, dc),
+        })),
+      },
       cure: entry.id === 'cleric' ? cureSpellId(slot.level) : undefined,
       cureCl: numbers(entry.id, cureSpellId(slot.level) ?? '', cl, dc).cl,
     };
@@ -158,6 +168,17 @@ function castKnown(classId: string, level: number, total: number, spellId: strin
     const session = useSlot(state.value, classId, level, 1, total);
     afterCast({ ...props.choices, session }, name, spellId, cl, result);
   });
+}
+/** Spirit magic: one spontaneous slot for each spell level, spent by a spirit spell of exactly that level. */
+function castSpirit(level: number, spellId: string, cl: number) {
+  const name = spellName(spellId);
+  casts.begin(spellId, 'shaman', { name, anyway: true }, (result) => {
+    const session = useSlot(state.value, spiritMagicKey, level, 1, 1);
+    afterCast({ ...props.choices, session }, name, spellId, cl, result);
+  });
+}
+function spiritPip(level: number, left: number) {
+  apply({ session: useSlot(state.value, spiritMagicKey, level, left > 0 ? 1 : -1, 1) }, '', false);
 }
 function slotPip(classId: string, level: number, total: number, index: number, left: number) {
   apply({ session: useSlot(state.value, classId, level, index < left ? 1 : -1, total) }, '', false);
@@ -292,6 +313,31 @@ const restoreText = computed(() => {
                   :aria-label="n - 1 < level.left ? `Use a level ${level.level} slot` : `Restore a level ${level.level} slot`"
                   @click="slotPip(caster.id, level.level, level.total, n - 1, level.left)" />
               </span>
+            </li>
+          </template>
+          <template v-if="level.spirit">
+            <li class="spell-row spirit-magic-head">
+              <div class="spell-text">
+                <strong>Spirit magic</strong>
+                <span class="section-note">{{ level.spirit.left }} of 1 left · DC {{ level.dc }}</span>
+              </div>
+              <span class="pips" role="group" :aria-label="`Spirit magic level ${level.level} slot`">
+                <button type="button" class="pip" :class="{ spent: level.spirit.left < 1 }" :aria-pressed="level.spirit.left < 1"
+                  :aria-label="level.spirit.left > 0 ? `Use the level ${level.level} spirit magic slot` : `Restore the level ${level.level} spirit magic slot`"
+                  @click="spiritPip(level.level, level.spirit.left)" />
+              </span>
+            </li>
+            <li v-for="spell in level.spirit.spells" :key="spell.id" class="spell-row spirit-magic-spell">
+              <div class="spell-text">
+                <strong><button type="button" class="spell-open" aria-haspopup="dialog" @click="openText(spell.id, caster.id, level.level)">{{ spell.name }}</button></strong>
+                <span class="section-note">{{ spell.spirit }} spirit<template v-if="spell.note"> · {{ spell.note }}</template></span>
+                <span class="section-note">{{ detail(spell.id, spell.cl, spell.dc).line }}</span>
+                <span class="section-note">{{ detail(spell.id, spell.cl, spell.dc).duration }}</span>
+                <span v-if="lineOf(spell.id, caster.id)" class="component-line" :class="{ error: lineOf(spell.id, caster.id)!.missing }">{{ lineOf(spell.id, caster.id)!.text }}</span>
+              </div>
+              <button type="button" class="button button-secondary" :disabled="level.spirit.left < 1"
+                :aria-label="`Cast ${spell.name} with spirit magic${lineOf(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
+                @click="castSpirit(level.level, spell.id, spell.cl)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
             </li>
           </template>
         </ul>

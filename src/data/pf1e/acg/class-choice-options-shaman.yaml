@@ -1,0 +1,581 @@
+# Pathfinder RPG Advanced Class Guide Shaman spirits, hexes and Core familiar copies. See PROVENANCE.md.
+# Notes are original wording. A spirit hex needs its spirit; the Shaman familiar copies repeat the wizard familiars of the same book.
+# `featuresOf` is not used here: the Witch Hex options live in the APG and UM sources.
+kind: choice-options
+entries:
+  - id: shaman-spirit-battle
+    name: "Battle"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of war and struggle."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-bones
+    name: "Bones"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of death and the dead."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-flame
+    name: "Flame"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of fire."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-heavens
+    name: "Heavens"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of the stars and the void."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-life
+    name: "Life"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of healing and vitality."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-lore
+    name: "Lore"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of knowledge."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-nature
+    name: "Nature"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of beasts and wild places."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-stone
+    name: "Stone"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of earth and stone."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-waves
+    name: "Waves"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of water and ice."
+    prerequisites: []
+    effects: []
+  - id: shaman-spirit-wind
+    name: "Wind"
+    groupId: class-features
+    grantId: shaman-spirit
+    note: "Spirits of air and lightning."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-chant
+    name: "Chant"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "As a move action, add one round to your Charm, Evil Eye, Fortune, Fury and Misfortune effects on creatures within 30 ft. You can't also have the witch's Cackle."
+    prerequisites: [{ kind: without-class-feature, ids: [witch-hex-cackle] }]
+    effects: []
+  - id: shaman-hex-charm
+    name: "Charm"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Improve an animal or humanoid's attitude by one step, two from 8th level, for Wis rounds (minimum 1). Mind-affecting charm. The target can't be charmed this way again for 24 hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-evil-eye
+    name: "Evil Eye"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A foe takes a −2 penalty (−4 from 8th level) on AC, ability checks, attack rolls, saves or skill checks, your choice, for 3 + Wis rounds. A successful save shortens it to 1 round. Mind-affecting."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-fetish
+    name: "Fetish"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Gain Craft Wondrous Item as a bonus feat and a +4 insight bonus on Spellcraft checks to identify magic items."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-fortune
+    name: "Fortune"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature can roll one ability check, attack roll, save or skill check twice and take the better result, once per round, for 1 round (2 from 8th level, 3 from 16th). It can't benefit again for 24 hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-fury
+    name: "Fury"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature gains a +2 morale bonus on attack rolls and +2 resistance on saves against fear for Wis rounds. Both rise by 1 at 8th and 16th level. It can't benefit again for 24 hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-healing
+    name: "Healing"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Heal a touched creature as *cure light wounds*, or *cure moderate wounds* from 5th level. It can't benefit again for 24 hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-misfortune
+    name: "Misfortune"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature rolls twice and takes the worse result on ability checks, attack rolls, saves and skill checks for 1 round (2 from 8th level, 3 from 16th). It can't be targeted again for 24 hours."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-secret
+    name: "Secret"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Gain a metamagic feat you qualify for as a bonus feat. Record it with your feats."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-shapeshift
+    name: "Shapeshift"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Use *alter self* for a number of minutes a day equal to your level, in 1-minute steps. Changing shape is a standard action. *Beast shape* I, II, III and IV join it at 8th, 12th, 16th and 20th level."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-tongues
+    name: "Tongues"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Use *comprehend languages* for a number of minutes a day equal to your level, or *tongues* from 5th level."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-ward
+    name: "Ward"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Another creature gains a +2 deflection bonus to AC and +2 resistance on saves until it is hit or fails a save. Both rise by 1 at 8th and 16th level. Only one ward at a time."
+    prerequisites: []
+    effects: []
+  - id: shaman-hex-battle-master
+    name: "Battle Master"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Make one extra attack of opportunity each round. Gain Weapon Specialization at 8th level and Greater Weapon Focus at 16th in a weapon of your choice, ignoring prerequisites. Record the feats with your feats."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-battle }]
+    effects: []
+  - id: shaman-hex-battle-ward
+    name: "Battle Ward"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Ward a touched willing creature. The first attack against it gives +3 deflection AC, dropping by 1 with each later attack until it ends. Starts at +4 from 8th level and +5 from 16th. It can't be warded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-battle }]
+    effects: []
+  - id: shaman-hex-curse-of-suffering
+    name: "Curse of Suffering"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "For a number of rounds equal to your level, a creature takes 1 extra bleed damage from each bleed effect and regains only half the hit points from healing. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: any-of, rules: [{ kind: class-feature, id: shaman-spirit-battle }, { kind: class-feature, id: shaman-spirit-life }] }]
+    effects: []
+  - id: shaman-hex-eyes-of-battle
+    name: "Eyes of Battle"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "As a swift action, gain a +10 insight bonus on Perception to find invisible creatures within 30 ft. for 1 round, or ignore cover (not total cover) on your next attack. Uses a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-battle }]
+    effects: []
+  - id: shaman-hex-hampering-hex
+    name: "Hampering Hex"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature takes a −2 penalty to AC and CMD (−4 from 8th level) for a number of rounds equal to your level, or 1 round on a successful save. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-battle }]
+    effects: []
+  - id: shaman-hex-bone-lock
+    name: "Bone Lock"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature is staggered for 1 round. From 8th level it lasts a number of rounds equal to your level, with a new save each round. From 16th level there are no saves after the first."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-bones }]
+    effects: []
+  - id: shaman-hex-bone-ward
+    name: "Bone Ward"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A touched willing creature gains +2 deflection AC for a number of rounds equal to your level. +3 for 1 minute from 8th level, +4 for 1 hour from 16th. It can't be warded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-bones }]
+    effects: []
+  - id: shaman-hex-deathly-being
+    name: "Deathly Being"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Positive energy harms you and negative energy heals you as if you were undead (an undead shaman gains channel resistance instead). From 8th level, +4 on saves against death effects and energy drain. From 16th level, negative levels impose no penalties and fade after 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-bones }]
+    effects: []
+  - id: shaman-hex-fearful-gaze
+    name: "Fearful Gaze"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature is shaken for 1 round, frightened from 8th level, panicked from 16th. Mind-affecting fear. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-bones }]
+    effects: []
+  - id: shaman-hex-grave-sight
+    name: "Grave Sight"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "See whether creatures within 30 ft. are alive, wounded, dying, dead or undead, poisoned or diseased. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-bones }]
+    effects: []
+  - id: shaman-hex-cinder-dance
+    name: "Cinder Dance"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Your base speed rises by 10 ft. Gain Nimble Moves at 5th level and Acrobatic Steps at 10th, ignoring prerequisites."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-flame }]
+    effects: []
+  - id: shaman-hex-fire-nimbus
+    name: "Fire Nimbus"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature glows like a torch for a number of rounds equal to your level, can't benefit from concealment or invisibility and takes −2 on saves against fire. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-flame }]
+    effects: []
+  - id: shaman-hex-flame-curse
+    name: "Flame Curse"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature becomes vulnerable to fire until the end of your next turn, 1 round longer at 8th and 16th level. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-flame }]
+    effects: []
+  - id: shaman-hex-gaze-of-flames
+    name: "Gaze of Flames"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "See through fire, fog and smoke without penalty. From 7th level, look through a flame within 10 ft. per level as *clairvoyance*. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-flame }]
+    effects: []
+  - id: shaman-hex-ward-of-flames
+    name: "Ward of Flames"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "The next creature to hit a touched willing creature in melee takes 1d6 fire damage + 1 per 2 levels. Lasts 1 minute or until used; one more attack at 8th and 16th level. It can't be warded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-flame }]
+    effects: []
+  - id: shaman-hex-enveloping-void
+    name: "Enveloping Void"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "An enemy sees light as two steps darker for a number of rounds equal to your level. Dim light or darkness becomes supernatural darkness. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-heavens }]
+    effects: []
+  - id: shaman-hex-guiding-star
+    name: "Guiding Star"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Under an open night sky, know your location and add Wis to Cha on Charisma-based skill checks. Once a night outdoors, cast one spell as if Empowered, Extended, Silent or Still without changing its level or casting time."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-heavens }]
+    effects: []
+  - id: shaman-hex-heavens-leap
+    name: "Heaven's Leap"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Move yourself or an ally within 30 ft. as with *jester's jaunt*. The creature can't be moved again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-heavens }]
+    effects: []
+  - id: shaman-hex-lure-of-the-heavens
+    name: "Lure of the Heavens"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Leave no tracks. Hover 6 inches above the ground or liquid from 5th level. Fly for a number of minutes a day equal to your level, in 1-minute steps, from 10th level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-heavens }]
+    effects: []
+  - id: shaman-hex-starburn
+    name: "Starburn"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature takes 1d6 fire damage per 2 levels and glows for 1 round. A successful save halves the damage and prevents the glow. Uses a day equal to Cha (minimum 1), with 1d4 rounds between uses."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-heavens }]
+    effects: []
+  - id: shaman-hex-deny-succor
+    name: "Deny Succor"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature can't be healed by cure spells or have conditions removed by spells for a number of rounds equal to half your level. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-life }]
+    effects: []
+  - id: shaman-hex-enhanced-cures
+    name: "Enhanced Cures"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Your cure spells use your level, not the spell's cap, for their maximum bonus to healing."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-life }]
+    effects: []
+  - id: shaman-hex-life-link
+    name: "Life Link"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Link to a creature within 30 ft. At the start of your turn, if it is 5 or more hit points below its maximum, it heals 5 and you take 5 damage. One link per level. Links end at death, past 100 ft., or as an immediate action."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-life }]
+    effects: []
+  - id: shaman-hex-life-sight
+    name: "Life Sight"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "See whether creatures within 30 ft. are alive, wounded, dying or dead, and whether they are confused, disabled, diseased, nauseated, poisoned, sickened or staggered. From 12th level, sense living creatures within 30 ft. as blindsight. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-life }]
+    effects: []
+  - id: shaman-hex-arcane-enlightenment
+    name: "Arcane Enlightenment"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Add a number of sorcerer/wizard spells equal to Cha (minimum 1) to your shaman list, cast as divine spells with Wis-based DCs. They need Int 10 + the spell's level. Record them with the GM."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-lore }]
+    effects: []
+  - id: shaman-hex-benefit-of-wisdom
+    name: "Benefit of Wisdom"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Use Wis instead of Int on Intelligence-based skill checks."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-lore }]
+    effects: []
+  - id: shaman-hex-brain-drain
+    name: "Brain Drain"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "An intelligent enemy within 30 ft. takes 1d4 damage per 2 levels and its thoughts are yours for Cha rounds. Mind-affecting. The creature can't be targeted again for 24 hours after a successful use."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-lore }]
+    effects: []
+  - id: shaman-hex-confusion-curse
+    name: "Confusion Curse"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "An intelligent creature within 30 ft. is confused for Cha rounds (minimum 1). It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-lore }]
+    effects: []
+  - id: shaman-hex-share-knowledge
+    name: "Share Knowledge"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A willing ally within 30 ft. knows your languages and uses your Knowledge modifiers for Cha minutes. It can't benefit again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-lore }]
+    effects: []
+  - id: shaman-hex-entangling-curse
+    name: "Entangling Curse"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature within 30 ft. is entangled for Cha rounds (minimum 1). It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-nature }]
+    effects: []
+  - id: shaman-hex-erosion-curse
+    name: "Erosion Curse"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "An object or construct within 30 ft. takes 1d6 damage per 2 levels, ignoring hardness and damage reduction. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-nature }]
+    effects: []
+  - id: shaman-hex-friend-to-animals
+    name: "Friend to Animals"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Cast *summon nature's ally* spontaneously as a druid. Animals within 30 ft. gain a sacred bonus on saves equal to Cha."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-nature }]
+    effects: []
+  - id: shaman-hex-speak-with-animals
+    name: "Speak with Animals"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Speak with one kind of animal, and one more kind per 3 levels."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-nature }]
+    effects: []
+  - id: shaman-hex-stormwalker
+    name: "Stormwalker"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Move through natural fog, rain, mist and snow without penalty, and through weather effects you created. From 10th level, see twice as far through them."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-nature }]
+    effects: []
+  - id: shaman-hex-crystal-sight
+    name: "Crystal Sight"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "See through stone, earth or sand up to a number of feet equal to your level, or 1/12 that through metal. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-stone }]
+    effects: []
+  - id: shaman-hex-lodestone
+    name: "Lodestone"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature within 30 ft. counts as carrying one load category heavier for a number of rounds equal to your level. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-stone }]
+    effects: []
+  - id: shaman-hex-metal-curse
+    name: "Metal Curse"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature within 30 ft. takes −2 AC against metal weapons until the end of your next turn. The penalty grows by 2 and lasts 1 round longer at 8th and 16th level. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-stone }]
+    effects: []
+  - id: shaman-hex-stone-stability
+    name: "Stone Stability"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "+4 to CMD against bull rush and trip while standing on the ground. Gain Improved Trip at 5th level and Greater Trip at 10th, ignoring prerequisites."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-stone }]
+    effects: []
+  - id: shaman-hex-ward-of-stone
+    name: "Ward of Stone"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "The next melee attack against a touched willing creature meets DR 5/adamantine. Lasts 1 minute or until used; one more attack at 8th and 16th level. It can't be warded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-stone }]
+    effects: []
+  - id: shaman-hex-beckoning-chill
+    name: "Beckoning Chill"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "For 1 minute a creature within 30 ft. is entangled for 1 round whenever it takes cold damage, 1 round longer while already entangled. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-waves }]
+    effects: []
+  - id: shaman-hex-crashing-waves
+    name: "Crashing Waves"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Water spells gain +1 caster level, +2 from 8th level, and damaging water spells can knock targets prone (Fortitude negates). From 16th level any damaging spell can."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-waves }]
+    effects: []
+  - id: shaman-hex-fluid-magic
+    name: "Fluid Magic"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Prepare your spirit magic spells in ordinary slots. A prepared spell from a wandering spirit you leave becomes an empty slot. Track this preparation yourself."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-waves }]
+    effects: []
+  - id: shaman-hex-mists-shroud
+    name: "Mist's Shroud"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A touched willing creature gains concealment as *blur* for 1 minute or until an attack misses it. One more miss at 8th and 16th level. It can't be shrouded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-waves }]
+    effects: []
+  - id: shaman-hex-water-sight
+    name: "Water Sight"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "See through fog and mist without penalty. Use a calm pool for *scrying* from 7th level and *greater scrying* from 15th. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-waves }]
+    effects: []
+  - id: shaman-hex-air-barrier
+    name: "Air Barrier"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Gain a +4 armor bonus to AC, +6 at 7th level and 2 more every 4 levels after. From 13th level, ranged attacks against you miss 50% of the time. Hours a day equal to your level, in 1-hour steps."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-wind }]
+    effects: []
+  - id: shaman-hex-sparking-aura
+    name: "Sparking Aura"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A creature within 30 ft. sheds torchlight, loses concealment and invisibility, and takes Cha electricity damage when it hits with a metal melee weapon, for 1 round per 2 levels. It can't be targeted again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-wind }]
+    effects: []
+  - id: shaman-hex-vortex-spells
+    name: "Vortex Spells"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "A spell critical hit staggers the target for 1 round, 1d4 rounds from 11th level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-wind }]
+    effects: []
+  - id: shaman-hex-wind-sight
+    name: "Wind Sight"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Ignore Perception penalties from wind and the first 100 ft. of distance. From 7th level, use *clairaudience/clairvoyance* along an open path of air. Rounds a day equal to your level."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-wind }]
+    effects: []
+  - id: shaman-hex-wind-ward
+    name: "Wind Ward"
+    groupId: class-features
+    grantId: shaman-hex
+    note: "Ranged attacks against a touched willing creature miss 20% of the time for a number of rounds equal to your level, 1 minute per level from 8th level, 50% from 16th. It can't be warded again for 24 hours."
+    prerequisites: [{ kind: class-feature, id: shaman-spirit-wind }]
+    effects: []
+  - id: shaman-familiar-bat
+    companion: bat
+    name: "Bat"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: fly, value: 3 }]
+  - id: shaman-familiar-cat
+    companion: cat
+    name: "Cat"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: shaman-familiar-hawk
+    companion: hawk
+    name: "Hawk"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    note: "Gain +3 on sight-based and opposed Perception checks in bright light."
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: perception, value: 3, vs: "on sight-based and opposed checks in bright light" }]
+  - id: shaman-familiar-lizard
+    companion: lizard
+    name: "Lizard"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]
+  - id: shaman-familiar-monkey
+    companion: monkey
+    name: "Monkey"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: acrobatics, value: 3 }]
+  - id: shaman-familiar-owl
+    companion: owl
+    name: "Owl"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    note: "Gain +3 on sight-based and opposed Perception checks in shadows or darkness."
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: perception, value: 3, vs: "on sight-based and opposed checks in shadows or darkness" }]
+  - id: shaman-familiar-rat
+    companion: rat
+    name: "Rat"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: fort, value: 2 }]
+  - id: shaman-familiar-raven
+    companion: raven
+    name: "Raven"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: appraise, value: 3 }]
+  - id: shaman-familiar-toad
+    companion: toad
+    name: "Toad"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: hp, value: 3 }]
+  - id: shaman-familiar-viper
+    companion: viper
+    name: "Viper"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: bluff, value: 3 }]
+  - id: shaman-familiar-weasel
+    companion: weasel
+    name: "Weasel"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]

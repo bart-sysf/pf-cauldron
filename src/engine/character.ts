@@ -213,6 +213,8 @@ export interface TableSession {
   alchemist?: { dose?: MutagenDose; active?: MutagenDose & { roundsLeft: number } };
   witchHexes?: WitchHexSession;
   magus?: { enhancement?: { key: string; bonus: number; abilities: string[]; rounds: number }; knowledge?: string[] };
+  /** Today's wandering spirit (an option id) and wandering hexes. A rest clears them. */
+  shaman?: { wanderingSpirit?: string; wanderingHexes?: string[] };
   damage: number;
   nonlethal: number;
   temp: number;

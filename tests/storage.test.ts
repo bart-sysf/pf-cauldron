@@ -90,6 +90,22 @@ it.each([{ points: -1 }, { points: 1.5 }, { points: 0, signatureUsed: false }, {
     expect(await readRaw(indexedDB)).toEqual(record);
   },
 );
+it('round-trips the Shaman day and loads a record without it', async () => {
+  const { make } = setup();
+  const day = { wanderingSpirit: 'shaman-spirit-life', wanderingHexes: ['shaman-hex-life-sight'] };
+  const kept: CharacterChoices = { ...draft(), session: { ...emptySession(), shaman: day } };
+  expect(await make().create('shaman', kept)).toMatchObject({ ok: true });
+  expect(await make().load('shaman')).toMatchObject({ status: 'restored', record: { choices: { session: { shaman: day } } } });
+  expect(await make().create('plain', { ...draft(), session: emptySession() })).toMatchObject({ ok: true });
+  expect(await make().load('plain')).toMatchObject({ status: 'restored' });
+});
+it('keeps a record with too many wandering hexes for recovery', async () => {
+  const { make, indexedDB } = setup();
+  const record = { schemaVersion: 4, id: 'bad', ...versions, choices: { ...draft(), session: { ...emptySession(), shaman: { wanderingHexes: ['a', 'b', 'c'] } } } };
+  await seed(indexedDB, record);
+  expect((await make().load('bad')).status).toBe('recovery');
+  expect(await readRaw(indexedDB)).toEqual(record);
+});
 // Independently constructed from the shipped v1 wire format, never the current draft helper.
 const legacyRecord = () => ({
   schemaVersion: 1, id: 'original-character',

@@ -1,0 +1,102 @@
+# Pathfinder RPG Advanced Player's Guide options for the Shaman: Witch Hex picks and spirit animal copies. See PROVENANCE.md (ACG).
+kind: choice-options
+entries:
+  - id: shaman-witch-hex-blight
+    name: "Witch hex: Blight"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-blight
+    note: "Curse a plant or animal with a melee touch attack and recurring Will saves, or blight land with one round touching your familiar. The land radius is 10 ft. per Witch level. Maintain one blight at a time."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-cackle
+    name: "Witch hex: Cackle"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-cackle
+    note: "Extend your active Agony, Charm, Evil Eye, Fortune and Misfortune effects within range by one round."
+    prerequisites: [{ kind: without-class-feature, ids: [shaman-hex-chant] }]
+    effects: []
+  - id: shaman-witch-hex-cauldron
+    name: "Witch hex: Cauldron"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-cauldron
+    note: "Gain Brew Potion as a bonus feat and a +4 insight bonus on Craft (alchemy)."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-coven
+    name: "Witch hex: Coven"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-coven
+    note: "Join a hag coven as a hag. You can aid a nearby witch with Coven to increase her caster level by 1 for one round, including for hexes."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-disguise
+    name: "Witch hex: Disguise"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-disguise
+    note: "Use Disguise Self in one-hour increments."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-flight
+    name: "Witch hex: Flight"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-flight
+    note: "Use Feather Fall at will. From Witch 3, use Levitate once per day. From Witch 5, use Fly in one-minute increments. Gain a +4 racial bonus on Swim."
+    prerequisites: []
+    effects: []
+  - id: shaman-witch-hex-slumber
+    name: "Witch hex: Slumber"
+    groupId: class-features
+    grantId: shaman-hex
+    featuresOf: witch-hex-slumber
+    note: "Put a creature of any Hit Dice to sleep for one round per Witch level. Damage or being roused ends the sleep."
+    prerequisites: []
+    effects: []
+  - id: shaman-familiar-house-centipede
+    companion: house-centipede
+    name: "House Centipede"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: stealth, value: 3 }]
+  - id: shaman-familiar-king-crab
+    companion: king-crab
+    name: "King Crab"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    note: "Gain +2 CMB to start or maintain a grapple."
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: cmb, maneuvers: [grapple], value: 2 }]
+  - id: shaman-familiar-fox
+    companion: fox
+    name: "Fox"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: ref, value: 2 }]
+  - id: shaman-familiar-octopus
+    companion: octopus
+    name: "Octopus"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: swim, value: 3 }]
+  - id: shaman-familiar-greensting-scorpion
+    companion: greensting-scorpion
+    name: "Greensting Scorpion"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: stat-modifier, stat: initiative, value: 2 }]
+  - id: shaman-familiar-scarlet-spider
+    companion: scarlet-spider
+    name: "Scarlet Spider"
+    groupId: class-features
+    grantId: shaman-spirit-animal
+    prerequisites: []
+    effects: [{ kind: skill-modifier, skill: climb, value: 3 }]

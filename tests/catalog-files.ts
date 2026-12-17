@@ -31,10 +31,16 @@ export const divineAnthologyRoot = new URL('../src/data/pf1e/divine-anthology/',
 export const innerSeaGodsRoot = new URL('../src/data/pf1e/inner-sea-gods/', import.meta.url);
 const coreBook = 'Pathfinder RPG Core Rulebook';
 export const isCore = (kind: 'spells' | 'feats', id: string) => coreCatalog.sourceByKind[kind][id] === coreBook;
-export const ui = () => ({
-  ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/'),
-  ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
-});
+/** The Ultimate Intrigue subset. The Shaman's Witch Hex and familiar options need the Advanced Class Guide grants, which it leaves out. */
+export const ui = () => {
+  const input: Record<string, string> = {
+    ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'), ...yamlFiles(ucRoot, 'uc/'),
+    ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'), ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
+  };
+  delete input['apg/class-choice-options-shaman.yaml'];
+  delete input['um/class-choice-options-shaman.yaml'];
+  return input;
+};
 export const extension = () => yamlFiles(new URL('./fixtures/catalog/extension/', import.meta.url), 'extension/');
 
 let core: Catalog | undefined;

@@ -213,7 +213,7 @@ function clearEncounterStates(catalog: Catalog, active: CharacterChoices['active
 export function rest(catalog: Catalog, choices: CharacterChoices, healed: number, companionHealed = 0, restHours = 8, gritAccess?: boolean,
   abilityHeal = 1): CharacterChoices {
   const session = choices.session ?? emptySession();
-  const { companion, mounted: _mounted, magus: _magus, ...combatless } = clearCombat(session);
+  const { companion, mounted: _mounted, magus: _magus, shaman: _shaman, ...combatless } = clearCombat(session);
   const companionDamage = Math.max(0, (companion?.damage ?? 0) - Math.max(0, companionHealed));
   const buffs = new Set(catalog.conditions.filter(({ category }) => category === 'buff').map(({ id }) => id));
   const kept = session.effects.filter((id) => !buffs.has(id) && id !== 'bomber-s-eye' && id !== 'fatigued' && id !== 'exhausted' && id !== 'flat-footed');

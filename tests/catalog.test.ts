@@ -61,21 +61,39 @@ describe('catalog', () => {
     expect(catalog.manifests.map(({ id }) => id)).toEqual(['core']);
     expect(JSON.parse(JSON.stringify(catalog))).toEqual(catalog);
   });
-  it('loads the bundled catalog through the same YAML entry point', () => {
-    expect(coreCatalog).toEqual(loadCatalog({
+  const bundled = () => ({
       ...yamlFiles(root, 'core/'), ...yamlFiles(apgRoot, 'apg/'), ...yamlFiles(ueRoot, 'ue/'),
       ...yamlFiles(ucRoot, 'uc/'), ...yamlFiles(carrionCrownRoot, 'carrion-crown/'), ...yamlFiles(bestiaryRoot, 'bestiary/'), ...yamlFiles(bestiary2Root, 'bestiary-2/'), ...yamlFiles(bestiary6Root, 'bestiary-6/'), ...yamlFiles(umRoot, 'um/'), ...yamlFiles(ucaRoot, 'uca/'),
       ...yamlFiles(uiRoot, 'ui/'), ...yamlFiles(uwRoot, 'uw/'), ...yamlFiles(argRoot, 'arg/'), ...yamlFiles(acgRoot, 'acg/'), ...yamlFiles(dungeoneersRoot, 'dungeoneers-handbook/'),
       ...yamlFiles(armoryRoot, 'adventurers-armory/'), ...yamlFiles(armory2Root, 'adventurers-armory-2/'),
       ...yamlFiles(arcaneAnthologyRoot, 'arcane-anthology/'), ...yamlFiles(divineAnthologyRoot, 'divine-anthology/'),
       ...yamlFiles(innerSeaGodsRoot, 'inner-sea-gods/'),
-    }));
+  });
+  it('loads the bundled catalog through the same YAML entry point', () => {
+    expect(coreCatalog).toEqual(loadCatalog(bundled()));
   }, 10_000);
   // 96 book feats, plus 32 weapon feats for the wrist launchers and the spring blade.
   it('owns 100 spells and 128 feats in the Ultimate Intrigue source', () => {
     const owned = (kind: 'spells' | 'feats') => Object.values(coreCatalog.sourceIdByKind[kind]).filter((id) => id === 'ui');
     expect(owned('spells')).toHaveLength(100);
     expect(owned('feats')).toHaveLength(128);
+  });
+  it('rejects Shaman spirit data that breaks the loader checks', () => {
+    const input = bundled;
+    const edit = (path: string, from: string, to: string) => {
+      const files = input();
+      expect(files[path], path).toContain(from);
+      return { ...files, [path]: files[path].replace(from, to) };
+    };
+    expect(() => loadCatalog(edit('acg/spell-grants-shaman.yaml', '    - { level: 7, spell: control-weather }\n', ''))).toThrow(/spirit magic needs exactly one spell at level 7/);
+    expect(() => loadCatalog(edit('acg/spell-grants-shaman.yaml', '  shaman-spirit-battle:', '  shaman-spirit-nowhere:'))).toThrow(/unknown Shaman spirit shaman-spirit-nowhere/);
+  });
+  it('rejects a shamanSpirit feature with a level gate', () => {
+    const files = bundled();
+    const path = 'acg/features-shaman.yaml';
+    const from = '    shamanSpirit: ability\n';
+    expect(files[path]).toContain(from);
+    expect(() => loadCatalog({ ...files, [path]: files[path].replace(from, `${from}    minLevel: 3\n`) })).toThrow(/minLevel.*gated by its tier/);
   });
   it('rejects a castable-spell prerequisite naming an unknown spell', () => {
     const input = ui();

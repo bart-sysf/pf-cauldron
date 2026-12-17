@@ -599,7 +599,7 @@ it('adds the Adventurer\'s Armory 2 spells to the class lists with their texts',
   const spell = (id: string) => coreCatalog.spells.find((value) => value.id === id);
   expect(spell('allied-cloak')).toMatchObject({ school: 'abjuration', levels: { bard: 3, magus: 3, sorcerer: 3, wizard: 3 } });
   expect(spell('restful-cloak')).toMatchObject({ school: 'conjuration', subschool: 'healing', levels: { cleric: 2, druid: 2, oracle: 2, paladin: 2, ranger: 2 } });
-  expect(spell('surefoot-boots')?.levels).toEqual({ druid: 2, ranger: 2 });
+  expect(spell('surefoot-boots')?.levels).toEqual({ druid: 2, ranger: 2, shaman: 2 });
   const texts = allSpellTexts();
   for (const id of ['allied-cloak', 'billowing-skirt', 'grappling-scarf', 'restful-cloak', 'sculpted-cape', 'surefoot-boots']) {
     expect(texts.get(id)).toMatchObject({ range: 'personal', castingTime: '1 standard action' });
