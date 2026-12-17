@@ -409,8 +409,7 @@ export function startDayState(catalog: Catalog, choices: CharacterChoices, featu
       ...choices, activeStates: toggleStateIds(states, active, choiceId ?? state.id).active,
       session: tracked(choices) && parent.rounds ? setRounds(started, stateKey(state.id), parent.rounds) : started,
     },
-    note: [state.name, ...(choice ? [choice.name] : []), ...(tracked(choices) && parent.rounds ? [`${parent.rounds} ${parent.rounds === 1 ? 'round' : 'rounds'}`] : []),
-      `${max - spent} of ${max} uses left today`].join(' · '),
+    note: [state.name, ...(choice ? [choice.name] : []), `${max - spent} of ${max} uses left today`].join(' · '),
   };
 }
 

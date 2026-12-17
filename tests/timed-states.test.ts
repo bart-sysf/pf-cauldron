@@ -82,7 +82,7 @@ describe('a state that ends on time', () => {
     expect(started.choices.session?.spentUses['domain-subdomain-demon']).toBe(1);
     expect(on(started.choices, 'fury-of-the-abyss')).toBe(true);
     expect(roundsOf(started.choices, 'fury-of-the-abyss')).toBe(1);
-    expect(started.note).toBe('Fury of the Abyss · 1 round · 4 of 5 uses left today');
+    expect(started.note).toBe('Fury of the Abyss · 4 of 5 uses left today');
     const now = run(started.choices).result;
     expect(now.stats.melee).toBe(before! + 3);
     expect(now.stats.ac).toBe(result.stats.ac! - 2);

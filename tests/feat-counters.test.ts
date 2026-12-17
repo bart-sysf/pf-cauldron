@@ -60,12 +60,12 @@ describe('Elemental Fist and the other counters of the monk formula', () => {
     expect(feature(choices, 'touch-of-serenity')).toMatchObject({ usesMax: 2, dc: 10 + 4 + 4 });
   });
   it('explains the formula with the monk level and the other class levels', () => {
-    const choices = fighter(8, bonus(8, 'elemental-fist'));
+    const choices: CharacterChoices = { ...fighter(1, {}), classId: 'monk', favoredClassIds: ['monk'], picks: { 'human-adjustment': ['racial-wis'] },
+      advancement: [...Array.from({ length: 4 }, () => level('monk')), ...Array.from({ length: 4 }, () => level('fighter'))] };
     const { catalog, result } = run(choices);
-    const popup = explain({ catalog, choices, characterId: 'c', sheet: result.progression, combat: false }, 'feature:elemental-fist')!;
+    const popup = explain({ catalog, choices, characterId: 'c', sheet: result.progression, combat: false }, 'feature:stunning-fist')!;
     const labels = popup.sections.flatMap(({ parts }) => parts.map(({ label, value }) => `${label} ${value}`));
-    expect(labels).toEqual(expect.arrayContaining(['Other class levels 2']));
-    expect(labels.some((label) => label.startsWith('Monk level'))).toBe(false);
+    expect(labels).toEqual(expect.arrayContaining(['Monk level 5 5', 'Other class levels 1']));
   });
 });
 

@@ -878,6 +878,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     checkEffects(`${location}.effects`, feature.effects);
     if (feature.state?.spends) references(`${location}.state.spends.features`, feature.state.spends.features, featureIds);
     if (feature.state?.duration && feature.uses?.per === 'rounds') fail(`${location}.state.duration`, 'a state that spends rounds has no duration');
+    if (feature.state?.duration && 'rounds' in feature.state.duration && feature.uses?.per === 'minutes') fail(`${location}.state.duration`, 'a minutes reserve needs a minutes or hours duration');
     if (feature.state?.spends && feature.uses) fail(`${location}.state.spends`, 'spends needs a feature without uses');
     const duration = feature.state?.duration;
     for (const [field, amount] of [['uses.amount', feature.uses?.amount], ['dc', feature.dc],
