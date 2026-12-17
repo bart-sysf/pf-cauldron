@@ -39,6 +39,9 @@ export function dashboardActions(result: Result): DashboardAction[] {
       for (const pick of slot.selected) fields.set(pick.field, { label: pick.name, conflict: !pick.effective });
     }
   }
+  for (const view of result.progression.ruleChoices) {
+    for (const slot of view.slots) fields.set(slot.field, { label: view.sourceName, conflict: slot.reason !== undefined });
+  }
   for (const skill of skills) fields.set(`skill:${skill.id}`, { label: skill.name, conflict: skill.rank !== 0 && skill.rank !== 1 });
   for (const [id] of inactiveSkills) fields.set(`skill:${id}`, { label: id, conflict: true });
   fields.set('skills', { label: 'Skills', conflict: skillBudget !== null && spentRanks > skillBudget });

@@ -29,7 +29,7 @@ it('bundles Ultimate Wilderness and the complete selected catalog by default', (
   expect(owned('spells')).toHaveLength(57);
   expect(owned('items')).toHaveLength(67);
   expect(owned('item-abilities')).toHaveLength(3);
-  expect(owned('features')).toHaveLength(4);
+  expect(owned('features')).toHaveLength(7);
   expect(owned('choice-options')).toHaveLength(396);
 });
 

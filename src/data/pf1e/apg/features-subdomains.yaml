@@ -78,7 +78,12 @@ entries:
     minLevel: 8
     summary: "Standard action, spent in one-minute units. Spider Climb on stone and 60-ft darkvision or +60 ft if already present. Underground, +your effective domain level insight Stealth and +Wisdom modifier insight initiative while active."
     uses: { amount: { level: {} }, per: minutes }
-    effects: []
+    state: { id: tunnel-runner, name: "Tunnel runner", duration: { minutes: 1 } }
+    effects:
+      - { kind: defense, defense: sense, label: Darkvision, value: 60, stacks: true, when: tunnel-runner }
+      - { kind: defense, defense: movement, label: Climb (stone), value: 20, when: tunnel-runner }
+      - { kind: skill-modifier, skill: stealth, value: { level: {} }, bonusType: insight, vs: underground, when: tunnel-runner }
+      - { kind: stat-modifier, stat: initiative, value: { ability: wis }, bonusType: insight, vs: underground, when: tunnel-runner }
   - id: domain-subdomain-cloud
     name: "Thundercloud"
     source: { kind: option, optionIds: [cleric-domain-cloud, druid-bond-cloud, inquisitor-domain-cloud], levelOf: [cleric, druid, inquisitor] }
@@ -142,7 +147,10 @@ entries:
     type: Su
     summary: "20-ft aura lasting your effective domain level rounds per use. Allies gain +2 deflection AC and CMD. This is one activation per day."
     uses: { amount: 1, per: day }
-    effects: []
+    state: { id: deflection-aura, name: "Deflection aura", duration: { rounds: { level: {} } } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: deflection, when: deflection-aura }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: deflection, when: deflection-aura }
   - id: domain-subdomain-demon
     name: "Fury of the Abyss"
     source: { kind: option, optionIds: [cleric-domain-demon-chaos, inquisitor-domain-demon-chaos, cleric-domain-demon-evil, inquisitor-domain-demon-evil], levelOf: [cleric, druid, inquisitor] }
@@ -151,7 +159,12 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Melee and CMB bonus", amount: {level: {divisor: 2}, min: 1}, format: "bonus"}
-    effects: []
+    state: { id: fury-of-the-abyss, name: "Fury of the Abyss", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 2 }, min: 1 }, bonusType: enhancement, when: fury-of-the-abyss }
+      - { kind: stat-modifier, stat: melee-damage, value: { level: { divisor: 2 }, min: 1 }, bonusType: enhancement, when: fury-of-the-abyss }
+      - { kind: stat-modifier, stat: cmb, value: { level: { divisor: 2 }, min: 1 }, bonusType: enhancement, when: fury-of-the-abyss }
+      - { kind: stat-modifier, stat: ac, value: -2, when: fury-of-the-abyss }
   - id: domain-subdomain-devil
     name: "Hell's Corruption"
     source: { kind: option, optionIds: [cleric-domain-devil-evil, inquisitor-domain-devil-evil, cleric-domain-devil-law, inquisitor-domain-devil-law], levelOf: [cleric, druid, inquisitor] }
@@ -225,7 +238,10 @@ entries:
     uses: { amount: { base: 3, ability: wis, min: 0 }, per: day }
     values:
       - {label: "Speed increase", amount: {base: 10, table: [[5, 5], [10, 10], [15, 15], [20, 20]]}, format: "feet"}
-    effects: []
+    state: { id: predators-grace, name: "Predator's grace", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: speed, value: { base: 10, table: [[5, 5], [10, 10], [15, 15], [20, 20]] }, when: predators-grace }
+      - { kind: defense, defense: sense, label: Low-light vision, when: predators-grace }
   - id: domain-subdomain-growth
     name: "Enlarge"
     source: { kind: option, optionIds: [cleric-domain-growth, druid-bond-growth, inquisitor-domain-growth], levelOf: [cleric, druid, inquisitor] }

@@ -2,7 +2,8 @@
 import { computed } from 'vue';
 import { abilities as abilityIds, abilityNames, type evaluateCharacter } from '../engine/character';
 import type { ExplainKey } from '../engine/explain';
-import { conditionalAmount, vsText } from '../engine/features';
+import { conditionalAmount, targetLabels, vsText } from '../engine/features';
+import ConditionalLines from './ConditionalLines.vue';
 import ExplainNumber from './ExplainNumber.vue';
 
 type Result = ReturnType<typeof evaluateCharacter>;
@@ -25,10 +26,6 @@ function signed(value: number | null) {
   return value === null ? '—' : value >= 0 ? `+${value}` : String(value);
 }
 
-const targetLabels: Record<string, string> = {
-  saves: 'Saves', ac: 'AC', fort: 'Fortitude', ref: 'Reflex', will: 'Will', attack: 'Attack', melee: 'Melee attack',
-  ranged: 'Ranged attack', damage: 'Damage', 'melee-damage': 'Melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'Speed', initiative: 'Initiative', hp: 'HP',
-};
 const lines = computed(() => props.conditionals.filter(({ target }) => !target.startsWith('skill:')).map((entry) =>
   `${targetLabels[entry.target] ?? entry.target} ${conditionalAmount(entry)}${entry.vs === 'always' ? '' : ` ${vsText(entry.vs)}`} (${entry.sources.join(', ')})`));
 type Cell = [label: string, value: string | number, note?: string, line?: string, key?: ExplainKey];
@@ -112,9 +109,7 @@ const gearCells = computed<[string, string | number][]>(() => {
         </li>
       </ul>
     </div>
-    <ul v-if="lines.length" class="conditional-list">
-      <li v-for="line in lines" :key="line">{{ line }}</li>
-    </ul>
+    <ConditionalLines :lines="lines" list-class="conditional-list" />
     <p v-if="defenses.length" class="defense-line"><strong>Defenses and senses:</strong> {{ defenses.map(({ label }) => label).join(', ') }}</p>
   </div>
 </template>

@@ -111,7 +111,8 @@ entries:
     name: "Sacred Conduit"
     source: { kind: "option", optionIds: ["apg-trait-sacred-conduit"], levelOf: [] }
     summary: "+1 trait bonus to the save DC of your channeled energy."
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy, paladin-channel-positive-energy, oracle-revelation-life-channel], dc: 1 }
   - id: "trait-sacred-touch"
     name: "Sacred Touch"
     source: { kind: "option", optionIds: ["apg-trait-sacred-touch"], levelOf: [] }
@@ -449,7 +450,7 @@ entries:
     summary: "Home terrain: forest. +1 trait bonus on Acrobatics checks and +1 trait bonus to CMB to resist trip attacks."
     effects:
       - { kind: "skill-modifier", skill: "acrobatics", value: 1, bonusType: "trait" }
-      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "trait", vs: "to resist trip attacks" }
+      - { kind: "stat-modifier", stat: cmd, value: 1, bonusType: "trait", maneuvers: [trip] }
   - id: "trait-militia-veteran"
     name: "Militia Veteran"
     source: { kind: "option", optionIds: ["apg-trait-militia-veteran"], levelOf: [] }

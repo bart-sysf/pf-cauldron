@@ -25,7 +25,8 @@ entries:
     note: "Teamwork feat. Benefit: While you are flanked and adjacent to an ally with this feat, you receive a +2 circumstance bonus to AC against attacks from opponents flanking you. Prerequisites: Perception 3 ranks."
     prerequisites:
       - { kind: skill-ranks, id: perception, value: 3 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: circumstance, vs: against flankers while adjacent to an ally with this feat }
   - id: betrayer
     name: "Betrayer"
     category: general
@@ -323,7 +324,9 @@ entries:
       - { kind: feat, id: diehard }
       - { kind: feat, id: endurance }
       - { kind: minimum-bab, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, vs: while using Diehard }
+      - { kind: stat-modifier, stat: melee-damage, value: 2, vs: while using Diehard }
   - id: deathless-master
     name: "Deathless Master"
     category: combat
@@ -365,6 +368,7 @@ entries:
   - id: defensive-weapon-training
     name: "Defensive Weapon Training"
     category: combat
+    repeatable: true
     note: "Benefit: Choose a weapon group from the fighter's weapon training class ability list (except natural weapons). You gain a +2 dodge bonus on AC when an opponent attacks you using a weapon from that group. If you also have the weapon training class feature in the selected group, your dodge bonus from this feat increases to +3. Special: You can select this feat more than once. Its effects do not stack. Each time you select this feat, it applies to a different weapon group. Prerequisites: Int 13, base attack bonus +5."
     prerequisites:
       - { kind: minimum-ability, ability: int, value: 13 }
@@ -417,7 +421,8 @@ entries:
       - { kind: feat, id: dimensional-assault }
       - { kind: feat, id: dimensional-dervish }
       - { kind: minimum-bab, value: 9 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush, disarm, reposition, trip], value: 4, vs: while using Dimensional Dervish }
   - id: dimensional-savant
     name: "Dimensional Savant"
     category: general
@@ -474,7 +479,9 @@ entries:
     prerequisites:
       - { kind: feat, id: dodge }
       - { kind: skill-ranks, id: acrobatics, value: 5 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: circumstance, vs: against a foe whose space you just tumbled through }
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: 4, bonusType: circumstance, vs: against a foe whose space you just tumbled through }
   - id: dispel-synergy
     name: "Dispel Synergy"
     category: general
@@ -537,7 +544,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: djinni-style
     name: "Djinni Style"
     category: combat
@@ -548,7 +556,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: domain-strike
     name: "Domain Strike"
     category: combat
@@ -595,7 +604,8 @@ entries:
       - { kind: feat, id: dragon-style }
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: acrobatics, value: 8 }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: dragon-style
     name: "Dragon Style"
     category: combat
@@ -653,7 +663,9 @@ entries:
       - { kind: feat, id: improved-trip }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: skill-ranks, id: acrobatics, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: { ability: wis, abilityPositive: true }, vs: against giants, when: earth-child-style }
+      - { kind: stat-modifier, stat: attack, value: { ability: wis, abilityPositive: true }, vs: to confirm critical hits against giants, when: earth-child-style }
   - id: efreeti-stance
     name: "Efreeti Stance"
     category: combat
@@ -665,7 +677,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: efreeti-style
     name: "Efreeti Style"
     category: combat
@@ -676,7 +689,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: efreeti-touch
     name: "Efreeti Touch"
     category: combat
@@ -698,7 +712,8 @@ entries:
       - { kind: feat, id: point-blank-shot }
       - { kind: feat, id: precise-shot }
       - { kind: feat-count, ids: [allied-spellcaster, back-to-back, broken-wing-gambit, cavalry-formation, combat-medic, coordinated-charge, coordinated-defense, coordinated-maneuvers, duck-and-cover, escape-route, feint-partner, improved-back-to-back, improved-feint-partner, lookout, outflank, pack-attack, paired-opportunists, precise-strike, seize-the-moment, shake-it-off, shield-wall, shielded-caster, stealth-synergy, swap-places, tandem-trip, target-of-opportunity, team-pickpocketing, ensemble], count: 1, label: "other teamwork feat" }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: 2, vs: against a foe flanked by an ally with this feat }
   - id: escape-route
     name: "Escape Route"
     category: general
@@ -722,7 +737,8 @@ entries:
       - { kind: feat, id: dodge }
       - { kind: any-of, rules: [{ kind: feat, id: close-quarters-thrower }, { kind: feat, id: point-blank-master }] }
       - { kind: feat, id: weapon-focus }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: against attacks of opportunity you invite with False Opening }
   - id: feint-partner
     name: "Feint Partner"
     category: combat
@@ -815,7 +831,9 @@ entries:
       - { kind: feat, id: rapid-shot }
       - { kind: feat, id: snap-shot }
       - { kind: minimum-bab, value: 12 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, vs: "on ranged attacks of opportunity (+4 at BAB +16, +6 at BAB +20)" }
+      - { kind: stat-modifier, stat: ranged, value: 2, vs: "to confirm critical hits on attacks of opportunity (+4 at BAB +16, +6 at BAB +20)" }
   - id: greater-whip-mastery
     name: "Greater Whip Mastery"
     category: combat
@@ -913,7 +931,8 @@ entries:
     prerequisites:
       - { kind: feat, id: back-to-back }
       - { kind: skill-ranks, id: perception, value: 5 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, vs: "against an adjacent ally's flankers, as a swift action" }
   - id: improved-charging-hurler
     name: "Improved Charging Hurler"
     category: combat
@@ -1023,7 +1042,8 @@ entries:
       - { kind: feat, id: dazzling-display }
       - { kind: feat, id: weapon-focus }
       - { kind: minimum-character-level, value: 8 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: 2, vs: "for Dazzling Display against your bane weapon's creature type" }
   - id: janni-rush
     name: "Janni Rush"
     category: combat
@@ -1053,7 +1073,8 @@ entries:
       - { kind: feat, id: janni-style }
       - { kind: skill-ranks, id: acrobatics, value: 5 }
       - { kind: skill-ranks, id: perform-dance, value: 5 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush, trip], value: 4, vs: against a foe you just hit with an unarmed strike, when: janni-style }
   - id: jawbreaker
     name: "Jawbreaker"
     category: combat
@@ -1122,7 +1143,7 @@ entries:
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: heal, value: 3 }
     effects:
-      - { kind: feature-modifier, features: [monk-stunning-fist], uses: 1 }
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: mantis-torment
     name: "Mantis Torment"
     category: combat
@@ -1133,7 +1154,8 @@ entries:
       - { kind: feat, id: mantis-style }
       - { kind: feat, id: mantis-wisdom }
       - { kind: feat, id: stunning-fist }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [stunning-fist], uses: 1 }
   - id: mantis-wisdom
     name: "Mantis Wisdom"
     category: combat
@@ -1143,7 +1165,8 @@ entries:
       - { kind: feat, id: mantis-style }
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: heal, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, vs: with unarmed Stunning Fist attempts, when: mantis-style }
   - id: marid-coldsnap
     name: "Marid Coldsnap"
     category: combat
@@ -1168,7 +1191,8 @@ entries:
       - { kind: feat, id: marid-style }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: marid-style
     name: "Marid Style"
     category: combat
@@ -1179,7 +1203,8 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: master-combat-performer
     name: "Master Combat Performer"
     category: combat
@@ -1235,7 +1260,8 @@ entries:
       - { kind: feat, id: monkey-style }
       - { kind: skill-ranks, id: acrobatics, value: 8 }
       - { kind: skill-ranks, id: climb, value: 8 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: climb, value: { ability: wis, abilityPositive: true }, when: monkey-style }
   - id: monkey-shine
     name: "Monkey Shine"
     category: combat
@@ -1248,7 +1274,9 @@ entries:
       - { kind: feat, id: stunning-fist }
       - { kind: skill-ranks, id: acrobatics, value: 11 }
       - { kind: skill-ranks, id: climb, value: 11 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: "while in your foe's space", when: monkey-style }
+      - { kind: stat-modifier, stat: melee, value: 4, vs: "while in your foe's space", when: monkey-style }
   - id: monkey-style
     name: "Monkey Style"
     category: combat
@@ -1270,7 +1298,9 @@ entries:
       - { kind: feat, id: combat-expertise }
       - { kind: skill-ranks, id: bluff, value: 3 }
       - { kind: any-of, rules: [{ kind: racial-trait, ids: [dwarf-darkvision, half-orc-darkvision] }, { kind: racial-trait, ids: [elf-low-light-vision, gnome-low-light-vision, half-elf-low-light-vision] }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, vs: against foes you have concealment from }
+      - { kind: stat-modifier, stat: damage, value: 2, vs: against foes you have concealment from }
   - id: moonlight-stalker-feint
     name: "Moonlight Stalker Feint"
     category: combat
@@ -1336,7 +1366,9 @@ entries:
       - { kind: feat, id: exotic-weapon-proficiency-net }
       - { kind: feat, id: net-adept }
       - { kind: feat, id: two-weapon-fighting }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee-damage, value: 2, vs: against entangled foes with a light or one-handed weapon }
+      - { kind: stat-modifier, stat: melee, value: 2, vs: to confirm critical hits against entangled foes with a light or one-handed weapon }
   - id: net-maneuvering
     name: "Net Maneuvering"
     category: combat
@@ -1345,7 +1377,8 @@ entries:
       - { kind: feat, id: exotic-weapon-proficiency-net }
       - { kind: feat, id: net-adept }
       - { kind: minimum-bab, value: 3 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [disarm], value: 2, vs: with a net }
   - id: net-trickery
     name: "Net Trickery"
     category: combat
@@ -1355,7 +1388,8 @@ entries:
       - { kind: feat, id: net-adept }
       - { kind: feat, id: net-maneuvering }
       - { kind: minimum-bab, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [drag, reposition], value: 2, vs: with a net }
   - id: nightmare-fist
     name: "Nightmare Fist"
     category: combat
@@ -1391,7 +1425,8 @@ entries:
     category: combat
     note: "Benefit: Whenever you deal damage with a ranged attack, you gain a +4 circumstance bonus on the next melee attack roll you make against the opponent. This attack must occur before the end of your next turn."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 4, bonusType: circumstance, vs: on your next attack against a foe you just hit at range }
   - id: pack-attack
     name: "Pack Attack"
     category: combat
@@ -1440,7 +1475,8 @@ entries:
       - { kind: feat, id: improved-feint }
       - { kind: feat, id: mobility }
       - { kind: races, ids: [gnome, halfling] }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "to feint with Passing Trick against larger foes, if you have Underfoot" }
   - id: performance-weapon-mastery
     name: "Performance Weapon Mastery"
     category: combat
@@ -1621,7 +1657,8 @@ entries:
     prerequisites:
       - { kind: minimum-ability, ability: cha, value: 13 }
       - { kind: feat, id: persuasive }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 4, vs: after a successful Rhetorical Flourish }
   - id: righteous-healing
     name: "Righteous Healing"
     category: general
@@ -1701,7 +1738,8 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: feat, id: shaitan-style }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 11 }, { kind: minimum-class-level, id: monk, value: 9 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: shaitan-style
     name: "Shaitan Style"
     category: combat
@@ -1712,13 +1750,15 @@ entries:
       - { kind: feat, id: elemental-fist }
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 9 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [elemental-fist], uses: 1 }
   - id: shake-it-off
     name: "Shake It Off"
     category: general
     note: "Teamwork feat. Benefit: When you are adjacent to one or more allies who also have this feat, you gain a +1 bonus on saving throws per such ally (maximum +4)."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, vs: "for each adjacent ally with this feat (maximum +4)" }
   - id: shapeshifter-foil
     name: "Shapeshifter Foil"
     category: general
@@ -1779,7 +1819,7 @@ entries:
       - { kind: skill-ranks, id: acrobatics, value: 3 }
       - { kind: skill-ranks, id: sense-motive, value: 6 }
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 4, vs: trip }
+      - { kind: stat-modifier, stat: cmd, value: 4, maneuvers: [trip]}
       - { kind: skill-modifier, skill: acrobatics, value: 4, vs: "to avoid being knocked prone" }
       - { kind: stat-modifier, stat: saves, value: 4, vs: "to avoid being knocked prone" }
   - id: snake-style
@@ -1916,7 +1956,8 @@ entries:
     category: general
     note: "Benefit: Whenever you are allowed to reroll an ability check, a skill check, or a saving throw, you gain a +2 circumstance bonus on the reroll."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: circumstance, vs: on rerolls }
   - id: stunning-pin
     name: "Stunning Pin"
     category: combat
@@ -1966,7 +2007,8 @@ entries:
     prerequisites:
       - { kind: skill-ranks, id: bluff, value: 1 }
       - { kind: skill-ranks, id: sleight-of-hand, value: 1 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 4, vs: to pickpocket a foe an ally just feinted }
   - id: tiger-claws
     name: "Tiger Claws"
     category: combat
@@ -1975,7 +2017,8 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: feat, id: tiger-style }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 6 }, { kind: minimum-class-level, id: monk, value: 5 }] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush], value: 2, vs: after a two-handed Tiger Claws hit, when: tiger-style }
   - id: tiger-pounce
     name: "Tiger Pounce"
     category: combat
@@ -1995,7 +2038,7 @@ entries:
       - { kind: feat, id: improved-unarmed-strike }
       - { kind: any-of, rules: [{ kind: minimum-bab, value: 3 }, { kind: minimum-class-level, id: monk, value: 3 }] }
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 2, vs: "bull rush, overrun and trip", when: tiger-style }
+      - { kind: stat-modifier, stat: cmd, value: 2, maneuvers: [bull-rush, overrun, trip], when: tiger-style }
   - id: trapper-s-setup
     name: "Trapper's Setup"
     category: general
@@ -2024,7 +2067,8 @@ entries:
       - { kind: feat, id: twin-thunders }
       - { kind: feat, id: weapon-focus }
       - { kind: minimum-bab, value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, vs: against giants }
   - id: twin-thunders-master
     name: "Twin Thunders Master"
     category: combat

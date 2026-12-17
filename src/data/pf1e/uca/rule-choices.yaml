@@ -1,0 +1,9 @@
+kind: rule-choices
+entries:
+  - id: knowing-the-enemy-skill
+    name: "Knowledge skill"
+    source: { kind: "feature", id: "uca-trait-knowing-the-enemy" }
+    pool: { kind: "skill", ids: ["knowledge-arcana", "knowledge-dungeoneering", "knowledge-local", "knowledge-nature", "knowledge-planes", "knowledge-religion"] }
+    effects:
+      - { kind: "skill-modifier", skill: "chosen", value: 1, bonusType: "trait" }
+      - { kind: "class-skill", skill: "chosen" }

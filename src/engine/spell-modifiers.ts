@@ -17,15 +17,21 @@ export interface SpellModifier {
   defensive?: true;
   vs?: string;
   session?: true;
+  /** Single spells the bonus counts for, by id. */
+  spells?: string[];
+  /** Their names in lower case, for the text. */
+  spellNames?: string[];
+  /** The bonus comes from a feat, so Spell Perfection counts it again. */
+  feat?: true;
 }
 
 const fitsClass = (modifier: SpellModifier, classId: string) =>
   (!modifier.classId || modifier.classId === classId) && (!modifier.arcane || arcaneClasses.includes(classId));
 
-function fitsSpell({ schools, subschools, descriptors }: SpellModifier, spell?: Spell) {
-  if (!schools && !subschools && !descriptors) return true;
+export function fitsSpell({ schools, subschools, descriptors, spells }: SpellModifier, spell?: Spell) {
+  if (!schools && !subschools && !descriptors && !spells) return true;
   if (!spell) return false;
-  return Boolean(schools?.includes(spell.school) || (spell.subschool && subschools?.includes(spell.subschool))
+  return Boolean(spells?.includes(spell.id) || schools?.includes(spell.school) || (spell.subschool && subschools?.includes(spell.subschool))
     || spell.descriptors?.some((descriptor) => descriptors?.includes(descriptor)));
 }
 
@@ -38,6 +44,10 @@ export const spellBonus = (mods: readonly SpellModifier[], stat: SpellStat, clas
 /** What a class's rules add to one spell's save DC and caster level. */
 export const spellNumbers = (mods: readonly SpellModifier[], classId: string, spell?: Spell) =>
   ({ dc: spellBonus(mods, 'dc', classId, spell), casterLevel: spellBonus(mods, 'caster-level', classId, spell) });
+
+/** The caster level of a class: its level plus what applies to every spell of the class, not to single spells or schools. */
+export const casterLevelFor = (mods: readonly SpellModifier[], classId: string, level: number) =>
+  level + spellBonus(mods, 'caster-level', classId);
 
 export function concentrationFor(mods: readonly SpellModifier[], classId: string, casterLevel: number, modifier: number):
   { value: number; defensive?: number } {

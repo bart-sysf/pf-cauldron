@@ -30,6 +30,11 @@
       "name": "engine core",
       "paths": [
         "src/engine/features.ts",
+        "src/engine/maneuvers.ts",
+        "src/engine/rule-choices.ts",
+        "src/engine/rule-fill.ts",
+        "src/engine/favored.ts",
+        "src/data/pf1e/*/rule-choices.yaml",
         "src/engine/progression.ts",
         "src/engine/character.ts",
         "src/engine/choices.ts",
@@ -47,6 +52,11 @@
         "src/catalog/character-catalog.ts"
       ],
       "tests": [
+        "tests/maneuvers.test.ts",
+        "tests/rule-choices.test.ts",
+        "tests/situational-bonuses.test.ts",
+        "tests/timed-states.test.ts",
+        "tests/feat-counters.test.ts",
         "tests/sheet-stats.test.ts",
         "tests/combat-sheet.test.ts",
         "tests/combat.test.ts",
@@ -149,6 +159,8 @@
       "tests": [
         "tests/arcane-trickster.test.ts",
         "tests/class-features.test.ts",
+        "tests/timed-states.test.ts",
+        "tests/feat-counters.test.ts",
         "tests/class-powers.test.ts",
         "tests/class-powers-bloodlines.test.ts",
         "tests/class-powers-domains-a-f.test.ts",

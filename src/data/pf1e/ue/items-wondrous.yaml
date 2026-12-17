@@ -9,7 +9,7 @@ entries:
     note: "Gain constrict for 1d6 damage plus your Strength modifier."
     effects:
       - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
-      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", vs: "to grapple" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", maneuvers: [grapple] }
   - id: aquatic-cummerbund
     name: "Aquatic cummerbund"
     type: wondrous
@@ -97,7 +97,7 @@ entries:
     note: "On a charge, melee and natural weapons deal damage as though one size larger."
     effects:
       - { kind: "ability-bonus", ability: "str", value: 2, bonusType: "enhancement" }
-      - { kind: "stat-modifier", stat: "cmb", value: 2, vs: "to bull rush or overrun while charging" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, maneuvers: [bull-rush, overrun], vs: "while charging"}
   - id: beneficial-bandolier
     name: "Beneficial bandolier"
     type: wondrous
@@ -245,7 +245,7 @@ entries:
     weight: 1
     note: "Raise the DC of checks to pickpocket you or find hidden gear by 5. Once per day shrink an object of up to 10 cubic ft. into cloth, then draw and restore it as a move action."
     effects:
-      - { kind: "stat-modifier", stat: "cmd", value: 5, vs: "against steal" }
+      - { kind: "stat-modifier", stat: "cmd", value: 5, maneuvers: [steal] }
   - id: serpent-belt
     name: "Serpent belt"
     type: wondrous
@@ -647,7 +647,7 @@ entries:
     weight: 2
     note: "A samurai can spend a swift action to add the thundering property to a confirmed critical hit against their challenge target, twice per day."
     effects:
-      - { kind: "stat-modifier", stat: "cmd", value: 2, vs: "against disarm and sunder" }
+      - { kind: "stat-modifier", stat: "cmd", value: 2, maneuvers: [disarm, sunder] }
   - id: unfettered-shirt
     name: "Unfettered shirt"
     type: wondrous
@@ -900,7 +900,7 @@ entries:
     note: "Gain +2 dodge AC during an overrun. Once daily, trample creatures of Large size or smaller in your path for 2d8+18 damage (Reflex DC 29 half)."
     effects:
       - { kind: "skill-modifier", skill: "stealth", value: -2 }
-      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "enhancement", vs: "to overrun" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "enhancement", maneuvers: [overrun] }
   - id: boots-of-the-mire
     name: "Boots of the mire"
     type: wondrous
@@ -1595,7 +1595,7 @@ entries:
     note: "Once per day, feint or reposition as a swift action. Gain +2 insight to hit with sneak attacks, which can target creatures with concealment or total concealment with the usual miss chances."
     effects:
       - { kind: "skill-modifier", skill: "bluff", value: 2, bonusType: "competence", vs: "to feint" }
-      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", vs: "to reposition" }
+      - { kind: "stat-modifier", stat: "cmb", value: 2, bonusType: "competence", maneuvers: [reposition] }
   - id: headband-of-ponderous-recollection
     name: "Headband of ponderous recollection"
     type: wondrous
@@ -2417,7 +2417,7 @@ entries:
     weight: 3
     note: "Roll twice on your bull rush checks and take the higher roll."
     effects:
-      - { kind: "stat-modifier", stat: "cmd", value: 2, bonusType: "enhancement", vs: "against bull rush" }
+      - { kind: "stat-modifier", stat: "cmd", value: 2, bonusType: "enhancement", maneuvers: [bull-rush] }
   - id: pauldrons-of-the-serpent
     name: "Pauldrons of the serpent"
     type: wondrous
@@ -2427,7 +2427,7 @@ entries:
     note: "The mithral pauldrons are engraved with coiled vipers."
     effects:
       - { kind: "stat-modifier", stat: "ac", value: 2, bonusType: "dodge", vs: "against attacks of opportunity" }
-      - { kind: "stat-modifier", stat: "cmd", value: 2, vs: "against bull rush, grapple, reposition and trip" }
+      - { kind: "stat-modifier", stat: "cmd", value: 2, maneuvers: [bull-rush, grapple, reposition, trip] }
   - id: pauldrons-of-the-watchful-lion
     name: "Pauldrons of the watchful lion"
     type: wondrous
@@ -3715,7 +3715,7 @@ entries:
     weight: 1
     note: "Wear the pair to help maintain or break a grapple."
     effects:
-      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "competence", vs: "to grapple or break a grapple" }
+      - { kind: "stat-modifier", stat: "cmb", value: 1, bonusType: "competence", maneuvers: [grapple] }
   - id: arrowmasters-bracers
     name: "Arrowmaster's bracers"
     type: wondrous

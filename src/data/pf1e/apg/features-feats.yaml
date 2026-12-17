@@ -1,0 +1,42 @@
+# The feat benefit that Cauldron tracks as a daily use, from the Advanced Player's Guide feats collected 2026-11-28
+# (https://legacy.aonprd.com/advancedPlayersGuide/advancedFeats.html), Open Game Content under the OGL 1.0a.
+kind: features
+entries:
+  - id: greater-shield-specialization-negate
+    name: "Greater Shield Specialization"
+    source: { kind: feat, featId: greater-shield-specialization }
+    summary: "Turn a critical hit against you into a normal hit. Use it with your chosen shield."
+    uses: { amount: 1, per: day }
+    effects: []
+  - id: elemental-fist
+    name: "Elemental Fist"
+    source: { kind: feat, featId: elemental-fist }
+    summary: "When you use Elemental Strike pick one of the following energy types: acid, cold, electricity, or fire. On a successful hit, the attack deals damage normally plus 1d6 points of damage of the chosen type. You must declare that you are using this feat before you make your attack roll (thus a failed attack roll ruins the attempt). You may attempt an elemental fist attack once per day for every four levels you have attained, and no more than once per round."
+    uses: { amount: { level: {}, otherLevels: { divisor: 4 }, classLevel: monk }, per: day }
+    effects: []
+  - id: perfect-strike
+    name: "Perfect Strike"
+    source: { kind: feat, featId: perfect-strike }
+    summary: "You must declare that you are using this feat before you make your attack roll (thus a failed attack roll ruins the attempt). You must use one of the following weapons to make the attack: kama, nunchaku, quarterstaff, sai, and siangham. You can roll your attack roll twice and take the higher result. If one of these rolls is a critical threat, the other roll is used as your confirmation roll (your choice if they are both critical threats). You may attempt a perfect attack once per day for every four levels you have attained, and no more than once per round."
+    uses: { amount: { level: {}, otherLevels: { divisor: 4 }, classLevel: monk }, per: day }
+    effects: []
+  - id: punishing-kick
+    name: "Punishing Kick"
+    source: { kind: feat, featId: punishing-kick }
+    summary: "You must declare that you are using this feat before you make your attack roll (thus a failed attack roll ruins the attempt). On a successful hit, the attack deals damage normally and you can choose to push your target 5 feet or attempt to knock them prone. If you decide to push the target, it is moved 5 feet directly away from you. This movement does not provoke attacks of opportunity, and the target must end this move in a safe space it can stand in. If you decide to attempt to knock the target prone, the target receives a Fortitude saving throw with a DC of 10 + 1/2 your character level + your Wisdom modifier to avoid the effect. You may attempt a punishing kick attack once per day for every four levels you have attained, and no more than once per round."
+    uses: { amount: { level: {}, otherLevels: { divisor: 4 }, classLevel: monk }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: touch-of-serenity
+    name: "Touch of Serenity"
+    source: { kind: feat, featId: touch-of-serenity }
+    summary: "You must declare that you are using this feat before you make your attack roll (thus a failed attack roll ruins the attempt). On a successful hit, the attack deals no damage and bestows no other effect or condition, but the target cannot cast spells or attack (including attacks of opportunity and attacks as immediate actions) for 1 round unless it succeeds on a Will saving throw with a DC of 10 + 1/2 your character level + your Wisdom modifier. You may attempt a touch of serenity once per day for every four levels you have attained, and no more than once per round."
+    uses: { amount: { level: {}, otherLevels: { divisor: 4 }, classLevel: monk }, per: day }
+    dc: { base: 10, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: well-prepared
+    name: "Well Prepared"
+    source: { kind: feat, featId: well-prepared }
+    summary: "Once per day, when confronted with a situation that calls for a particular mundane item of equipment, you may make a Sleight of Hand check with a DC of 10 plus the item's cost in gold pieces to \"happen\" to have such an item on your person. For example, having a crowbar would be DC 12, whereas a flask of acid would be DC 20. The item must be something you can easily carry—if you are on foot and have only a backpack, for example, you could not have a large iron cauldron. You cannot have magical items using this feat, nor can you have specific items, such as the key to a particular door. If you are stripped of your equipment or possessions, you lose the benefits of this feat until you have at least a day to resupply and \"acquire\" new items. You must pay for these items normally."
+    uses: { amount: 1, per: day }
+    effects: []

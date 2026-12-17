@@ -164,3 +164,26 @@ describe('availability', () => {
     expect(empty.name).toBe('Unnamed character');
   });
 });
+
+describe('situational bonuses on the print sheet', () => {
+  it('prints every attack and save line, without "vs to", "vs on" or "always"', () => {
+    const level = (picks: Record<string, string[]> = {}) => ({ classId: 'fighter', hitDieResult: 4, skillRanks: {}, picks, replacements: [] });
+    const halfling = {
+      ...createCharacter(), generation: { method: 'manual' as const }, creationStep: null, raceId: 'halfling', classId: 'fighter', favoredClassIds: ['fighter'],
+      baseScores: { str: 14, dex: 14, con: 12, int: 10, wis: 10, cha: 10 },
+      picks: { 'level-one': ['low-profile'], 'fighter-bonus': ['dodge'] },
+      advancement: [2, 3, 4, 5, 6, 7, 8, 9].map((at) => level({
+        ...(at === 3 ? { 'level-feat:character:3': ['shake-it-off'] } : {}), ...(at === 5 ? { 'level-feat:character:5': ['strong-comeback'] } : {}),
+        ...(at === 7 ? { 'level-feat:character:7': ['fearless-zeal-story'] } : {}), ...(at === 9 ? { 'level-feat:character:9': ['critical-focus'] } : {}),
+        ...(at === 2 ? { 'fighter-bonus:fighter:2': ['mobility'] } : {}), ...(at === 4 ? { 'fighter-bonus:fighter:4': ['outflank'] } : {}),
+        ...(at === 6 ? { 'fighter-bonus:fighter:6': ['throw-anything'] } : {}), ...(at === 8 ? { 'fighter-bonus:fighter:8': ['opening-volley'] } : {}),
+      })),
+    };
+    // Open actions such as skill ranks are fine; no pick may fail a rule.
+    expect(evaluate(halfling).mechanicalIssues.filter(({ message }) => /prerequisite|require|can't|cannot|not allowed|no longer/i.test(message))).toEqual([]);
+    const printed = sheet(halfling);
+    const lines = [...printed.saveNotes, ...printed.combatNotes];
+    expect(lines).toContain('+4 circumstance attack to confirm critical hits (Critical Focus)');
+    expect(lines.join('\n')).not.toMatch(/\bvs (to|on|for|always)\b|\balways\b/);
+  });
+});

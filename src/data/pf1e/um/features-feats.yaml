@@ -1,0 +1,42 @@
+# Ultimate Magic feat mechanics, Open Game Content under the OGL 1.0a. See PROVENANCE.md.
+kind: features
+entries:
+  - id: learn-ranger-trap
+    name: "Learn Ranger Trap"
+    source: { kind: feat, featId: learn-ranger-trap }
+    summary: "Learn one ranger trap and set it Wis modifier times per day (minimum 1), DC 10 + half your level + Wis modifier. Non-rangers set only extraordinary traps, at DC -2. Ultimate Magic p. 64 lists the traps."
+    uses: { amount: { ability: wis, min: 1 }, per: day }
+    dc: { base: 8, level: { divisor: 2 }, ability: wis }
+    effects: []
+  - id: exploit-lore
+    name: "Exploit Lore"
+    source: { kind: feat, featId: exploit-lore }
+    summary: "Once per day after fully identifying a creature, gain +2 attack and damage against that creature for 1 minute."
+    uses: { amount: 1, per: day }
+    state: { id: exploit-lore, name: "Exploiting lore", duration: { minutes: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, when: exploit-lore }
+      - { kind: stat-modifier, stat: damage, value: 2, when: exploit-lore }
+  - id: reward-of-grace
+    name: "Reward of Grace"
+    source: { kind: feat, featId: reward-of-grace }
+    summary: "After using lay on hands, gain +1 sacred on attacks for 1 round."
+    state: { id: reward-of-grace, name: "Reward of grace", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: sacred, when: reward-of-grace }
+  - id: unsanctioned-detection
+    name: "Unsanctioned Detection"
+    source: { kind: feat, featId: unsanctioned-detection }
+    summary: "Swift action. Gain +10 sacred Perception and Sense Motive for one round, expending your use of detect evil for 24 hours."
+    uses: { amount: 1, per: day }
+    state: { id: unsanctioned-detection, name: "Unsanctioned detection", duration: { rounds: 1 } }
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 10, bonusType: sacred, when: unsanctioned-detection }
+      - { kind: skill-modifier, skill: sense-motive, value: 10, bonusType: sacred, when: unsanctioned-detection }
+  - id: channeled-shield-wall
+    name: "Channeled Shield Wall"
+    source: { kind: feat, featId: channeled-shield-wall }
+    summary: "Swift action and one channel energy use: +2 deflection to AC while using a shield, for 1 minute per cleric level. Adjacent allies with shields share it."
+    state: { id: channeled-shield-wall, name: "Channeled shield wall", duration: { minutes: { level: {}, classLevel: cleric, min: 1 } }, spends: { features: [cleric-channel-energy, oracle-revelation-life-channel] } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: deflection, when: channeled-shield-wall }

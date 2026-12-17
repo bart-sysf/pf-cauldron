@@ -16,7 +16,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against abjuration spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -37,7 +38,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against conjuration spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -58,7 +60,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against divination spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -79,7 +82,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against enchantment spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -100,7 +104,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against evocation spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -121,7 +126,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against illusion spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -142,7 +148,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against necromancy spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -163,7 +170,8 @@ entries:
             ability: wis
             value: 13
     note: "Benefit: +2 on saves against spells of the chosen school. Take this feat again for another school."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, vs: against transmutation spells }
     parameter:
       kind: school
       baseId: spell-denial
@@ -230,7 +238,8 @@ entries:
     prerequisites:
       - kind: feat
         id: nameless-one
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 4, bonusType: circumstance, vs: on opposed checks while Nameless One applies }
     note: "Benefit: While Nameless One applies, +4 circumstance on opposed Bluff checks, and the DCs to gather information about you, recall Knowledge about you or identify your spells rise by 4 (+8 with 10 ranks in the skill)."
   - id: nameless-one
     name: Nameless One

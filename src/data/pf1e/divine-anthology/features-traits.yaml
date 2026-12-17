@@ -17,7 +17,8 @@ entries:
       optionIds:
         - dan-trait-ancestors-blade
       levelOf: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, vs: with your heirloom weapon type while smiting evil }
   - id: dan-trait-andolettas-consolation
     name: Andoletta's Consolation
     summary: +2 trait bonus on saves against emotion and fear effects (+4 against emotion if you are immune to fear).
@@ -172,7 +173,8 @@ entries:
       optionIds:
         - dan-trait-gemstone-collector
       levelOf: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: will, value: 1, bonusType: trait, vs: while you carry jewels worth 200 gp × your level }
   - id: dan-trait-guardian-smite
     name: Guardian Smite
     summary: Once per day, halve a smite evil hit's damage to reduce the foe's speed to 5 ft. for 1 round.
@@ -235,7 +237,8 @@ entries:
       optionIds:
         - dan-trait-mischievous-smite
       levelOf: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [dirty-trick], value: 2, bonusType: trait, vs: "against your smite target, if it already didn't provoke" }
   - id: dan-trait-natural-magic
     name: Natural Magic
     summary: Two 0-level druid spells count as on your class list and known for each of your spellcasting classes.
@@ -270,7 +273,9 @@ entries:
       optionIds:
         - dan-trait-pristine-reputation
       levelOf: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: trait, vs: on the daily reroll against charm or compulsion }
+    uses: { amount: 1, per: day }
   - id: dan-trait-redeemed-by-ragathiel
     name: Redeemed by Ragathiel
     summary: +2 trait bonus on Sense Motive to see through an evil creature's Bluff.
@@ -334,7 +339,9 @@ entries:
       optionIds:
         - dan-trait-strength-of-submission
       levelOf: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, vs: while under a compulsion effect }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: trait, vs: while under a compulsion effect }
   - id: dan-trait-student-of-history
     name: Student of History
     summary: +1 trait bonus on Knowledge (history), and it is a class skill.
@@ -397,4 +404,8 @@ entries:
       optionIds:
         - dan-trait-untrained-scholar
       levelOf: []
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: knowledge-geography, value: 2, bonusType: trait, vs: for one untrained check per day }
+      - { kind: skill-modifier, skill: knowledge-history, value: 2, bonusType: trait, vs: for one untrained check per day }
+      - { kind: skill-modifier, skill: knowledge-local, value: 2, bonusType: trait, vs: for one untrained check per day }
+    uses: { amount: 1, per: day }

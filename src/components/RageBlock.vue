@@ -25,7 +25,7 @@ const blocks = computed(() => props.result.features.flatMap((feature) => {
   const hint = owner.state.after ? effectHint(feature.id) : '';
   return [{
     id: feature.id, name: feature.name.replace(/ \(.*/, ''), max, left: max - spent, active, raged, blocked, state: feature.state, hint,
-    tail: tracked.value && active ? `rounds left · raging ${raged} ${raged === 1 ? 'round' : 'rounds'}` : 'rounds left today',
+    tail: tracked.value && active ? `rounds left · ${feature.state.id === 'rage' ? 'raging' : 'on for'} ${raged} ${raged === 1 ? 'round' : 'rounds'}` : 'rounds left today',
   }];
 }));
 function effectHint(featureId: string) {

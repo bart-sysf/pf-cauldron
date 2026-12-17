@@ -6,7 +6,8 @@ import {
 } from '../catalog/types';
 import { archetypeRemovalMessage, turnedOffMessage, type CharacterCatalog } from '../catalog/character-catalog';
 import { extraAllowance, extraChoiceSources, sameAllowance, type ExtraAllowance, type OwnedEffect } from './effects';
-import type { SourcedEffect } from './features';
+import { maneuverText, type SourcedEffect } from './features';
+import { maneuverNames } from '../catalog/types';
 import { vsText } from './modifiers';
 import { featSubject, firstPrerequisite, type RuleContext } from './prerequisites';
 import { alternateTraitGroup, type AlternateTraits } from './racial-traits';
@@ -126,11 +127,12 @@ const spellStatNames: Record<SpellStat, string> = {
 
 /** `+1 racial save DC for shadow spells`, the wording of an effect and of a DC note. */
 export function spellModifierText(modifier: { stat: SpellStat; value: number | object; bonusType?: BonusType; schools?: string[];
-  subschools?: string[]; descriptors?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string }, className = modifier.classId) {
+  subschools?: string[]; descriptors?: string[]; spells?: string[]; spellNames?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string }, className = modifier.classId) {
   const tags = [...new Set([...modifier.schools ?? [], ...modifier.subschools ?? [], ...modifier.descriptors ?? []])];
   const type = modifier.bonusType && modifier.bonusType !== 'untyped' ? ` ${modifier.bonusType.replaceAll('-', ' ')}` : '';
   return `${amountText(modifier.value)}${type} ${spellStatNames[modifier.stat]}`
     + (tags.length ? ` for ${tags.join(' or ')} spells` : '')
+    + (modifier.spells ? ` for ${(modifier.spellNames ?? modifier.spells).join(' or ')}` : '')
     + (modifier.arcane ? ' for arcane spells' : modifier.classId ? ` for ${className} spells` : '')
     + (modifier.defensive ? ' when casting defensively' : '')
     + (modifier.vs ? ` ${vsText(modifier.vs)}` : '');
@@ -156,9 +158,22 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
       return `Smaller armor check penalty${on}${where}`;
     }
     case 'shield-bonus': return `${amountText(effect.value)} AC from your shield`;
-    case 'spell-modifier': return spellModifierText(effect,
-      catalog?.classes.find(({ id }) => id === effect.classId)?.name.toLowerCase() ?? effect.classId);
-    case 'stat-modifier': return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    case 'spell-modifier': return spellModifierText({
+      ...effect, spellNames: effect.spells?.map((id) => catalog?.spells.find((spell) => spell.id === id)?.name.toLowerCase() ?? id),
+    }, catalog?.classes.find(({ id }) => id === effect.classId)?.name.toLowerCase() ?? effect.classId);
+    case 'shield-cmd': return 'Shield bonus to CMD';
+    case 'spell-perfection': return `Double feat bonuses for ${effect.spells.map((id) => catalog?.spells.find((spell) => spell.id === id)?.name.toLowerCase() ?? id).join(' or ')}`;
+    case 'stat-modifier': {
+      if (effect.maneuvers && (effect.stat === 'cmb' || effect.stat === 'cmd')) {
+        return `${amountText(effect.value)} ${stats[effect.stat]} ${maneuverText(effect.stat, effect.maneuvers, effect.vs)}`;
+      }
+      return `${amountText(effect.value)} ${stats[effect.stat]}${vs}`;
+    }
+    case 'maneuver-safe': {
+      const names = Object.keys(maneuverNames).filter((id) => effect.maneuvers.includes(id as never)).map((id) => maneuverNames[id as keyof typeof maneuverNames]);
+      const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+      return `No attack of opportunity when you ${list}`;
+    }
     case 'starting-wealth': return effect.fixed ? `Starting wealth ${effect.gp} gp` : `+${effect.gp} gp starting wealth`;
     case 'skill-ranks': return `+${effect.value} skill ${effect.value === 1 ? 'rank' : 'ranks'}`;
     case 'ability-adjustment': return `${effect.value >= 0 ? '+' : ''}${effect.value} ${effect.ability === 'chosen' ? 'chosen ability' : abilityNames[effect.ability]}`;

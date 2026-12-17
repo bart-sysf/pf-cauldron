@@ -379,7 +379,10 @@ entries:
     note: "When using your voice, gain +1 to Bluff, Diplomacy and Perform (oratory), rising to +3 individually for each skill at 10 ranks."
     prerequisites:
       - { kind: minimum-ability, ability: cha, value: 15 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 1, vs: when you use your voice, atTenRanks: 3 }
+      - { kind: skill-modifier, skill: diplomacy, value: 1, vs: when you use your voice, atTenRanks: 3 }
+      - { kind: skill-modifier, skill: perform-oratory, value: 1, vs: when you use your voice, atTenRanks: 3 }
   - id: wild-speech
     name: "Wild Speech"
     category: general
@@ -651,7 +654,7 @@ entries:
     name: "Prodigy"
     category: general
     repeatable: true
-    note: "Choose two Craft, Perform or Profession skills: +2 on each, or +4 with 10 or more ranks. Each further copy names two more. Add the bonus at the table."
+    note: "Choose two Craft, Perform or Profession skills: +2 on each, or +4 with 10 or more ranks. Each further copy names two more."
     prerequisites: []
     effects: []
   - id: prophetic-visionary

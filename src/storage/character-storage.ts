@@ -469,6 +469,7 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.trackTurns === undefined || typeof value.trackTurns === 'boolean')
     && (value.returnComponents === undefined || typeof value.returnComponents === 'boolean')
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
+    && (value.ruleChoices === undefined || (object(value.ruleChoices) && Object.values(value.ruleChoices).every(stringList)))
     && (value.spells === undefined || isSpells(value.spells))
     && (value.homebrew === undefined || homebrewSourcesSchema.safeParse(value.homebrew).success)
     && (value.disabledSources === undefined || stringList(value.disabledSources))

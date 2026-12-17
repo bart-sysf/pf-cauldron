@@ -6,7 +6,7 @@ import { formatCoins } from '../engine/coins';
 import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
 import { effectDescription } from '../engine/choices';
-import { vsText } from '../engine/features';
+import { maneuverText, vsText } from '../engine/features';
 import { fuzzyFilter, highlightParts } from '../engine/fuzzy';
 import { actionText } from '../engine/activation';
 import { acquire, gunsmithUpgradeKey, isBasicAmmo, ownedCount, priceRangeProblem, sell, unitPrice, unitWeight } from '../engine/inventory';
@@ -182,11 +182,11 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
 
 /** What a magic item does, in the words the inspector uses. */
 function effectSummary(item: Wondrous) {
-  const names: Record<string, string> = { ac: 'AC', cmd: 'CMD', saves: 'all saves', speed: 'speed', fort: 'Fortitude', ref: 'Reflex', will: 'Will' };
+  const names: Record<string, string> = { ac: 'AC', cmb: 'CMB', cmd: 'CMD', saves: 'all saves', speed: 'speed', fort: 'Fortitude', ref: 'Reflex', will: 'Will' };
   return item.effects.flatMap((effect) => {
     if (effect.kind === 'ability-bonus' && typeof effect.value === 'number') return [`+${effect.value} ${abilityNames[effect.ability]}`];
     if (effect.kind === 'stat-modifier' && typeof effect.value === 'number') {
-      return [`+${effect.value} ${names[effect.stat] ?? effect.stat}${effect.bonusType ? ` (${effect.bonusType.replace('-', ' ')})` : ''}${effect.vs ? ` ${vsText(effect.vs)}` : ''}`];
+      return [`+${effect.value} ${names[effect.stat] ?? effect.stat}${effect.bonusType ? ` (${effect.bonusType.replace('-', ' ')})` : ''}${effect.maneuvers && (effect.stat === 'cmb' || effect.stat === 'cmd') ? ` ${maneuverText(effect.stat, effect.maneuvers, effect.vs)}` : effect.vs ? ` ${vsText(effect.vs)}` : ''}`];
     }
     if (effect.kind === 'skill-modifier' && typeof effect.value === 'number') {
       const skill = props.catalog.skills.find(({ id }) => id === effect.skill)?.name ?? effect.skill;

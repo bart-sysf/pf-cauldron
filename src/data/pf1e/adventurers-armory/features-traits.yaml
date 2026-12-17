@@ -55,17 +55,20 @@ entries:
     name: "Rough and Ready"
     source: { kind: "option", optionIds: ["aa-trait-rough-and-ready"], levelOf: [] }
     summary: "A tool of a trade you have ranks in is a weapon without the improvised penalty, with +1 trait on attacks."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, vs: with a tool of a trade you have ranks in }
   - id: "aa-trait-stage-magic"
     name: "Stage Magic"
     source: { kind: "option", optionIds: ["aa-trait-stage-magic"], levelOf: [] }
     summary: "Spending an attention-getting alchemical item in a performance gives +2 trait on that Perform check."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perform, value: 2, bonusType: trait, vs: when you use an attention-getting alchemical item }
   - id: "aa-trait-stealthy-escape"
     name: "Stealthy Escape"
     source: { kind: "option", optionIds: ["aa-trait-stealthy-escape"], levelOf: [] }
     summary: "Escape restraints with Sleight of Hand; once free, +2 trait on Bluff to seem still bound."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 2, bonusType: trait, vs: to seem still bound }
   - id: "aa-trait-thrown-together-fashion"
     name: "Thrown-Together Fashion"
     source: { kind: "option", optionIds: ["aa-trait-thrown-together-fashion"], levelOf: [] }

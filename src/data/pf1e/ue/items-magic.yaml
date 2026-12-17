@@ -54,7 +54,7 @@ entries:
     weight: 2
     note: "The wearer keeps Dex to AC when climbing, running, or balancing with Acrobatics on narrow or uneven surfaces."
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: competence, vs: "trip maneuvers" }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: competence, maneuvers: [trip] }
       - { kind: stat-modifier, stat: ref, value: 2, bonusType: competence, vs: "to avoid falling or falling prone" }
   - id: eyes-of-keen-sight
     name: "Eyes of keen sight"

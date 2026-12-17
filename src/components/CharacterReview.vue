@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import { abilities, abilityNames, ageCategories, type CharacterChoices, type CharacterStep, type evaluateCharacter } from '../engine/character';
 import { choiceGroupsForSection, levelEditHref, sectionHref, sectionLabels } from '../engine/character-sections';
 import { conditionalAmount } from '../engine/features';
+import { casterLevelFor } from '../engine/spell-modifiers';
+import { ruleChoiceText } from '../engine/rule-choices';
 import { classLevelRows, levelRows } from '../engine/level-edit';
 import { alternateTraits, raceTraitNames } from '../engine/racial-traits';
 import ExplainNumber from './ExplainNumber.vue';
@@ -67,13 +69,14 @@ function editLink(section: CharacterStep) {
   return sectionHref('edit', section, props.characterId);
 }
 
+const ruleChoiceLine = (featId: string) => ruleChoiceText(props.result.progression.ruleChoices, 'feat', featId);
 type Group = ReturnType<typeof choiceGroupsForSection>[number];
 const featLabels = new Set(['Combat feat', 'General feat']);
 /** One entry per slot: bold title, description, who chose what, and conflicts that stay links. */
 function choiceEntries(group: Group) {
   const granted = group.granted.map((grant) => ({
     key: `granted:${grant.id}`, title: grant.name, description: grant.detail, meta: `Granted by ${grant.owner}`, remaining: 0,
-    conflicts: [] as { name: string; href: string; reason?: string }[], unselected: false,
+    conflicts: [] as { name: string; href: string; reason?: string }[], unselected: false, choice: undefined as string | undefined,
   }));
   const slots = group.slots.filter((slot) => slot.used || slot.allowed).map((slot) => {
     const effective = slot.selected.filter((pick) => pick.effective);
@@ -91,6 +94,7 @@ function choiceEntries(group: Group) {
       conflicts: slot.selected.filter((pick) => !pick.effective)
         .map((pick) => ({ name: pick.name, href: props.editHref(pick.field), reason: pick.reason })),
       unselected: feat && !effective.length,
+      choice: feat && effective.length ? ruleChoiceText(props.result.progression.ruleChoices, 'feat', effective[0].id) : undefined,
     };
   });
   return [...granted, ...slots];
@@ -196,7 +200,7 @@ function choiceEntries(group: Group) {
           </details>
           <template v-for="entry in result.progression.classHistory" :key="entry.id">
             <details v-if="entry.casting" class="dashboard-details">
-              <summary>{{ entry.name }} spellcasting · Caster level {{ entry.casting.casterLevel }}</summary>
+              <summary>{{ entry.name }} spellcasting · Caster level {{ casterLevelFor(result.progression.spellModifiers, entry.id, entry.casting.casterLevel) }}</summary>
               <table class="builder-table">
                 <thead><tr><th scope="col">Spell level</th><th scope="col">Base slots</th><th scope="col">Ability bonus</th><th scope="col">Extra slots</th></tr></thead>
                 <tbody>
@@ -247,6 +251,7 @@ function choiceEntries(group: Group) {
             <p class="choice-title"><strong>{{ feat.name }}</strong></p>
             <p v-if="feat.note" class="choice-description">{{ feat.note }}</p>
             <p class="choice-meta">Granted</p>
+            <p v-if="ruleChoiceLine(feat.id)" class="choice-meta">{{ ruleChoiceLine(feat.id) }}</p>
           </li>
         </ul>
         <ul v-for="group in section.groups.filter((entry) => choiceEntries(entry).length)" :key="group.id" class="choice-list" :aria-label="group.name">
@@ -254,6 +259,7 @@ function choiceEntries(group: Group) {
             <p class="choice-title"><strong>{{ entry.title }}</strong></p>
             <p v-for="line in entry.description" :key="line" class="choice-description">{{ line }}</p>
             <p class="choice-meta">{{ entry.unselected ? 'Not chosen yet' : entry.meta }}</p>
+            <p v-if="entry.choice" class="choice-meta">{{ entry.choice }}</p>
             <p v-for="conflict in entry.conflicts" :key="conflict.name" class="choice-conflict">
               <a v-if="!only && !readonly" class="issue-link" :href="conflict.href">{{ conflict.name }} · Inactive conflict</a>
               <template v-else>{{ conflict.name }}<template v-if="readonly"> · Inactive conflict</template></template>

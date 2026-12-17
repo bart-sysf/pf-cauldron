@@ -5,25 +5,29 @@ entries:
     grantId: isg-trait-affinity-for-the-elements-choice
     groupId: character-trait-choices
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [air] }
   - id: isg-trait-affinity-for-the-elements-earth
     name: Earth
     grantId: isg-trait-affinity-for-the-elements-choice
     groupId: character-trait-choices
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [earth] }
   - id: isg-trait-affinity-for-the-elements-fire
     name: Fire
     grantId: isg-trait-affinity-for-the-elements-choice
     groupId: character-trait-choices
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [fire] }
   - id: isg-trait-affinity-for-the-elements-water
     name: Water
     grantId: isg-trait-affinity-for-the-elements-choice
     groupId: character-trait-choices
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [water] }
   - id: isg-trait-arcane-depth-spellcraft-1
     name: Spellcraft +1
     grantId: isg-trait-arcane-depth-choice

@@ -78,7 +78,11 @@ An alternate racial trait is a `choice-options` entry in an `alternate-racial-tr
 
 A choice grant with `trait` belongs to that race feature and disappears when the trait is replaced. A grant with `requiresOption` exists only while that option is an effective pick. Race effects of kind `extra-feat` and `skill-ranks` take a `trait` too, and a race's `favoredClassTrait` names the trait that gives its second favored class.
 
-A favored class option is a `choice-options` entry in `favored-benefit` with `favored: { perPicks: n }`. Its numeric stat, skill or feature-use effects apply once for every `n` picks, rounded down, multiplied by that count. The dwarf fighter option is the example.
+A favored class option is a `choice-options` entry in `favored-benefit` with `favored: { perPicks: n, max: m }`. Its numeric stat, skill or feature-use effects apply once for every `n` picks, rounded down, multiplied by that count; `max` (1 to 20) caps the number of steps at the printed maximum. The dwarf fighter option is the example.
+
+A feature `state` can have a `duration`: `{ rounds: <amount> }`, `{ minutes: <amount> }` (10 rounds each) or `{ hours: true }`. With turn tracking on, a rounds or minutes state starts with its rounds and Start my turn takes one off; when the last goes, the state ends and its effects leave the totals. Hours have no countdown and last until switched off or rest. Ending the encounter ends states with a rounds duration, and a rest ends every state with a duration. Not with `story`, and not on a feature whose `uses.per` is `rounds` (those spend rounds like rage). The switch appears on the Combat view by the kind of feature: with daily uses it spends a use, with uses per `minutes` it spends the duration from the reserve (a minute, or 60 for hours) and offers "Another minute" or "Another hour", and without uses it is free. `state.spends: { features: [id, …] }` on a feature without uses spends one use of the first listed feature that has one left (Channeled Shield Wall spends channel energy). Gate an effect on a state with `when`, and skip it while another state is on with `unless`, as Studied Defense does.
+
+A number can count one class's levels: `classLevel: monk` makes the `level` term and `otherLevels` read that class (0 without it), so `{ level: {}, otherLevels: { divisor: 4 }, classLevel: monk }` gives a monk their monk level plus one per four levels in other classes, and anyone else one per four character levels. The explanation names "Monk level N" and "Other class levels N".
 
 The `races` prerequisite (`ids` of at least two races) passes for any listed race. The `racial-trait` prerequisite passes while any listed race feature is active, so a replaced trait fails it. A metamagic feat can set `metamagic: 0` for no level increase.
 
@@ -149,7 +153,7 @@ A `features` document describes what a feature does on the sheet. Put it in a fi
 
 Any number can be a plain value or a `Scale`. A Scale adds an optional `base`, a `level` term (`multiplier`, `divisor` and `offset`, rounded down), a `table` of `[level, value]` rows (the highest row at or below the level applies), an `ability` modifier (`abilityPositive` ignores penalties) and a `min` and `max`. Rage rounds per day are `{ base: 2, level: { multiplier: 2 }, ability: con }`. Use `uses`, `dc` and `values` to show these numbers on the sheet, and `effects` to change statistics, skills, defenses and senses. Bonuses carry a `bonusType`. Same-type bonuses take the highest, except `untyped` and `dodge` bonuses, which sum. Penalties always sum.
 
-An effect with `vs` never changes a total. It appears as its own line, such as `Will +1 vs fear (Bravery)`. A feature with `state` becomes a toggle on the dashboard, and an effect with `when` applies only while that state is on. The toggle is saved with the character in `activeStates`.
+An effect with `vs` never changes a total. It appears as its own line, such as `Will +1 vs fear (Bravery)`. A condition that starts with `with`, `in`, `to`, `for`, `against`, `while`, `when`, `on`, `during`, `under`, `at`, `after` or `as` is shown as written; any other gets `vs ` in front. A `stat-modifier` on `cmb` or `cmd` takes `maneuvers: [trip, disarm]` (at least one, no duplicates, from bull-rush, dirty-trick, disarm, drag, grapple, overrun, reposition, steal, sunder, trip; never with `weapon` or `weaponGroup`). Without `vs` it counts in the CMB or CMD of those maneuvers in the Maneuvers panel and nowhere else, and it still shows as a line such as `+4 to trip`. With `vs` it stays a line of those maneuvers, such as `+4 racial CMD while standing on the ground`. The effect `{ kind: maneuver-safe, maneuvers: [trip] }` marks maneuvers that don't provoke an attack of opportunity. Homebrew can't use `maneuvers`. A feature with `state` becomes a toggle on the dashboard, and an effect with `when` applies only while that state is on. The toggle is saved with the character in `activeStates`.
 
 ```yaml
 kind: features
@@ -183,6 +187,28 @@ The APG Witch prepares from the familiar’s separate spell collection. The APG 
 The APG Alchemist keeps a class-specific formula book, mixes extracts and brews eligible known formulae as potions. Extract progression does not satisfy spellcasting prerequisites or permit scroll and wand creation. Infusion records the recipient while keeping the daily slot committed; Combine Extracts spends one slot two levels above the higher formula. Rest starts the next preparation day and clears recipient and consumption state. Bomb throws use a shared daily counter. Mutagen doses, derived bonuses and remaining in-game time are shared between Combat and Today. Use Start my turn or Advance mutagen time to advance the timer; ending an encounter preserves it. Discovery cards describe effects the player resolves at the table. APG source toggles suspend actions and effects while retaining stored choices and doses. Keep character exports before opening Alchemist records in an older build.
 
 The Ultimate Combat Gunslinger advances through level 20, with firearm training and deed choices on the character sheet. In emerging or commonplace gun settings, claim the battered starting firearm in Inventory. You can sell it for the rolled scrap value or restore it through Gunsmithing in Craft. In At the table, use **Grit and deeds** to track the Gunslinger or Amateur Gunslinger pool, record recoveries, and spend grit on deeds. Undo restores grit together with any recorded change to your character or inventory.
+
+## Choices inside a rule
+
+A `rule-choices` document (`src/data/pf1e/<source>/rule-choices.yaml`) lets a feat, a trait or class feature, or a favored class option ask the player for one value. The pick is saved in `CharacterChoices.ruleChoices`, from the rule choice id to one value per slot, and can change at any time.
+
+```yaml
+kind: rule-choices
+entries:
+  - id: elemental-focus-energy
+    name: Energy type
+    source: { kind: feat, id: elemental-focus }
+    pool: { kind: energy }
+    effects:
+      - { kind: spell-modifier, stat: dc, value: 1, descriptors: [chosen] }
+```
+
+- `source` is a `feat`, a `feature` or a `favored` option. `count` gives more slots per copy; `slotPer` (favored only) gives one slot for every that many steps.
+- `pool` lists the values: `options` (listed with their own effects), `energy`, `spell` (`castable`, `focused`), `casting-class`, `skill` (`groups`, `ability`, `ids`, `minRanks`), `maneuver`, `shield`, `weapon`, `grant` (the options of another choice, `owned`, `except`) and `power`.
+- In `effects`, an id or list entry that is exactly `chosen` becomes the picked value, and `{chosen}` in `vs`, `label` or `note` becomes its text. The filled effect must still be valid; the loader checks it for every value it knows.
+- `pickedFor` limits the values to those picked for another rule choice, `limit: hit-dice` caps a caster level bonus at the character level, `heldValue` replaces the value when the character also owns the picked option, and `scale: half-favored-enemy` uses half the favored enemy bonus.
+- New effects: `{ kind: shield-cmd, when: equipment-shield-heavy }` adds the worn shield's base bonus and its feat bonuses to CMD, and `{ kind: spell-perfection, spells: [fireball] }` counts feat bonuses to that spell twice. A `spell-modifier` takes `spells: [fireball]` for one spell.
+- A rule choice stays while its source feat, feature or option is in the catalog. Picks of a rule the character no longer has stay saved and do nothing.
 
 ## Substitute an ability
 

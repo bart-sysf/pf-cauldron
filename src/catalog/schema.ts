@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { alignmentNames, creatureTypes, deityGroups, spellSubschools } from './types';
+import { alignmentNames, creatureTypes, deityGroups, maneuverNames, spellSubschools, type ManeuverId } from './types';
 
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -26,6 +26,8 @@ const scale = z.strictObject({
   max: scaleNumber.optional(),
   levelBasis: z.enum(['owner', 'since-pick', 'character']).optional(),
   otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
+  /** The level term and `otherLevels` count this class instead of the owner's level (0 without it). */
+  classLevel: id.optional(),
 });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
@@ -35,6 +37,8 @@ const weaponGroup = z.enum([
 ]);
 const gate = z.union([id, z.array(id).min(2)]);
 const qualifiers = {
+  /** Skips the effect while any of these states is on. */
+  unless: gate.optional(),
   bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(), when: gate.optional(),
   minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
 };
@@ -70,6 +74,8 @@ const armorAdjustment = z.strictObject({
     && e.maxDex === undefined && !e.normalSpeed),
   { path: ['skill'], error: 'skill and ability apply to checkPenalty and ignorePenalty only.' });
 const shieldBonus = z.strictObject({ kind: z.literal('shield-bonus'), value: amount, minLevel: effectLevel.optional() });
+const shieldCmd = z.strictObject({ kind: z.literal('shield-cmd'), when: id });
+const spellPerfection = z.strictObject({ kind: z.literal('spell-perfection'), spells: z.array(id).min(1) });
 const spellModifier = z.strictObject({
   kind: z.literal('spell-modifier'),
   stat: z.enum(['dc', 'caster-level', 'concentration', 'spell-resistance']),
@@ -78,16 +84,17 @@ const spellModifier = z.strictObject({
   schools: z.array(id).min(1).optional(),
   subschools: z.array(z.enum(spellSubschools)).min(1).optional(),
   descriptors: z.array(id).min(1).optional(),
+  spells: z.array(id).min(1).optional(),
   classId: id.optional(),
   arcane: z.literal(true).optional(),
   defensive: z.literal(true).optional(),
   vs: z.string().trim().min(1).optional(),
   when: id.optional(),
   minLevel: effectLevel.optional(),
-}).refine((e) => !(e.schools || e.subschools || e.descriptors) || e.stat === 'dc' || e.stat === 'caster-level',
-  { path: ['stat'], error: 'schools, subschools and descriptors apply to dc and caster-level only.' })
-  .refine((e) => !(e.schools || e.subschools || e.descriptors) || e.vs === undefined,
-    { path: ['vs'], error: 'A modifier with vs takes no schools, subschools or descriptors.' })
+}).refine((e) => !(e.schools || e.subschools || e.descriptors || e.spells) || e.stat === 'dc' || e.stat === 'caster-level',
+  { path: ['stat'], error: 'schools, subschools, descriptors and spells apply to dc and caster-level only.' })
+  .refine((e) => !(e.schools || e.subschools || e.descriptors || e.spells) || e.vs === undefined,
+    { path: ['vs'], error: 'A modifier with vs takes no schools, subschools, descriptors or spells.' })
   .refine((e) => !e.defensive || e.stat === 'concentration', { path: ['defensive'], error: 'defensive applies to concentration only.' });
 const skillFocus = z.strictObject({ kind: z.literal('skill-focus'), skill: id });
 const proficiency = z.strictObject({ kind: z.literal('proficiency'), id });
@@ -97,14 +104,22 @@ const abilityAdjustment = z.strictObject({
   ability: z.union([ability, z.literal('chosen')]),
   value: integer,
 });
+const maneuverId = z.enum(Object.keys(maneuverNames) as [ManeuverId, ...ManeuverId[]]);
+const maneuverList = z.array(maneuverId).min(1).refine((list) => new Set(list).size === list.length, 'maneuvers must be unique.');
 const statModifier = z.strictObject({
   kind: z.literal('stat-modifier'),
   stat: z.enum(['hp', 'initiative', 'ac', 'fort', 'ref', 'will', 'saves', 'attack', 'melee', 'ranged', 'damage', 'melee-damage', 'cmb', 'cmd', 'speed']),
   value: amount,
   weapon: id.optional(),
   weaponGroup: weaponGroup.optional(),
+  maneuvers: maneuverList.optional(),
   ...qualifiers,
-});
+}).refine((e) => e.maneuvers === undefined || e.stat === 'cmb' || e.stat === 'cmd',
+  { path: ['maneuvers'], error: 'maneuvers apply to cmb and cmd only.' })
+  .refine((e) => e.maneuvers === undefined || (e.weapon === undefined && e.weaponGroup === undefined),
+    { path: ['maneuvers'], error: 'maneuvers take no weapon or weaponGroup.' });
+/** The character does not provoke an attack of opportunity when performing these maneuvers. */
+const maneuverSafe = z.strictObject({ kind: z.literal('maneuver-safe'), maneuvers: maneuverList });
 const abilityBonus = z.strictObject({
   kind: z.literal('ability-bonus'), ability, value: amount, bonusType,
   when: id.optional(), minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
@@ -203,11 +218,11 @@ const abilitySubstitute = z.strictObject({
   .refine((effect) => effect.target === 'attack' || effect.target === 'damage' || (!effect.weapon && !effect.attack && !effect.oneHanded),
     { path: ['target'], error: 'weapon, attack and oneHanded apply to attack and damage targets only.' });
 
-const characterEffect = z.discriminatedUnion('kind', [
+export const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
-  spellList, spellListChoice, armorAdjustment, shieldBonus, spellModifier,
+  spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -326,12 +341,12 @@ const choiceOption = z.strictObject({
   featuresOf: id.optional(),
   companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
-  favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional() }).optional(),
+  favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional(), max: z.number().int().min(1).max(20).optional() }).optional(),
   prerequisites: z.array(prerequisite),
   effects: z.array(z.discriminatedUnion('kind', [
     abilityAdjustment.extend({ ability }), skillRanks, statModifier, skillModifier, skillFocus, grantFeat, proficiency,
     abilityBonus, classSkill, untrainedSkill, skillSubstitute, defense, ruleFeature, languageEffect,
-    featureModifier, extraChoice, abilitySubstitute, spellModifier,
+    featureModifier, extraChoice, abilitySubstitute, spellModifier, maneuverSafe,
   ])),
 });
 
@@ -473,10 +488,20 @@ const feature = z.strictObject({
     after: z.strictObject({ effect: id, roundsPerRound: z.number().int().min(1).max(10) }).optional(),
     /** A story feat's goal: persists until switched off, and is not a stat-block toggle. */
     story: z.literal(true).optional(),
+    /** How long the state lasts once on. Rounds and minutes (10 rounds each) count down; hours last until rest. */
+    duration: z.union([
+      z.strictObject({ rounds: amount }),
+      z.strictObject({ minutes: amount }),
+      z.strictObject({ hours: z.literal(true) }),
+    ]).optional(),
+    /** Switching on spends one use of the first listed feature that has uses left. */
+    spends: z.strictObject({ features: z.array(id).min(1) }).optional(),
   }).refine((state) => state.choose === undefined || state.choices !== undefined, {
     error: 'choose requires choices', path: ['choose'],
   }).refine((state) => !state.story || (!state.encounter && !state.stance && !state.choices), {
     error: 'a story state cannot be an encounter state, a stance or have choices', path: ['story'],
+  }).refine((state) => !state.story || !state.duration, {
+    error: 'a story state has no duration', path: ['duration'],
   }).optional(),
   combatNote: z.string().trim().min(1).optional(),
   combat: powerCombat.optional(),
@@ -1031,6 +1056,42 @@ const manifest = z.strictObject({
 
 const reprintKind = z.enum(['choice-options', 'choice-grants', 'deities', 'features', 'items']);
 
+const effectTemplate = z.looseObject({ kind: z.string() });
+const rulePool = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('options'),
+    options: z.array(z.strictObject({
+      id, name: z.string().trim().min(1), note: z.string().trim().min(1).optional(), nightSenses: z.literal(true).optional(),
+      effects: z.array(effectTemplate),
+    })).min(1),
+  }),
+  z.strictObject({ kind: z.literal('energy') }),
+  z.strictObject({ kind: z.literal('spell'), castable: z.literal(true).optional(), focused: z.literal(true).optional() }),
+  z.strictObject({ kind: z.literal('casting-class') }),
+  z.strictObject({
+    kind: z.literal('skill'), groups: z.array(z.enum(['craft', 'perform', 'profession', 'knowledge'])).min(1).optional(),
+    ability: z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']).optional(), ids: z.array(id).min(1).optional(),
+    minRanks: z.number().int().min(1).max(20).optional(),
+  }),
+  z.strictObject({ kind: z.literal('maneuver') }),
+  z.strictObject({ kind: z.literal('shield') }),
+  z.strictObject({ kind: z.literal('weapon'), ids: z.array(id).min(1), nameIncludes: z.string().trim().min(1).optional() }),
+  z.strictObject({ kind: z.literal('grant'), grant: id, owned: z.literal(true).optional(), except: z.array(z.string().min(1)).min(1).optional() }),
+  z.strictObject({ kind: z.literal('power'), classId: id }),
+]);
+const ruleChoice = z.strictObject({
+  ...entity,
+  source: z.strictObject({ kind: z.enum(['feat', 'feature', 'favored']), id }),
+  count: z.number().int().min(1).max(4).optional(),
+  slotPer: z.number().int().min(2).max(20).optional(),
+  pool: rulePool,
+  pickedFor: id.optional(),
+  limit: z.literal('hit-dice').optional(),
+  heldValue: z.number().int().min(1).max(20).optional(),
+  scale: z.literal('half-favored-enemy').optional(),
+  effects: z.array(effectTemplate),
+});
+
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
   z.strictObject({
@@ -1038,6 +1099,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
     entries: z.array(z.strictObject({ kind: reprintKind, ids: z.array(id).min(1) })),
   }),
   z.strictObject({ kind: z.literal('choice-groups'), entries: z.array(choiceGroup) }),
+  z.strictObject({ kind: z.literal('rule-choices'), entries: z.array(ruleChoice) }),
   z.strictObject({ kind: z.literal('choice-grants'), entries: z.array(choiceGrant) }),
   z.strictObject({ kind: z.literal('choice-options'), entries: z.array(choiceOption) }),
   z.strictObject({

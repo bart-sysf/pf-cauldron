@@ -147,7 +147,13 @@ entries:
     uses: { amount: 1, per: day }
     values:
       - { label: "Bonus", amount: { ability: cha }, format: bonus }
-    effects: []
+    state: { id: moment-of-triumph, name: "Moment of triumph", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { ability: cha }, bonusType: competence, when: moment-of-triumph }
+      - { kind: stat-modifier, stat: damage, value: { ability: cha }, bonusType: competence, when: moment-of-triumph }
+      - { kind: stat-modifier, stat: saves, value: { ability: cha }, bonusType: competence, when: moment-of-triumph }
+      - { kind: stat-modifier, stat: ac, value: { ability: cha }, bonusType: competence, when: moment-of-triumph }
+      - { kind: skill-modifier, skill: all, value: { ability: cha }, bonusType: competence, when: moment-of-triumph }
   - id: cavalier-order-dragon-challenge
     name: "Order challenge"
     source: { kind: option, optionIds: [cavalier-order-dragon], levelOf: [cavalier] }
@@ -307,14 +313,17 @@ entries:
     uses: { amount: { table: [[8, 1], [12, 2], [16, 3], [20, 4]] }, per: day }
     values:
       - { label: "Attack bonus", amount: { ability: cha }, format: bonus }
-    effects: []
+    state: { id: for-the-faith, name: "For the faith", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { ability: cha }, bonusType: morale, when: for-the-faith }
   - id: cavalier-order-star-retribution
     name: "Retribution"
     source: { kind: option, optionIds: [cavalier-order-star], levelOf: [cavalier] }
     minLevel: 15
     type: Ex
     summary: "Once per round, when an enemy hits you or an adjacent ally of your faith in melee, make an attack of opportunity against it with +2 morale. If its hit was a critical hit, treat it as your challenge target for this attack."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, bonusType: morale, vs: on the attack of opportunity from Retribution }
   - id: cavalier-order-sword-challenge
     name: "Order challenge"
     source: { kind: option, optionIds: [cavalier-order-sword], levelOf: [cavalier] }
@@ -356,4 +365,8 @@ entries:
     uses: { amount: 1, per: day }
     values:
       - { label: "Bonus", amount: { ability: cha, abilityPositive: true }, format: bonus }
-    effects: []
+    state: { id: knights-challenge, name: "Knight's challenge", encounter: true }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: { ability: cha, abilityPositive: true }, when: knights-challenge }
+      - { kind: stat-modifier, stat: damage, value: { ability: cha, abilityPositive: true }, when: knights-challenge }
+      - { kind: stat-modifier, stat: attack, value: 4, bonusType: circumstance, vs: to confirm critical hits against your challenge target, when: knights-challenge }

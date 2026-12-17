@@ -105,7 +105,8 @@ entries:
       - kind: deity
         id: torag
     note: "Initial: Add your Wis bonus to attacks of opportunity with a warhammer, and make them while flat-footed. Advanced (Vital Strike, Weapon Focus (warhammer), BAB +10): Vital Strike on a warhammer attack of opportunity, and a free disarm or trip on a confirmed critical. A cleric or inquisitor can instead give up a domain power for the technique."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: { ability: wis, abilityPositive: true }, vs: on attacks of opportunity with a warhammer }
     parameter:
       kind: deity
       baseId: divine-fighting-technique
@@ -138,7 +139,8 @@ entries:
     prerequisites:
       - kind: minimum-bab
         value: 3
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: competence, vs: "against Acrobatics through squares you threaten (+2 more per adjacent ally with this feat)" }
     note: Teamwork feat. +2 competence to CMD when an enemy uses Acrobatics to move through a square you threaten, +2 more for each adjacent ally with this feat within reach.
   - id: divine-communion
     name: Divine Communion

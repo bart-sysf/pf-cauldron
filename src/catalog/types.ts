@@ -25,8 +25,11 @@ export interface Scale {
   levelBasis?: 'owner' | 'since-pick' | 'character';
   /** Adds one per `divisor` levels the character has beyond the owner's level. */
   otherLevels?: { divisor: number };
+  /** The level term and `otherLevels` count this class's levels instead of the owner's. */
+  classLevel?: string;
 }
 export type Amount = number | Scale;
+export type StateDuration = { rounds: Amount } | { minutes: Amount } | { hours: true };
 
 export type WeaponGroup = 'axes' | 'heavy-blades' | 'light-blades' | 'bows' | 'close' | 'crossbows' | 'double' | 'flails'
   | 'hammers' | 'monk' | 'natural' | 'pole-arms' | 'spears' | 'thrown' | 'firearms';
@@ -40,12 +43,20 @@ export const gateIds = (when: string | string[] | undefined) => when === undefin
 export const combatOptionGates = ['fighting-defensively', 'total-defense', 'charge'] as const;
 export const sessionGates = ['mounted'] as const;
 
+export const maneuverNames = {
+  'bull-rush': 'bull rush', 'dirty-trick': 'dirty trick', disarm: 'disarm', drag: 'drag', grapple: 'grapple',
+  overrun: 'overrun', reposition: 'reposition', steal: 'steal', sunder: 'sunder', trip: 'trip',
+} as const;
+export type ManeuverId = keyof typeof maneuverNames;
+
 interface Qualifiers {
   bonusType?: BonusType;
   vs?: string;
   weapon?: string;
   weaponGroup?: WeaponGroup;
   when?: string | string[];
+  /** The effect is skipped while any of these states is on. */
+  unless?: string | string[];
   minLevel?: number;
   maxLevel?: number;
 }
@@ -75,12 +86,17 @@ export type Effect =
   | { kind: 'armor-adjustment'; maxDex?: Amount; checkPenalty?: Amount; ignorePenalty?: 'armor' | 'all'; normalSpeed?: true;
       categories?: ('light' | 'medium' | 'heavy')[]; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
   | { kind: 'shield-bonus'; value: Amount; minLevel?: number }
+  /** The equipped shield's base bonus counts for CMD while the equipment state `when` is on. */
+  | { kind: 'shield-cmd'; when: string }
+  /** The feat bonuses to the save DC, caster level and spell resistance checks of these spells count twice. */
+  | { kind: 'spell-perfection'; spells: string[] }
   | { kind: 'spell-modifier'; stat: SpellStat; value: Amount; bonusType?: BonusType; schools?: string[]; subschools?: string[];
-      descriptors?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string; when?: string; minLevel?: number }
+      descriptors?: string[]; spells?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string; when?: string; minLevel?: number }
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
-  | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount } & Qualifiers)
+  | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
+  | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
   | { kind: 'ability-bonus'; ability: AbilityId; value: Amount; bonusType: BonusType; when?: string; minLevel?: number; maxLevel?: number }
   | { kind: 'class-skill'; skill: SkillTarget; minLevel?: number }
   | { kind: 'untrained-skill'; skill: SkillTarget; minLevel?: number }
@@ -358,6 +374,10 @@ export interface Feature extends Entity {
     after?: { effect: string; roundsPerRound: number };
     /** A story feat's goal: persists, and is switched on the Features list rather than the stat block. */
     story?: true;
+    /** How long the state lasts once on. Rounds and minutes (10 rounds each) count down; hours last until rest. */
+    duration?: StateDuration;
+    /** Switching on spends one use of the first listed feature that has uses left. */
+    spends?: { features: string[] };
   };
   /** Text after the first dice value on attack cards. */
   combatNote?: string;
@@ -456,7 +476,7 @@ export interface ChoiceOption extends Entity {
   subdomain?: SubdomainChoice;
   companion?: string;
   /** Favored class option: its effects apply once for every `perPicks` picks. */
-  favored?: { perPicks?: number };
+  favored?: { perPicks?: number; max?: number };
 }
 
 export const standardGroups = {
@@ -707,6 +727,10 @@ export interface Armor extends ItemBase {
 export interface Shield extends ItemBase {
   type: 'shield'; bonus: number; maxDex?: number; checkPenalty: number; spellFailure: number;
   proficiency: 'shields' | 'tower-shields'; attackPenalty?: number; handsFree?: boolean; bash?: ShieldBash; made: ArmorMade[];
+  /** Set when the shield is worn: the item's own bonus, without enhancement. */
+  baseBonus?: number;
+  /** Set when the shield is worn: the kind that Shield Specialization names. */
+  shieldType?: 'buckler' | 'light' | 'heavy' | 'tower';
   fixed?: FixedGear; modes?: GearMode[];
 }
 export interface Gear extends ItemBase {
@@ -933,6 +957,39 @@ export interface Companion extends Entity {
   };
 }
 
+/** An effect with `chosen` placeholders, parsed after the player's pick fills it in. */
+export type EffectTemplate = { kind: string } & Record<string, unknown>;
+export type RulePool =
+  | { kind: 'options'; options: { id: string; name: string; note?: string; nightSenses?: true; effects: EffectTemplate[] }[] }
+  | { kind: 'energy' }
+  | { kind: 'spell'; castable?: true; focused?: true }
+  | { kind: 'casting-class' }
+  | { kind: 'skill'; groups?: ('craft' | 'perform' | 'profession' | 'knowledge')[]; ability?: AbilityId; ids?: string[]; minRanks?: number }
+  | { kind: 'maneuver' }
+  | { kind: 'shield' }
+  | { kind: 'weapon'; ids: string[]; nameIncludes?: string }
+  | { kind: 'grant'; grant: string; owned?: true; except?: string[] }
+  | { kind: 'power'; classId: string };
+/** A choice that a feat, trait, class feature or favored class option asks for, saved in `CharacterChoices.ruleChoices`. */
+export interface RuleChoice {
+  id: string;
+  name: string;
+  source: { kind: 'feat' | 'feature' | 'favored'; id: string };
+  /** Picks per copy of the source. Default 1. */
+  count?: number;
+  /** Favored sources only: one slot for every this many steps. */
+  slotPer?: number;
+  pool: RulePool;
+  /** Only values picked for this other rule choice. */
+  pickedFor?: string;
+  limit?: 'hit-dice';
+  /** The value when the character also owns the picked option. */
+  heldValue?: number;
+  scale?: 'half-favored-enemy';
+  /** Empty for the `options` pool, whose options have their own. */
+  effects: EffectTemplate[];
+}
+
 export interface Catalog {
   manifest: Manifest;
   manifests: Manifest[];
@@ -943,6 +1000,7 @@ export interface Catalog {
   /** kind → entry id → ids of the other sources that reprint it, in file order. `{}` when nothing is reprinted. */
   reprintedIn: Record<string, Record<string, string[]>>;
   choiceGroups: ChoiceGroup[];
+  ruleChoices: RuleChoice[];
   choiceGrants: ChoiceGrant[];
   choiceOptions: ChoiceOption[];
   races: Race[];

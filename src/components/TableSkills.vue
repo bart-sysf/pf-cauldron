@@ -18,7 +18,6 @@ const freeSkills = computed(() => new Set(inspiration.value?.freeSkills));
 const inspirationFor = (id: string) => inspiration.value && (inspiration.value.allSkills || freeSkills.value.has(id)) ? inspiration.value.die : undefined;
 
 const query = ref('');
-const open = ref<string[]>([]);
 const favorites = computed(() => props.choices.favoriteSkills ?? []);
 const baseline = computed(() => new Map(props.result.baseline.skills.map((skill) => [skill.id, skill.total])));
 
@@ -76,9 +75,6 @@ function toggleHeart(id: string) {
   props.session.choices.favoriteSkills = toggleFavoriteSkill(props.choices, id);
   void props.session.flush();
 }
-function toggleOpen(id: string) {
-  open.value = open.value.includes(id) ? open.value.filter((entry) => entry !== id) : [...open.value, id];
-}
 // Craft and Perform keep their compression and start expanded; Knowledge and Profession start collapsed unless a skill in
 // them is ranked or a favorite. Favorites families always hold favorites, so they start expanded.
 const familyOf = (id: string) => skillFamilies.find((family) => id.startsWith(`${family.id}-`))?.id;
@@ -103,7 +99,7 @@ const familyHeading = computed(() => (groups.value.favorite.length ? 'h4' : 'h3'
       <p v-if="!results.length" class="section-note" role="status">No skills match.</p>
       <ul v-else class="skill-list">
         <TableSkillRow v-for="row in results" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
-            :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
+            :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" />
       </ul>
     </template>
     <template v-else>
@@ -114,7 +110,7 @@ const familyHeading = computed(() => (groups.value.favorite.length ? 'h4' : 'h3'
             :count="section.count!" :expanded="isExpanded(section.id)" @toggle="toggleFamily(section.id)" />
           <ul v-show="!section.heading || isExpanded(section.id)" :id="section.heading ? `family-${section.id}` : undefined" class="skill-list">
             <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
-            :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
+            :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" />
           </ul>
         </template>
       </template>
@@ -124,7 +120,7 @@ const familyHeading = computed(() => (groups.value.favorite.length ? 'h4' : 'h3'
           :count="section.count!" :expanded="isExpanded(section.id)" @toggle="toggleFamily(section.id)" />
         <ul v-show="!section.heading || isExpanded(section.id)" :id="section.heading ? `family-${section.id}` : undefined" class="skill-list">
           <TableSkillRow v-for="row in section.rows" :key="row.skill.id" :skill="row.skill" :label="row.label" :inspiration="inspirationFor(row.skill.id)" :baseline="baseline.get(row.skill.id)" :favorite="favorites.includes(row.skill.id)"
-            :open="open.includes(row.skill.id)" :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" @toggle="toggleOpen(row.skill.id)" />
+            :conditionals="result.conditionals" @heart="toggleHeart(row.skill.id)" />
           <li v-if="section.other" class="skill-row other-row">
             <span class="skill-name">{{ section.other.name }}</span>
             <span class="skill-total">{{ section.other.from ? 'from ' : '' }}{{ signed(section.other.total) }}</span>

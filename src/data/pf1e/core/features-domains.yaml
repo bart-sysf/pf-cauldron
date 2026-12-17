@@ -248,7 +248,8 @@ entries:
     name: "Glory channeling"
     source: { kind: option, optionIds: [cleric-domain-glory], levelOf: [cleric] }
     summary: "Add +2 to the DC to save against positive energy you channel to harm undead."
-    effects: []
+    effects:
+      - { kind: feature-modifier, features: [cleric-channel-energy], note: "+2 DC when you channel positive energy to harm undead" }
   - id: domain-glory-touch-of-glory
     name: "Touch of glory"
     source: { kind: option, optionIds: [cleric-domain-glory], levelOf: [cleric] }
@@ -537,7 +538,10 @@ entries:
     uses: { amount: { level: {} }, per: rounds }
     values:
       - { label: Bonus, amount: { level: {} }, format: bonus, text: enhancement }
-    effects: []
+    state: { id: might-of-the-gods, name: "Might of the gods" }
+    effects:
+      - { kind: skill-modifier, skill: climb, value: { level: {} }, bonusType: enhancement, when: might-of-the-gods }
+      - { kind: skill-modifier, skill: swim, value: { level: {} }, bonusType: enhancement, when: might-of-the-gods }
   # Sun
   - id: domain-sun-suns-blessing
     name: "Sun's blessing"

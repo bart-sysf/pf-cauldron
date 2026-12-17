@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { equip, setBroken } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import type { WeaponLine } from '../engine/equipment';
+import { panelLine, situationalLines } from '../engine/features';
+import ConditionalLines from './ConditionalLines.vue';
 import WeaponCard from './WeaponCard.vue';
 import { type CombatProps } from './useCombat';
 import { signed } from './useTable';
@@ -19,6 +21,8 @@ const plain = (line: WeaponLine) => props.combat.plain.weapons.find(({ key }) =>
 const inHand = computed(() => weapons.value.filter((line) => line.inHand));
 const carried = computed(() => weapons.value.filter((line) => !line.inHand));
 const two = computed(() => props.combat.equipment.twoWeapon);
+const situational = computed(() => situationalLines(props.combat.trace.conditionals,
+  ['attack', 'melee', 'ranged', 'damage', 'melee-damage'], { skipWeaponBound: true }).map((line) => panelLine(line)));
 const flanking = computed(() => Boolean(props.choices.session?.options?.flanking));
 
 const sneakAttack = computed(() => props.result.features.find(({ id }) => id === 'rogue-sneak-attack' || id === 'ninja-sneak-attack'));
@@ -115,7 +119,6 @@ const twoNote = computed(() => {
   return `Full attack · ${t.feat ? 'Two-Weapon Fighting' : 'no Two-Weapon Fighting feat'}${t.light ? ', light off-hand' : ''}`;
 });
 const twoDamage = (line: WeaponLine) => `${line.damage} · ${line.critical}`;
-const twoOpen = ref(false);
 </script>
 
 <template>
@@ -124,31 +127,24 @@ const twoOpen = ref(false);
       <h2 id="attacks-heading">Attacks</h2>
       <span class="section-note">{{ subtitle }}</span>
     </div>
-    <p v-if="combat.grapple" class="section-note">Grapple CMB {{ signed(combat.grapple.cmb) }} · king crab familiar</p>
-    <p v-if="combat.masteredManeuver" class="section-note">Maneuver mastery · {{ combat.masteredManeuver.name }} CMB {{ signed(combat.masteredManeuver.cmb) }}</p>
-    <p v-for="maneuver in combat.magusManeuvers" :key="maneuver.name" class="section-note">Maneuver Mastery · {{ maneuver.name }} CMB {{ signed(maneuver.cmb) }}</p>
     <p v-if="!weapons.length" class="section-note">No weapon in hand. Equip one on the Inventory page.</p>
     <ul class="weapon-list">
       <WeaponCard v-for="line in inHand" :key="line.key" :line="line" :plain="plain(line)" :sneak="extraDamage(line)" :poisons="poisonsFor(line)"
         @poison-used="(key) => endPoison(key, true)" @poison-wiped="(key) => endPoison(key, false)" @broken="(on, cause) => setBrokenLine(line, on, cause)"
         @edge-used="useEdge(line)" />
       <li v-if="two" class="weapon weapon-hand weapon-both" :class="{ blocked: two.blocked }">
-        <button type="button" class="weapon-main" :aria-expanded="twoOpen" @click="twoOpen = !twoOpen">
+        <div class="weapon-main">
           <span class="weapon-name">Both weapons<small>{{ twoNote }}</small></span>
           <span class="weapon-attack">{{ two.blocked ? 'Unavailable' : two.attacks.map(signed).join('/') }}</span>
           <span class="weapon-damage">{{ two.main.name }} + {{ two.off.name }}</span>
-        </button>
+        </div>
         <p v-if="two.blocked" class="weapon-note">{{ two.blocked }}</p>
         <p class="weapon-note">Main: {{ two.main.name }} {{ twoDamage(two.main) }} {{ two.main.attacks.map(signed).join('/') }}</p>
         <p class="weapon-note">Off: {{ two.off.name }} {{ twoDamage(two.off) }} {{ two.off.attacks.map(signed).join('/') }}</p>
         <p class="weapon-note">Penalties {{ signed(two.penalties[0]) }} main, {{ signed(two.penalties[1]) }} off hand · off hand adds ½ Str to damage</p>
-        <div v-if="twoOpen" class="weapon-breakdown">
-          <ul>
-            <li v-for="row in two.rows" :key="row.label"><span>{{ row.label }}</span><span>{{ signed(row.main) }} / {{ signed(row.off) }}</span></li>
-          </ul>
-        </div>
       </li>
     </ul>
+    <ConditionalLines :lines="situational" />
     <template v-if="carried.length">
       <h3 class="skill-heading">Carried · draw first</h3>
       <ul class="weapon-list">

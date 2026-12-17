@@ -18,7 +18,9 @@ entries:
     values:
       - { label: "Deflection bonus", amount: { base: 1, level: { divisor: 5 } }, format: bonus }
       - { label: Duration, amount: { ability: int }, text: rounds }
-    effects: []
+    state: { id: protective-ward, name: "Protective ward", duration: { rounds: { ability: int, min: 1 } } }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { base: 1, level: { divisor: 5 } }, bonusType: deflection, when: protective-ward }
   - id: school-abjuration-energy-absorption
     name: "Energy absorption"
     source: { kind: option, optionIds: [wizard-school-abjuration], levelOf: [wizard] }
@@ -167,7 +169,7 @@ entries:
     source: { kind: option, optionIds: [wizard-school-necromancy], levelOf: [wizard] }
     type: Su
     summary: "Command undead, or channel energy to harm or control them."
-    uses: { amount: { base: 3, ability: cha }, per: day }
+    uses: { amount: { base: 3, ability: int }, per: day }
     dc: { base: 10, level: { divisor: 2 }, ability: cha }
     effects: []
   - id: school-necromancy-grave-touch

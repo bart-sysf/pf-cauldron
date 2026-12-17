@@ -1723,8 +1723,10 @@
      "kind": "stat-modifier",
      "stat": "cmd",
      "value": 2,
-     "bonusType": "racial",
-     "vs": "against trip"
+     "maneuvers": [
+      "trip"
+     ],
+     "bonusType": "racial"
     },
     {
      "kind": "skill-modifier",
@@ -2536,8 +2538,12 @@
      "kind": "stat-modifier",
      "stat": "cmb",
      "value": 1,
+     "maneuvers": [
+      "disarm",
+      "trip"
+     ],
      "bonusType": "racial",
-     "vs": "to disarm or trip with a whip"
+     "vs": "with a whip"
     }
    ],
    "features": [],
@@ -3115,7 +3121,22 @@
    "uses": null,
    "dc": null,
    "min": null,
-   "effects": [],
+   "effects": [
+    {
+     "kind": "stat-modifier",
+     "stat": "attack",
+     "value": 1,
+     "bonusType": "morale",
+     "vs": "for one roll after you ignite a creature"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 1,
+     "bonusType": "morale",
+     "vs": "for one roll after you ignite a creature"
+    }
+   ],
    "features": [],
    "children": []
   },
@@ -4947,8 +4968,11 @@
      "kind": "stat-modifier",
      "stat": "cmd",
      "value": 4,
-     "bonusType": "racial",
-     "vs": "against bull rush or trip"
+     "maneuvers": [
+      "bull-rush",
+      "trip"
+     ],
+     "bonusType": "racial"
     }
    ],
    "features": [],

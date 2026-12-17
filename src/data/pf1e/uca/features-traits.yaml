@@ -89,7 +89,9 @@ entries:
     name: "Indelible Ire"
     source: { kind: "option", optionIds: ["uca-trait-indelible-ire"], levelOf: [] }
     summary: "Each time a critical hit is confirmed against you, gain a +1 trait bonus on attack rolls for 1 round."
-    effects: []
+    state: { id: indelible-ire, name: "Indelible ire", duration: { rounds: 1 } }
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: trait, when: indelible-ire }
   - id: "uca-trait-just-like-new"
     name: "Just Like New"
     source: { kind: "option", optionIds: ["uca-trait-just-like-new"], levelOf: [] }
@@ -133,7 +135,8 @@ entries:
     name: "Reckless Contempt"
     source: { kind: "option", optionIds: ["uca-trait-reckless-contempt"], levelOf: [] }
     summary: "When firing a firearm provokes an attack of opportunity, +1 trait bonus on that attack roll."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ranged, value: 1, bonusType: trait, vs: with firearm shots that provoke attacks of opportunity }
   - id: "uca-trait-resolve-of-the-rejected"
     name: "Resolve of the Rejected"
     source: { kind: "option", optionIds: ["uca-trait-resolve-of-the-rejected"], levelOf: [] }
@@ -186,7 +189,10 @@ entries:
     name: "Blessed"
     source: { kind: "option", optionIds: ["uca-trait-blessed"], levelOf: [] }
     summary: "Once per day as a swift action, +1 trait bonus on all saving throws for 1 round."
-    effects: []
+    state: { id: blessed, name: "Blessed", duration: { rounds: 1 } }
+    uses: { amount: 1, per: day }
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: trait, when: blessed }
   - id: "uca-trait-disdainful-defender"
     name: "Disdainful Defender"
     source: { kind: "option", optionIds: ["uca-trait-disdainful-defender"], levelOf: [] }
@@ -305,7 +311,9 @@ entries:
     name: "Alchemical Intuition"
     source: { kind: "option", optionIds: ["uca-trait-alchemical-intuition"], levelOf: [] }
     summary: "Once per day as a free action, add your Charisma modifier (minimum 0) as a trait bonus to a Craft (alchemy) check after the roll."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-alchemy, value: { ability: cha, abilityPositive: true }, bonusType: trait, vs: for one check per day }
+    uses: { amount: 1, per: day }
   - id: "uca-trait-arcane-revitalization"
     name: "Arcane Revitalization"
     source: { kind: "option", optionIds: ["uca-trait-arcane-revitalization"], levelOf: [] }
@@ -327,7 +335,9 @@ entries:
     name: "Bladed Magic"
     source: { kind: "option", optionIds: ["uca-trait-bladed-magic"], levelOf: [] }
     summary: "+1 trait bonus on Craft checks to make masterwork or magic weapons. Your arcane pool weapon enhancement lasts 2 minutes instead of 1."
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: craft-weapons, value: 1, bonusType: trait, vs: to make masterwork or magic weapons }
+      - { kind: skill-modifier, skill: craft-bows, value: 1, bonusType: trait, vs: to make masterwork or magic weapons }
   - id: "uca-trait-cross-disciplined"
     name: "Cross-Disciplined"
     source: { kind: "option", optionIds: ["uca-trait-cross-disciplined"], levelOf: [] }
@@ -434,6 +444,7 @@ entries:
     source: { kind: "option", optionIds: ["uca-trait-possessed"], levelOf: [] }
     summary: "Once per day, attempt any Knowledge check untrained, with a +2 trait bonus if that skill can normally be used untrained."
     effects: []
+    uses: { amount: 1, per: day }
   - id: "uca-trait-pragmatic-activator"
     name: "Pragmatic Activator"
     source: { kind: "option", optionIds: ["uca-trait-pragmatic-activator"], levelOf: [] }

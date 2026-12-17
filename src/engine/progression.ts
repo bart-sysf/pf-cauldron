@@ -1,9 +1,10 @@
-import { type AbilityId, type Catalog, type CharacterClass, type Spell } from '../catalog/types';
+import { maneuverNames, type AbilityId, type Catalog, type CharacterClass, type ManeuverId, type Spell } from '../catalog/types';
 import { turnedOffMessage } from '../catalog/character-catalog';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
 import { extraAllowance, ownedEffects, sameAllowance, type OwnedEffect } from './effects';
 import { activeFeatures, evaluateSheet, type FeatureView, type SheetInput, type SourcedEffect } from './features';
+import { maneuverViews, type ManeuverBab } from './maneuvers';
 import { emptySession } from './character';
 import { hasSessionEffects, sessionEffects } from './session';
 import { mutagenEffects } from './alchemist';
@@ -11,6 +12,7 @@ import { configuredOptions, evaluateGrants, featPool, levelGrants, type LevelGra
 import { classEligibility, featSubject, firstPrerequisite, prerequisiteReason, ruleId, type RuleContext } from './prerequisites';
 import { alternateTraits } from './racial-traits';
 import { favoredEffects, favoredOptions, favoredViews } from './favored';
+import { ruleChoiceEffects, ruleChoiceValues, ruleChoiceViews, type RuleChoiceView } from './rule-choices';
 import { alignedCasters, opposedSpellReason } from './spell-preparation';
 import { castingLevel, castingScoreBonus, classCasting, listAdditions, raceCastingBonus, highestCastableLevel, learnableSpellLevel, spellChoices, spellReplacement, witchPatronSpells, type ListAddition, type MagusSpellOrigin, type OracleSpellContext } from './spell-progression';
 import { isWeaponProficient } from './proficiency';
@@ -26,7 +28,7 @@ const dwarfOracleReward = 'apg-favored-dwarf-oracle';
 const amateurDeeds = new Set(['gunslinger-deed-deadeye', 'gunslinger-deed-gunslingers-dodge', 'gunslinger-deed-quick-clear']);
 const maneuverMastery = 'oracle-revelation-battle-maneuver-mastery';
 const weaponMastery = 'oracle-revelation-battle-weapon-mastery';
-const maneuvers = ['bull-rush', 'dirty-trick', 'disarm', 'drag', 'grapple', 'overrun', 'reposition', 'steal', 'sunder', 'trip'];
+const maneuvers = Object.keys(maneuverNames) as ManeuverId[];
 const effectiveCurseLevel = (classes: ReadonlyMap<string, number>, rewards: number) => {
   const oracle = classes.get('oracle') ?? 0;
   const other = [...classes.values()].reduce((total, level) => total + level, -oracle);
@@ -197,7 +199,7 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     level, skillRanks: ranks,
     bab: baseTotals(catalog, classes).bab, casterLevel: maxCasterLevel(catalog, classes, advances),
     castingLevels: new Map([...classes].map(([id, level]) => [id, castingLevel(level, advances.get(id) ?? 0)])),
-    features, feats, proficiencies, owned, selected,
+    features, feats, proficiencies, owned, selected, active,
     listAdditions: new Map([...classes.keys()].map((id) => [id, listAdditions(owned, id, picked.get(id))])),
     deityId: choices.deityId || undefined, alignment: choices.alignment || undefined,
   };
@@ -1022,6 +1024,12 @@ export function characterProgression(catalog: Catalog, choices: CharacterChoices
   return { ...summarize(catalog, choices, state), state };
 }
 
+/** A feature list entry with the line for each choice its feature or favored class option asks for. */
+function withRuleChoices(view: FeatureView, views: readonly RuleChoiceView[], kind: 'feature' | 'favored'): FeatureView {
+  const extra = ruleChoiceValues(views, kind, view.id);
+  return extra.length ? { ...view, values: [...view.values, ...extra] } : view;
+}
+
 function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressState, combat = false) {
   const recordedClasses = rawClasses(choices);
   const classes = state.classes;
@@ -1046,7 +1054,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   for (let attack = basis.bab - 5; attack > 0; attack -= 5) iterativeAttacks.push(attack);
   const session = choices.session ?? emptySession();
   const extraGrit = state.purchasedFeats.filter(({ id }) => id === 'extra-grit').length || Number(context.feats?.has('extra-grit') ?? false);
-  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices)] };
+  const ruleChoices = ruleChoiceViews(catalog, choices, context, state);
+  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state)] };
   const sheetInput: SheetInput = {
     catalog, race: catalog.races.find(({ id }) => id === choices.raceId), classLevels: state.classes, totalLevel,
     selected: state.selected, feats: context.feats ?? new Set(), replaced: new Set(alternateTraits(catalog, choices.raceId, choices.picks).replaced.keys()), purchasedFeats: new Set(state.purchasedFeats.map(({ id }) => id)),
@@ -1144,23 +1153,20 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
       ] });
     }
   }
-  const mastered = [...state.selected].find((id) => id.startsWith('oracle-maneuver-'))?.slice('oracle-maneuver-'.length);
+  const mastered = [...state.selected].find((id) => id.startsWith('oracle-maneuver-'))?.slice('oracle-maneuver-'.length) as ManeuverId | undefined;
   const oracleLevel = state.classes.get('oracle') ?? 0;
-  const masteredManeuver = mastered && state.selected.has(maneuverMastery) && stats.cmb !== null
-    ? { name: mastered.replaceAll('-', ' '), cmb: stats.cmb + Math.ceil(oracleLevel / 4) } : undefined;
   const magusLevel = state.classes.get('magus') ?? 0;
-  const magusManeuvers = stats.cmb === null ? [] : maneuvers
-    .filter((id) => state.selected.has(`magus-arcana-maneuver-mastery-${id}`))
-    .map((id) => ({ name: id.replaceAll('-', ' '), cmb: stats.cmb! + magusLevel - sheetInput.classBab('magus') }));
-  const kingCrab = [...state.selected].some((id) => id.endsWith('-familiar-king-crab'));
-  const grapple = stats.cmb === null || !kingCrab ? undefined : {
-    name: 'grapple',
-    cmb: (magusManeuvers.find(({ name }) => name === 'grapple')?.cmb ?? (masteredManeuver?.name === 'grapple' ? masteredManeuver.cmb : stats.cmb)) + 2,
-  };
+  // Maneuver Mastery replaces the base attack bonus of the class with the character level.
+  const maneuverBab: ManeuverBab[] = [
+    ...(mastered && maneuvers.includes(mastered) && state.selected.has(maneuverMastery)
+      ? [{ id: mastered, label: 'Maneuver Mastery', value: oracleLevel - sheetInput.classBab('oracle') }] : []),
+    ...maneuvers.filter((id) => state.selected.has(`magus-arcana-maneuver-mastery-${id}`))
+      .map((id) => ({ id, label: 'Maneuver Mastery (Magus)', value: magusLevel - sheetInput.classBab('magus') })),
+  ];
   const classSkillBudget = futureRankBudget(catalog, choices, state, choices.advancement, context.owned ?? []);
   const automaticLanguages = [...new Set((context.owned ?? []).flatMap(({ effect }) => effect.kind === 'language' ? [effect.id] : []))];
   const trace = {
-    ...sheet.trace, built: state.scores, abilityIncreases: state.abilityIncreases,
+    ...sheet.trace, maneuverBab, built: state.scores, abilityIncreases: state.abilityIncreases,
     classes: [...state.classes].flatMap(([id, level]) => {
       const entry = catalog.classes.find((candidate) => candidate.id === id);
       if (!entry) return [];
@@ -1171,11 +1177,11 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   return {
     trace,
     totalLevel, classBreakdown, classHistory, classSkills, stats, base: basis, iterativeAttacks, skills, feats, selectedFeatures, grit: sheet.grit, ki: sheet.ki,
-    conditionals: sheet.conditionals, spellModifiers: sheet.spellModifiers, defenses: sheet.defenses, features: [
-      ...sheet.features, ...favoredViews(catalog, choices, {
+    conditionals: sheet.conditionals, spellModifiers: sheet.spellModifiers, defenses: sheet.defenses, ruleChoices, features: [
+      ...sheet.features.map((view) => withRuleChoices(view, ruleChoices, 'feature')), ...favoredViews(catalog, choices, {
         curseRewards: state.gnomeOracleRewards, learnedRewards: state.humanOracleRewards, weapons: state.oracleWeapons,
-      }), ...featViews,
-    ], states: sheet.states, stateChoices: sheet.stateChoices, masteredManeuver, magusManeuvers, grapple,
+      }).map((view) => withRuleChoices(view, ruleChoices, 'favored')), ...featViews,
+    ], states: sheet.states, stateChoices: sheet.stateChoices, maneuvers: maneuverViews({ stats, trace: sheet.trace }, maneuverBab),
     baseSaves: { fort: basis.fort, ref: basis.ref, will: basis.will },
     currentAbilities: sheet.scores, abilityEffects: sheet.abilityEffects, abilitySources: sheet.abilitySources, saveAbilities: sheet.saveAbilities, saveParts: sheet.saveParts,
     rangedParts: sheet.rangedParts, damageParts: sheet.damageParts, meleeDamageParts: sheet.meleeDamageParts,

@@ -1,0 +1,9 @@
+# Divine Anthology feat mechanics, Open Game Content under the OGL 1.0a. See PROVENANCE.md.
+kind: features
+entries:
+  - id: divine-fighting-technique-urgathoa
+    name: "Divine Fighting Technique (Urgathoa)"
+    source: { kind: feat, featId: divine-fighting-technique-urgathoa }
+    summary: "Initial: Wis bonus times per day, gain temporary hit points equal to the damage of a scythe hit. Advanced (Heal 10 ranks, BAB +7): Wis bonus times per day, a scythe hit forces extra disease saves. A cleric or inquisitor can instead give up a domain power for the technique."
+    uses: { amount: { ability: wis, min: 0 }, per: day }
+    effects: []

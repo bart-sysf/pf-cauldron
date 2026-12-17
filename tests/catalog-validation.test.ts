@@ -42,13 +42,18 @@ entries:
     ['{ kind: armor-adjustment, maxDex: 1, skill: stealth }', /skill and ability apply to checkPenalty and ignorePenalty only/],
     ['{ kind: armor-adjustment, ignorePenalty: armor, skill: missing-skill }', /skill\.0: unknown reference missing-skill/],
     ['{ kind: spell-modifier, stat: concentration, value: 1, schools: [evocation] }', /apply to dc and caster-level only/],
-    ['{ kind: spell-modifier, stat: dc, value: 1, schools: [evocation], vs: "for traps" }', /takes no schools, subschools or descriptors/],
+    ['{ kind: spell-modifier, stat: dc, value: 1, schools: [evocation], vs: "for traps" }', /takes no schools, subschools, descriptors/],
     ['{ kind: spell-modifier, stat: dc, value: 1, defensive: true }', /defensive applies to concentration only/],
     ['{ kind: spell-modifier, stat: dc, value: 1, classId: missing-class }', /classId\.0: unknown reference missing-class/],
     ['{ kind: spell-modifier, stat: dc, value: 1, schools: [missing-school] }', /schools\.0: unknown reference missing-school/],
     ['{ kind: spell-modifier, stat: dc, value: 1, subschools: [missing] }', /subschools/],
     ['{ kind: spell-modifier, stat: dc, value: 1, descriptors: [missing-tag] }', /descriptors\.0: unknown reference missing-tag/],
     ['{ kind: skill-modifier, skill: knowledge, value: 2, atTenRanks: 4 }', /atTenRanks needs a single skill/],
+    ['{ kind: stat-modifier, stat: ac, value: 2, maneuvers: [trip] }', /maneuvers apply to cmb and cmd only/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [kick] }', /maneuvers/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [trip, trip] }', /maneuvers must be unique/],
+    ['{ kind: stat-modifier, stat: cmb, value: 2, maneuvers: [trip], weaponGroup: axes }', /maneuvers take no weapon or weaponGroup/],
+    ['{ kind: maneuver-safe, maneuvers: [] }', /maneuvers/],
   ])('rejects the effect %s', (effect, error) => {
     const yaml = `kind: features
 entries:
@@ -190,5 +195,39 @@ entries:
     const input = files();
     input['classes.yaml'] = input['classes.yaml']!.replace('hitDie: 10', 'hitDie: -1');
     expect(() => loadCatalog(input)).toThrow(/classes.yaml.*hitDie/);
+  });
+
+  describe('rule choices', () => {
+    const rule = (lines: string) => `kind: rule-choices
+entries:
+  - id: test-choice
+    name: Test
+    source: { kind: feat, id: master-craftsman }
+    pool: { kind: energy }
+    effects: []
+${lines}`;
+    const load = (yaml: string) => loadCatalog({ ...files(), 'test-rule-choices.yaml': yaml });
+    it('loads a valid rule choice and records its source', () => {
+      const catalog = load(rule(''));
+      expect(catalog.ruleChoices.map(({ id }) => id)).toContain('test-choice');
+    });
+    it.each([
+      ['an unknown feat', rule('').replace('id: master-craftsman', 'id: missing-feat'), /source\.id\.0: unknown reference missing-feat/],
+      ['an unknown feature', rule('').replace('kind: feat, id: master-craftsman', 'kind: feature, id: missing-feature'), /source\.id\.0: unknown reference missing-feature/],
+      ['an unknown favored option', rule('').replace('kind: feat, id: master-craftsman', 'kind: favored, id: missing-option'), /source\.id\.0: unknown reference missing-option/],
+      ['an unknown grant', rule('').replace('{ kind: energy }', '{ kind: grant, grant: missing-grant }'), /pool\.grant\.0: unknown reference missing-grant/],
+      ['an unknown class', rule('').replace('{ kind: energy }', '{ kind: power, classId: missing-class }'), /pool\.classId\.0: unknown reference missing-class/],
+      ['an unknown weapon', rule('').replace('{ kind: energy }', '{ kind: weapon, ids: [missing-weapon] }'), /pool\.ids\.0: unknown reference missing-weapon/],
+      ['an unknown skill', rule('').replace('{ kind: energy }', '{ kind: skill, ids: [missing-skill] }'), /pool\.ids\.0: unknown reference missing-skill/],
+      ['a skill pool without a rule for its skills', rule('').replace('{ kind: energy }', '{ kind: skill }'), /a skill pool needs groups, ability or ids/],
+      ['an unknown pickedFor', rule('    pickedFor: missing-choice'), /pickedFor\.0: unknown reference missing-choice/],
+      ['the id chosen', rule('').replace('id: test-choice', 'id: chosen'), /the id chosen is reserved/],
+      ['slotPer on a feat', rule('    slotPer: 10'), /slotPer applies to favored sources only/],
+      ['limit on another pool', rule('    limit: hit-dice'), /limit applies to a casting-class pool only/],
+      ['a template that does not parse once filled', rule('').replace('effects: []', 'effects: [{ kind: stat-modifier, stat: attack, value: 1, maneuvers: [chosen] }]'), /effects\.0: Invalid option/],
+      ['a template with an unknown kind', rule('').replace('effects: []', 'effects: [{ kind: not-an-effect }]'), /effects\.0/],
+    ])('rejects %s', (_name, yaml, error) => {
+      expect(() => load(yaml)).toThrow(error);
+    });
   });
 });

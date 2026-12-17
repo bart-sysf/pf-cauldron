@@ -21,7 +21,8 @@ entries:
     summary: "While you refrain from move actions, gain +4 morale to CMD and the Bluff DC to feint against you. Count as one size larger when computing the Acrobatics DC to avoid opportunity attacks in your threatened spaces."
     state: { id: indomitable-mountain-style, name: "Indomitable Mountain Style", encounter: true, stance: true }
     combatNote: "+4 morale CMD and feint DC without a move action"
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: morale, vs: while you take no move actions, when: indomitable-mountain-style }
   - id: wolf-style
     name: "Wolf Style"
     source: { kind: feat, featId: wolf-style }
@@ -29,3 +30,26 @@ entries:
     state: { id: wolf-style, name: "Wolf Style", encounter: true, stance: true }
     combatNote: "Opportunity attack damage slows a foe and may allow a free trip"
     effects: []
+  - id: wild-vigor
+    name: "Wild Vigor"
+    source: { kind: feat, featId: wild-vigor }
+    summary: "When you wild shape, you can gain temporary HP equal to your BAB until depleted or you leave the form. Use this a number of times per day equal to your Wisdom bonus (minimum 1)."
+    uses: { amount: { ability: wis, min: 1 }, per: day }
+    effects: []
+  - id: beastmaster-ire
+    name: "Beastmaster Ire"
+    source: { kind: feat, featId: beastmaster-ire }
+    summary: "Invoking Beastmaster Style grants +2 morale on melee weapon attacks and +4 on weapon damage against that attacker until the end of your next turn. Double both bonuses if the attack damaged your companion."
+    state: { id: beastmaster-ire, name: "Beastmaster ire", duration: { rounds: 2 } }
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, bonusType: morale, when: beastmaster-ire }
+      - { kind: stat-modifier, stat: damage, value: 4, bonusType: morale, when: beastmaster-ire }
+  - id: thrill-of-the-hunt
+    name: "Thrill of the Hunt"
+    source: { kind: feat, featId: thrill-of-the-hunt }
+    summary: "Once daily after a successful Survival check to track a creature, designate it as quarry for 4 hours plus an hour per Survival rank. Gain +2 morale to track it and to weapon damage against it. If you find it and render it dead or helpless, gain +2 morale on attacks, saves and skills for hours equal to your Survival ranks. An animal companion may select this as an animal feat."
+    uses: { amount: 1, per: day }
+    state: { id: thrill-of-the-hunt, name: "On the hunt", duration: { hours: true } }
+    effects:
+      - { kind: stat-modifier, stat: damage, value: 2, bonusType: morale, when: thrill-of-the-hunt }
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: morale, vs: to track your quarry, when: thrill-of-the-hunt }

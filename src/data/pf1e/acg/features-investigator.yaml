@@ -66,7 +66,7 @@ entries:
     values:
       - { label: "Insight bonus", amount: { level: { divisor: 2 } }, format: bonus, text: "on melee attack and damage against the studied target" }
     effects:
-      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 2 } }, bonusType: insight, when: studied-combat }
+      - { kind: stat-modifier, stat: melee, value: { level: { divisor: 2 } }, bonusType: insight, when: studied-combat, unless: studied-defense }
       - { kind: stat-modifier, stat: melee-damage, value: { level: { divisor: 2 } }, when: studied-combat }
   - id: investigator-studied-strike
     name: "Studied strike"
@@ -152,3 +152,10 @@ entries:
     summary: "Use Perception instead of Survival to follow tracks, at the usual Survival DCs."
     effects:
       - { kind: skill-substitute, from: perception, skills: [survival] }
+  - id: investigator-studied-defense
+    name: "Studied defense"
+    source: { kind: option, optionIds: [investigator-talent-studied-defense], levelOf: [investigator] }
+    summary: "While studying a target, the insight bonus from studied combat applies to your AC against that target instead of your melee attack rolls. The damage bonus stays."
+    state: { id: studied-defense, name: "Studied defense", encounter: true }
+    effects:
+      - { kind: stat-modifier, stat: ac, value: { level: { divisor: 2 } }, bonusType: insight, vs: against your studied target, when: [studied-combat, studied-defense] }

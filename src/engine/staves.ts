@@ -2,7 +2,7 @@ import type { Catalog, Item, ItemActivation, Weapon } from '../catalog/types';
 import type { evaluateCharacter } from './character';
 import { castingModifier, spellLevelFor } from './spell-progression';
 import { isExtractCaster } from './extracts';
-import { spellNumbers } from './spell-modifiers';
+import { casterLevelFor, spellNumbers } from './spell-modifiers';
 
 type Result = ReturnType<typeof evaluateCharacter>;
 
@@ -16,7 +16,7 @@ export function casterClasses(result: Result) {
 export function staffCasting(catalog: Catalog, casters: ReturnType<typeof casterClasses>, power: NonNullable<ItemActivation['spell']>) {
   const spell = catalog.spells.find(({ id }) => id === power.id);
   const best = spell && casters.filter(({ id, casting }) => spellLevelFor(spell, id, casting) !== undefined)
-    .sort((a, b) => b.casterLevel - a.casterLevel || b.modifier - a.modifier)[0];
+    .sort((a, b) => casterLevelFor(b.spellModifiers, b.id, b.casterLevel) - casterLevelFor(a.spellModifiers, a.id, a.casterLevel) || b.modifier - a.modifier)[0];
   const bonus = best ? spellNumbers(best.spellModifiers, best.id, spell) : { dc: 0, casterLevel: 0 };
   return {
     casterLevel: Math.max(power.casterLevel, best ? best.casterLevel + bonus.casterLevel : 0), listed: Boolean(best),

@@ -8,7 +8,8 @@ import { evaluateCompanion, type CompanionView } from './companion';
 import { customName, entryWeight } from './customization';
 import { conditionalAmount, vsText } from './features';
 import { isExtractCaster } from './extracts';
-import { situationalSpellLines, spellNumbers, spellResistanceFor } from './spell-modifiers';
+import { ruleChoiceText } from './rule-choices';
+import { casterLevelFor, situationalSpellLines, spellNumbers, spellResistanceFor } from './spell-modifiers';
 import { combatSummary } from './progression';
 import { durationLabel, resolveRange } from './spell-casting';
 import { fillDomainSlots, findSpell, isPreparedCaster, prepContext, preparationSlots } from './spell-preparation';
@@ -109,6 +110,9 @@ const saveTargets: Record<string, string> = { fort: 'Fortitude', ref: 'Reflex', 
 const saves = [['fort', 'Fortitude'], ['ref', 'Reflex'], ['will', 'Will']] as const;
 const parenthetical = (value: string, detail: string) => value && detail ? `${value} (${detail})` : value || detail;
 
+/** The condition with its trailing space, or nothing for a bonus that always counts. */
+const condition = (vs: string) => vs === 'always' ? '' : `${vsText(vs)} `;
+
 export function printSheet(catalog: Catalog, choices: CharacterChoices, options: PrintOptions,
   texts?: ReadonlyMap<string, SpellText>): PrintSheet {
   const clean = cleanChoices(choices);
@@ -123,10 +127,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
     const text = `${conditionalAmount(entry)} `;
     const skillId = entry.target.startsWith('skill:') ? entry.target.slice(6) : undefined;
     if (skillId) {
-      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${vsText(entry.vs)} (${entry.sources.join(', ')})`]);
+      skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${condition(entry.vs)}(${entry.sources.join(', ')})`]);
       return [];
     }
-    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${vsText(entry.vs)} (${entry.sources.join(', ')})`;
+    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${condition(entry.vs)}(${entry.sources.join(', ')})`;
     (['fort', 'ref', 'will', 'saves'].includes(entry.target) ? saveNotes : combatNotes).push(note);
     return [note];
   });
@@ -262,9 +266,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
           level, spells: spells.sort((a, b) => a.name.localeCompare(b.name)).map((spell) => printSpell(spell.id)),
         }));
       }
-      const resistance = spellResistanceFor(mods, entry.id, casterLevel);
+      const classLevel = casterLevelFor(mods, entry.id, casterLevel);
+      const resistance = spellResistanceFor(mods, entry.id, classLevel);
       casters.push({
-        classId: entry.id, name: entry.name, casterLevel, ability: capital(ctx.casting.ability), prepares, levels,
+        classId: entry.id, name: entry.name, casterLevel: classLevel, ability: capital(ctx.casting.ability), prepares, levels,
         notes: [...(resistance === undefined ? [] : [`Spell resistance ${signed(resistance)}`]), ...situationalSpellLines(mods, entry.id)],
         ...(spellbook ? { spellbook } : {}),
       });
@@ -430,7 +435,10 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       ranks: skill.rank, total: skill.total === null ? '—' : signed(skill.total), notes: skillNotes.get(skill.id) ?? [],
     })),
     languages,
-    feats: result.progression.feats.filter(({ id }) => !featureIds.has(id)).map(({ name, note }) => ({ name, note: note ?? '' })),
+    feats: result.progression.feats.filter(({ id }) => !featureIds.has(id)).map(({ id, name, note }) => {
+      const choice = ruleChoiceText(result.progression.ruleChoices, 'feat', id);
+      return { name, note: [choice && `${choice}.`, note].filter(Boolean).join(' ') };
+    }),
     features: groups,
     casters,
     ...(gear ? { gear } : {}),

@@ -117,7 +117,8 @@ entries:
     prerequisites:
       - { kind: "race", id: "halfling" }
       - { kind: "minimum-ability", ability: "cha", value: 13 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 2, vs: to pose as a human child }
   - id: cloud-step
     name: "Cloud Step"
     category: general
@@ -156,13 +157,15 @@ entries:
     category: combat
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, you receive a +2 competence bonus to your Combat Maneuver Defense. This bonus increases to +4 if the creature attempting the maneuver is larger than both you and your ally."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: competence, vs: "with an adjacent ally who has this feat (+4 if the attacker is larger than both of you)" }
   - id: coordinated-maneuvers
     name: "Coordinated Maneuvers"
     category: combat
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, you receive a +2 competence bonus on all combat maneuver checks. This bonus increases to +4 when attempting to break free from a grapple."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, value: 2, bonusType: competence, vs: "with an adjacent ally who has this feat (+4 to break free from a grapple)" }
   - id: cosmopolitan
     name: "Cosmopolitan"
     category: general
@@ -273,7 +276,8 @@ entries:
     category: general
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, and both of you are required to make a Reflex saving throw against a spell or effect, you may take the result of your die roll or that of your ally (your modifiers still apply to the roll, regardless of which result you take). If you take your ally's result, you are knocked prone (or staggered on your next turn, if you are already prone or cannot be knocked prone). In addition, you receive a +2 cover bonus to your AC against ranged attacks as long as your ally is wielding a shield."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, vs: against ranged attacks while an adjacent ally with this feat uses a shield }
   - id: eagle-eyes
     name: "Eagle Eyes"
     category: general
@@ -317,6 +321,7 @@ entries:
   - id: elemental-focus
     name: "Elemental Focus"
     category: general
+    repeatable: true
     note: "Benefit: Choose one energy type (acid, cold, electricity, or fire). Add +1 to the Difficulty Class for all saving throws against spells that deal damage of the energy type you select. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take this feat, it applies to a new energy type."
     prerequisites: []
     effects: []
@@ -376,6 +381,7 @@ entries:
   - id: favored-defense
     name: "Favored Defense"
     category: general
+    repeatable: true
     note: "Benefit: Choose one of your favored enemy types. You add half your favored enemy bonus to your CMD and as a dodge bonus to AC when attacked by a favored enemy. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take this feat, it applies to a new favored enemy type. Prerequisites: Favored enemy class feature."
     prerequisites:
       - { kind: "class-feature", id: "favored-enemy" }
@@ -463,7 +469,8 @@ entries:
       - { kind: "feat", id: "improved-dirty-trick" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [dirty-trick], value: 2 }
   - id: greater-drag
     name: "Greater Drag"
     category: combat
@@ -473,10 +480,12 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [drag], value: 2 }
   - id: greater-elemental-focus
     name: "Greater Elemental Focus"
     category: general
+    repeatable: true
     note: "Benefit: Add +1 to the Difficulty Class for all saving throws against spells that deal damage of the energy type you select. This bonus stacks with the bonus from Elemental Focus. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take this feat, it applies to a new energy type to which you have already applied the Elemental Focus feat. Prerequisites: Elemental Focus."
     prerequisites:
       - { kind: "feat", id: "elemental-focus" }
@@ -490,10 +499,12 @@ entries:
       - { kind: "feat", id: "improved-reposition" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [reposition], value: 2 }
   - id: greater-shield-specialization
     name: "Greater Shield Specialization"
     category: combat
+    repeatable: true
     note: "Benefit: Choose one type of shield (buckler, light, heavy, or tower shield) for which you possess the Shield Specialization feat. With the selected shield, you gain a +2 bonus to your Armor Class against critical hit confirmation rolls (this bonus stacks with that from Shield Specialization). In addition, once per day you may negate a critical hit, and damage is instead rolled normally. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of shield. Prerequisites: Proficiency with selected shield, Greater Shield Focus, Shield Focus, Shield Specialization with selected shield, fighter level 12th."
     prerequisites:
       - { kind: "feat", id: "greater-shield-focus" }
@@ -511,7 +522,8 @@ entries:
       - { kind: "feat", id: "improved-steal" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
       - { kind: "minimum-bab", value: 6 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [steal], value: 2 }
   - id: groundling
     name: "Groundling"
     category: general
@@ -552,7 +564,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "combat-expertise" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [dirty-trick], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [dirty-trick], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [dirty-trick] }
   - id: improved-drag
     name: "Improved Drag"
     category: combat
@@ -561,7 +576,10 @@ entries:
       - { kind: "feat", id: "power-attack" }
       - { kind: "minimum-ability", ability: "str", value: 13 }
       - { kind: "minimum-bab", value: 1 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [drag], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [drag], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [drag] }
   - id: improved-ki-throw
     name: "Improved Ki Throw"
     category: combat
@@ -577,7 +595,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "combat-expertise" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [reposition], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [reposition], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [reposition] }
   - id: improved-second-chance
     name: "Improved Second Chance"
     category: combat
@@ -612,7 +633,10 @@ entries:
     prerequisites:
       - { kind: "feat", id: "combat-expertise" }
       - { kind: "minimum-ability", ability: "int", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [steal], value: 2 }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [steal], value: 2 }
+      - { kind: maneuver-safe, maneuvers: [steal] }
   - id: improved-stonecunning
     name: "Improved Stonecunning"
     category: general
@@ -621,7 +645,8 @@ entries:
       - { kind: "race", id: "dwarf" }
       - { kind: "racial-trait", ids: ["dwarf-stonecunning"] }
       - { kind: "minimum-ability", ability: "wis", value: 13 }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 4, bonusType: racial, vs: to notice unusual stonework }
   - id: intensified-spell
     name: "Intensified Spell"
     category: general
@@ -643,7 +668,9 @@ entries:
     prerequisites:
       - { kind: "races", ids: ["dwarf", "half-orc"] }
       - { kind: "minimum-ability", ability: "con", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: racial, vs: against ingested poison and effects that nauseate or sicken }
+      - { kind: skill-modifier, skill: survival, value: 2, vs: to find food for yourself }
   - id: ironhide
     name: "Ironhide"
     category: general
@@ -714,7 +741,8 @@ entries:
     prerequisites:
       - { kind: "races", ids: ["gnome", "halfling"] }
       - { kind: "minimum-ability", ability: "dex", value: 13 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: dodge, vs: against ranged attacks }
   - id: lucky-halfling
     name: "Lucky Halfling"
     category: general
@@ -781,13 +809,15 @@ entries:
     note: "Teamwork feat. Benefit: Whenever you and an ally who also has this feat are flanking the same creature, your flanking bonus on attack rolls increases to +4. In addition, whenever you score a critical hit against the flanked creature, it provokes an attack of opportunity from your ally. Prerequisites: Base attack bonus +4."
     prerequisites:
       - { kind: "minimum-bab", value: 4 }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 2, vs: when flanking with an ally who has this feat }
   - id: paired-opportunists
     name: "Paired Opportunists"
     category: combat
     note: "Teamwork feat. Benefit: Whenever you are adjacent to an ally who also has this feat, you receive a +4 circumstance bonus on attacks of opportunity against creatures that you both threaten. Enemies that provoke attacks of opportunity from your ally also provoke attacks of opportunity from you so long as you threaten them (even if the situation or an ability would normally deny you the attack of opportunity). This does not allow you to take more than one attack of opportunity against a creature for a given action."
     prerequisites: []
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: melee, value: 4, bonusType: circumstance, vs: on attacks of opportunity against foes that you and an adjacent ally with this feat threaten }
   - id: parry-spell
     name: "Parry Spell"
     category: general
@@ -814,7 +844,8 @@ entries:
     note: "Benefit: You receive a +10 bonus on Disguise checks to disguise yourself as a human, and do not receive the penalty for disguising yourself as a member of another race when you do so. In areas largely populated or settled by humans, you can take 10 on your Disguise check, meaning most people tend to assume you are human unless given a reason to think otherwise. Special: A halfling may take this feat, but must have the Childlike feat as a prerequisite. The benefits of the two feats stack. Prerequisites: Half-elf, half-orc, or halfling (see Special)."
     prerequisites:
       - { kind: "races", ids: ["half-elf", "half-orc", "halfling"] }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 10, vs: to pass as a human }
   - id: perfect-strike
     name: "Perfect Strike"
     category: combat
@@ -888,7 +919,8 @@ entries:
     prerequisites:
       - { kind: "class-feature", id: "rage" }
       - { kind: "minimum-ability", ability: "con", value: 15 }
-    effects: []
+    effects:
+      - { kind: ability-bonus, ability: con, value: 2, bonusType: untyped, when: rage }
   - id: ray-shield
     name: "Ray Shield"
     category: combat
@@ -990,6 +1022,7 @@ entries:
   - id: shield-specialization
     name: "Shield Specialization"
     category: combat
+    repeatable: true
     note: "Benefit: Choose one type of shield (buckler, light, heavy, or tower shield). With the selected shield, you gain a +2 bonus to your Armor Class against critical hit confirmation rolls. In addition, you may add your base shield bonus (including the bonus from Shield Focus but not including enhancement bonuses) to your CMD. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of shield. Prerequisites: Proficiency with selected shield, Shield Focus, fighter level 4th."
     prerequisites:
       - { kind: "feat", id: "shield-focus" }
@@ -1041,7 +1074,8 @@ entries:
     prerequisites:
       - { kind: "race", id: "half-orc" }
       - { kind: "feat", id: "keen-scent" }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 4, vs: to detect frightened creatures by scent }
   - id: sociable
     name: "Sociable"
     category: general
@@ -1081,7 +1115,8 @@ entries:
     prerequisites:
       - { kind: "race", id: "dwarf" }
       - { kind: "racial-trait", ids: ["dwarf-hardy"] }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: racial, vs: "against spells and spell-like abilities (replaces Hardy's +2)" }
   - id: step-up-and-strike
     name: "Step Up and Strike"
     category: combat
@@ -1098,7 +1133,8 @@ entries:
     note: "Benefit: You receive a +4 bonus on Bluff checks to lie or conceal your feelings or true motives, but not to feint in combat or deliver secret messages. In addition, the DC for Sense Motive checks to get a hunch about you is 25 rather than 20. Prerequisites: Dwarf."
     prerequisites:
       - { kind: "race", id: "dwarf" }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 4, vs: to lie or hide your feelings or motives }
   - id: stone-sense
     name: "Stone Sense"
     category: general
@@ -1225,7 +1261,8 @@ entries:
     prerequisites:
       - { kind: "races", ids: ["gnome", "halfling"] }
       - { kind: "feat", id: "agile-maneuvers" }
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [trip], value: 2, vs: against a larger foe that just failed to grapple you }
   - id: underfoot
     name: "Underfoot"
     category: combat
@@ -1234,7 +1271,9 @@ entries:
       - { kind: "races", ids: ["gnome", "halfling"] }
       - { kind: "feat", id: "dodge" }
       - { kind: "feat", id: "mobility" }
-    effects: []
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 4, bonusType: dodge, vs: to move past larger foes without provoking }
+      - { kind: stat-modifier, stat: ac, value: 2, bonusType: dodge, vs: against attacks of opportunity from larger foes for moving }
   - id: vermin-heart
     name: "Vermin Heart"
     category: general

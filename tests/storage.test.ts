@@ -680,6 +680,25 @@ describe('versioned character roster', () => {
       expect((await make().load('broken')).status).toBe('recovery');
     });
 
+    it('round-trips rule choices, loads an old record without them and keeps them in a snapshot', async () => {
+      const { make } = setup();
+      const store = make();
+      await store.create('old', draft());
+      const old = await store.load('old');
+      expect(old.status === 'restored' && old.record.choices.ruleChoices).toBeUndefined();
+      const picks = { 'elemental-focus-energy': ['fire', ''], 'prodigy-skills': ['', 'craft-alchemy'] };
+      await store.create('picked', { ...draft(), ruleChoices: picks } as unknown as CharacterChoices);
+      const loaded = await make().load('picked');
+      expect(loaded.status === 'restored' && loaded.record.choices.ruleChoices).toEqual(picks);
+      const live = createDraftSession(store, 'picked', { ...draft(), ruleChoices: picks } as unknown as CharacterChoices, 1);
+      live.choices.snapshots = saveSnapshot(live.choices, 'Before', 's9', '2026-12-01T10:00:00.000Z');
+      live.choices.ruleChoices = { 'elemental-focus-energy': ['cold'] };
+      await live.flush();
+      const again = await make().load('picked');
+      expect(again.status === 'restored' && again.record.choices.snapshots?.[0]?.choices.ruleChoices).toEqual(picks);
+      expect(again.status === 'restored' && again.record.choices.ruleChoices).toEqual({ 'elemental-focus-energy': ['cold'] });
+    });
+
     it('copies the session when a draft session saves', async () => {
       const { make } = setup();
       const store = make();
@@ -697,6 +716,8 @@ describe('versioned character roster', () => {
       ['too long notes', { session: { ...session(), notes: 'x'.repeat(10001) } }],
       ['a zero modifier', { session: { ...session(), custom: [{ ...session().custom[0], value: 0 }] } }],
       ['favorites that are not strings', { favoriteSkills: [1] }],
+      ['rule choices that are not lists of text', { ruleChoices: { 'elemental-focus-energy': 'fire' } }],
+      ['rule choices that are a list', { ruleChoices: ['fire'] }],
       ['a cast flag that is not a boolean', { spells: { favorites: [], classes: { w: { prepared: [{ slotLevel: 1, spellId: 's', slot: 'regular', cast: 'yes' }], saved: [] } } } }],
     ])('keeps a record with %s for recovery', async (_name, extra) => {
       const { make, indexedDB } = setup();

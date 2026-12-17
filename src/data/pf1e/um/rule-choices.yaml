@@ -1,0 +1,21 @@
+kind: rule-choices
+entries:
+  - id: spell-specialization-spell
+    name: "Spell"
+    source: { kind: "feat", id: "spell-specialization" }
+    pool: { kind: "spell", castable: true, focused: true }
+    effects:
+      - { kind: "spell-modifier", stat: "caster-level", value: 2, spells: ["chosen"] }
+  - id: prodigy-skills
+    name: "Skill"
+    source: { kind: "feat", id: "prodigy" }
+    count: 2
+    pool: { kind: "skill", groups: ["craft", "perform", "profession"] }
+    effects:
+      - { kind: "skill-modifier", skill: "chosen", value: 2, atTenRanks: 4 }
+  - id: favored-judgment-enemy
+    name: "Favored enemy"
+    source: { kind: "feat", id: "favored-judgment" }
+    pool: { kind: "grant", grant: "ranger-favored-enemy" }
+    effects:
+      - { kind: "feature-modifier", features: ["inquisitor-judgment"], note: "Judgment bonuses +1 against {chosen} creatures" }

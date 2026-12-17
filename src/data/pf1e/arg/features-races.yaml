@@ -583,7 +583,7 @@ entries:
     source: { kind: race, raceId: duergar }
     summary: "Gain +4 racial CMD against bull rush or trip on solid ground."
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, vs: "against bull rush or trip while standing on solid ground" }
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, maneuvers: [bull-rush, trip], vs: "while standing on solid ground"}
   - id: duergar-enlarge-person
     name: "Enlarge person"
     source: { kind: race, raceId: duergar }
@@ -1193,7 +1193,7 @@ entries:
     source: { kind: option, optionIds: [arg-catfolk-nimble-faller], levelOf: [] }
     summary: "+1 CMD against trip. You always land on your feet when you fall, even if the damage from the fall is lethal. Apply it yourself."
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 1, vs: "against trip" }
+      - { kind: stat-modifier, stat: cmd, value: 1, maneuvers: [trip] }
   - id: arg-catfolk-scent
     name: "Scent"
     source: { kind: option, optionIds: [arg-catfolk-scent], levelOf: [] }
@@ -1416,7 +1416,7 @@ entries:
     name: "Heart of the Snows"
     source: { kind: option, optionIds: [arg-human-heart-of-the-snows], levelOf: [] }
     summary: "+2 racial Fortitude against cold climate, +2 racial CMD against trip, and +2 racial on checks and saves to avoid slipping or falling. Treat cold climate as one category less severe; apply that yourself."
-    effects: [{"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against cold climate"}, {"kind":"stat-modifier","stat":"cmd","value":2,"bonusType":"racial","vs":"against trip"}, {"kind":"skill-modifier","skill":"acrobatics","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}, {"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}]
+    effects: [{"kind":"stat-modifier","stat":"fort","value":2,"bonusType":"racial","vs":"against cold climate"}, {"kind":"stat-modifier","stat":"cmd","value":2,"bonusType":"racial","maneuvers":["trip"]}, {"kind":"skill-modifier","skill":"acrobatics","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}, {"kind":"skill-modifier","skill":"climb","value":2,"bonusType":"racial","vs":"to avoid slipping or falling on slippery surfaces"}]
   - id: arg-human-heart-of-the-sun
     name: "Heart of the Sun"
     source: { kind: option, optionIds: [arg-human-heart-of-the-sun], levelOf: [] }
@@ -1575,7 +1575,7 @@ entries:
     name: "Pit Boss"
     source: { kind: option, optionIds: [arg-hobgoblin-pit-boss], levelOf: [] }
     summary: "Proficient with the whip, and +1 racial CMB to disarm or trip with a whip."
-    effects: [{"kind":"proficiency","id":"whip"}, {"kind":"stat-modifier","stat":"cmb","value":1,"bonusType":"racial","vs":"to disarm or trip with a whip"}]
+    effects: [{"kind":"proficiency","id":"whip"}, {"kind":"stat-modifier","stat":"cmb","value":1,"bonusType":"racial","maneuvers":["disarm","trip"],"vs":"with a whip"}]
   - id: arg-hobgoblin-scarred
     name: "Scarred"
     source: { kind: option, optionIds: [arg-hobgoblin-scarred], levelOf: [] }
@@ -1618,7 +1618,9 @@ entries:
     name: "Fire-Starter"
     source: { kind: option, optionIds: [arg-ifrit-fire-starter], levelOf: [] }
     summary: "After you first ignite a creature, gain +1 morale to your next attack, skill or ability check, or save made by the end of the next round. Apply it yourself."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: morale, vs: for one roll after you ignite a creature }
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: morale, vs: for one roll after you ignite a creature }
   - id: arg-ifrit-forge-hardened
     name: "Forge-Hardened"
     source: { kind: option, optionIds: [arg-ifrit-forge-hardened], levelOf: [] }
@@ -2011,7 +2013,7 @@ entries:
     name: "Whitecape"
     source: { kind: option, optionIds: [arg-vanara-whitecape], levelOf: [] }
     summary: "+4 racial CMD against bull rush or trip."
-    effects: [{"kind":"stat-modifier","stat":"cmd","value":4,"bonusType":"racial","vs":"against bull rush or trip"}]
+    effects: [{"kind":"stat-modifier","stat":"cmd","value":4,"bonusType":"racial","maneuvers":["bull-rush","trip"]}]
   - id: arg-vishkanya-sensual
     name: "Sensual"
     source: { kind: option, optionIds: [arg-vishkanya-sensual], levelOf: [] }

@@ -22,7 +22,7 @@ import type { CombatProps } from './useCombat';
 import { signed, useTable } from './useTable';
 import { useTableUndo } from './useTableUndo';
 import { isExtractCaster } from '../engine/extracts';
-import { concentrationFor, situationalSpellLines, spellNumbers, spellResistanceFor } from '../engine/spell-modifiers';
+import { casterLevelFor, concentrationFor, situationalSpellLines, spellNumbers, spellResistanceFor } from '../engine/spell-modifiers';
 
 const props = defineProps<CombatProps>();
 const { state } = useTable(props);
@@ -123,8 +123,8 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const orisons = prepares
     ? available.filter(({ spell }) => spell.slotLevel === 0).map(({ spell }) => ({ id: spell.spellId, name: spellName(spell.spellId) }))
     : unique(known.filter((spell) => casting.slots[0]?.atWill && spellLevelFor(spell, entry.id, casting) === 0)).map(({ id, name }) => ({ id, name: sentence(name) }));
-  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentrationFor(mods.value, entry.id, cl, modifier),
-    resistance: spellResistanceFor(mods.value, entry.id, cl), situational: situationalSpellLines(mods.value, entry.id) }];
+  return [{ id: entry.id, name: entry.name, prepares, cl, modifier, levels, orisons, patronNotes: casting.patronNotes, conc: concentrationFor(mods.value, entry.id, casterLevelFor(mods.value, entry.id, cl), modifier),
+    resistance: spellResistanceFor(mods.value, entry.id, casterLevelFor(mods.value, entry.id, cl)), situational: situationalSpellLines(mods.value, entry.id) }];
 }));
 const touchLine = computed(() => `Melee touch ${signed(props.combat.stats.melee)} · Ranged touch ${signed(props.combat.stats.ranged)}`);
 const casterLine = ({ conc, resistance }: { conc: { value: number; defensive?: number }; resistance?: number }) =>

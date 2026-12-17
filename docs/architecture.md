@@ -32,7 +32,7 @@ Spell save DCs and caster levels are worked out per spell (`spell-modifiers.ts`)
 
 ## Storage
 
-Characters live in IndexedDB, per origin (`src/storage/character-storage.ts`). A record stores the `sourceVersions` it was created with (`manifest.id` to `manifest.version`). A record is kept only if each recorded source version equals the current manifest version, or the source no longer exists. A version bump without a migration makes existing characters fail to load.
+Characters live in IndexedDB, per origin (`src/storage/character-storage.ts`). A record stores the `sourceVersions` it was created with (`manifest.id` to `manifest.version`). A record is kept only if each recorded source version equals the current manifest version, or the source no longer exists. A version bump without a migration makes existing characters fail to load. The optional `ruleChoices` field holds the picks that feats, traits and favored class options ask for, by rule choice id; it needs no schema version.
 
 ## Sync
 

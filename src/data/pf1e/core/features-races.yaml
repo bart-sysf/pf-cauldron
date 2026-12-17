@@ -42,7 +42,7 @@ entries:
     source: { kind: race, raceId: dwarf }
     summary: "Hard to knock down while standing on the ground."
     effects:
-      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, vs: against bull rush or trip while standing on the ground }
+      - { kind: stat-modifier, stat: cmd, value: 4, bonusType: racial, maneuvers: [bull-rush, trip], vs: "while standing on the ground"}
   - id: dwarf-stonecunning
     name: Stonecunning
     source: { kind: race, raceId: dwarf }
