@@ -23,6 +23,8 @@ export interface RuleChoiceSlot {
   reason?: 'unavailable' | 'duplicate';
   /** Empty, and every option is used by another slot. */
   full?: true;
+  /** What the player does by hand for the picked option, such as `Apply the proficiency yourself.` */
+  note?: string;
 }
 export interface RuleChoiceOption { id: string; name: string; detail?: string }
 export interface RuleChoiceView {
@@ -86,7 +88,7 @@ function classSpellOptions(input: Input, pool: Extract<RulePool, { kind: 'spell'
 function poolOptions(input: Input, pool: RulePool): { options: RuleChoiceOption[]; empty?: string } {
   const { catalog, context, state } = input;
   switch (pool.kind) {
-    case 'options': return { options: pool.options.map(({ id, name }) => ({ id, name })) };
+    case 'options': return { options: pool.options.map(({ id, name, note }) => ({ id, name, ...(note ? { detail: note } : {}) })) };
     case 'energy': return { options: energies.map((id) => ({ id, name: capital(id) })) };
     case 'maneuver': return { options: Object.entries(maneuverNames).map(([id, name]) => ({ id, name: capital(name) })) };
     case 'shield': return { options: shields.map(([type, name]) => ({ id: `equipment-shield-${type}`, name })) };
@@ -167,7 +169,8 @@ export function ruleChoiceViews(catalog: Catalog, choices: CharacterChoices, con
       const otherView = other && build(other);
       const valid = new Set(otherView?.slots.filter(({ value, reason }) => value && !reason).map(({ value }) => value));
       options = options.filter(({ id }) => valid.has(id));
-      empty = options.length ? undefined : `Choose for ${otherView?.sourceName ?? other?.name ?? 'the other feat'} first.`;
+      const otherName = otherView?.sourceName ?? (other?.source.kind === 'feat' ? catalog.feats : catalog.features).find(({ id }) => id === other?.source.id)?.name ?? other?.name;
+      empty = options.length ? undefined : `Choose for ${otherName ?? 'the other feat'} first.`;
     }
     const total = source.option ? favoredSteps(source.option, input.favored.get(choice.source.id) ?? 0) : 0;
     const count = choice.slotPer
@@ -183,6 +186,10 @@ export function ruleChoiceViews(catalog: Catalog, choices: CharacterChoices, con
       };
       const option = options.find(({ id }) => id === value);
       if (value && option) slot.text = option.name;
+      if (value && option && choice.pool.kind === 'options') {
+        const note = choice.pool.options.find(({ id }) => id === value)?.note;
+        if (note) slot.note = note;
+      }
       if (value && !option) slot.reason = 'unavailable';
       else if (value && slots.some((earlier) => earlier.value === value && !earlier.reason)) slot.reason = 'duplicate';
       slots.push(slot);

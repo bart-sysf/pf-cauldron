@@ -331,3 +331,40 @@ describe('sources', () => {
     expect(view(knack(['apg', 'uca']), 'magical-knack-class')).toBeUndefined();
   });
 });
+
+describe('notes, Prodigy and Favored Defense', () => {
+  it('shows what to apply by hand for an option without effects', () => {
+    const druid = base({
+      raceId: 'human', classId: 'druid', favoredClassIds: ['druid'], alignment: 'Neutral', baseScores: { str: 14, dex: 12, con: 12, int: 10, wis: 14, cha: 10 },
+      picks: { 'human-adjustment': ['racial-str'] },
+      advancement: [level('druid'), level('druid'), level('druid'), level('druid', { picks: { 'level-feat:character:5': ['aspect-of-the-beast'] } })],
+      ruleChoices: { 'aspect-of-the-beast-manifestation': ['leap'] },
+    });
+    expect(view(druid, 'aspect-of-the-beast-manifestation')!.slots[0]).toMatchObject({ text: "Predator's Leap", note: 'Running jumps need no 10-foot run.' });
+  });
+  it('counts Prodigy at +2, and +4 with 10 ranks, and asks for two skills per copy', () => {
+    const bard = (ranks: Record<string, number>, copies: number, ruleChoices: Record<string, string[]>) => base({
+      raceId: 'human', classId: 'bard', favoredClassIds: ['bard'], alignment: 'Neutral', baseScores: { str: 10, dex: 12, con: 12, int: 10, wis: 10, cha: 16 },
+      picks: { 'human-adjustment': ['racial-cha'], 'level-one': ['prodigy'], ...(copies > 1 ? { 'human-bonus': ['prodigy'] } : {}) },
+      skillRanks: ranks, ruleChoices,
+    });
+    expect(view(bard({}, 2, {}), 'prodigy-skills')!.slots).toHaveLength(4);
+    expect(view(bard({}, 1, {}), 'prodigy-skills')!.slots).toHaveLength(2);
+    const skill = (choices: CharacterChoices, id: string) => run(choices).result.skills.find((entry) => entry.id === id)!;
+    const one = bard({ 'craft-alchemy': 1 }, 1, { 'prodigy-skills': ['craft-alchemy', 'perform-sing'] });
+    const plain = bard({ 'craft-alchemy': 1 }, 1, {});
+    expect(skill(one, 'craft-alchemy').total).toBe(skill(plain, 'craft-alchemy').total! + 2);
+  });
+  it('adds half the favored enemy bonus against the picked enemy', () => {
+    const ranger = (ruleChoices?: Record<string, string[]>) => base({
+      raceId: 'human', classId: 'ranger', favoredClassIds: ['ranger'], baseScores: { str: 14, dex: 14, con: 12, int: 10, wis: 14, cha: 10 },
+      picks: { 'human-adjustment': ['racial-dex'], 'level-one': ['favored-defense'], 'ranger-favored-enemy:ranger:1': ['ranger-favored-enemy-undead'] },
+      advancement: [level('ranger'), level('ranger'), level('ranger'), level('ranger', { picks: {
+        'ranger-favored-enemy:ranger:5': ['ranger-favored-enemy-aberration'], 'ranger-favored-enemy-increase:ranger:5': ['ranger-favored-enemy-increase-undead'] } })],
+      ...(ruleChoices ? { ruleChoices } : {}),
+    });
+    const lines = run(ranger({ 'favored-defense-enemy': ['ranger-favored-enemy-undead'] })).result.conditionals;
+    expect(lines).toContainEqual(expect.objectContaining({ target: 'cmd', vs: 'against undead creatures', value: 2 }));
+    expect(lines).toContainEqual(expect.objectContaining({ target: 'ac', vs: 'against undead creatures', value: 2 }));
+  });
+});
