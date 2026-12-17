@@ -23,6 +23,10 @@ import { signed } from './useTable';
 import { useTableUndo } from './useTableUndo';
 import { ids } from './useInventory';
 import { isExtractCaster } from '../engine/extracts';
+import { addAffliction } from '../engine/afflictions';
+import { emptySession } from '../engine/character';
+import { harvest, hasPoisonUse } from '../engine/poisons';
+import HarvestPoisonDialog from './HarvestPoisonDialog.vue';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -50,6 +54,31 @@ function run(outcome: CraftOutcome): boolean {
   const next = outcome.choices;
   apply({ inventory: next.inventory, session: next.session, spells: next.spells, crafting: next.crafting }, outcome.message);
   return true;
+}
+
+// Harvesting poison adds the doses to the inventory; an exposure goes to Afflictions at the table.
+const harvestDialog = ref<InstanceType<typeof HarvestPoisonDialog>>();
+const poisonUse = computed(() => hasPoisonUse(props.result.progression.ownedFeatureIds));
+const itemName = (itemId: string) => props.catalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
+function takeHarvest(itemId: string, doses: number) {
+  error.value = '';
+  if (!inventory.value) return;
+  const outcome = harvest(inventory.value, props.catalog, itemId, doses, ids());
+  if (!outcome.ok) {
+    error.value = outcome.message;
+    return;
+  }
+  apply({ inventory: outcome.inventory }, `Harvested ${doses} ${doses === 1 ? 'dose' : 'doses'} of ${itemName(itemId)}`);
+}
+function addExposure(itemId: string, doses: number, saves?: number) {
+  error.value = '';
+  const before = props.choices.session ?? emptySession();
+  const next = addAffliction(before, props.catalog, { itemId, doses, ...(saves ? { saves } : {}) }, ids().id);
+  if (next === before) {
+    error.value = `${itemName(itemId)} could not be added to Afflictions.`;
+    return;
+  }
+  apply({ session: next }, `${itemName(itemId)} added to Afflictions at the table`);
 }
 
 const formLabels: Record<CraftForm, string> = { potion: 'Potion (Brew Potion)', scroll: 'Scroll (Scribe Scroll)', wand: 'Wand (Craft Wand)' };
@@ -464,6 +493,14 @@ const when = (at: string) => new Date(at).toLocaleDateString();
     <p v-if="brokenGuns.length && !hasKit" class="section-note craft-reason">{{ kitMessage }}</p>
   </section>
 
+  <section v-if="inventory" class="form-section equipment-block" aria-labelledby="craft-harvest-heading">
+    <h2 id="craft-harvest-heading">Harvest poison</h2>
+    <p class="section-note">Take doses from a dead creature, a hazard or a living creature. They stay potent for 24 hours; Preserve them on the <a :href="inventoryHref">Inventory page</a>.</p>
+    <div class="equipment-actions">
+      <button id="craft-harvest" type="button" class="button button-secondary" @click="harvestDialog?.open()">Harvest poison</button>
+    </div>
+  </section>
+
   <section v-if="history.length" class="form-section equipment-block craft-history" aria-labelledby="craft-history-heading">
     <h2 id="craft-history-heading">Finished projects</h2>
     <ul class="equipment-list">
@@ -471,6 +508,8 @@ const when = (at: string) => new Date(at).toLocaleDateString();
     </ul>
   </section>
 
+  <HarvestPoisonDialog ref="harvestDialog" :catalog="catalog" :poison-use="poisonUse" :improved="result.progression.ownedFeatIds.has('improved-natural-poison-harvester')"
+    @harvest="takeHarvest" @exposed="addExposure" />
   <SheetDialog v-if="confirming && project" title="Abandon project" label-id="craft-abandon-title" @close="confirming = false">
     <div class="sheet-form">
       <p>Abandon {{ label }}? The materials ({{ materialsPaid }}) are lost.</p>

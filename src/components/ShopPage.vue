@@ -23,6 +23,7 @@ import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { ids, slotNames, useInventory } from './useInventory';
 import { characterHref } from '../engine/character-sections';
 import { materialHint, materialHintText } from '../engine/material-hint';
+import { shopSpecs } from '../engine/shop-specs';
 
 const props = defineProps<{
   catalog: Catalog;
@@ -103,23 +104,39 @@ function takeService(service: Service) {
 
 const itemsByCategory = computed(() => props.catalog.items.filter((item) => categoryOf(item) === category.value)
   .sort((a, b) => a.name.localeCompare(b.name)));
+/** Shop filters are page state: Proficient starts on, Affordable off. */
+const proficientOnly = ref(true);
+const affordableOnly = ref(false);
+// Affordable counts only the balance, so Loot mode and Affordable exclude each other.
+watch(affordableOnly, (on) => { if (on) looting.value = false; });
+watch(looting, (on) => { if (on) affordableOnly.value = false; });
+/** Within the balance, ignoring Allow debt. Potions, scrolls, wands and antivenom are priced in their dialog, so they stay. */
+const affordable = (item: Item) => item.type === 'spell-item' || (item.type === 'gear' && item.antivenom === true)
+  || (!item.lootOnly && costOf(item) <= balance.value);
 const matchingItems = computed(() =>
-  fuzzyFilter(query.value ? props.catalog.items : itemsByCategory.value, query.value, (item) => item.name));
+  fuzzyFilter(query.value ? props.catalog.items : itemsByCategory.value, query.value, (item) => item.name)
+    .filter(({ item }) => (!proficientOnly.value || !notProficient(item)) && (!affordableOnly.value || affordable(item))));
 const itemsPerPage = 40;
 const itemPage = ref(0);
-watch([query, category, () => props.catalog.items], () => { itemPage.value = 0; });
+watch([query, category, () => props.catalog.items, proficientOnly, affordableOnly], () => { itemPage.value = 0; });
+/** The pager under the list also brings the top of the new page into view. */
+function turnPageBelow(step: 1 | -1) {
+  itemPage.value += step;
+  document.getElementById('shop-item-pager')?.scrollIntoView({ block: 'start' });
+}
 const firstItem = computed(() => itemPage.value * itemsPerPage);
 const lastItem = computed(() => Math.min(firstItem.value + itemsPerPage, matchingItems.value.length));
 const shopRows = computed(() =>
   matchingItems.value.slice(firstItem.value, lastItem.value).map(({ item, match }) => ({
-    item, parts: highlightParts(item.name, match.indices),
+    item, parts: highlightParts(item.name, match.indices), specs: shopSpecs(item, size.value),
     source: props.catalog.sourceIdByKind.items?.[item.id] !== 'core' || props.catalog.reprintedIn.items?.[item.id]
       ? props.catalog.sourceByKind.items?.[item.id] : undefined,
   })));
 const sortedServices = computed(() => [...props.catalog.services].sort((a, b) => a.name.localeCompare(b.name)));
 const serviceRows = computed(() => {
   if (!query.value && category.value !== 'service') return [];
-  return fuzzyFilter(sortedServices.value, query.value, (service) => service.name).map(({ item: service, match }) => ({
+  return fuzzyFilter(sortedServices.value, query.value, (service) => service.name)
+    .filter(({ item: service }) => !affordableOnly.value || service.spellcasting || service.price <= balance.value).map(({ item: service, match }) => ({
     service, parts: highlightParts(service.name, match.indices),
   }));
 });
@@ -290,6 +307,12 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
           :aria-pressed="category === entry.id" @click="category = entry.id">{{ entry.label }}</button>
       </div>
       <p v-if="materialNote" class="section-note shop-material-hint" data-testid="shop-material-hint">{{ materialNote }}</p>
+      <div class="shop-filters" role="group" aria-label="Item filters">
+        <label class="switch-row"><input id="shop-proficient" v-model="proficientOnly" type="checkbox" role="switch" />
+          <span><strong>Proficient</strong><small class="section-note">Only items you can use well</small></span></label>
+        <label class="switch-row"><input id="shop-affordable" v-model="affordableOnly" type="checkbox" role="switch" />
+          <span><strong>Affordable</strong><small class="section-note">Only what your balance pays for</small></span></label>
+      </div>
       <p v-if="!matchingItems.length && !serviceRows.length" class="section-note">{{ category === 'service' && !query ? 'No services available.' : 'No matching items.' }}</p>
       <nav v-if="matchingItems.length > itemsPerPage" id="shop-item-pager" class="equipment-actions" aria-label="Item result pages">
         <button id="shop-previous-page" type="button" class="button button-secondary" aria-controls="shop-results"
@@ -299,7 +322,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
           :disabled="lastItem >= matchingItems.length" @click="itemPage++">Next</button>
       </nav>
       <ul id="shop-results" class="equipment-list shop-list">
-        <li v-for="{ item, parts, source } in shopRows" :key="item.id" class="inventory-row">
+        <li v-for="{ item, parts, source, specs } in shopRows" :key="item.id" class="inventory-row">
           <div class="equipment-name">
             <strong><template v-for="(part, index) in parts" :key="index"><mark v-if="part.mark">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
             <span v-if="item.type === 'spell-item'" class="section-note">Priced from the spell and caster level<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
@@ -307,6 +330,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <span v-else-if="item.lootOnly" class="section-note">No market price · {{ unitWeight(item, size) }} lb<span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
             <span v-else class="section-note">{{ isFree(item) ? 'Free (house rule)' : formatCoins(priceOf(item)) }} · {{ unitWeight(item, size) }} lb<template v-if="item.bundle"> each</template>
               <span v-if="notProficient(item)" class="equipment-tag equipment-tag-inline">Not proficient</span><span v-if="owned.get(item.id)" class="equipment-tag equipment-tag-inline">Owned {{ owned.get(item.id) }}</span></span>
+            <span v-if="specs" class="section-note" data-testid="shop-specs">{{ specs }}</span>
             <span v-if="item.type === 'gear' && item.poison" class="section-note poison-line">{{ poisonLine(item) }}</span>
             <span v-if="item.type === 'gear' && item.container?.volume" class="section-note">Holds {{ item.container.volume }}</span>
             <span v-if="item.type === 'wondrous'" class="section-note">{{ [`${slotNames[item.slot]} slot`, effectSummary(item)].filter(Boolean).join(' · ') }}</span>
@@ -378,6 +402,13 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
           </div>
         </li>
       </ul>
+      <nav v-if="matchingItems.length > itemsPerPage" class="equipment-actions shop-pager-bottom" aria-label="Item result pages, below the list">
+        <button id="shop-previous-page-bottom" type="button" class="button button-secondary" aria-controls="shop-results"
+          :disabled="itemPage === 0" @click="turnPageBelow(-1)">Previous</button>
+        <span class="section-note">{{ firstItem + 1 }}–{{ lastItem }} of {{ matchingItems.length }} items</span>
+        <button id="shop-next-page-bottom" type="button" class="button button-secondary" aria-controls="shop-results"
+          :disabled="lastItem >= matchingItems.length" @click="turnPageBelow(1)">Next</button>
+      </nav>
     </section>
 
     <aside class="equipment-side" aria-label="Gold and gear">
