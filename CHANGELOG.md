@@ -1,3 +1,14 @@
+# [1.78.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.77.0...v1.78.0) (2026-12-18)
+
+
+### Features
+
+* add double-slots, armor adjustment feature and floor, and the age flag ([a25a399](https://github.com/bart-sysf/pf-cauldron/commit/a25a399f6e48c7d6f12a0dbe67fe181701d7800a))
+* add schema and loader checks for item weapon numbers ([4afeb2a](https://github.com/bart-sysf/pf-cauldron/commit/4afeb2ae13edfc84b17b3993cada0e62229cc2a3))
+* add the item spell and armor numbers data ([baad863](https://github.com/bart-sysf/pf-cauldron/commit/baad863dc8d937bc573da369221862b0853dda7d))
+* add the weapon property and item numbers data ([a4efef8](https://github.com/bart-sysf/pf-cauldron/commit/a4efef896630bd4b4dfb43f7c9bc8becd28052bf))
+* apply weapon property effects, size up, furious, defending and strike enhancement ([91c630c](https://github.com/bart-sysf/pf-cauldron/commit/91c630c846916d6aaacee7565351a6700d1779e1))
+
 # [1.77.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.76.0...v1.77.0) (2026-12-18)
 
 
