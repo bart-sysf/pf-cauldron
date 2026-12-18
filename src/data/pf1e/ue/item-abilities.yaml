@@ -41,11 +41,16 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+2 CMD against disarm and sunder of this weapon; after a failed attempt, try the same maneuver back without provoking."
+    effects:
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm, sunder], value: 2, vs: "against disarming or sundering this weapon" }
+    weapon: { tag: "After a failed disarm or sunder against it: try the same maneuver back without provoking" }
   - id: courageous
     name: "Courageous"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Morale bonus on saves against fear equal to its enhancement bonus; other morale bonuses increase by half that (minimum 1)."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { enhancement: {} }, bonusType: morale, vs: "against fear" }
   - id: cruel
     name: "Cruel"
     appliesTo: [melee, ranged, ammunition]
@@ -56,6 +61,7 @@ entries:
     appliesTo: [melee, ranged, ammunition]
     price: { bonus: 1 }
     note: "+2 to confirm critical hits with 5 ranks in the Knowledge skill for the target's creature type."
+    weapon: { tag: "+2 to confirm critical hits with 5 ranks in the Knowledge skill for the target's type" }
   - id: deadly
     name: "Deadly"
     appliesTo: [melee]
@@ -73,21 +79,43 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Its enhancement bonus is +2 higher while you rage. Rage power skill bonuses apply while it is in hand."
+    weapon: { enhancementWhen: { state: rage, value: 2 }, tag: "Rage power skill bonuses apply while it is in hand" }
   - id: grayflame
     name: "Grayflame"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Channel energy through it as a swift action: +1 enhancement and +1d6 damage for 1 round per channel die."
+    weapon: { tag: "Channel energy through it (swift): +1 enhancement and +1d6 damage for 1 round per channel die" }
   - id: grounding
     name: "Grounding"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+1d6 damage against air creatures. +2 competence on saves against air and electricity effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "against air and electricity effects" }
+    weapon: { tag: "+1d6 damage against air creatures" }
   - id: guardian
     name: "Guardian"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "At the start of your turn, move some or all of its enhancement bonus to your saving throws."
+    weapon: { transfer: true }
+    activations:
+      - id: transfer
+        name: "Move enhancement to saves"
+        action: { kind: free }
+        placement: wielded
+        rules: "Move the weapon's enhancement bonus from attack and damage to saving throws. Cauldron moves all of it."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Guardian: enhancement to saves"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: saves, value: { enhancement: {} } }
   - id: heartseeker
     name: "Heartseeker"
     appliesTo: [melee]
@@ -98,6 +126,9 @@ entries:
     appliesTo: [melee, ranged]
     price: { bonus: 1 }
     note: "Enhancement bonus on Survival to track creatures it damaged today; +1d6 damage to creatures you tracked today."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: { enhancement: {} }, bonusType: enhancement, vs: "to track creatures it damaged today" }
+    weapon: { tag: "+1d6 damage against creatures you tracked today" }
   - id: jurist
     name: "Jurist"
     appliesTo: [melee, ranged]
@@ -123,11 +154,17 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+1d6 damage against earth creatures. +2 competence on saves against acid and earth effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "against acid and earth effects" }
+    weapon: { tag: "+1d6 damage against earth creatures" }
   - id: ominous
     name: "Ominous"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Adds its enhancement bonus on Intimidate. A critical hit shakes the target for 1 minute (Will DC 13)."
+    effects:
+      - { kind: skill-modifier, skill: intimidate, value: { enhancement: {} } }
+    weapon: { tag: "Critical hit: the target is shaken for 1 minute (Will DC 13)" }
   - id: planar
     name: "Planar"
     appliesTo: [melee, ranged, ammunition]
@@ -138,26 +175,40 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+1d6 damage against fire creatures. +2 competence on saves against fire effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "against fire effects" }
+    weapon: { tag: "+1d6 damage against fire creatures" }
   - id: seaborne
     name: "Seaborne"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Swim bonus of twice its enhancement bonus; no attack or damage penalties underwater."
+    effects:
+      - { kind: skill-modifier, skill: swim, value: { enhancement: { multiplier: 2 } } }
+    weapon: { tag: "No attack or damage penalties underwater" }
   - id: thawing
     name: "Thawing"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+1d6 damage against cold creatures. +2 competence on saves against ice effects."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: competence, vs: "against ice effects" }
+    weapon: { tag: "+1d6 damage against cold creatures" }
   - id: valiant
     name: "Valiant"
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "+1d6 damage against a cavalier's challenged foe; +2 to disarm or sunder its weapon, +4 CMD against its disarm and sunder."
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [disarm, sunder], value: 2, vs: "against your challenged foe's weapon" }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm, sunder], value: 4, vs: "against your challenged foe" }
+    weapon: { tag: "+1d6 damage against your challenged foe" }
   - id: advancing
     name: "Advancing"
     appliesTo: [melee]
     price: { bonus: 2 }
     note: "Once per round after damaging a creature, take a 5-ft. step as a swift action; –2 on attacks until your next turn."
+    weapon: { tag: "Once per round after damaging a creature: 5-ft. step as a swift action, −2 on attacks until your next turn" }
   - id: anchoring
     name: "Anchoring"
     appliesTo: [melee, ranged]
@@ -177,6 +228,10 @@ entries:
     appliesTo: [melee]
     price: { bonus: 2 }
     note: "Stays in hand even when you are panicked, stunned or unconscious. Adds its enhancement bonus to stabilize and to saves to end ongoing conditions."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { enhancement: {} }, vs: "to end ongoing conditions" }
+      - { kind: ability-check, ability: con, value: { enhancement: {} }, vs: "to stabilize" }
+    weapon: { tag: "Stays in hand when you are panicked, stunned or unconscious" }
   - id: dispelling-burst
     name: "Dispelling burst"
     appliesTo: [melee]
@@ -206,6 +261,9 @@ entries:
     price: { bonus: 2 }
     requires: { notLight: true }
     note: "Deals damage as one size category larger. Bull rush checks add its enhancement bonus."
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [bull-rush], value: { enhancement: {} } }
+    weapon: { sizeUp: true }
   - id: invigorating
     name: "Invigorating"
     appliesTo: [melee]
@@ -221,6 +279,9 @@ entries:
     appliesTo: [melee]
     price: { bonus: 2 }
     note: "Adds its enhancement bonus on saves against necromancy and to temporary hit points you receive."
+    effects:
+      - { kind: stat-modifier, stat: saves, value: { enhancement: {} }, vs: "against necromancy" }
+    weapon: { tag: "Adds its enhancement bonus to temporary hit points you receive" }
   - id: negating
     name: "Negating"
     appliesTo: [melee]
@@ -247,6 +308,9 @@ entries:
     price: { bonus: 3 }
     excludes: [anchoring]
     note: "+2 enhancement on reposition checks; a confirmed critical hit allows a free reposition attempt."
+    effects:
+      - { kind: stat-modifier, stat: cmb, maneuvers: [reposition], value: 2, bonusType: enhancement }
+    weapon: { tag: "Confirmed critical hit: free reposition attempt" }
   - id: spellstealing
     name: "Spellstealing"
     appliesTo: [melee]
@@ -263,6 +327,12 @@ entries:
     price: { gp: 14000 }
     requires: { finesse: true }
     note: "While drawn: +4 enhancement on initiative, +2 on disarm and feint checks, +2 CMD against disarm, +2 to the DC to feint you."
+    effects:
+      - { kind: stat-modifier, stat: initiative, value: 4, bonusType: enhancement }
+      - { kind: stat-modifier, stat: cmb, maneuvers: [disarm], value: 2 }
+      - { kind: skill-modifier, skill: bluff, value: 2, vs: "to feint" }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm], value: 2 }
+    weapon: { tag: "+2 to the DC to feint you" }
   - id: adaptive
     name: "Adaptive"
     appliesTo: [ranged]
@@ -379,6 +449,8 @@ entries:
     price: { bonus: 1 }
     choice: creature-type
     note: "Against a chosen creature type, its enhancement bonus is 2 higher and it gives DR 2/—."
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 2, vs: "against {type} (also DR 2/—)" }
   - id: grinding
     name: "Grinding"
     appliesTo: [armor, shield]
@@ -405,6 +477,8 @@ entries:
     appliesTo: [armor]
     price: { bonus: 1 }
     note: "Reduces bleed damage and drain by its enhancement bonus; adds it on Constitution checks to stabilize."
+    effects:
+      - { kind: ability-check, ability: con, value: { enhancement: {} }, vs: "to stabilize" }
   - id: warding
     name: "Warding"
     appliesTo: [armor]
@@ -451,6 +525,27 @@ entries:
     appliesTo: [armor]
     price: { gp: 5000 }
     note: "Its armor check penalty doesn't apply to Stealth. Once per day, add its enhancement bonus on Stealth for 1 minute."
+    effects:
+      - { kind: armor-adjustment, ignorePenalty: armor, skill: stealth }
+    activationResources:
+      sneak: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: sneak
+        name: "Creep"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: sneak, amount: 1 }
+        rules: "Once per day, add the armor's enhancement bonus on Stealth checks for 1 minute."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Creeping"
+                duration: { kind: rounds, rounds: 10 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: stealth, value: { enhancement: {} } }
   - id: rallying
     name: "Rallying"
     appliesTo: [armor, shield]

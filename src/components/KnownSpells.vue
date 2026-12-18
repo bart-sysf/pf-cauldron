@@ -6,7 +6,7 @@ import type { Catalog, Spell } from '../catalog/types';
 import type { Inventory } from '../engine/character';
 import { componentLine } from '../engine/spell-components';
 import { dcModifier, type PrepContext } from '../engine/spell-preparation';
-import { spellLevelFor } from '../engine/spell-progression';
+import { regularSlots, spellLevelFor } from '../engine/spell-progression';
 import { icons } from '../icons';
 import type { SpellsApi } from './useSpells';
 
@@ -32,7 +32,7 @@ const levels = computed(() => ctx.value.casting.slots.filter((slot) => slot.acce
   const classId = ctx.value.characterClass.id;
   const known = [...new Map([...ctx.value.casting.granted, ...ctx.value.casting.learned].map((spell) => [spell.id, spell])).values()]
     .filter((spell: Spell) => spellLevelFor(spell, classId, ctx.value.casting) === slot.level).sort((a, b) => a.name.localeCompare(b.name));
-  const perDay = slot.atWill ? 'at will' : `${(slot.base ?? 0) + slot.bonus} per day${slot.bonus ? ` (${slot.base ?? 0} + ${slot.bonus} ${abbreviation.value})` : ''}`;
+  const perDay = slot.atWill ? 'at will' : `${regularSlots(slot)} per day${slot.bonus ? ` (${(slot.base ?? 0) + (slot.item ?? 0)} + ${slot.bonus} ${abbreviation.value})` : ''}`;
   return { level: slot.level, known, perDay, dc: modifier.value === null ? null : 10 + slot.level + modifier.value };
 }));
 </script>

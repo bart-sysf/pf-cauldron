@@ -3,7 +3,8 @@ import type {
   ItemActivation, Shield,
 } from '../catalog/types';
 import { emptySession, type ActivationRecord, type CharacterChoices, type Inventory, type InventoryEntry, type TableSession } from './character';
-import { abilitySource, customName, fixedOf, wielderVariant, type Wielder } from './customization';
+import { abilitySource, customName, endsOf, fixedOf, forWielder, withEnhancement, wielderVariant, type Wielder } from './customization';
+import type { TransferredEnhancement } from './equipment';
 import { allowedGrips, handsTaken, removeEntry, use, type Ids } from './inventory';
 import { rechargeLevel, staffCasting, type casterClasses } from './staves';
 
@@ -57,6 +58,30 @@ export function powersOf(catalog: Catalog, entry: InventoryEntry, wielder?: Wiel
   }
   return refs;
 }
+/** The enhancement bonus and the end of the weapon, armor or shield end that holds a property. */
+export function propertyEnd(catalog: Catalog, entry: InventoryEntry, propertyId: string | undefined, wielder?: Wielder): { enhancement: number; end: 0 | 1 } | undefined {
+  const item = catalog.items.find(({ id }) => id === entry.itemId);
+  if (!item || !propertyId) return undefined;
+  const ends = endsOf(catalog, forWielder(item, entry, wielder), item);
+  const end = ends.findIndex(({ abilities }) => abilities.some(({ id }) => id === propertyId));
+  return end < 0 ? undefined : { enhancement: ends[end]!.enhancement, end: end as 0 | 1 };
+}
+
+/** What active Defending and Guardian records took off each weapon's lines, by entry key. */
+export function transferredEnhancements(catalog: Catalog, choices: CharacterChoices): Map<string, TransferredEnhancement> {
+  const result = new Map<string, TransferredEnhancement>();
+  for (const record of choices.session?.itemActivations ?? []) {
+    if (record.kind !== 'active' || !record.propertyId) continue;
+    const property = catalog.itemAbilities.find(({ id }) => id === record.propertyId);
+    const value = record.sheet?.[0] && 'value' in record.sheet[0] ? record.sheet[0].value : undefined;
+    const entry = choices.inventory?.entries.find(({ key }) => key === record.entryKey);
+    const end = entry && propertyEnd(catalog, entry, record.propertyId, choicesWielder(choices));
+    if (!property?.weapon?.transfer || typeof value !== 'number' || !end) continue;
+    result.set(record.entryKey, { value, label: `${property.name} (moved)`, end: end.end });
+  }
+  return result;
+}
+
 export const allPowers = (catalog: Catalog, inventory: Inventory | undefined, wielder?: Wielder) =>
   (inventory?.entries ?? []).flatMap((entry) => powersOf(catalog, entry, wielder));
 
@@ -284,13 +309,13 @@ export interface ActivateRequest {
 const eventKeyOf = (entryKey: string, propertyId: string | undefined, power: string) => powerId(entryKey, propertyId, power);
 
 function recordFor(ref: PowerRef, outcome: ActivationOutcome, effect: ActivationEffect, session: TableSession, key: string,
-  extra: { roll?: number; name?: string; casterLevel?: number; chargesLeft?: number }): ActivationRecord | undefined {
+  extra: { roll?: number; name?: string; casterLevel?: number; chargesLeft?: number; enhancement?: number }): ActivationRecord | undefined {
   const { entry, propertyId, activation } = ref;
   const { duration } = effect;
   const base = {
     key, kind: 'active' as const, itemId: entry.itemId, entryKey: entry.key, ...(propertyId ? { propertyId } : {}), power: activation.id, outcome: outcome.id,
     label: effect.label ?? `${ref.ownerName}: ${activation.name}`, ...(effect.condition ? { condition: effect.condition } : {}),
-    ...(effect.sheet ? { sheet: effect.sheet } : {}), ...(effect.suspends ? { suspends: effect.suspends } : {}), ...(effect.target === 'target' ? { target: { key, name: extra.name ?? effect.label ?? 'Target' } } : {}),
+    ...(effect.sheet ? { sheet: effect.sheet.map((entry) => withEnhancement(entry, extra.enhancement ?? 0) as CharacterEffect) } : {}), ...(effect.suspends ? { suspends: effect.suspends } : {}), ...(effect.target === 'target' ? { target: { key, name: extra.name ?? effect.label ?? 'Target' } } : {}),
     clock: effect.clock, expiry: effect.expiry, duration,
   };
   switch (duration.kind) {
@@ -382,7 +407,9 @@ export function activate(catalog: Catalog, choices: CharacterChoices, request: A
     const name = effect.target === 'target' ? names[targetIndex++]?.trim().slice(0, 40) || undefined : undefined;
     const resource = effect.duration.kind === 'charges-left' ? effect.duration.resource : undefined;
     const chargesLeft = resource ? balanceOf(entry, request.propertyId, ref.resources, resource) - (needs.get(resource) ?? 0) : undefined;
-    return recordFor(ref, outcome, effect, session, `${ids.key}:${index}`, { roll, name, chargesLeft, casterLevel: request.casterLevel });
+    return recordFor(ref, outcome, effect, session, `${ids.key}:${index}`, {
+      roll, name, chargesLeft, casterLevel: request.casterLevel, enhancement: propertyEnd(catalog, entry, request.propertyId, choicesWielder(choices))?.enhancement,
+    });
   }).filter((record) => record !== undefined);
   const cooldownRecord: ActivationRecord[] = activation.cooldown ? [{
     key: `${ids.key}:cooldown`, kind: 'cooldown', itemId: entry.itemId, entryKey: entry.key, ...(request.propertyId ? { propertyId: request.propertyId } : {}),

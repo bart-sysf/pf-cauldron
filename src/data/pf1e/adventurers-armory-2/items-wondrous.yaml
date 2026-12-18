@@ -7,7 +7,9 @@ entries:
     slot: hands
     price: 400000
     weight: 1
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: enhancement, vs: "with improvised weapons" }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: enhancement, vs: "with improvised weapons" }
     note: "+1 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
   - id: gloves-of-improvised-might-2
     name: "Gloves of improvised might +2"
@@ -15,7 +17,9 @@ entries:
     slot: hands
     price: 1600000
     weight: 1
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: enhancement, vs: "with improvised weapons" }
+      - { kind: stat-modifier, stat: damage, value: 2, bonusType: enhancement, vs: "with improvised weapons" }
     note: "+2 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
   - id: gloves-of-improvised-might-3
     name: "Gloves of improvised might +3"
@@ -23,7 +27,9 @@ entries:
     slot: hands
     price: 3600000
     weight: 1
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 3, bonusType: enhancement, vs: "with improvised weapons" }
+      - { kind: stat-modifier, stat: damage, value: 3, bonusType: enhancement, vs: "with improvised weapons" }
     note: "+3 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
   - id: gloves-of-improvised-might-4
     name: "Gloves of improvised might +4"
@@ -31,7 +37,9 @@ entries:
     slot: hands
     price: 6400000
     weight: 1
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 4, bonusType: enhancement, vs: "with improvised weapons" }
+      - { kind: stat-modifier, stat: damage, value: 4, bonusType: enhancement, vs: "with improvised weapons" }
     note: "+4 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
   - id: gloves-of-improvised-might-5
     name: "Gloves of improvised might +5"
@@ -39,7 +47,9 @@ entries:
     slot: hands
     price: 10000000
     weight: 1
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 5, bonusType: enhancement, vs: "with improvised weapons" }
+      - { kind: stat-modifier, stat: damage, value: 5, bonusType: enhancement, vs: "with improvised weapons" }
     note: "+5 enhancement on attack and damage rolls with improvised weapons; with at least +1 they can instead carry melee weapon special abilities, total +5. The −4 improvised penalty still applies without Catch Off-Guard. CL 5."
   - id: quickmetal-bracers-silver
     name: "Quickmetal bracers (silver)"

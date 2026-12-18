@@ -11,7 +11,7 @@ import { castPrepared } from './spell-casting';
 import { consumeComponents, craftComponents } from './spell-components';
 import { isPreparedCaster, prepContext, validPreparedInstance } from './spell-preparation';
 import { arcaneClasses, minCasterLevel, spellItemBasis, spellItemName, spellItemPrice, type SpellKind } from './spell-items';
-import { spellLevelFor } from './spell-progression';
+import { slotTotal, spellLevelFor } from './spell-progression';
 import { isExtractCaster } from './extracts';
 
 type Evaluated = ReturnType<typeof evaluateCharacter>;
@@ -352,9 +352,9 @@ export function repairFirearm(catalog: Catalog, choices: CharacterChoices, resul
 }
 
 const spellName = (catalog: Catalog, spellId: string) => catalog.spells.find(({ id }) => id === spellId)?.name ?? spellId;
-const slotTotal = (casting: Casting, level: number) => {
+const slotTotalAt = (casting: Casting, level: number) => {
   const slot = casting.slots.find((candidate) => candidate.level === level);
-  return slot ? (slot.base ?? 0) + slot.bonus + slot.extra : 0;
+  return slot ? slotTotal(slot) : 0;
 };
 /** Index of the prepared entry that a crafting day uses, or undefined. */
 function preparedIndex(choices: CharacterChoices, project: MagicProject): number | undefined {
@@ -386,7 +386,7 @@ export function dayBlocker(catalog: Catalog, choices: CharacterChoices, result: 
   }
   if (project.spellLevel === 0) return undefined;
   const used = choices.session?.slotsUsed[project.classId]?.[project.spellLevel] ?? 0;
-  return used >= slotTotal(crafter.casting, project.spellLevel)
+  return used >= slotTotalAt(crafter.casting, project.spellLevel)
     ? `No level ${project.spellLevel} ${crafter.name} spells left today. Rest on the At the table page.` : undefined;
 }
 
@@ -404,7 +404,7 @@ export function logMagicDay(catalog: Catalog, choices: CharacterChoices, result:
     const characterClass = catalog.classes.find(({ id }) => id === project.classId)!;
     if (isPreparedCaster(characterClass)) changed = castPrepared(choices, project.classId, preparedIndex(choices, project)!);
     else {
-      const total = slotTotal(craftingClasses(result).find(({ id }) => id === project.classId)!.casting, project.spellLevel);
+      const total = slotTotalAt(craftingClasses(result).find(({ id }) => id === project.classId)!.casting, project.spellLevel);
       changed = { ...choices, session: useSlot(choices.session ?? emptySession(), project.classId, project.spellLevel, 1, total) };
     }
   }

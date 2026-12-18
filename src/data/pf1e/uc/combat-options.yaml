@@ -64,3 +64,13 @@ entries:
       - { stat: ranged, value: -2, weapon: shuriken }
     extraAttacks: { count: 2, attacks: thrown, weapon: shuriken }
     notes: ["spend 1 ki, swift action, full attack with shuriken"]
+  - id: both-barrels
+    name: "Both barrels"
+    action: { kind: single-attack, attack: -4 }
+    lines: { attacks: [ranged], weapons: [double-barreled-pistol, double-barreled-musket] }
+    notes: ["Fire both barrels at the same target: two attack rolls, each at −4"]
+  - id: both-barrels-slugs
+    name: "Both barrels (slugs)"
+    action: { kind: single-attack, attack: -4 }
+    lines: { attacks: [ranged], weapons: [double-barreled-shotgun] }
+    notes: ["Slugs only: two attack rolls, each at −4; each barrel deals 2d8 (Medium) or 2d6 (Small)"]

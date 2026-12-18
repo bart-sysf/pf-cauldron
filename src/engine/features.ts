@@ -5,7 +5,7 @@ import { abilityNames, gateIds, maneuverNames, weaponGroupNames, type AbilityId,
 import type { Inventory, TableSession } from './character';
 import {
   buildWeaponView, equippedGear, evaluateLoad, inventoryEffects, itemName, loadCheckPenalty, loadMaxDex, wieldsTwoWeapons,
-  type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
+  type TransferredEnhancement, type TwoWeapon, type WeaponEffect, type WeaponLine, type WeaponSubstitute,
 } from './equipment';
 import type { Wielder } from './customization';
 import { stack, vsText, type TypedValue } from './modifiers';
@@ -257,6 +257,8 @@ export interface SheetInput {
   scores: Scores;
   activeStates: readonly string[];
   options?: TableSession['options'];
+  /** Enhancement a Defending or Guardian power moved off a weapon, by inventory entry key. */
+  transferred?: ReadonlyMap<string, TransferredEnhancement>;
   /** Ids of the options that are on and whose `when` holds; they count as gates. */
   activeOptionIds: ReadonlySet<string>;
   optionContext: OptionContext;
@@ -291,6 +293,16 @@ export interface SheetInput {
 interface Entry { effect: Effect; source: string; level: number; pickLevel?: number; session?: true; item?: true; feat?: true }
 export const acCmdTypes = new Set<BonusType>(['circumstance', 'deflection', 'dodge', 'insight', 'luck', 'morale', 'profane', 'sacred']);
 const signed = (value: number) => value >= 0 ? `+${value}` : String(value);
+/** The highest enhancement a worn item gives unarmed strikes and natural attacks; the first one wins a tie. */
+function strikeEnhancement(entries: readonly Entry[]): { value: number; source: string; perRound?: true } | undefined {
+  let best: { value: number; source: string; perRound?: true } | undefined;
+  for (const { effect, source } of entries) {
+    if (effect.kind === 'strike-enhancement' && (!best || effect.value > best.value)) {
+      best = { value: effect.value, source, ...(effect.perRound ? { perRound: true as const } : {}) };
+    }
+  }
+  return best;
+}
 export const conditionalAmount = ({ value, bonusType }: Conditional) =>
   `${signed(value)}${bonusType ? ` ${bonusType.replaceAll('-', ' ')}` : ''}`;
 const modifierOf = (score: number | null) => score === null ? null : Math.floor((score - 10) / 2);
@@ -660,7 +672,8 @@ export function evaluateSheet(input: SheetInput) {
   const armorBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'armor'));
   const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
   // Armor adjustments change what armor does to Dexterity, checks and speed; the item's own numbers stay as they are.
-  const armorAdjustments = entries.flatMap((entry) => entry.effect.kind === 'armor-adjustment' && gear.armor
+  const hasFeature = (id: string | undefined) => id === undefined || active.some(({ feature }) => feature.id === id);
+  const armorAdjustments = entries.flatMap((entry) => entry.effect.kind === 'armor-adjustment' && gear.armor && hasFeature(entry.effect.feature)
     && (!entry.effect.categories || entry.effect.categories.includes(gear.armor.category))
     ? [{ ...entry.effect, maxDex: entry.effect.maxDex === undefined ? 0 : scaledAmount(entry.effect.maxDex, entry),
       checkPenalty: entry.effect.checkPenalty === undefined ? 0 : scaledAmount(entry.effect.checkPenalty, entry) }] : []);
@@ -671,11 +684,17 @@ export function evaluateSheet(input: SheetInput) {
   const armorPenaltyFor = (skill?: Skill) => {
     const relevant = armorAdjustments.filter((entry) => covers(entry, skill));
     if (relevant.some(({ ignorePenalty }) => ignorePenalty)) return 0;
-    return Math.min(0, (gear.armor?.checkPenalty ?? 0) + relevant.reduce((sum, { checkPenalty }) => sum + checkPenalty, 0));
+    const rest = (gear.armor?.checkPenalty ?? 0) + relevant.filter(({ floor }) => floor === undefined).reduce((sum, { checkPenalty }) => sum + checkPenalty, 0);
+    // A floored reduction never lifts the penalty above its floor; a penalty already above it stays as it is.
+    const floored = relevant.filter(({ floor }) => floor !== undefined);
+    if (!floored.length) return Math.min(0, rest);
+    const floor = Math.max(...floored.map(({ floor }) => floor!));
+    const reduction = floored.reduce((sum, { checkPenalty }) => sum + checkPenalty, 0);
+    return Math.min(0, rest >= floor ? rest : Math.min(floor, rest + reduction));
   };
   // Looked up in the entries: it also holds with a shield and no armor.
   const shieldPenaltyFor = (skill?: Skill) => entries.some(({ effect }) => effect.kind === 'armor-adjustment'
-    && effect.ignorePenalty === 'all' && covers(effect, skill)) ? 0 : gear.shield?.checkPenalty ?? 0;
+    && effect.ignorePenalty === 'all' && hasFeature(effect.feature) && covers(effect, skill)) ? 0 : gear.shield?.checkPenalty ?? 0;
   const penaltyFor = (skill?: Skill) => Math.min(armorPenaltyFor(skill) + shieldPenaltyFor(skill), loadCheckPenalty(load.category));
   const maxDexCaps = [armorMaxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
   const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;
@@ -803,8 +822,14 @@ export function evaluateSheet(input: SheetInput) {
     criticalWeapons: new Set(entries.flatMap(({ effect }) => effect.kind === 'weapon-critical' ? [effect.weapon] : [])),
     gunTraining: new Set([...input.selected].flatMap((id) => id.startsWith('gunslinger-training-') ? [id.slice('gunslinger-training-'.length)] : [])),
     finesse: entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'weapon-finesse'),
-    proficiency: { raceId: race?.id, proficiencies: equipment.proficiencies, nonproficiencyReductions: input.nonproficiencyReductions },
+    // Items make a wielder proficient on weapon lines only; feat prerequisites and the Proficiencies panel don't see them.
+    proficiency: {
+      raceId: race?.id, nonproficiencyReductions: input.nonproficiencyReductions,
+      proficiencies: new Set([...equipment.proficiencies, ...entries.flatMap(({ effect }) => effect.kind === 'proficiency' ? [effect.id] : [])]),
+    },
     wielder: equipment.wielder,
+    states: activeStates, transferred: input.transferred, strengthScore: current.str.score ?? undefined,
+    strikeEnhancement: strikeEnhancement(entries),
     // One attack per id: Razortusk and Toothy give the same bite.
     natural: entries.flatMap(({ effect }) => effect.kind === 'natural-attack' ? [effect] : [])
       .filter(({ id }, index, all) => all.findIndex((other) => other.id === id) === index),

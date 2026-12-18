@@ -344,7 +344,8 @@ entries:
     price: 300000
     weight: 1
     note: "Apply this +1 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 1, perRound: true }
   - id: bodywrap-of-mighty-strikes-2
     name: "Bodywrap of mighty strikes +2"
     type: wondrous
@@ -352,7 +353,8 @@ entries:
     price: 1200000
     weight: 1
     note: "Apply this +2 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 2, perRound: true }
   - id: bodywrap-of-mighty-strikes-3
     name: "Bodywrap of mighty strikes +3"
     type: wondrous
@@ -360,7 +362,8 @@ entries:
     price: 2700000
     weight: 1
     note: "Apply this +3 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 3, perRound: true }
   - id: bodywrap-of-mighty-strikes-4
     name: "Bodywrap of mighty strikes +4"
     type: wondrous
@@ -368,7 +371,8 @@ entries:
     price: 4800000
     weight: 1
     note: "Apply this +4 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 4, perRound: true }
   - id: bodywrap-of-mighty-strikes-5
     name: "Bodywrap of mighty strikes +5"
     type: wondrous
@@ -376,7 +380,8 @@ entries:
     price: 7500000
     weight: 1
     note: "Apply this +5 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: bodywrap-of-mighty-strikes-6
     name: "Bodywrap of mighty strikes +6"
     type: wondrous
@@ -384,7 +389,8 @@ entries:
     price: 10800000
     weight: 1
     note: "Apply this +6 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: bodywrap-of-mighty-strikes-7
     name: "Bodywrap of mighty strikes +7"
     type: wondrous
@@ -392,7 +398,8 @@ entries:
     price: 14700000
     weight: 1
     note: "Apply this +7 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: cassock-of-the-clergy
     name: "Cassock of the clergy"
     type: wondrous
@@ -606,7 +613,8 @@ entries:
     price: 5000000
     weight: 1
     note: "Ignore age penalties to Str, Dex and Con. Removing or suppressing the mantle brings the penalties back and can exhaust you for 24 hours (Fortitude DC 20 negates exhaustion)."
-    effects: []
+    effects:
+      - { kind: flag, flag: ignore-age-penalties }
   - id: merciful-baldric
     name: "Merciful baldric"
     type: wondrous
@@ -699,7 +707,8 @@ entries:
     price: 500000
     weight: 1
     note: "Gain +2 on concentration checks while casting spells."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 2 }
   - id: tunic-of-deadly-might
     name: "Tunic of deadly might"
     type: wondrous
@@ -1580,7 +1589,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 2 }
     note: "Also adds +1 caster level to spells and extracts that grant flight. An Intelligence version assigns skill ranks as a headband of vast intelligence."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, spells: [fly, fly-mass, overland-flight] }
   - id: headband-of-aerial-agility-4
     name: "Headband of aerial agility +4"
     type: wondrous
@@ -1589,7 +1599,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 4 }
     note: "Gain +1 caster level with flight spells and extracts, and command fly three times daily. An Intelligence version assigns skill ranks as a headband of vast intelligence."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, spells: [fly, fly-mass, overland-flight] }
   - id: headband-of-aerial-agility-6
     name: "Headband of aerial agility +6"
     type: wondrous
@@ -1598,7 +1609,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 6 }
     note: "Gain +1 caster level with flight spells and extracts, and command fly at will. An Intelligence version assigns skill ranks as a headband of vast intelligence."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, spells: [fly, fly-mass, overland-flight] }
   - id: headband-of-arcane-energy
     name: "Headband of arcane energy"
     type: wondrous
@@ -1722,7 +1734,9 @@ entries:
     price: 570000
     weight: 1
     note: "Create goodberries once per day. Your effects that affect plants gain +1 caster level and +1 save DC."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, vs: "on effects that affect plants" }
+      - { kind: spell-modifier, stat: dc, value: 1, vs: "on effects that affect plants" }
   - id: hunters-band
     name: "Hunter's band"
     type: wondrous
@@ -1757,7 +1771,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 2 }
     note: "Add +1 caster level to polymorph spells and extracts. The Intelligence version grants assigned ranks like a headband of vast intelligence."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, subschools: [polymorph] }
   - id: shifters-headband-4
     name: "Shifter's headband +4"
     type: wondrous
@@ -1766,7 +1781,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 4 }
     note: "Add +1 caster level to polymorph spells and extracts, and switch to another allowed form as a standard action 1/day. Intelligence versions assign skill ranks as a headband of vast intelligence."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, subschools: [polymorph] }
   - id: shifters-headband-6
     name: "Shifter's headband +6"
     type: wondrous
@@ -1775,7 +1791,8 @@ entries:
     weight: 0
     abilityChoice: { count: 1, from: ["int", "wis", "cha"], value: 6 }
     note: "Add +1 caster level to polymorph spells and extracts, and switch to another allowed form as a standard action 1/day. Polymorphing grants DR 5/silver for 1 minute or until you revert."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, subschools: [polymorph] }
   - id: soulbound-eye
     name: "Soulbound eye"
     type: wondrous
@@ -3571,6 +3588,8 @@ entries:
     price: 1800000
     weight: 1
     note: "Command dread bolt once per day while held, or use it as a focus to add +1 caster level to evil spells. A good creature carrying it gains one negative level until it is set down."
+    heldEffects:
+      - { kind: spell-modifier, stat: caster-level, value: 1, descriptors: [evil] }
   - id: orb-of-golden-heaven
     name: "Orb of golden heaven"
     type: gear
@@ -3679,6 +3698,9 @@ entries:
     price: 1200000
     weight: 3
     note: "Pass Perform (wind) DC 15 for +2 competence to dispel or beat SR within 30 ft. Each round spend a move action and roll again at +1 DC per round, then wait 1 hour after stopping."
+    heldEffects:
+      - { kind: spell-modifier, stat: caster-level, value: 2, bonusType: competence, vs: "on dispel checks within 30 ft. while playing (Perform (wind) DC 15)" }
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: competence, vs: "against spell resistance within 30 ft. while playing (Perform (wind) DC 15)" }
   - id: pipes-of-pain
     name: "Pipes of pain"
     type: gear
@@ -4149,7 +4171,16 @@ entries:
     price: 3000000
     weight: 1
     note: "Wear both gauntlets to become proficient with bows, longswords, rapiers and other traditional elven weapons. If already proficient with one, gain +1 competence on its attacks and damage."
-    effects: []
+    effects:
+      - { kind: proficiency, id: longbow }
+      - { kind: proficiency, id: composite-longbow }
+      - { kind: proficiency, id: shortbow }
+      - { kind: proficiency, id: composite-shortbow }
+      - { kind: proficiency, id: longsword }
+      - { kind: proficiency, id: rapier }
+      - { kind: proficiency, id: elven-curve-blade }
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: competence, vs: "with bows, longswords, rapiers and elven weapons you were already proficient with" }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: competence, vs: "with bows, longswords, rapiers and elven weapons you were already proficient with" }
   - id: inquisitors-bastion-vambraces
     name: "Inquisitor's bastion vambraces"
     type: wondrous
@@ -4168,6 +4199,25 @@ entries:
     weight: 1
     note: "Use a swift action up to three times daily to add 5 ft. of reach until your next turn. Weapon attacks take −4, with unarmed and arm-based natural attacks unaffected."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: reach
+        name: "Lengthen reach"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "Up to three times daily, add 5 ft. of reach until your next turn. Weapon attacks take −4; unarmed and arm-based natural attacks don't."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Longarm bracers: +5 ft. reach"
+                duration: { kind: turn-boundary, boundary: start }
+                clock: owner-turn
+                expiry: [deactivate, lose-placement, end-encounter, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: attack, value: -4, vs: "with weapons (not unarmed or arm natural attacks)" }
   - id: merciful-vambraces
     name: "Merciful vambraces"
     type: wondrous
@@ -4209,7 +4259,8 @@ entries:
     price: 500000
     weight: 1
     note: "Gain +2 on concentration to cast defensively. Up to three times daily, roll twice on such a check and take the higher result."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: concentration, value: 2, defensive: true }
   - id: vambraces-of-defense
     name: "Vambraces of defense"
     type: wondrous

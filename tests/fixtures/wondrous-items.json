@@ -11,7 +11,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 1
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-2",
@@ -25,7 +31,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 2
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-3",
@@ -39,7 +51,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 3
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-4",
@@ -53,7 +71,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 4
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-5",
@@ -67,7 +91,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5
+   }
+  ]
  },
  {
   "id": "amulet-of-the-planes",
@@ -2069,7 +2099,14 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/slotless.html#ioun-stone"
   ],
-  "block": "Ioun Stones"
+  "block": "Ioun Stones",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1
+   }
+  ]
  },
  {
   "id": "ioun-stone-pale-green-prism",
@@ -3836,7 +3873,15 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#bracelet-of-mercy"
   ],
-  "block": "Bracelet of Mercy"
+  "block": "Bracelet of Mercy",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 4,
+    "vs": "on checks to remove disease"
+   }
+  ]
  },
  {
   "id": "campfire-bead",
@@ -5180,7 +5225,14 @@
   "price": 300000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 1,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-2",
@@ -5191,7 +5243,14 @@
   "price": 1200000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 2,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-3",
@@ -5202,7 +5261,14 @@
   "price": 2700000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 3,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-4",
@@ -5213,7 +5279,14 @@
   "price": 4800000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 4,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-5",
@@ -5224,7 +5297,14 @@
   "price": 7500000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-6",
@@ -5235,7 +5315,14 @@
   "price": 10800000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-7",
@@ -5246,7 +5333,14 @@
   "price": 14700000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "cassock-of-the-clergy",
@@ -5592,7 +5686,13 @@
   "price": 5000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html#mantle-of-immortality",
-  "block": "Mantle of Immortality"
+  "block": "Mantle of Immortality",
+  "effects": [
+   {
+    "kind": "flag",
+    "flag": "ignore-age-penalties"
+   }
+  ]
  },
  {
   "id": "merciful-baldric",
@@ -5702,7 +5802,14 @@
   "price": 500000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/chest.html#tunic-of-careful-casting",
-  "block": "Tunic of Careful Casting"
+  "block": "Tunic of Careful Casting",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "concentration",
+    "value": 2
+   }
+  ]
  },
  {
   "id": "tunic-of-deadly-might",
@@ -6998,7 +7105,19 @@
   "price": 450000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-aerial-agility",
-  "block": "Headband of Aerial Agility"
+  "block": "Headband of Aerial Agility",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "spells": [
+     "fly",
+     "fly-mass",
+     "overland-flight"
+    ]
+   }
+  ]
  },
  {
   "id": "headband-of-aerial-agility-4",
@@ -7018,7 +7137,19 @@
   "price": 4200000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-aerial-agility",
-  "block": "Headband of Aerial Agility"
+  "block": "Headband of Aerial Agility",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "spells": [
+     "fly",
+     "fly-mass",
+     "overland-flight"
+    ]
+   }
+  ]
  },
  {
   "id": "headband-of-aerial-agility-6",
@@ -7038,7 +7169,19 @@
   "price": 8100000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#headband-of-aerial-agility",
-  "block": "Headband of Aerial Agility"
+  "block": "Headband of Aerial Agility",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "spells": [
+     "fly",
+     "fly-mass",
+     "overland-flight"
+    ]
+   }
+  ]
  },
  {
   "id": "headband-of-arcane-energy",
@@ -7290,7 +7433,21 @@
   "price": 570000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#hollywreath-band",
-  "block": "Hollywreath Band"
+  "block": "Hollywreath Band",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "vs": "on effects that affect plants"
+   },
+   {
+    "kind": "spell-modifier",
+    "stat": "dc",
+    "value": 1,
+    "vs": "on effects that affect plants"
+   }
+  ]
  },
  {
   "id": "hunters-band",
@@ -7360,7 +7517,17 @@
   "price": 450000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#Shifter's-Headband",
-  "block": "Shifter's Headband"
+  "block": "Shifter's Headband",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "subschools": [
+     "polymorph"
+    ]
+   }
+  ]
  },
  {
   "id": "shifters-headband-4",
@@ -7380,7 +7547,17 @@
   "price": 1750000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#Shifter's-Headband",
-  "block": "Shifter's Headband"
+  "block": "Shifter's Headband",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "subschools": [
+     "polymorph"
+    ]
+   }
+  ]
  },
  {
   "id": "shifters-headband-6",
@@ -7400,7 +7577,17 @@
   "price": 3900000,
   "weight": 0,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/headbands.html#Shifter's-Headband",
-  "block": "Shifter's Headband"
+  "block": "Shifter's Headband",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "caster-level",
+    "value": 1,
+    "subschools": [
+     "polymorph"
+    ]
+   }
+  ]
  },
  {
   "id": "soulbound-eye",
@@ -10955,7 +11142,51 @@
   "price": 3000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#gauntlets-of-skill-at-arms",
-  "block": "Gauntlets of Skill at Arms"
+  "block": "Gauntlets of Skill at Arms",
+  "effects": [
+   {
+    "kind": "proficiency",
+    "id": "longbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "composite-longbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "shortbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "composite-shortbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "longsword"
+   },
+   {
+    "kind": "proficiency",
+    "id": "rapier"
+   },
+   {
+    "kind": "proficiency",
+    "id": "elven-curve-blade"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 1,
+    "bonusType": "competence",
+    "vs": "with bows, longswords, rapiers and elven weapons you were already proficient with"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "damage",
+    "value": 1,
+    "bonusType": "competence",
+    "vs": "with bows, longswords, rapiers and elven weapons you were already proficient with"
+   }
+  ]
  },
  {
   "id": "inquisitors-bastion-vambraces",
@@ -11076,7 +11307,15 @@
   "price": 500000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#spellguard-bracers",
-  "block": "Spellguard Bracers"
+  "block": "Spellguard Bracers",
+  "effects": [
+   {
+    "kind": "spell-modifier",
+    "stat": "concentration",
+    "value": 2,
+    "defensive": true
+   }
+  ]
  },
  {
   "id": "vambraces-of-defense",

@@ -6,7 +6,7 @@ import { materialList, returnComponents } from '../engine/spell-components';
 import { lastingFor, leftText, sentence, startLasting } from '../engine/lasting-spells';
 import { actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, lastingFromRow, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
 import { findSpell, isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
-import { castingModifier, domainSpellBonus, spellLevelFor } from '../engine/spell-progression';
+import { castingModifier, domainSpellBonus, slotTotal, spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
 import { loadSpellTexts } from '../catalog/spell-texts-client';
 import type { SpellText } from '../catalog/spell-texts-client';
@@ -105,7 +105,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   });
   const slotLevels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible);
   const levels = slotLevels.map((slot) => {
-    const total = (slot.base ?? 0) + slot.bonus + slot.extra;
+    const total = slotTotal(slot);
     const dc = 10 + slot.level + modifier;
     const rows = prepares
       ? available.filter(({ spell }) => spell.slotLevel === slot.level)

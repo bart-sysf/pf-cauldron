@@ -1803,6 +1803,7 @@ entries:
     consumable: true
     craft: { skill: craft-alchemy, dc: 15 }
     note: "Reduces your armor check penalty by 1 (to a minimum of –1) for 8 hours."
+    onUse: { condition: item-armor-ointment, rounds: 4800 }
   - id: blackfire-clay
     name: "Blackfire clay"
     type: gear

@@ -345,3 +345,204 @@ ${lines}`;
     expect(load(yaml)).toThrow(/duplicate ID spiritual-weapon/);
   });
 });
+
+describe('item weapon numbers (R14)', () => {
+  const ability = (fields: string) => `kind: item-abilities
+entries:
+  - id: test-property
+    name: Test property
+    appliesTo: [melee]
+    price: { bonus: 1 }
+    note: A test property.
+${fields}`;
+  const load = (name: string, yaml: string) => () => loadCatalog({ ...files(), [name]: yaml });
+  it('accepts an enhancement amount in an item ability and in its activation sheet', () => {
+    expect(load('test-ability.yaml', ability('    effects:\n      - { kind: skill-modifier, skill: swim, value: { enhancement: { multiplier: 2 } } }\n'))).not.toThrow();
+    const power = `    activations:
+      - id: shift
+        name: Shift
+        action: { kind: free }
+        placement: wielded
+        rules: Shift it.
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: Shifted
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: { enhancement: {} } }
+`;
+    expect(load('test-ability.yaml', ability(power))).not.toThrow();
+  });
+  it('rejects an enhancement amount outside an item ability', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-race-power
+    name: Test racial power
+    source: { kind: race, raceId: gnome }
+    summary: A test power.
+    effects: [{ kind: skill-modifier, skill: stealth, value: { enhancement: {} } }]
+`;
+    expect(load('test-features.yaml', yaml)).toThrow(/enhancement needs an item property/);
+  });
+  it('rejects an enhancement amount in a field other than value', () => {
+    expect(load('test-ability.yaml', ability('    effects: [{ kind: armor-adjustment, maxDex: { enhancement: {} } }]\n'))).toThrow(/enhancement needs an item property/);
+  });
+  it('rejects an enhancement amount that also has a level, table, ability, otherLevels or classLevel', () => {
+    for (const extra of ['level: { divisor: 2 }', 'table: [[1, 1]]', 'ability: str', 'otherLevels: { divisor: 2 }', 'classLevel: fighter']) {
+      expect(load('test-ability.yaml', ability(`    effects: [{ kind: skill-modifier, skill: swim, value: { enhancement: {}, ${extra} } }]\n`)), extra)
+        .toThrow(/enhancement can not combine/);
+    }
+  });
+  it('rejects an enhancementWhen state that is no feature state', () => {
+    expect(load('test-ability.yaml', ability('    weapon: { enhancementWhen: { state: not-a-state, value: 2 } }\n'))).toThrow(/unknown state not-a-state/);
+    expect(load('test-ability.yaml', ability('    weapon: { enhancementWhen: { state: rage, value: 2 } }\n'))).not.toThrow();
+  });
+  it('rejects a strike-enhancement outside 1 to 5', () => {
+    const wondrous = (value: number) => `kind: items
+entries:
+  - id: test-amulet
+    name: Test amulet
+    type: wondrous
+    slot: neck
+    price: 100
+    weight: 0
+    note: A test amulet.
+    effects: [{ kind: strike-enhancement, value: ${value} }]
+`;
+    expect(load('test-items.yaml', wondrous(3))).not.toThrow();
+    expect(load('test-items.yaml', wondrous(0))).toThrow();
+    expect(load('test-items.yaml', wondrous(6))).toThrow();
+  });
+  it('rejects strengthMinimum on a weapon whose Strength is not full', () => {
+    const weapon = (strength: string) => `kind: items
+entries:
+  - id: test-sword
+    name: Test sword
+    type: weapon
+    price: 100
+    weight: 1
+    proficiency: martial
+    category: one-handed
+    damage: { small: 1d6, medium: 1d8 }
+    critical: { threat: 20, multiplier: 2 }
+    damageType: S
+    special: []
+    hands: 1
+    strength: ${strength}
+    groups: []
+    made: [metal]
+    note: A test sword.
+    strengthMinimum: { small: 17, medium: 19 }
+`;
+    expect(load('test-items.yaml', weapon('full'))).not.toThrow();
+    expect(load('test-items.yaml', weapon('penalty'))).toThrow(/strengthMinimum needs strength: full/);
+  });
+  it('gives every record of the weapon numbers rows its added field', () => {
+    const item = (id: string) => coreCatalog.items.find((entry) => entry.id === id) as unknown as Record<string, unknown>;
+    const property = (id: string) => coreCatalog.itemAbilities.find((entry) => entry.id === id)!;
+    const withEffects = ['countering', 'courageous', 'grounding', 'huntsman', 'neutralizing', 'ominous', 'quenching', 'seaborne', 'thawing', 'valiant',
+      'defiant', 'impact', 'lifesurge', 'repositioning', 'dueling', 'slithering', 'ambushing', 'defiant-armor', 'stanching'];
+    for (const id of withEffects) expect(property(id).effects?.length, id).toBeGreaterThan(0);
+    const tagged = ['countering', 'cunning', 'furious', 'grounding', 'huntsman', 'neutralizing', 'ominous', 'quenching', 'seaborne', 'thawing', 'valiant',
+      'advancing', 'defiant', 'lifesurge', 'repositioning', 'dueling', 'slithering', 'ambushing', 'grayflame'];
+    for (const id of tagged) expect(property(id).weapon?.tag, id).toBeTruthy();
+    expect(property('furious').weapon?.enhancementWhen).toEqual({ state: 'rage', value: 2 });
+    expect(property('impact').weapon?.sizeUp).toBe(true);
+    expect(property('bashing').weapon).toMatchObject({ sizeUp: true, bashEnhancement: 1 });
+    for (const id of ['defending', 'guardian']) {
+      expect(property(id).weapon?.transfer, id).toBe(true);
+      expect(property(id).activations?.[0], id).toMatchObject({ id: 'transfer', placement: 'wielded' });
+    }
+    expect(item('butchering-axe').strengthMinimum).toEqual({ small: 17, medium: 19 });
+    expect(item('lantern-staff').lineNotes).toBeTruthy();
+    expect(item('spiral-rapier').oneHandedStrength).toBe(true);
+    expect(item('scizore').heldEffects).toHaveLength(2);
+    expect(item('scizore').lineNotes).toBeTruthy();
+    expect(item('double-crossbow')).toMatchObject({ attackModifier: -4 });
+    for (let n = 1; n <= 5; n++) {
+      expect(item(`gloves-of-improvised-might-${n}`).effects, `gloves ${n}`).toHaveLength(2);
+      expect(item(`amulet-of-mighty-fists-${n}`).effects, `amulet ${n}`).toEqual([{ kind: 'strike-enhancement', value: n }]);
+    }
+    [1, 2, 3, 4, 5, 5, 5].forEach((value, index) => {
+      expect(item(`bodywrap-of-mighty-strikes-${index + 1}`).effects).toEqual([{ kind: 'strike-enhancement', value, perRound: true }]);
+    });
+    expect((item('gauntlets-of-skill-at-arms').effects as unknown[]).length).toBe(9);
+    for (const id of ['madu-leather', 'madu-steel']) expect(item(id).effects, id).toHaveLength(2);
+    expect(item('longarm-bracers').activations).toHaveLength(1);
+    expect(coreCatalog.combatOptions.filter(({ id }) => id.startsWith('both-barrels')).map(({ id }) => id)).toEqual(['both-barrels', 'both-barrels-slugs']);
+  });
+});
+
+describe('item spell and armor numbers (R10)', () => {
+  const load = (name: string, yaml: string) => () => loadCatalog({ ...files(), [name]: yaml });
+  const armor = (effect: string) => `kind: items
+entries:
+  - id: test-armor
+    name: Test armor
+    type: armor
+    price: 100
+    weight: 10
+    category: light
+    bonus: 1
+    maxDex: 5
+    checkPenalty: -1
+    spellFailure: 5
+    proficiency: light-armor
+    made: [leather]
+    note: Test armor.
+    effects: [${effect}]
+`;
+  it('rejects an armor adjustment feature that is no feature', () => {
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, maxDex: 2, feature: not-a-feature }'))).toThrow(/not-a-feature/);
+    const feature = `kind: features
+entries:
+  - id: test-trait
+    name: Test trait
+    source: { kind: race, raceId: gnome }
+    summary: A test trait.
+    effects: []
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': feature, 'test-items.yaml': armor('{ kind: armor-adjustment, maxDex: 2, feature: test-trait }') })).not.toThrow();
+  });
+  it('rejects a floor without a check penalty, or above 0', () => {
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, maxDex: 2, floor: -1 }'))).toThrow(/floor applies to checkPenalty only/);
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: 1 }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: -21 }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: -1 }'))).not.toThrow();
+  });
+  it('rejects a double-slots level outside 1 to 9', () => {
+    expect(load('test-items.yaml', armor('{ kind: double-slots, level: 0 }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: double-slots, level: 10 }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: double-slots, level: 9 }'))).not.toThrow();
+  });
+  it('rejects an unknown flag and accepts ignore-age-penalties', () => {
+    expect(load('test-items.yaml', armor('{ kind: flag, flag: not-a-flag }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: flag, flag: ignore-age-penalties }'))).not.toThrow();
+  });
+  it('gives every record of the spell and armor numbers rows its added field', () => {
+    const item = (id: string) => coreCatalog.items.find((entry) => entry.id === id) as unknown as Record<string, unknown>;
+    const spellEffects: Record<string, 'effects' | 'heldEffects'> = {
+      'bracelet-of-mercy': 'effects', 'ioun-stone-orange-prism': 'effects', 'conduit-rod': 'heldEffects', 'rod-of-the-wayang': 'heldEffects',
+      'tunic-of-careful-casting': 'effects', 'headband-of-aerial-agility-2': 'effects', 'headband-of-aerial-agility-4': 'effects',
+      'headband-of-aerial-agility-6': 'effects', 'hollywreath-band': 'effects', 'shifters-headband-2': 'effects', 'shifters-headband-4': 'effects',
+      'shifters-headband-6': 'effects', 'orb-of-foul-abaddon': 'heldEffects', 'pipes-of-dissolution': 'heldEffects', 'spellguard-bracers': 'effects',
+    };
+    for (const [id, field] of Object.entries(spellEffects)) {
+      const effects = item(id)[field] as { kind: string }[];
+      expect(effects.some(({ kind }) => kind === 'spell-modifier'), id).toBe(true);
+    }
+    for (const id of ['strand-of-prayer-beads-standard', 'strand-of-prayer-beads-greater']) expect(item(id).activations, id).toHaveLength(1);
+    for (let n = 1; n <= 4; n++) expect(item(`ring-of-wizardry-${n}`).effects, `ring ${n}`).toEqual([{ kind: 'double-slots', level: n }]);
+    expect(coreCatalog.itemAbilities.find(({ id }) => id === 'creeping')).toMatchObject({ effects: [{ kind: 'armor-adjustment', skill: 'stealth' }] });
+    expect(item('spider-silk-bodysuit').effects).toEqual([{ kind: 'armor-adjustment', maxDex: 2, feature: 'drow-weapon-familiarity' }]);
+    expect(item('wooden-armor').effects).toEqual([{ kind: 'armor-adjustment', ignorePenalty: 'armor', skill: 'swim' }]);
+    for (const id of ['agile-breastplate', 'agile-half-plate']) expect(item(id).effects, id).toHaveLength(2);
+    expect(item('armor-ointment').onUse).toEqual({ condition: 'item-armor-ointment', rounds: 4800 });
+    expect(coreCatalog.conditions.find(({ id }) => id === 'item-armor-ointment')?.effects).toEqual([{ kind: 'armor-adjustment', checkPenalty: 1, floor: -1 }]);
+    expect(item('mantle-of-immortality').effects).toEqual([{ kind: 'flag', flag: 'ignore-age-penalties' }]);
+  });
+});

@@ -27,6 +27,8 @@ export interface Scale {
   otherLevels?: { divisor: number };
   /** The level term and `otherLevels` count this class's levels instead of the owner's. */
   classLevel?: string;
+  /** The enhancement bonus of the item property that owns the effect, times `multiplier`. */
+  enhancement?: { multiplier?: number };
 }
 export type Amount = number | Scale;
 export type StateDuration = { rounds: Amount } | { minutes: Amount } | { hours: true };
@@ -84,7 +86,7 @@ export type Effect =
   | { kind: 'ability-check'; ability: AbilityId; value: Amount; bonusType?: BonusType; vs?: string }
   | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount; atTenRanks?: number } & Qualifiers)
   | { kind: 'armor-adjustment'; maxDex?: Amount; checkPenalty?: Amount; ignorePenalty?: 'armor' | 'all'; normalSpeed?: true;
-      categories?: ('light' | 'medium' | 'heavy')[]; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
+      categories?: ('light' | 'medium' | 'heavy')[]; feature?: string; floor?: number; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
   | { kind: 'shield-bonus'; value: Amount; minLevel?: number }
   /** The equipped shield's base bonus counts for CMD while the equipment state `when` is on. */
   | { kind: 'shield-cmd'; when: string }
@@ -95,6 +97,10 @@ export type Effect =
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
+  /** Doubles the base slots of this spell level for each arcane class (a Ring of wizardry). */
+  | { kind: 'double-slots'; level: number }
+  /** Unarmed strikes and natural attacks gain this enhancement bonus; `perRound` limits it to some attacks. */
+  | { kind: 'strike-enhancement'; value: number; perRound?: true }
   | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
   | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
   | { kind: 'ability-bonus'; ability: AbilityId; value: Amount; bonusType: BonusType; when?: string; minLevel?: number; maxLevel?: number }
@@ -109,7 +115,7 @@ export type Effect =
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' | 'double-slice' | 'two-handed-thrower' | 'shield-master' }
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' | 'double-slice' | 'two-handed-thrower' | 'shield-master' | 'ignore-age-penalties' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'option-modifier'; option: string; twoHanded?: number; firstAttack?: 'two-handed'; dieBonus?: { value: number; max: number }; confirm?: true; note?: string }
   | { kind: 'feature-modifier'; features?: string[]; classFeatures?: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }
@@ -750,6 +756,12 @@ export interface Weapon extends ItemBase {
   wornAttack?: 'head' | 'feet' | 'tail';
   /** A flat adjustment on attack rolls, such as the sea-knife's -2. */
   attackModifier?: number;
+  /** Minimum Strength score for a Small and a Medium wielder; below it the wielder takes −2 on attacks. */
+  strengthMinimum?: { small: number; medium: number };
+  /** Two hands add 1× Strength to damage, not 1½×. */
+  oneHandedStrength?: true;
+  /** Notes shown on the weapon's lines. */
+  lineNotes?: string[];
 }
 export interface ShieldBash {
   category: 'light' | 'one-handed';
@@ -970,7 +982,8 @@ export interface ItemAbility extends Entity {
   activations?: ItemActivation[];
   note: string;
   effects?: AbilityEffect[];
-  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true; misfire?: number };
+  weapon?: { damage?: string; critical?: string; keen?: true; speed?: true; throwing?: true; tag?: string; adaptive?: true; misfire?: number;
+    sizeUp?: true; bashEnhancement?: number; enhancementWhen?: { state: string; value: number }; transfer?: true };
 }
 
 export type ModificationKind = 'melee' | 'ranged' | 'ammunition' | 'armor';

@@ -484,13 +484,21 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   const grantIds = new Set(catalog.choiceGrants.map(({ id }) => id));
   const classFeatureIds = new Set(catalog.classes.flatMap(({ progression }) => progression?.levels.flatMap(({ featureIds }) => featureIds ?? []) ?? []));
-  function checkEffects(location: string, effects: Effect[]) {
+  /** An amount, or anything nested in an effect field, that reads the property's enhancement bonus. */
+  const usesEnhancement = (amount: unknown): boolean => typeof amount === 'object' && amount !== null
+    && ('enhancement' in amount || Object.values(amount).some(usesEnhancement));
+  function checkEffects(location: string, effects: Effect[], property = false) {
     effects.forEach((effect, index) => {
       const at = `${location}.${index}`;
+      for (const [field, amount] of Object.entries(effect)) {
+        if (property && field === 'value') continue;
+        if (usesEnhancement(amount)) fail(`${at}.${field}.enhancement`, 'enhancement needs an item property');
+      }
       if (effect.kind === 'feature-modifier') {
         if (effect.features) references(`${at}.features`, effect.features, featureIds);
         if (effect.classFeatures) references(`${at}.classFeatures`, effect.classFeatures, classFeatureIds);
       }
+      if (effect.kind === 'armor-adjustment' && effect.feature) references(`${at}.feature`, [effect.feature], featureIds);
       if (effect.kind === 'extra-choice') references(`${at}.grant`, [effect.grant], grantIds);
       if (effect.kind === 'option-modifier') references(`${at}.option`, [effect.option], combatOptionIds);
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
@@ -631,7 +639,9 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     references(`${location}.excludes`, ability.excludes ?? [], abilityIds);
     references(`${location}.requires.items`, ability.requires?.items ?? [], itemIds);
     if (ability.excludes?.includes(ability.id)) fail(`${location}.excludes`, 'an ability cannot exclude itself');
-    if (ability.effects) checkEffects(`${location}.effects`, ability.effects);
+    if (ability.effects) checkEffects(`${location}.effects`, ability.effects, true);
+    const when = ability.weapon?.enhancementWhen;
+    if (when && !stateLocations.has(when.state)) fail(`${location}.weapon.enhancementWhen.state`, `unknown state ${when.state}`);
   }
   for (const modification of catalog.modifications) {
     const location = entryLocation('item-modifications', modification.id);
@@ -689,7 +699,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           if (effect.sheet && effect.target !== 'self') fail(`${here}.sheet`, 'only a self effect changes the sheet');
           if (effect.suspends) references(`${here}.suspends.conditions`, effect.suspends.conditions, conditionIds);
           if (effect.suspends && effect.target !== 'self') fail(`${here}.suspends`, 'only a self effect suspends conditions');
-          if (effect.sheet) checkEffects(`${here}.sheet`, effect.sheet);
+          if (effect.sheet) checkEffects(`${here}.sheet`, effect.sheet, owner === undefined);
           if (effect.target === 'target' && !effect.label) fail(`${here}.label`, 'a target effect needs a label');
           if (effect.duration.kind === 'round-pool') {
             const resource = pools[effect.duration.resource];

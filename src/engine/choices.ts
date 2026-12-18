@@ -112,6 +112,7 @@ const stats: Record<StatTarget, string> = {
   ranged: 'ranged attack rolls', damage: 'damage', 'melee-damage': 'melee damage', cmb: 'CMB', cmd: 'CMD', speed: 'speed',
 };
 
+const ordinal = (value: number) => `${value}${['th', 'st', 'nd', 'rd'][value] ?? 'th'}`;
 const quietEffects = new Set<ChoiceEffect['kind']>(['rule-feature', 'skill-substitute', 'class-skill', 'defense', 'language', 'weapon-critical', 'flag']);
 
 function amountText(value: number | object) {
@@ -142,6 +143,8 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
   const bound = 'weapon' in effect && effect.weapon ? ` with ${effect.weapon.replaceAll('-', ' ')}` : '';
   const vs = 'vs' in effect && effect.vs ? ` ${effect.vs}` : bound;
   switch (effect.kind) {
+    case 'double-slots': return `Double base ${ordinal(effect.level)}-level arcane slots`;
+    case 'strike-enhancement': return `+${effect.value} enhancement on unarmed strikes and natural attacks${effect.perRound ? ' (attacks per round by BAB)' : ''}`;
     case 'proficiency': return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
     case 'grant-feat': return `Grants the ${skillName ?? effect.id} feat`;
     case 'skill-focus': return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;

@@ -87,7 +87,8 @@ entries:
     price: 1500000
     weight: 0
     note: "A wearer with the mercy class feature gains the diseased mercy. If they already have it, gain +4 caster levels on checks to remove disease."
-    effects: []
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 4, vs: "on checks to remove disease" }
   - id: campfire-bead
     name: "Campfire bead"
     type: gear

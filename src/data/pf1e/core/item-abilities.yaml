@@ -176,6 +176,7 @@ entries:
     price: { bonus: 1 }
     requires: { shieldsOnly: [light, heavy] }
     note: "Shield bashes with this shield deal more damage, as a shield one size larger and a +1 weapon."
+    weapon: { sizeUp: true, bashEnhancement: 1 }
   - id: blinding
     name: "Blinding"
     appliesTo: [shield]
@@ -218,6 +219,23 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Move enhancement bonus from attack to AC each round."
+    weapon: { transfer: true }
+    activations:
+      - id: transfer
+        name: "Move enhancement to AC"
+        action: { kind: free }
+        placement: wielded
+        rules: "Move the weapon's enhancement bonus from attack and damage to AC. Cauldron moves all of it."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Defending: enhancement to AC"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: { enhancement: {} } }
   - id: flaming
     name: "Flaming"
     appliesTo: [melee, ranged, ammunition]

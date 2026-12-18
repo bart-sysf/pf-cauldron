@@ -13,6 +13,7 @@ entries:
         defense: resist
         label: electricity
         value: 5
+      - { kind: spell-modifier, stat: caster-level, value: 1, descriptors: [electricity] }
     activationResources:
       conduit-uses:
         kind: uses
@@ -668,6 +669,8 @@ entries:
                 expiry:
                   - dismiss
                   - end-encounter
+    heldEffects:
+      - { kind: spell-modifier, stat: dc, value: 1, subschools: [shadow] }
   - type: gear
     section: adventuring
     id: rod-of-thunderous-force

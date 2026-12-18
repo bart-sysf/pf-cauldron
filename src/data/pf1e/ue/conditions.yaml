@@ -90,3 +90,10 @@ entries:
     effects:
       - { kind: defense, defense: sense, label: Low-light vision }
       - { kind: stat-modifier, stat: saves, value: -2, vs: "against light-based effects" }
+  - id: item-armor-ointment
+    name: "Armor ointment"
+    category: buff
+    itemOnly: true
+    summary: "Armor check penalty 1 lower (not below −1) for 8 hours."
+    effects:
+      - { kind: armor-adjustment, checkPenalty: 1, floor: -1 }

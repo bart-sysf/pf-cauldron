@@ -9,7 +9,7 @@ import { dayHours, logMagicDay, projectLabel } from '../engine/crafting';
 import { materialList, returnComponents } from '../engine/spell-components';
 import { castPrepared, restorePrepared } from '../engine/spell-casting';
 import { isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
-import { spellLevelFor } from '../engine/spell-progression';
+import { slotTotal, spellLevelFor } from '../engine/spell-progression';
 import { extractClassIds, isExtractCaster } from '../engine/extracts';
 import { fullRestHealing, rest, restPresets, spendUse, spentUseCount, useSlot } from '../engine/session';
 import ExplainNumber from './ExplainNumber.vue';
@@ -83,7 +83,7 @@ const casters = computed(() => props.result.progression.classHistory.flatMap((en
   const prepares = isPreparedCaster(characterClass);
   const known = [...casting.granted, ...casting.learned, ...(casting.castOnly ?? [])];
   const levels = casting.slots.filter(({ level, accessible }) => level >= 1 && accessible).map((slot) => {
-    const total = (slot.base ?? 0) + slot.bonus + slot.extra;
+    const total = slotTotal(slot);
     const used = Math.min(total, state.value.slotsUsed[entry.id]?.[slot.level] ?? 0);
     return {
       level: slot.level, total, used, left: total - used,

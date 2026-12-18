@@ -80,6 +80,8 @@ entries:
     proficiency: light-armor
     made: [leather, wood]
     note: "Leather with fire-treated wood plates. Its armor check penalty doesn't apply to Swim."
+    effects:
+      - { kind: armor-adjustment, ignorePenalty: armor, skill: swim }
   - id: lamellar-leather
     name: "Lamellar (leather)"
     type: armor
@@ -154,6 +156,9 @@ entries:
     proficiency: medium-armor
     made: [metal]
     note: "Armor check penalty on Climb and jump checks is only –1 (masterwork and mithral reduce it too)."
+    effects:
+      - { kind: armor-adjustment, checkPenalty: 3, skill: climb }
+      - { kind: skill-modifier, skill: acrobatics, value: 3, vs: "to jump (armor check penalty)" }
   - id: four-mirror
     name: "Four-mirror armor"
     type: armor
@@ -240,6 +245,9 @@ entries:
     proficiency: heavy-armor
     made: [metal]
     note: "Armor check penalty on Climb and jump checks is only –4 (masterwork and mithral reduce it too). You can still run at four times your speed."
+    effects:
+      - { kind: armor-adjustment, checkPenalty: 3, skill: climb }
+      - { kind: skill-modifier, skill: acrobatics, value: 3, vs: "to jump (armor check penalty)" }
   - id: lamellar-stone
     name: "Lamellar (stone)"
     type: armor
@@ -325,6 +333,9 @@ entries:
     proficiency: shields
     made: [leather]
     note: "If proficient (exotic), fighting defensively costs –2 instead of –4 and Combat Expertise's penalty improves by 1. Can't be disarmed; the hand can't hold anything else."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, when: fighting-defensively }
+      - { kind: stat-modifier, stat: attack, value: 1, when: combat-expertise }
   - id: madu-steel
     name: "Madu (steel)"
     type: shield
@@ -336,3 +347,6 @@ entries:
     proficiency: shields
     made: [metal]
     note: "If proficient (exotic), fighting defensively costs –2 instead of –4 and Combat Expertise's penalty improves by 1. Can't be disarmed; the hand can't hold anything else."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, when: fighting-defensively }
+      - { kind: stat-modifier, stat: attack, value: 1, when: combat-expertise }

@@ -285,10 +285,10 @@ export function isMasterwork(catalog: Catalog, entry: Customization) {
     || materialForcesMasterwork(materialOf(catalog, entry.material)) || includesMasterwork(catalog, entry);
 }
 
-interface End { enhancement: number; abilities: ItemAbility[] }
+export interface End { enhancement: number; abilities: ItemAbility[] }
 /** Where an item's abilities are looked up: a specific item keeps its printed abilities even when their source is turned off. */
 export const abilitySource = (catalog: Catalog, item: Item | undefined) => fixedOf(item) ? unfilteredCatalog(catalog) : catalog;
-function endsOf(catalog: Catalog, entry: Customization, item: Item | undefined): End[] {
+export function endsOf(catalog: Catalog, entry: Customization, item: Item | undefined): End[] {
   const source = abilitySource(catalog, item);
   const list = (ids: string[] | undefined) => (ids ?? []).flatMap((id) => abilityOf(source, id) ?? []);
   const ends: End[] = [{ enhancement: entry.enhancement ?? 0, abilities: list(entry.abilities) }];
@@ -618,8 +618,25 @@ function withOverrides<T extends Armor | Shield>(item: T, overrides: NonNullable
   return result;
 }
 
-const withEnergy = (effect: Effect, choice: string | undefined): Effect =>
-  effect.kind === 'defense' && choice ? { ...effect, label: effect.label.replace('{energy}', choice) } : effect;
+/** Fills `{energy}` and `{type}` in a defense label and in any `vs` with the copy's choice. */
+function withChoice(effect: Effect, choice: string | undefined): Effect {
+  if (!choice) return effect;
+  const fill = (text: string) => text.replaceAll('{energy}', choice).replaceAll('{type}', choice);
+  let result = effect;
+  if (result.kind === 'defense') result = { ...result, label: fill(result.label) };
+  if ('vs' in result && typeof result.vs === 'string') result = { ...result, vs: fill(result.vs) } as Effect;
+  return result;
+}
+
+/** Replaces an `enhancement` amount with base + enhancement × multiplier, then min and max. */
+export function withEnhancement(effect: Effect, enhancement: number): Effect {
+  const amount = 'value' in effect ? effect.value : undefined;
+  if (typeof amount !== 'object' || amount === null || !('enhancement' in amount) || !amount.enhancement) return effect;
+  let total = (amount.base ?? 0) + enhancement * (amount.enhancement.multiplier ?? 1);
+  if (amount.min !== undefined) total = Math.max(amount.min, total);
+  if (amount.max !== undefined) total = Math.min(amount.max, total);
+  return { ...effect, value: total } as Effect;
+}
 
 /** Effects of a worn item, including its abilities and material. */
 export function gearEffects(catalog: Catalog, item: Armor | Shield, stored: CustomEntry & { mode?: string }, wielder?: Wielder): Effect[] {
@@ -629,7 +646,9 @@ export function gearEffects(catalog: Catalog, item: Armor | Shield, stored: Cust
   effects.push(...(mode?.effects ?? []));
   for (const end of endsOf(catalog, entry, item)) {
     for (const ability of end.abilities) {
-      for (const effect of ability.effects ?? []) effects.push(withEnergy(effect, entry.choices?.[ability.id]));
+      for (const effect of ability.effects ?? []) {
+        effects.push(withEnhancement(withChoice(effect, entry.choices?.[ability.id]), end.enhancement));
+      }
     }
   }
   const material = materialOf(catalog, entry.material);
@@ -641,6 +660,13 @@ export function gearEffects(catalog: Catalog, item: Armor | Shield, stored: Cust
     effects.push({ kind: 'defense', defense: 'dr', label: dr, value: { light: 1, medium: 2, heavy: 3 }[item.category] });
   }
   return effects;
+}
+
+/** The effects of a weapon's properties, which count while the weapon is in hand. */
+export function weaponPropertyEffects(catalog: Catalog, item: Weapon, stored: CustomEntry, wielder?: Wielder): Effect[] {
+  const entry = forWielder(item, stored, wielder);
+  return endsOf(catalog, entry, item).flatMap((end) => end.abilities.flatMap((ability) =>
+    (ability.effects ?? []).map((effect) => withEnhancement(withChoice(effect, entry.choices?.[ability.id]), end.enhancement))));
 }
 
 export interface WeaponCustom {

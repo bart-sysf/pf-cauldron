@@ -471,10 +471,21 @@ export const ageCategories = [
 export type AgeCategory = typeof ageCategories[number]['id'];
 const physicalAbilities: ReadonlySet<AbilityId> = new Set(['str', 'dex', 'con']);
 
-export function ageAdjustment(choices: CharacterChoices, ability: AbilityId) {
+/** The name of the first worn wondrous item that cancels the physical age penalties (a Mantle of immortality). */
+export function ignoresAgePenalties(catalog: Pick<Catalog, 'items'>, choices: Pick<CharacterChoices, 'inventory'>): string | undefined {
+  for (const entry of choices.inventory?.entries ?? []) {
+    if (entry.location !== 'equipped') continue;
+    const item = catalog.items.find(({ id }) => id === entry.itemId);
+    if (item?.type === 'wondrous' && item.effects.some((effect) => effect.kind === 'flag' && effect.flag === 'ignore-age-penalties')) return item.name;
+  }
+  return undefined;
+}
+
+export function ageAdjustment(choices: CharacterChoices, ability: AbilityId, catalog?: Pick<Catalog, 'items'>) {
   const age = ageCategories.find(({ id }) => id === choices.ageCategory);
   if (!age) return 0;
   if (!physicalAbilities.has(ability)) return age.mental;
+  if (catalog && ignoresAgePenalties(catalog, choices)) return 0;
   const youthful = choices.advancement.some(({ picks }) =>
     Object.values(picks).some((ids) => ids.includes('alchemist-grand-discovery-eternal-youth')));
   return youthful ? 0 : age.physical;
@@ -595,7 +606,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   const scores = {} as Record<AbilityId, AbilityResult>;
   for (const ability of abilities) {
     const base = choices.baseScores[ability];
-    const adjustment = adjustments.reduce((sum, effect) => effect.ability === ability ? sum + effect.value : sum, ageAdjustment(choices, ability));
+    const adjustment = adjustments.reduce((sum, effect) => effect.ability === ability ? sum + effect.value : sum, ageAdjustment(choices, ability, catalog));
     // No penalty takes a score below 1.
     const score = base !== null && generation.validAbilities.has(ability) ? Math.max(1, base + adjustment) : null;
     scores[ability] = { base, adjustment, score, modifier: score === null ? null : Math.floor((score - 10) / 2) };

@@ -17,6 +17,9 @@ entries:
     appliesTo: [melee]
     price: { bonus: 1 }
     note: "Halves the target's AC bonus from cover and the attack penalty for squeezing; adds its enhancement bonus to CMD against disarm and sunder."
+    effects:
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm, sunder], value: { enhancement: {} }, vs: "against disarming or sundering this weapon" }
+    weapon: { tag: "Halves the target's AC bonus from cover and your attack penalty for squeezing" }
   - id: truthful
     name: "Truthful"
     appliesTo: [melee]

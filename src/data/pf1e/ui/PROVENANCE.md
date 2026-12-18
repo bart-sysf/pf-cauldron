@@ -89,3 +89,5 @@ that lacked damage and rules were replaced with the Open Game Content
 description from each entry's `source` page. Longer text was left as it was.
 
 `conditions.yaml` holds item-only buffs for Ultimate Intrigue consumables, and item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.
+
+Weapon property and item numbers (weapon properties with effects and tags, Defending and Guardian, strike enhancement, weapon fields) follow the item notes (the audit ledger rows); no new source text was added.

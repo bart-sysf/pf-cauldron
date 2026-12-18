@@ -68,6 +68,7 @@ entries:
     groups: [axes]
     made: [metal]
     note: "−2 on attacks with Strength below 19 (17 for a Small or smaller one)."
+    strengthMinimum: { small: 17, medium: 19 }
   - id: cat-o-nine-tails
     name: "Cat-o'-nine-tails"
     type: weapon
@@ -251,6 +252,7 @@ entries:
     groups: [hammers]
     made: [metal, wood]
     note: "Burns lamp oil and lights like a hooded lantern; while lit, attacks deal +1 fire damage. Quarterstaff rules apply except double-weapon use."
+    lineNotes: ["+1 fire damage while lit"]
   - id: gnome-piston-maul
     name: "Gnome piston maul"
     type: weapon
@@ -348,6 +350,7 @@ entries:
     groups: [light-blades]
     made: [metal]
     note: "No 1-1/2 Strength when used two-handed. Rapier rules apply."
+    oneHandedStrength: true
   - id: stormshaft-javelin
     name: "Stormshaft javelin"
     type: weapon
