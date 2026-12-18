@@ -214,7 +214,8 @@ describe('option text', () => {
 describe('action lines', () => {
   it('Great Cleave replaces Cleave, and Greater Vital Strike the other Vital Strikes', () => {
     const ctx = base(10, { feats: new Set(['cleave', 'great-cleave', 'vital-strike', 'improved-vital-strike', 'greater-vital-strike']) });
-    expect(lineActions(ctx).map(({ id }) => id)).toEqual(['great-cleave', 'greater-vital-strike']);
+    // Options tied to one weapon, such as the double-barreled firearms' Both barrels, are open to everyone.
+    expect(lineActions(ctx).map(({ id }) => id).filter((id) => !id.startsWith('both-barrels'))).toEqual(['great-cleave', 'greater-vital-strike']);
   });
   it('Devastating Strike gives +2 per extra set of dice up to 6', () => {
     const owned = [modifier({ kind: 'option-modifier', option: 'greater-vital-strike', dieBonus: { value: 2, max: 6 } }),

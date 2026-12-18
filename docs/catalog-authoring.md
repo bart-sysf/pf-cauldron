@@ -171,6 +171,21 @@ combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "{di
 - **`pick`** is a skill or maneuver chosen per copy of an item, next to `wornOnly` on gear. `chosen` in its effects is replaced by the pick, and every skill or maneuver must give valid effects: `pick: { kind: skill, effects: [{ kind: skill-modifier, skill: chosen, value: 2, bonusType: circumstance }] }`.
 - **`inherent`** is on a consumable gear item that is read at the table: `inherent: { ability: int, value: 2 }` saves a permanent inherent bonus on the character. The highest inherent bonus to one ability counts.
 
+## Item weapon numbers
+
+- **`enhancement`** is an amount that follows the enhancement bonus of the weapon end, armor or shield that holds the property, times `multiplier` (default 1). It works only as the `value` of an item ability's `effects` or of its activations' `sheet` effects, and can't combine with `level`, `table`, `ability`, `otherLevels` or `classLevel`: `{ kind: skill-modifier, skill: swim, value: { enhancement: { multiplier: 2 } } }`. Defending and Guardian save the number in the activation record when the power starts.
+- **Property effects** apply while the weapon is in a hand (or worn, for a weapon worn on the body), not while it is carried or stored. Armor and shield property effects apply while worn.
+- **`{type}`** in an effect's `vs` (like `{energy}` in a `defense` label) takes the creature type chosen on that copy: `{ kind: stat-modifier, stat: ac, value: 2, vs: "against {type} (also DR 2/—)" }`.
+- **`weapon.sizeUp`** on a property makes that end's damage dice one size larger (Core Rulebook Table 6-5; a Small copy uses the weapon's Medium dice). A shield with it bashes one size larger: `weapon: { sizeUp: true }`.
+- **`weapon.bashEnhancement`** makes a shield's bash count as at least that enhancement: `weapon: { sizeUp: true, bashEnhancement: 1 }`.
+- **`weapon.enhancementWhen`** raises the enhancement bonus on the lines while a feature state is on, up to +5; the state must exist: `weapon: { enhancementWhen: { state: rage, value: 2 } }`.
+- **`weapon.transfer`** marks a property whose power moves the enhancement bonus off the weapon's attack and damage lines. Pair it with an until-dismissed activation whose `sheet` effect uses `{ enhancement: {} }`: `weapon: { transfer: true }`.
+- **`strike-enhancement`** is a worn item's enhancement bonus on unarmed strikes and natural attacks, 1 to 5. The highest counts. With `perRound: true` the lines note how many attacks per round get it: `{ kind: strike-enhancement, value: 3, perRound: true }`.
+- **`strengthMinimum`** on a weapon with `strength: full` gives −2 on attacks below a Strength score, per size: `strengthMinimum: { small: 17, medium: 19 }`.
+- **`oneHandedStrength`** on a weapon adds 1× Strength to damage in two hands, not 1½×: `oneHandedStrength: true`.
+- **`lineNotes`** on a weapon shows notes on its lines: `lineNotes: ["+1 fire damage while lit"]`.
+- A worn item's `proficiency` effect counts on weapon lines only. It doesn't change feat prerequisites or the Proficiencies panel.
+
 ## Poisons and antivenom
 
 A poison is `type: gear` with `section: poison` and a `poison` block; each needs the other. The block holds `type` (`contact`, `ingested`, `inhaled` or `injury`), the Fortitude `dc`, an optional `onset` text, `every` (the save interval as `{ count, unit }` with `round`, `minute`, `hour` or `day`; omit it for a single save), `saves` (the number of ongoing saves, or dice text such as `1d6` the player rolls; it needs `every`, and without it the poison lasts until cured), `cure` (consecutive saves to end it; omit for none), the `effect` in plain words and an optional `damage` list. Each damage entry names a `target` ability or `hp`, an `amount` (a number or dice text), `drain: true` for ability drain (not for `hp`), and `when: initial` or `when: secondary` when it applies only on the first or on later failed saves. The Shop and Inventory show the block as one line, the affliction tracker runs the saves, and failed saves ask the player for the rolled damage.

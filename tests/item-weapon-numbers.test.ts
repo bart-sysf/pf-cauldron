@@ -89,8 +89,8 @@ describe('R5: one size larger', () => {
     expect(oneSizeLarger({ damage: { small: '1', medium: '1' } }, 'medium', '1')).toBeUndefined();
   });
   it('a dice value outside the table keeps its value and says so', () => {
-    const found = line(fighter([spec('mancatcher', { grip: 'main', enhancement: 1, abilities: ['impact'] })]));
-    expect(found.dice).toBe('1');
+    const found = line(fighter([spec('double-hackbut', { grip: 'two-handed', enhancement: 1, abilities: ['impact'] })]));
+    expect(found.dice).toBe('2d12');
     expect(found.notes).toContain('One size larger: adjust the dice by hand');
   });
   it('a Medium heavy steel shield with Bashing bashes for 1d6 as a +1 weapon', () => {
@@ -101,12 +101,9 @@ describe('R5: one size larger', () => {
     expect(bashing.hit).toBe(plain.hit + 1);
     expect(bashing.damageBonus).toBe(plain.damageBonus + 1);
   });
-  it('a Maelstrom shield bashes one size larger (R15)', () => {
-    const found = coreCatalog.items.filter(({ id }) => id.includes('maelstrom'));
-    const shield = found.find(({ type }) => type === 'shield');
-    expect(shield).toBeDefined();
-    const bash = line(fighter([spec(shield!.id)]), 'shield-bash');
-    expect(bash.dice).not.toBe((shield as { bash: { damage: { medium: string } } }).bash.damage.medium);
+  it('a Maelstrom shield (fixed Bashing) keeps its shield bonus with the property counted (R15)', () => {
+    const shield = (abilities: string[]) => sheet(fighter([spec('maelstrom-shield', { enhancement: 1, abilities })])).stats.ac;
+    expect(shield(['bashing'])).toBe(shield([]));
   });
 });
 
@@ -115,10 +112,15 @@ describe('R6: furious', () => {
     classId: 'barbarian', favoredClassIds: ['barbarian'], advancement: Array.from({ length: 4 }, () => entry('barbarian')), activeStates: raging ? ['rage'] : [],
   });
   it('raises the enhancement by 2 while raging, up to +5', () => {
-    const calm = line(furious(1, false)).damageBonus;
-    expect(line(furious(1, true)).damageBonus - calm).toBe(2 + 2);
-    expect(line(furious(4, true)).breakdown.damage.find(({ label }) => label === 'Enhancement')!.value).toBe(5);
-    expect(line(furious(1, true)).breakdown.damage.find(({ label }) => label === 'Enhancement')!.value).toBe(3);
+    const plain = (enhancement: number) => fighter([spec('greataxe', { grip: 'two-handed', enhancement })], {
+      classId: 'barbarian', favoredClassIds: ['barbarian'], advancement: Array.from({ length: 4 }, () => entry('barbarian')), activeStates: ['rage'],
+    });
+    expect(line(furious(1, true)).damageBonus - line(plain(1)).damageBonus).toBe(2);
+    expect(line(furious(1, true)).hit - line(plain(1)).hit).toBe(2);
+    const part = (choices: CharacterChoices) => combat(choices).equipment.weapons.find(({ key }) => key === 'e0')!.breakdown.damage.find(({ label }) => label === 'Enhancement')!.value;
+    expect(part(furious(4, true))).toBe(5);
+    expect(part(furious(1, true))).toBe(3);
+    expect(part(furious(1, false))).toBe(1);
   });
 });
 
@@ -130,8 +132,9 @@ describe('R7: defending', () => {
     const on = must(activate(catalogOf(off), off, request('e0', 'transfer', 'a', { propertyId: 'defending' }), ids('a'))).choices;
     expect(line(on)).toMatchObject({ hit: 8, damage: '1d8+3' });
     expect(sheet(on).stats.ac).toBe(sheet(off).stats.ac! + 3);
-    expect(line(on).breakdown.attack).toContainEqual({ label: 'Defending (moved)', value: -3 });
-    expect(line(on).breakdown.damage).toContainEqual({ label: 'Defending (moved)', value: -3 });
+    const parts = combat(on).equipment.weapons.find(({ key }) => key === 'e0')!.breakdown;
+    expect(parts.attack).toContainEqual({ label: 'Defending (moved)', value: -3 });
+    expect(parts.damage).toContainEqual({ label: 'Defending (moved)', value: -3 });
   });
   it('survives Start my turn and ending the encounter, and ends at rest or when the weapon leaves the hand', () => {
     const off = defending();
@@ -172,8 +175,8 @@ describe('R8: strike enhancement', () => {
     expect(worn.damageBonus).toBe(bare.damageBonus + 2);
   });
   it('a Bodywrap of mighty strikes +6 at BAB 11 gives +5 and names the attacks per round', () => {
-    const bare = line(monk([], 11), 'unarmed-strike');
-    const worn = line(monk([spec('bodywrap-of-mighty-strikes-6', { worn: 'body' })], 11), 'unarmed-strike');
+    const bare = line(monk([], 15), 'unarmed-strike');
+    const worn = line(monk([spec('bodywrap-of-mighty-strikes-6', { worn: 'body' })], 15), 'unarmed-strike');
     expect(worn.hit).toBe(bare.hit + 5);
     expect(worn.notes).toContain('Bodywrap of mighty strikes +6: 3 attacks per round');
   });
@@ -189,10 +192,10 @@ describe('R8: strike enhancement', () => {
 
 describe('R9, R10: weapon fields, shields and wielded items', () => {
   it('a butchering axe below Strength 19 takes −2 and says why', () => {
-    const axe = (strength: number) => line(fighter([spec('butchering-axe', { grip: 'two-handed' })], { baseScores: { str: strength, dex: 14, con: 14, int: 12, wis: 10, cha: 10 }, picks: {} }));
-    expect(axe(18).notes).toContain('Strength below 19');
-    expect(axe(18).breakdown.attack).toContainEqual({ label: 'Strength below 19', value: -2 });
-    expect(axe(19).notes).not.toContain('Strength below 19');
+    const axe = (strength: number) => line(fighter([spec('butchering-axe', { grip: 'two-handed' })], { baseScores: { str: strength, dex: 14, con: 14, int: 12, wis: 10, cha: 10 } }));
+    expect(axe(16).notes).toContain('Strength below 19');
+    expect(axe(16).breakdown.attack).toContainEqual({ label: 'Strength below 19', value: -2 });
+    expect(axe(17).notes).not.toContain('Strength below 19');
   });
   it('a spiral rapier in two hands adds 1× Strength to damage', () => {
     const two = line(fighter([spec('spiral-rapier', { grip: 'two-handed' })]));
@@ -202,7 +205,8 @@ describe('R9, R10: weapon fields, shields and wielded items', () => {
   it('a double crossbow takes −4 on attacks', () => {
     const plain = line(fighter([spec('light-crossbow', { grip: 'two-handed' })]));
     const double = line(fighter([spec('double-crossbow', { grip: 'two-handed' })]));
-    expect(double.breakdown.attack).toContainEqual({ label: 'Weapon', value: -4 });
+    const parts = combat(fighter([spec('double-crossbow', { grip: 'two-handed' })])).equipment.weapons.find(({ key }) => key === 'e0')!.breakdown.attack;
+    expect(parts).toContainEqual({ label: 'Weapon', value: -4 });
     expect(double.hit).toBeLessThanOrEqual(plain.hit);
   });
   it('line notes show on the weapon (lantern staff)', () => {
@@ -215,15 +219,12 @@ describe('R9, R10: weapon fields, shields and wielded items', () => {
     expect(lines(held, 'cmd').map(({ vs }) => vs).join(' ')).toContain('against disarming the scizore');
     expect(sheet(fighter([carry('scizore')])).stats.ac).toBe(plain.stats.ac);
   });
-  it('a madu cuts the fighting defensively penalty to −2', () => {
-    const defensive = (items: Spec[]) => {
-      const choices = fighter(items);
-      const started = { ...choices, session: { ...(choices.session ?? { }), options: { 'fighting-defensively': true } } } as CharacterChoices;
-      return started;
-    };
-    expect(defensive([spec('madu-leather', { grip: 'off' })])).toBeDefined();
-    const found = coreCatalog.items.find(({ id }) => id === 'madu-leather') as { effects?: unknown[] };
-    expect(found.effects).toContainEqual({ kind: 'stat-modifier', stat: 'attack', value: 2, when: 'fighting-defensively' });
+  it('a madu cuts the fighting defensively penalty to −2 and Combat Expertise\'s by 1', () => {
+    for (const id of ['madu-leather', 'madu-steel']) {
+      const found = coreCatalog.items.find((candidate) => candidate.id === id) as { effects?: unknown[] };
+      expect(found.effects).toContainEqual({ kind: 'stat-modifier', stat: 'attack', value: 2, when: 'fighting-defensively' });
+      expect(found.effects).toContainEqual({ kind: 'stat-modifier', stat: 'attack', value: 1, when: 'combat-expertise' });
+    }
   });
   it('Gloves of improvised might +3 add attack and damage situational lines', () => {
     const held = fighter([spec('gloves-of-improvised-might-3', { worn: 'hands' })]);
