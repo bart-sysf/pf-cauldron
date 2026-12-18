@@ -28,7 +28,10 @@ const scale = z.strictObject({
   otherLevels: z.strictObject({ divisor: z.number().int().min(1).max(100) }).optional(),
   /** The level term and `otherLevels` count this class instead of the owner's level (0 without it). */
   classLevel: id.optional(),
-});
+  /** The enhancement bonus of the item property that owns the effect, times `multiplier`. */
+  enhancement: z.strictObject({ multiplier: z.number().int().min(1).max(4).optional() }).optional(),
+}).refine((value) => !value.enhancement || !(value.level || value.table || value.ability || value.otherLevels || value.classLevel),
+  { path: ['enhancement'], error: 'enhancement can not combine with level, table, ability, otherLevels or classLevel.' });
 const amount = z.union([scaleNumber, scale]);
 const effectLevel = z.number().int().min(1).max(20);
 const weaponGroup = z.enum([
@@ -238,12 +241,16 @@ const abilityCheck = z.strictObject({
   bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(),
 });
 
+const strikeEnhancement = z.strictObject({
+  kind: z.literal('strike-enhancement'), value: z.number().int().min(1).max(5), perRound: z.literal(true).optional(),
+});
+
 export const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
   spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
-  abilityCheck,
+  abilityCheck, strikeEnhancement,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -720,8 +727,16 @@ const weapon = z.strictObject({
   wornAttack: z.enum(['head', 'feet', 'tail']).optional(),
   /** A flat adjustment on attack rolls, such as the sea-knife's -2. */
   attackModifier: z.number().int().min(-10).max(10).optional(),
+  /** Minimum Strength score for a Small and a Medium wielder; below it the wielder takes −2 on attacks. */
+  strengthMinimum: z.strictObject({ small: z.number().int().min(3).max(30), medium: z.number().int().min(3).max(30) }).optional(),
+  /** Two hands add 1× Strength to damage, not 1½×. */
+  oneHandedStrength: z.literal(true).optional(),
+  /** Notes shown on the weapon's lines. */
+  lineNotes: z.array(z.string().trim().min(1)).min(1).optional(),
 }).refine((value) => !value.wornAttack || (value.hands === 1 && value.category !== 'ranged' && value.category !== 'two-handed'), {
   path: ['wornAttack'], message: 'a worn weapon is a one-handed or light melee weapon',
+}).refine((value) => !value.strengthMinimum || value.strength === 'full', {
+  path: ['strengthMinimum'], message: 'strengthMinimum needs strength: full',
 });
 const ammunition = z.strictObject({
   ...itemBase, type: z.literal('ammunition'), bundle: z.number().int().min(1).max(1000),
@@ -948,6 +963,14 @@ const itemAbility = z.strictObject({
     adaptive: z.literal(true).optional(),
     tag: z.string().trim().min(1).optional(),
     misfire: z.number().int().min(-4).max(-1).optional(),
+    /** The property's weapon deals its damage dice one size larger. */
+    sizeUp: z.literal(true).optional(),
+    /** A shield with the property bashes as at least this enhancement bonus. */
+    bashEnhancement: z.number().int().min(1).max(5).optional(),
+    /** While this feature state is on, the weapon's enhancement bonus is higher by `value`, up to +5. */
+    enhancementWhen: z.strictObject({ state: id, value: z.number().int().min(1).max(5) }).optional(),
+    /** Its power moves the enhancement bonus off the weapon's attack and damage lines. */
+    transfer: z.literal(true).optional(),
   }).optional(),
 });
 const modificationKind = z.enum(['melee', 'ranged', 'ammunition', 'armor']);
