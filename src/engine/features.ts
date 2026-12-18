@@ -727,8 +727,9 @@ export function evaluateSheet(input: SheetInput) {
     cmd: bab === null || str === null || cmdAbility === null ? null
       : 10 + bab + str + (deniedDex ? Math.min(0, cmdAbility) : cmdAbility) + specialSize
         // A size modifier to AC never carries to CMD, which has its own size modifier.
-        + stack(acModifiers.filter(({ bonusType = 'untyped', value }) =>
-          ((value < 0 && bonusType !== 'size') || acCmdTypes.has(bonusType)) && !(deniedDex && bonusType === 'dodge'))) + stat('cmd'),
+        // The CMD modifiers share the stack, so one sacred bonus from AC and another from CMD count once.
+        + stack([...acModifiers.filter(({ bonusType = 'untyped', value }) =>
+          ((value < 0 && bonusType !== 'size') || acCmdTypes.has(bonusType)) && !(deniedDex && bonusType === 'dodge')), ...(byStat.get('cmd') ?? [])]),
     melee: bab === null || str === null ? null : bab + str + sizeModifier + stat('attack', 'melee') + attackPenalty,
     ranged: bab === null || dex === null ? null : bab + dex + sizeModifier + stat('attack', 'ranged') + attackPenalty,
     speed,

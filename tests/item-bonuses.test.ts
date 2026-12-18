@@ -65,15 +65,19 @@ describe('R1, R2: item effects follow where the item is', () => {
     expect(lines(fighter([carry('locked-gauntlet')]), 'cmd')).toEqual([]);
     expect(lines(fighter([spec('locked-gauntlet', { worn: 'hands' })]), 'cmd')).toHaveLength(1);
   });
-  it('the Inquisitor\'s bastion vambraces add CMD from the inquisitor level while Protection is on', () => {
-    const inquisitor = (active: string[]) => fighter([spec('inquisitors-bastion-vambraces')], {
+  it('the Inquisitor\'s bastion vambraces share one sacred CMD bonus with Protection', () => {
+    const inquisitor = (items: Spec[], active: string[]) => fighter(items, {
       classId: 'inquisitor', favoredClassIds: ['inquisitor'], deityId: undefined, alignment: 'Lawful Neutral',
       baseScores: { str: 10, dex: 12, con: 12, int: 10, wis: 16, cha: 10 }, picks: { 'human-adjustment': ['racial-wis'] },
       advancement: Array.from({ length: 10 }, () => entry('inquisitor')), activeStates: active,
     });
-    const on = sheet(inquisitor(['judgment', 'judgment-protection'])).stats.cmd!;
-    const off = sheet(inquisitor([])).stats.cmd!;
-    expect(on - off).toBeGreaterThanOrEqual(3);
+    const protection = ['judgment', 'judgment-protection'];
+    const off = sheet(inquisitor([], [])).stats.cmd!;
+    const bare = sheet(inquisitor([], protection)).stats.cmd!;
+    const worn = sheet(inquisitor([spec('inquisitors-bastion-vambraces')], protection)).stats.cmd!;
+    expect(bare - off).toBe(3);
+    expect(worn).toBe(bare);
+    expect(sheet(inquisitor([spec('inquisitors-bastion-vambraces')], [])).stats.cmd).toBe(off);
   });
 });
 
