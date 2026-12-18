@@ -3,7 +3,8 @@ import { turnedOffExpansionSpell } from '../catalog/character-catalog';
 import { computed, onMounted, ref } from 'vue';
 import type { PreparedSpell } from '../engine/character';
 import { materialList, returnComponents } from '../engine/spell-components';
-import { actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
+import { lastingFor, leftText, sentence, startLasting } from '../engine/lasting-spells';
+import { actionLabel, buffForSpell, castCure, castPrepared, cureCandidates, cureDice, cureSpellId, durationLabel, lastingFromRow, resolveRange, restorePrepared, saveLabel, startBuff } from '../engine/spell-casting';
 import { findSpell, isPreparedCaster, prepContext, validPreparedInstance } from '../engine/spell-preparation';
 import { castingModifier, domainSpellBonus, spellLevelFor } from '../engine/spell-progression';
 import { useSlot } from '../engine/session';
@@ -60,8 +61,6 @@ const read = computed(() => {
 const openText = (spellId: string, classId: string, level?: number) => { reading.value = { spellId, classId, level }; };
 
 const ordinal = (level: number) => `${level}${level === 1 ? 'st' : level === 2 ? 'nd' : level === 3 ? 'rd' : 'th'}`;
-/** Spell names read as sentence case here: Cure light wounds, Shield of faith. */
-const sentence = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();
 const spellName = (id: string) => sentence(props.catalog.spells.find((spell) => spell.id === id)?.name ?? id);
 const mods = computed(() => props.result.progression.spellModifiers);
 /** A spell's caster level and save DC with the bonuses that always apply to it. */
@@ -142,8 +141,15 @@ const casterLine = ({ conc, resistance }: { conc: { value: number; defensive?: n
   + (resistance === undefined ? '' : ` · Spell resistance ${signed(resistance)}`);
 
 // Casting
-function afterCast(next: typeof props.choices, name: string, spellId: string, cl: number, result?: CastResult) {
-  const { choices, flash } = startBuff(props.catalog, next, name, spellId, cl);
+interface CastInfo { classId: string; dc: number; origin?: { classId: string; index: number } }
+function afterCast(next: typeof props.choices, name: string, spellId: string, cl: number, cast: CastInfo, result?: CastResult) {
+  const buff = startBuff(props.catalog, next, name, spellId, cl);
+  let { choices, flash } = buff;
+  if (lastingFor(props.catalog, spellId)) {
+    const lasting = startLasting(props.catalog, choices, { spellId, casterLevel: cl, dc: cast.dc, by: 'self', classId: cast.classId, origin: cast.origin }, ids().key);
+    choices = lasting.choices;
+    flash = flash === `Cast ${name}` ? `Cast ${name} · ${lasting.tail}` : `${flash} · ${lasting.tail}`;
+  }
   apply({ session: choices.session, spells: choices.spells, ...(result?.inventory ? { inventory: result.inventory } : {}) }, flash + (result?.suffix ?? ''));
 }
 function witchFailure(spell: PreparedSpell) {
@@ -152,29 +158,29 @@ function witchFailure(spell: PreparedSpell) {
   return props.combat.stats.spellFailure > 0 && (!components || /(?:^|[,/ ]+)S(?:[,/ ]|$)/.test(components));
 }
 const lineOf = (spellId: string, classId: string) => casts.lineFor(spellId, classId);
-function castRow(classId: string, index: number, spell: PreparedSpell, cl: number) {
+function castRow(classId: string, index: number, spell: PreparedSpell, cl: number, dc: number) {
   const name = spellName(spell.spellId);
   const snapshot = JSON.stringify(props.choices.spells?.classes[classId]?.prepared);
   if (checksPreparation(classId) && !validClassCast(classId, index)) return;
   casts.begin(spell.spellId, classId, { name, anyway: true }, (result) => {
     const latest = props.session.choices;
     if (checksPreparation(classId) && (snapshot !== JSON.stringify(latest.spells?.classes[classId]?.prepared) || !validClassCast(classId, index, latest))) return;
-    afterCast(castPrepared(latest, classId, index, result.used), name, spell.spellId, cl, result);
+    afterCast(castPrepared(latest, classId, index, result.used), name, spell.spellId, cl, { classId, dc, origin: { classId, index } }, result);
   });
 }
-function castKnown(classId: string, level: number, total: number, spellId: string, cl: number) {
+function castKnown(classId: string, level: number, total: number, spellId: string, cl: number, dc: number) {
   const name = spellName(spellId);
   casts.begin(spellId, classId, { name, anyway: true }, (result) => {
     const session = useSlot(state.value, classId, level, 1, total);
-    afterCast({ ...props.choices, session }, name, spellId, cl, result);
+    afterCast({ ...props.choices, session }, name, spellId, cl, { classId, dc }, result);
   });
 }
 /** Spirit magic: one spontaneous slot for each spell level, spent by a spirit spell of exactly that level. */
-function castSpirit(level: number, spellId: string, cl: number) {
+function castSpirit(level: number, spellId: string, cl: number, dc: number) {
   const name = spellName(spellId);
   casts.begin(spellId, 'shaman', { name, anyway: true }, (result) => {
     const session = useSlot(state.value, spiritMagicKey, level, 1, 1);
-    afterCast({ ...props.choices, session }, name, spellId, cl, result);
+    afterCast({ ...props.choices, session }, name, spellId, cl, { classId: 'shaman', dc }, result);
   });
 }
 function spiritPip(level: number, left: number) {
@@ -219,9 +225,14 @@ const restoreBuff = computed(() => {
   const spell = restoreSpell.value;
   if (!spell || spell.castAs) return undefined;
   const buff = buffForSpell(props.catalog, spell.spellId, restoring.value!.cl);
-  if (!buff || !state.value.effects.includes(buff.conditionId)) return undefined;
-  const name = props.catalog.conditions.find(({ id }) => id === buff.conditionId)?.name ?? buff.conditionId;
-  return { name, left: state.value.rounds?.[buff.conditionId] };
+  if (buff && state.value.effects.includes(buff.conditionId)) {
+    const name = props.catalog.conditions.find(({ id }) => id === buff.conditionId)?.name ?? buff.conditionId;
+    const rounds = state.value.rounds?.[buff.conditionId];
+    return { name, left: rounds ? leftText(rounds) : undefined };
+  }
+  const record = lastingFromRow(props.choices, restoring.value!.classId, restoring.value!.index, spell.spellId);
+  if (!record) return undefined;
+  return { name: spellName(record.spellId), left: record.rounds !== undefined && !record.concentrating ? leftText(record.rounds) : 'concentrating' };
 });
 const restoreComponents = computed(() => restoreSpell.value?.components?.length ? materialList(props.catalog, restoreSpell.value.components) : undefined);
 function openRestore(classId: string, index: number, cl: number) {
@@ -283,7 +294,7 @@ const restoreText = computed(() => {
               <button v-if="spell.cast" type="button" class="button button-quiet" :aria-label="`Restore ${spellName(spell.spellId)}`" @click="openRestore(caster.id, index, caster.cl)">Restore</button>
               <button v-else type="button" class="button button-secondary" :aria-label="`Cast ${spellName(spell.spellId)}${lineOf(spell.spellId, caster.id)?.missing ? ' anyway' : ''}`"
                 :disabled="checksPreparation(caster.id) && !validClassCast(caster.id, index)"
-                @click="castRow(caster.id, index, spell, rowCl)">{{ lineOf(spell.spellId, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
+                @click="castRow(caster.id, index, spell, rowCl, dc)">{{ lineOf(spell.spellId, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
               <button v-if="spell.cast && caster.id === 'magus' && canRecall" type="button" class="button button-secondary"
                 :aria-label="`Recall ${spellName(spell.spellId)}`" @click="recalling = index">Recall</button>
             </li>
@@ -305,7 +316,7 @@ const restoreText = computed(() => {
                 <span v-if="lineOf(spell.id, caster.id)" class="component-line" :class="{ error: lineOf(spell.id, caster.id)!.missing }">{{ lineOf(spell.id, caster.id)!.text }}</span>
               </div>
               <button type="button" class="button button-secondary" :disabled="level.left < 1" :aria-label="`Cast ${sentence(spell.name)}${lineOf(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
-                @click="castKnown(caster.id, level.level, level.total, spell.id, spell.cl)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
+                @click="castKnown(caster.id, level.level, level.total, spell.id, spell.cl, spell.dc)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
             </li>
             <li class="spell-pips">
               <span class="pips" role="group" :aria-label="`${caster.name} level ${level.level} slots`">
@@ -337,7 +348,7 @@ const restoreText = computed(() => {
               </div>
               <button type="button" class="button button-secondary" :disabled="level.spirit.left < 1"
                 :aria-label="`Cast ${spell.name} with spirit magic${lineOf(spell.id, caster.id)?.missing ? ' anyway' : ''}`"
-                @click="castSpirit(level.level, spell.id, spell.cl)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
+                @click="castSpirit(level.level, spell.id, spell.cl, spell.dc)">{{ lineOf(spell.id, caster.id)?.missing ? 'Cast anyway' : 'Cast' }}</button>
             </li>
           </template>
         </ul>

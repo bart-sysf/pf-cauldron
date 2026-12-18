@@ -133,8 +133,8 @@ export function restLasting(catalog: Catalog, session: TableSession, restHours: 
 export interface CombatNumbers {
   bab: number;
   iterativeAttacks: number[];
-  melee: number;
-  ranged: number;
+  melee: number | null;
+  ranged: number | null;
   abilities: Record<AbilityId, { score: number | null; modifier: number | null }>;
   classHistory: { id: string; casting?: { casterLevel: number; ability: AbilityId; scoreBonus?: number } | null }[];
 }
@@ -173,7 +173,7 @@ function lineParts(catalog: Catalog, choices: CharacterChoices, record: ActiveSp
   if (line.action) parts.push(line.action);
   const { attack } = line;
   if (attack && record.by === 'self' && (!attack.iterative || combat.iterativeAttacks.length)) {
-    const first = { bab: combat.bab, 'caster-level': level, melee: combat.melee, ranged: combat.ranged }[attack.base];
+    const first = { bab: combat.bab, 'caster-level': level, melee: combat.melee ?? 0, ranged: combat.ranged ?? 0 }[attack.base];
     let modifier = 0;
     if (attack.ability === 'casting') {
       const casting = combat.classHistory.find(({ id }) => id === record.classId)?.casting;

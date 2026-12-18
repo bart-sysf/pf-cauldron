@@ -13,11 +13,13 @@ import {
 } from '../engine/magus';
 import { combatSummary } from '../engine/progression';
 import { spendUse, useSlot } from '../engine/session';
+import { lastingDc, lastingFor, sentence, startLasting } from '../engine/lasting-spells';
 import { buffForSpell, castPrepared, startBuff } from '../engine/spell-casting';
 import { spellNumbers } from '../engine/spell-modifiers';
 import SheetDialog from './SheetDialog.vue';
 import SpellComponentSheet from './SpellComponentSheet.vue';
 import type { CombatProps } from './useCombat';
+import { ids } from './useInventory';
 import { useSpellComponents } from './useSpellComponents';
 import { signed } from './useTable';
 import { useTableUndo } from './useTableUndo';
@@ -169,6 +171,15 @@ function cast(failed: boolean) {
       const buff = startBuff(catalog, next, current.spell.name, current.spell.id, buffLevel);
       next = { ...buff.choices, session: buff.choices.session ?? state };
       label = buff.flash;
+    }
+    if (!failed && !includesStrike(mode) && lastingFor(catalog, current.spell.id)) {
+      const dc = lastingDc(catalog, props.combat.classHistory, props.combat.spellModifiers, props.combat.currentAbilities, current.classId, current.spell.id, current.slotLevel);
+      const lasting = startLasting(catalog, next, {
+        spellId: current.spell.id, casterLevel: buffLevel, dc, by: 'self', classId: current.classId,
+        ...(current.index !== undefined ? { origin: { classId: current.classId, index: current.index } } : {}),
+      }, ids().key);
+      next = { ...lasting.choices, session: lasting.choices.session ?? state };
+      label = `Cast ${sentence(current.spell.name)} · ${lasting.tail}`;
     }
     apply({ session: next.session, spells: next.spells, ...(costs.inventory ? { inventory: costs.inventory } : {}) }, label + costs.suffix);
     still.value = false;

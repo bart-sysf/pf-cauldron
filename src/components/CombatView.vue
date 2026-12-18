@@ -3,6 +3,7 @@ import { computed, provide } from 'vue';
 import { extractClassIds } from '../engine/extracts';
 import { combatSummary } from '../engine/progression';
 import ActivatedItems from './ActivatedItems.vue';
+import ActiveSpells from './ActiveSpells.vue';
 import AttacksPanel from './AttacksPanel.vue';
 import GunslingerPanel from './GunslingerPanel.vue';
 import InspirationPanel from './InspirationPanel.vue';
@@ -52,6 +53,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
       <WitchHexes v-bind="shared" />
       <AlchemistPowers v-bind="shared" />
       <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="shared" :class-id="id" />
+      <ActiveSpells v-bind="full" />
       <SpellsPanel v-bind="full" />
     </div>
     <aside class="equipment-side" aria-label="Defense and status">
@@ -82,6 +84,7 @@ const extractIds = computed(() => extractClassIds(props.result.progression.class
     <WitchHexes v-bind="shared" />
     <AlchemistPowers v-bind="shared" />
     <AlchemistExtracts v-for="id in extractIds" :key="id" v-bind="shared" :class-id="id" />
+    <ActiveSpells v-bind="full" />
     <SpellsPanel v-bind="full" />
     <DefensePanel v-bind="full" />
     <TableSaves v-bind="shared" />

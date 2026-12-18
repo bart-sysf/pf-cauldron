@@ -5,8 +5,8 @@ import SheetDialog from './SheetDialog.vue';
 const props = defineProps<{
   title: string;
   text?: string;
-  /** A buff the spell started and is still on: its name and rounds left. Hidden when absent. */
-  buff?: { name: string; left?: number };
+  /** A buff or active spell the cast started and that is still on: its name and time left. Hidden when absent. */
+  buff?: { name: string; left?: string };
   /** The materials the cast used, as a list. Hidden when absent. */
   components?: string;
   returnDefault: boolean;
@@ -22,7 +22,7 @@ const giveBack = ref(props.returnDefault);
       <p v-if="text">{{ text }}</p>
       <label v-if="buff" class="check-row">
         <input v-model="endBuff" type="checkbox" />
-        <span>Also end {{ buff.name }}{{ buff.left ? ` (${buff.left} rounds left)` : '' }}</span>
+        <span>Also end {{ buff.name }}{{ buff.left ? ` (${buff.left})` : '' }}</span>
       </label>
       <label v-if="components" class="check-row">
         <input id="restore-return-components" v-model="giveBack" type="checkbox" />

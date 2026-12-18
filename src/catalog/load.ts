@@ -174,6 +174,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         }
         continue;
       }
+      if (document.kind === 'lasting-spells') {
+        // The entry's id is its spell's id; it has no name of its own.
+        for (const [index, entry] of document.entries.entries()) {
+          addEntity(document.kind, { id: entry.id, name: entry.id }, `${file}: entries.${index}.id`, source);
+          catalog.lastingSpells.push(entry);
+        }
+        continue;
+      }
       for (const [index, entry] of document.entries.entries()) {
         const location = `${file}: entries.${index}`;
         if (document.kind === 'choice-groups') {
@@ -182,9 +190,6 @@ export function loadCatalog(files: Record<string, string>): Catalog {
           addGrant({ ...document.entries[index], source }, `${location}.id`);
         } else if (document.kind === 'choice-options') {
           addOption({ ...document.entries[index], source }, `${location}.id`);
-        } else if (document.kind === 'lasting-spells') {
-          addEntity(document.kind, { id: entry.id, name: entry.id }, `${location}.id`, source);
-          catalog.lastingSpells.push(document.entries[index]);
         } else {
           addEntity(document.kind, entry, `${location}.id`, source);
         }
