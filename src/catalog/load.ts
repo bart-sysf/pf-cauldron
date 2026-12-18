@@ -63,7 +63,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   const catalog: Omit<Catalog, 'manifest' | 'manifests' | 'sourceById' | 'sourceByKind' | 'sourceIdByKind' | 'reprintedIn'> = {
     races: [], features: [], classes: [], skills: [], feats: [], deities: [], languages: [], spells: [],
     spellGrants: { domains: {}, bloodlines: {}, oracle: {}, witch: {}, shaman: {} }, subdomains: [], deitySubdomains: {},
-    choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], combatOptions: [], companions: [],
+    choiceGroups: [], ruleChoices: [], choiceGrants: [], choiceOptions: [], items: [], services: [], materials: [], itemAbilities: [], modifications: [], conditions: [], combatOptions: [], companions: [], lastingSpells: [],
   };
   const entities = new Map<string, string>();
   const groupLocations = new Map<string, string>();
@@ -171,6 +171,14 @@ export function loadCatalog(files: Record<string, string>): Catalog {
             else catalog.spellGrants.shaman[id] = document.shaman![id];
             recordManifest(`spell-grants:${key}`, id);
           }
+        }
+        continue;
+      }
+      if (document.kind === 'lasting-spells') {
+        // The entry's id is its spell's id; it has no name of its own.
+        for (const [index, entry] of document.entries.entries()) {
+          addEntity(document.kind, { id: entry.id, name: entry.id }, `${file}: entries.${index}.id`, source);
+          catalog.lastingSpells.push(entry);
         }
         continue;
       }
@@ -828,6 +836,15 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   }
   for (const condition of catalog.conditions) {
     if (condition.spell) references(`${entryLocation('conditions', condition.id)}.spell`, [condition.spell], spellIds);
+  }
+  for (const entry of catalog.lastingSpells) {
+    const location = entryLocation('lasting-spells', entry.id);
+    references(`${location}.id`, [entry.id], spellIds);
+    if (entry.charges && entry.attackCost) fail(location, 'charges and attackCost can not both be set');
+    if (entry.concentration && 'rounds' in entry.duration) fail(location, 'concentration needs a per-level duration');
+    for (const [index, line] of entry.lines.entries()) {
+      if (line.critical === 'deity' && !line.attack) fail(`${location}.lines.${index}`, 'critical deity needs an attack');
+    }
   }
   for (const spell of catalog.spells) {
     const location = entryLocation('spells', spell.id);

@@ -120,6 +120,35 @@ entries:
 
 Items can set `consumable: true` (spent one at a time and removed at zero) or `uses: { count: 10 }` (a counter that stays at zero; `per: day` restores it on rest). A `type: spell-item` item with `form: potion`, `scroll` or `wand` lets the player pick a spell; code prices it from the spell level and caster level, so its `price` is 0. Spells with `potion: true` are offered as potions. Wands take spells of 4th level or lower and 50 charges.
 
+## Lasting spells
+
+A `lasting-spells` document lists spells that leave something on the battlefield, such as Spiritual Weapon or Call Lightning. Casting one from the Spells or Magus panel adds it to the Active spells panel on the Combat view. An entry's `id` is the spell's id (checked when the catalog loads, one entry per spell). Rule text stays in `texts/spells.yaml`.
+
+- `duration`: `{ unit: round | minute | hour, perLevel }` or a fixed `{ rounds }`. Rounds are the unit the panel counts in (a minute is 10 rounds, an hour 600).
+- `concentration: true` starts the spell concentrating: no countdown until the player stops concentrating, then it lasts its caster level in rounds. It needs a per-level duration.
+- `dismissible: true` labels the end button `Dismiss` instead of `End`.
+- `charges: { count, label: bolts | stones, button }` adds a counter and a button that spends one; the last one ends the spell. `attackCost: { rounds, button }` adds a button that takes rounds off the duration. An entry has one or the other.
+- `lines` (at least one) each have a `label` and optional `action`, `attack`, `damage`, `critical`, `save` and `text`.
+
+An amount is a whole number, or `{ every, max }`: one per `every` caster levels (default 1), up to `max`. `{ every: 3, max: 5 }` is 3 at caster level 11.
+
+A line shows its parts in this order: `action`; the attack bonus (`base` is `bab`, `caster-level`, `melee` or `ranged`, plus an `ability` modifier or `casting` for the casting class's ability, `bonusOnly` to count a negative modifier as 0, an `enhancement` bonus, and `iterative` for a bonus for each iterative attack); the damage (`count`d`sides` plus `bonus`, then `type` and `per`); the threat range (`critical: { threat, multiplier }`, or `deity` for the favored weapon of the character's deity, else the alignment weapon); and the save (`Reflex DC 15 negates`, with the DC typed or worked out when the spell is cast). `text` follows as a note. A spell cast by an ally leaves out the attack and the deity threat range. A line with `critical: deity` needs an `attack`.
+
+```yaml
+kind: lasting-spells
+entries:
+  - id: spiritual-weapon
+    duration: { unit: round, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Weapon
+        action: "Move: new target"
+        attack: { base: bab, ability: wis, iterative: true }
+        damage: { count: 1, sides: 8, bonus: { every: 3, max: 5 }, type: force }
+        critical: deity
+        text: "One attack in the round it appears or changes target."
+```
+
 ## Power lines
 
 A feature or feat with `uses` shows in Special attacks. Give it a `combat` line so the player sees what to do at the table:

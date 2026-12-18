@@ -1196,6 +1196,43 @@ const combatOption = z.strictObject({
     { path: ['step'], error: 'perStep needs a step.' })
   .refine((e) => e.step === undefined || typeof e.step === 'number' || !e.step.ability, { path: ['step'], error: 'A step takes no ability.' });
 
+/** A whole number, or one per `every` caster levels (default 1) up to `max`: { every: 3, max: 5 } at CL 11 is 3. */
+const lastingAmount = z.union([z.number().int().min(1).max(100),
+  z.strictObject({ every: z.number().int().min(1).max(5).optional(), max: z.number().int().min(1).max(30) })]);
+const lastingLine = z.strictObject({
+  label: z.string().trim().min(1).max(30),
+  action: z.string().trim().min(1).max(80).optional(),
+  attack: z.strictObject({
+    base: z.enum(['bab', 'caster-level', 'melee', 'ranged']),
+    /** An ability's modifier, or `casting` for the casting class's ability. */
+    ability: z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha', 'casting']).optional(),
+    /** "bonus" in the rules: a negative modifier counts as 0. */
+    bonusOnly: z.literal(true).optional(),
+    enhancement: z.number().int().min(1).max(5).optional(),
+    iterative: z.literal(true).optional(),
+    label: z.string().trim().min(1).max(20).optional(),
+  }).optional(),
+  damage: z.strictObject({
+    count: lastingAmount, sides: z.union([z.literal(4), z.literal(6), z.literal(8), z.literal(10), z.literal(12)]),
+    bonus: lastingAmount.optional(), type: z.string().trim().min(1).max(20).optional(), per: z.string().trim().min(1).max(30).optional(),
+  }).optional(),
+  critical: z.union([z.literal('deity'), z.strictObject({ threat: z.union([z.literal(18), z.literal(19), z.literal(20)]), multiplier: z.number().int().min(2).max(4) })]).optional(),
+  save: z.strictObject({ save: z.enum(['fortitude', 'reflex', 'will']), effect: z.enum(['negates', 'half', 'partial']) }).optional(),
+  text: z.string().trim().min(1).max(300).optional(),
+});
+const lastingSpell = z.strictObject({
+  id,
+  duration: z.union([
+    z.strictObject({ unit: z.enum(['round', 'minute', 'hour']), perLevel: z.number().int().min(1).max(10) }),
+    z.strictObject({ rounds: z.number().int().min(1).max(14_400) }),
+  ]),
+  concentration: z.literal(true).optional(),
+  dismissible: z.literal(true).optional(),
+  charges: z.strictObject({ count: lastingAmount, label: z.enum(['bolts', 'stones']), button: z.string().trim().min(1).max(20) }).optional(),
+  attackCost: z.strictObject({ rounds: z.number().int().min(1).max(600), button: z.string().trim().min(1).max(20) }).optional(),
+  lines: z.array(lastingLine).min(1),
+});
+
 export const documentSchema = z.discriminatedUnion('kind', [
   manifest,
   z.strictObject({
@@ -1240,6 +1277,7 @@ export const documentSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('conditions'), entries: z.array(condition) }),
   z.strictObject({ kind: z.literal('combat-options'), entries: z.array(combatOption) }),
   z.strictObject({ kind: z.literal('companions'), entries: z.array(companion) }),
+  z.strictObject({ kind: z.literal('lasting-spells'), entries: z.array(lastingSpell) }),
   z.strictObject({
     kind: z.literal('spell-levels'),
     entries: z.array(z.strictObject({ spell: id, levels: z.record(id, z.number().int().min(0).max(9)) })),

@@ -91,6 +91,19 @@ export function cureCandidates(choices: CharacterChoices, classId: string, level
 export const castCure = (choices: CharacterChoices, classId: string, index: number, cureId: string) =>
   withPrepared(choices, classId, (list) => list.map((spell, at) => at === index ? { ...spell, cast: true, castAs: cureId } : spell));
 
+/** The record a prepared row's cast started: the latest with the same spell and origin. */
+export function lastingFromRow(choices: CharacterChoices, classId: string, index: number, spellId: string) {
+  const list = choices.session?.activeSpells ?? [];
+  return list.findLast(({ spellId: id, origin }) => id === spellId && origin?.classId === classId && origin.index === index);
+}
+function endedLasting(choices: CharacterChoices, classId: string, index: number, spellId: string): CharacterChoices | undefined {
+  const record = lastingFromRow(choices, classId, index, spellId);
+  if (!record) return undefined;
+  const { activeSpells, ...rest } = choices.session!;
+  const left = activeSpells!.filter(({ key }) => key !== record.key);
+  return { ...choices, session: left.length ? { ...rest, activeSpells: left } : rest };
+}
+
 /** Gives a cast prepared spell back. With `endBuff`, the buff it started ends too. */
 export function restorePrepared(catalog: Catalog, choices: CharacterChoices, classId: string, index: number, { endBuff }: { endBuff: boolean }): CharacterChoices {
   if (isExtractCaster(classId)) return choices;
@@ -101,11 +114,12 @@ export function restorePrepared(catalog: Catalog, choices: CharacterChoices, cla
     return rest;
   }));
   if (!endBuff || !spell || spell.castAs) return next;
+  const ended = endedLasting(next, classId, index, spell.spellId) ?? next;
   const condition = catalog.conditions.find(({ spell: linked }) => linked === spell.spellId);
-  const session = next.session ?? emptySession();
-  if (!condition || !session.effects.includes(condition.id)) return next;
+  const session = ended.session ?? emptySession();
+  if (!condition || !session.effects.includes(condition.id)) return ended;
   const { [condition.id]: _rounds, ...rounds } = session.rounds ?? {};
-  return { ...next, session: { ...session, effects: session.effects.filter((id) => id !== condition.id), rounds } };
+  return { ...ended, session: { ...session, effects: session.effects.filter((id) => id !== condition.id), rounds } };
 }
 
 /** Starts the buff a cast spell links to. Returns the flash line. Turns off means no duration. */

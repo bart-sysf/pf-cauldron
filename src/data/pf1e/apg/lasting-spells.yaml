@@ -1,0 +1,13 @@
+# Spells that stay on the battlefield, with their numbers at the caster level. Rule text is in texts/spells.yaml.
+kind: lasting-spells
+entries:
+  - id: spiritual-ally
+    duration: { unit: round, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Ally
+        action: "Swift: move 30 ft (fly 30 ft)"
+        attack: { base: bab, ability: wis, bonusOnly: true, iterative: true }
+        damage: { count: 1, sides: 10, bonus: { every: 3, max: 5 }, type: force }
+        critical: deity
+        text: "Attacks on your turn from the round it appears. Threatens, flanks and makes attacks of opportunity."

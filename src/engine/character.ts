@@ -205,6 +205,24 @@ export interface Reminder { id: string; label: string; amount: string }
 export interface WitchHexCooldown { hexId: string; label: string; untilMinute: number }
 export interface WitchHexSession { minute: number; cooldowns: WitchHexCooldown[]; dreamTargets?: string[] }
 
+/** A spell effect on the battlefield. Ends by countdown, charges, dismissal or rest. */
+export interface ActiveSpell {
+  key: string;
+  spellId: string;
+  casterLevel: number;
+  /** Stored only when the entry has a line with a save. */
+  dc?: number;
+  by: 'self' | 'ally';
+  /** The casting class, for `casting` attacks; set only with `by: 'self'`. */
+  classId?: string;
+  /** At least 1; absent while concentrating. */
+  rounds?: number;
+  concentrating?: true;
+  charges?: number;
+  /** The prepared row that cast it. */
+  origin?: { classId: string; index: number };
+}
+
 export interface MutagenDose { tier: 'base' | 'greater' | 'grand' | 'true'; scores: ('str' | 'dex' | 'con')[] }
 export interface TableSession {
   grit?: { points: number; signatureUsed?: true; noNameRounds?: number };
@@ -236,6 +254,7 @@ export interface TableSession {
   /** Turns started this encounter, kept only while an item activation needs them. The turn is open until End my turn or the next Start my turn. */
   activationTurn?: { turn: number; open?: true };
   itemActivations?: ActivationRecord[];
+  activeSpells?: ActiveSpell[];
   /** A staff took a charge from this caster since the last rest. */
   rechargedToday?: true;
   /** Entry key and power → confirmed event keys, to reject a duplicate submission. */

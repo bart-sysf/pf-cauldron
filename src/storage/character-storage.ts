@@ -304,8 +304,18 @@ function isActivationSession(value: Record<string, unknown>): boolean {
     && (value.activationTurn === undefined || (object(value.activationTurn) && count(value.activationTurn.turn)
       && (value.activationTurn.open === undefined || value.activationTurn.open === true)));
 }
+const idString = (value: unknown) => typeof value === 'string' && value.length >= 1 && value.length <= 100;
+function isActiveSpell(value: unknown): boolean {
+  return object(value) && idString(value.key) && idString(value.spellId) && whole(value.casterLevel, 1, 40)
+    && (value.dc === undefined || whole(value.dc, 1, 99)) && (value.by === 'self' || value.by === 'ally')
+    && (value.classId === undefined || idString(value.classId)) && (value.rounds === undefined || whole(value.rounds, 1, 1_000_000))
+    && (value.concentrating === undefined || value.concentrating === true) && (value.charges === undefined || whole(value.charges, 1))
+    && (value.origin === undefined || (object(value.origin) && idString(value.origin.classId) && whole(value.origin.index, 0)));
+}
 function isCombatSession(value: Record<string, unknown>): boolean {
-  return isActivationSession(value) && (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
+  return isActivationSession(value)
+    && (value.activeSpells === undefined || (Array.isArray(value.activeSpells) && value.activeSpells.length <= 50 && value.activeSpells.every(isActiveSpell)))
+    && (value.rounds === undefined || (object(value.rounds) && Object.values(value.rounds).every(positive)))
     && (value.amounts === undefined || (object(value.amounts) && Object.values(value.amounts).every(positive)))
     && (value.ongoing === undefined || isDamageList(value.ongoing))
     && (value.reminders === undefined || isDamageList(value.reminders))

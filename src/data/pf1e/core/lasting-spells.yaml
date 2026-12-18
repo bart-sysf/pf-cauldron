@@ -1,0 +1,135 @@
+# Spells that stay on the battlefield, with their numbers at the caster level. Rule text is in texts/spells.yaml.
+kind: lasting-spells
+entries:
+  - id: spiritual-weapon
+    duration: { unit: round, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Weapon
+        action: "Move: new target"
+        attack: { base: bab, ability: wis, iterative: true }
+        damage: { count: 1, sides: 8, bonus: { every: 3, max: 5 }, type: force }
+        critical: deity
+        text: "One attack in the round it appears or changes target; iterative attacks on the same target. Strikes as a spell: ignores DR and incorporeality."
+  - id: mage-s-sword
+    duration: { unit: round, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Sword
+        action: "Standard: new target"
+        attack: { base: caster-level, ability: casting, bonusOnly: true, enhancement: 3 }
+        damage: { count: 4, sides: 6, bonus: 3, type: force }
+        critical: { threat: 19, multiplier: 2 }
+        text: "Attacks once on your turn each round. AC 13."
+  - id: flaming-sphere
+    duration: { unit: round, perLevel: 1 }
+    lines:
+      - label: Sphere
+        action: "Move: roll up to 30 ft"
+        damage: { count: 3, sides: 6, type: fire }
+        save: { save: reflex, effect: negates }
+        text: "Stops when it enters a creature's space. Without your move action it stays put and burns."
+  - id: call-lightning
+    duration: { unit: minute, perLevel: 1 }
+    charges: { count: { max: 10 }, label: bolts, button: "Call bolt" }
+    lines:
+      - label: Bolt
+        action: "Standard (the first comes with the casting)"
+        damage: { count: 3, sides: 6, type: electricity }
+        save: { save: reflex, effect: half }
+        text: "3d10 outdoors in a stormy area."
+  - id: call-lightning-storm
+    duration: { unit: minute, perLevel: 1 }
+    charges: { count: { max: 15 }, label: bolts, button: "Call bolt" }
+    lines:
+      - label: Bolt
+        action: "Standard (the first comes with the casting)"
+        damage: { count: 5, sides: 6, type: electricity }
+        save: { save: reflex, effect: half }
+        text: "5d10 outdoors in a stormy area."
+  - id: flame-blade
+    duration: { unit: minute, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Blade
+        action: "Wielded like a scimitar"
+        attack: { base: melee, iterative: true, label: Melee touch }
+        damage: { count: 1, sides: 8, bonus: { every: 2, max: 10 }, type: fire }
+        critical: { threat: 18, multiplier: 2 }
+        text: "No Strength bonus on damage."
+  - id: produce-flame
+    duration: { unit: minute, perLevel: 1 }
+    dismissible: true
+    attackCost: { rounds: 10, button: Attack }
+    lines:
+      - label: Touch
+        attack: { base: melee, label: Melee touch }
+        damage: { count: 1, sides: 6, bonus: { max: 5 }, type: fire }
+      - label: Hurl
+        action: "Thrown up to 120 ft, no range penalty"
+        attack: { base: ranged, label: Ranged touch }
+        damage: { count: 1, sides: 6, bonus: { max: 5 }, type: fire }
+        text: "Each attack takes 1 minute off the duration."
+  - id: magic-stone
+    duration: { rounds: 300 }
+    charges: { count: 3, label: stones, button: "Throw stone" }
+    lines:
+      - label: Stone
+        action: "Thrown (20-ft increment) or slung (50-ft increment)"
+        attack: { base: ranged, enhancement: 1, label: Ranged }
+        damage: { count: 1, sides: 6, bonus: 1, type: bludgeoning }
+        text: "2d6+2 against undead."
+  - id: consecrate
+    duration: { unit: hour, perLevel: 2 }
+    lines:
+      - label: Area
+        action: "20-ft-radius emanation"
+        text: "+3 sacred to the DC of positive channeled energy inside (+6 with an altar of your deity). Undead inside take −1 on attacks, damage and saves (−2 with an altar)."
+  - id: desecrate
+    duration: { unit: hour, perLevel: 2 }
+    lines:
+      - label: Area
+        action: "20-ft-radius emanation"
+        text: "+3 profane to the DC of negative channeled energy inside (+6 with an altar of your deity). Undead inside gain +1 profane on attacks, damage and saves (+2 with an altar)."
+  - id: blade-barrier
+    duration: { unit: minute, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Passing through
+        damage: { count: { max: 15 }, sides: 6 }
+        save: { save: reflex, effect: half }
+        text: "Appearing where creatures are: Reflex negates and the creature picks a side. Cover through the wall: +4 AC, +2 Reflex."
+  - id: wall-of-fire
+    duration: { unit: round, perLevel: 1 }
+    concentration: true
+    lines:
+      - label: Heat
+        action: "On your turn, one side"
+        text: "2d4 fire within 10 ft, 1d4 fire within 20 ft. Double damage to undead."
+      - label: Passing through
+        damage: { count: 2, sides: 6, bonus: { max: 20 }, type: fire }
+        text: "Double damage to undead."
+  - id: cloudkill
+    duration: { unit: minute, perLevel: 1 }
+    lines:
+      - label: Cloud
+        action: "Moves 10 ft away from you each round"
+        save: { save: fortitude, effect: partial }
+        text: "3 HD or fewer: dies. 4 to 6 HD: dies unless it saves, then 1d4 Con damage on your turn each round. 6 HD or more: 1d4 Con damage on your turn each round, half on a save."
+  - id: incendiary-cloud
+    duration: { unit: round, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Cloud
+        action: "Moves 10 ft each round, up to 60 ft if you concentrate"
+        damage: { count: 6, sides: 6, type: fire }
+        save: { save: reflex, effect: half }
+        text: "On your turn each round. Obscures sight like fog cloud."
+  - id: spike-growth
+    duration: { unit: hour, perLevel: 1 }
+    dismissible: true
+    lines:
+      - label: Spikes
+        damage: { count: 1, sides: 4, type: piercing, per: "per 5 ft moved" }
+        save: { save: reflex, effect: partial }
+        text: "A creature that takes damage and fails its save moves at half land speed for 24 hours."
