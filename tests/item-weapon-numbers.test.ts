@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { activate, reconcileActivations, type ActivateRequest } from '../src/engine/activation';
-import { createCharacter, evaluateCharacter, type AdvancementEntry, type CharacterChoices, type InventoryEntry } from '../src/engine/character';
+import { createCharacter, emptySession, evaluateCharacter, type AdvancementEntry, type CharacterChoices, type InventoryEntry } from '../src/engine/character';
 import { oneSizeLarger } from '../src/engine/equipment';
 import { combatSummary } from '../src/engine/progression';
 import { endEncounter, rest, startEncounter, startTurn } from '../src/engine/session';
@@ -158,8 +158,14 @@ describe('R7: defending', () => {
     const magus = fighter([sword(1, ['defending'])], {
       classId: 'magus', favoredClassIds: ['magus'], advancement: Array.from({ length: 4 }, () => entry('magus')),
     });
+    const pooled = (choices: CharacterChoices): CharacterChoices => ({
+      ...choices, session: { ...(choices.session ?? emptySession()), magus: { enhancement: { key: 'e0', bonus: 1, abilities: [], rounds: 10 } } },
+    });
     const on = must(activate(catalogOf(magus), magus, request('e0', 'transfer', 'a', { propertyId: 'defending' }), ids('a'))).choices;
-    expect(line(on).hit).toBe(line(magus).hit - 1);
+    expect(on.session!.itemActivations![0]!.sheet).toEqual([{ kind: 'stat-modifier', stat: 'ac', value: 1 }]);
+    const inCombat = (choices: CharacterChoices) => combat(choices).equipment.weapons.find(({ key }) => key === 'e0')!.hit;
+    expect(inCombat(pooled(magus))).toBe(inCombat(magus) + 1);
+    expect(inCombat(pooled(on))).toBe(inCombat(pooled(magus)) - 1);
   });
 });
 
@@ -196,6 +202,7 @@ describe('R9, R10: weapon fields, shields and wielded items', () => {
     expect(axe(16).notes).toContain('Strength below 19');
     expect(axe(16).breakdown.attack).toContainEqual({ label: 'Strength below 19', value: -2 });
     expect(axe(17).notes).not.toContain('Strength below 19');
+    expect(axe(17).hit - axe(16).hit).toBe(2);
   });
   it('a spiral rapier in two hands adds 1× Strength to damage', () => {
     const two = line(fighter([spec('spiral-rapier', { grip: 'two-handed' })]));
@@ -207,7 +214,8 @@ describe('R9, R10: weapon fields, shields and wielded items', () => {
     const double = line(fighter([spec('double-crossbow', { grip: 'two-handed' })]));
     const parts = combat(fighter([spec('double-crossbow', { grip: 'two-handed' })])).equipment.weapons.find(({ key }) => key === 'e0')!.breakdown.attack;
     expect(parts).toContainEqual({ label: 'Weapon', value: -4 });
-    expect(double.hit).toBeLessThanOrEqual(plain.hit);
+    expect(parts).toContainEqual({ label: 'Not proficient', value: -4 });
+    expect(plain.hit - double.hit).toBeGreaterThanOrEqual(8);
   });
   it('line notes show on the weapon (lantern staff)', () => {
     expect(line(fighter([spec('lantern-staff', { grip: 'two-handed' })])).notes).toContain('+1 fire damage while lit');
@@ -225,6 +233,17 @@ describe('R9, R10: weapon fields, shields and wielded items', () => {
       expect(found.effects).toContainEqual({ kind: 'stat-modifier', stat: 'attack', value: 2, when: 'fighting-defensively' });
       expect(found.effects).toContainEqual({ kind: 'stat-modifier', stat: 'attack', value: 1, when: 'combat-expertise' });
     }
+  });
+  it('a madu makes fighting defensively cost −2 and Combat Expertise 1 less on the line', () => {
+    const withOption = (items: Spec[], option: string) => {
+      const choices = fighter(items, { feats: undefined } as Partial<CharacterChoices>);
+      return { ...choices, session: { ...(choices.session ?? emptySession()), options: { [option]: 'turn' as const } } };
+    };
+    const weapon = [spec('longsword', { grip: 'main' })];
+    const hit = (items: Spec[], option?: string) => line(option ? withOption(items, option) : fighter(items)).hit;
+    const swing = (items: Spec[]) => hit(items, 'fighting-defensively') - hit(items);
+    expect(swing(weapon)).toBe(-4);
+    expect(swing([...weapon, spec('madu-leather', { grip: 'off' })])).toBe(-2);
   });
   it('Gloves of improvised might +3 add attack and damage situational lines', () => {
     const held = fighter([spec('gloves-of-improvised-might-3', { worn: 'hands' })]);
