@@ -7,6 +7,7 @@ import { activeFeatures, evaluateSheet, type FeatureView, type SheetInput, type 
 import { maneuverViews, type ManeuverBab } from './maneuvers';
 import { emptySession } from './character';
 import { activeOptions, type OptionContext } from './combat';
+import { transferredEnhancements } from './activation';
 import { hasSessionEffects, sessionEffects } from './session';
 import { mutagenEffects } from './alchemist';
 import { configuredOptions, evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
@@ -189,9 +190,10 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
   const proficiencies = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ proficiencies }) => proficiencies ?? []));
   for (const [weapon, count] of oracleWeapons) if (count >= 4) proficiencies.add(weapon);
   for (const { feature } of active) if (feature.source.kind === 'race') features.add(feature.id);
-  for (const { effect } of owned) {
+  for (const { effect, origin } of owned) {
     if (effect.kind === 'rule-feature') features.add(effect.id);
-    if (effect.kind === 'proficiency') proficiencies.add(effect.id);
+    // An item makes its wearer proficient on weapon lines only, so it never counts for prerequisites.
+    if (effect.kind === 'proficiency' && origin !== 'item') proficiencies.add(effect.id);
   }
   const deity = catalog.deities.find(({ id }) => id === choices.deityId);
   // Stays in code: the favored weapon comes from the chosen deity, not from catalog features.
@@ -1087,6 +1089,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
     magusEnhancement: combat ? session.magus?.enhancement : undefined,
     tableGrit: session.grit, extraGrit, spentKi: session.spentUses[kiCounter] ?? 0,
     nonproficiencyReductions: state.oracleWeapons,
+    transferred: transferredEnhancements(catalog, choices),
     scores: state.scores, activeStates: choices.activeStates ?? [], options: session.options, activeOptionIds, optionContext, mounted: session.mounted !== undefined,
     abilityDamage: session.abilityDamage, abilityDrain: session.abilityDrain, sourcedEffects: [...state.effects, ...mutagenEffects(session, context.features ?? new Set()), ...sessionEffects(catalog, session, optionContext)], base: basis,
     hasClass, hitDice,
@@ -1105,7 +1108,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const sheet = evaluateSheet(sheetInput);
   // Only a session with effects needs a second pass to show what the effects change.
   const baseline = hasSessionEffects(session)
-    ? evaluateSheet({ ...sheetInput, options: undefined, activeOptionIds: new Set(), mounted: false, sourcedEffects: state.effects,
+    ? evaluateSheet({ ...sheetInput, options: undefined, activeOptionIds: new Set(), mounted: false, transferred: undefined, sourcedEffects: state.effects,
         tableGrit: session.grit && { points: session.grit.points } })
     : sheet;
   const scoreBonus = (classId: string) => castingScoreBonus(context.owned ?? [], classId,
@@ -1140,7 +1143,7 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   });
   // The Combat view compares against the character with no states and no table effects at all.
   const plain = combat && (hasSessionEffects(session) || session.magus?.enhancement || (choices.activeStates ?? []).length)
-    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, activeOptionIds: new Set(), mounted: false, magusEnhancement: undefined, sourcedEffects: state.effects,
+    ? evaluateSheet({ ...sheetInput, activeStates: [], options: undefined, activeOptionIds: new Set(), mounted: false, transferred: undefined, magusEnhancement: undefined, sourcedEffects: state.effects,
         tableGrit: session.grit && { points: session.grit.points } })
     : baseline === sheet || !combat ? sheet : baseline;
   const { stats, skills } = sheet;

@@ -4,7 +4,9 @@ import { activeOptions, dieBonus, firstAttackRefund, lineActions, optionDamage, 
 import { evaluateScale } from './scale';
 import { fillEffect } from './rule-fill';
 import type { ModifierPart } from './features';
-import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, modificationOf, weaponCustom, type CustomEntry, type Wielder } from './customization';
+import {
+  customName, effectiveGear, endsOf, entryWeight, forWielder, gearEffects, isBasicAmmo, modificationOf, weaponCustom, weaponPropertyEffects, type CustomEntry, type Wielder,
+} from './customization';
 import { stack, type TypedValue } from './modifiers';
 import { isEntryProficient, isWeaponProficient, type ProficiencyContext } from './proficiency';
 import { staffWeaponType } from './staves';
@@ -59,21 +61,25 @@ export function equippedGear(inventory: Inventory | undefined, catalog: Catalog,
   return gear;
 }
 
+/** The weapon an entry attacks with and the entry as that weapon sees it: a form in use swaps in the form's weapon and magic. */
+function formOf(catalog: Catalog, entry: InventoryEntry): { entry: InventoryEntry; weapon: Weapon } | undefined {
+  const item = catalog.items.find(({ id }) => id === entry.itemId);
+  const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
+  if (form) {
+    const weapon = catalog.items.find(({ id }) => id === form.weapon);
+    return weapon?.type === 'weapon'
+      ? { entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon } : undefined;
+  }
+  return item?.type === 'weapon' ? { entry, weapon: item } : undefined;
+}
+
 /** Weapons held in a hand, with the form in use applied. */
 function equippedWeapons(inventory: Inventory | undefined, catalog: Catalog): { entry: InventoryEntry; weapon: Weapon }[] {
   const equipped: { entry: InventoryEntry; weapon: Weapon }[] = [];
   for (const entry of inventory?.entries ?? []) {
     if (entry.location !== 'equipped' || !entry.grip) continue;
-    const item = catalog.items.find(({ id }) => id === entry.itemId);
-    const form = (item?.type === 'gear' || item?.type === 'weapon') && item.weaponForms?.find(({ id }) => id === entry.form);
-    if (form) {
-      const weapon = catalog.items.find(({ id }) => id === form.weapon);
-      if (weapon?.type === 'weapon') equipped.push({
-        entry: { ...entry, enhancement: form.enhancement, abilities: form.abilities, second: form.second, choices: undefined }, weapon,
-      });
-    } else if (item?.type === 'weapon' && !item.wornAttack) {
-      equipped.push({ entry, weapon: item });
-    }
+    const found = formOf(catalog, entry);
+    if (found && !(found.entry === entry && found.weapon.wornAttack)) equipped.push(found);
   }
   return equipped;
 }
@@ -116,7 +122,14 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
       if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
     }
-    return [...(item.effects ?? []), ...pickEffects(item, entry), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
+    const own = [...(item.effects ?? []), ...pickEffects(item, entry), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])]
+      .map((effect) => ({ effect: effect as Effect, source: item.name }));
+    // A weapon's properties count while it is in a hand, or worn for a weapon worn on the body.
+    const form = equipped && (entry.grip || entry.worn) ? formOf(catalog, entry) : undefined;
+    const properties = form && (entry.grip || form.weapon.wornAttack)
+      ? weaponPropertyEffects(catalog, form.weapon, { ...form.entry, itemId: form.weapon.id }, wielder)
+        .map((effect) => ({ effect, source: form.entry === entry ? customName(catalog, entry) : item.name })) : [];
+    return [...own, ...properties];
   });
 }
 
@@ -311,6 +324,20 @@ export interface WeaponSubstitute extends Substitute {
   oneHanded?: true;
 }
 
+export interface TransferredEnhancement { value: number; label: string; end: 0 | 1 }
+
+/** Damage dice one size larger for a Medium weapon: Pathfinder Core Rulebook Table 6-5 (Large column), then the damage dice progression. */
+const largeDice: Record<string, string> = {
+  '1d2': '1d3', '1d3': '1d4', '1d4': '1d6', '1d6': '1d8', '1d8': '2d6', '1d10': '2d8', '1d12': '3d6',
+  '2d4': '2d6', '2d6': '3d6', '2d8': '3d8', '2d10': '4d8', '3d6': '4d6',
+};
+/** The dice one size larger, or undefined when the table has no row. A Small weapon steps up to its own Medium dice. */
+export function oneSizeLarger(weapon: { damage: Weapon['damage'] }, size: 'small' | 'medium', dice: string): string | undefined {
+  if (size === 'small') return weapon.damage?.medium;
+  return largeDice[dice];
+}
+const sizeUpNote = 'One size larger: adjust the dice by hand';
+
 export interface WeaponLineInput {
   catalog: Catalog;
   inventory: Inventory | undefined;
@@ -344,6 +371,14 @@ export interface WeaponLineInput {
   twoHandedThrower?: boolean;
   /** Shield Master: a shield bash has no two-weapon penalty and adds the shield's enhancement. */
   shieldMaster?: boolean;
+  /** Feature states that are on, for properties such as Furious. */
+  states?: ReadonlySet<string>;
+  /** Enhancement a Defending or Guardian power moved off a weapon, by inventory entry key. */
+  transferred?: ReadonlyMap<string, TransferredEnhancement>;
+  /** The wielder's Strength score, for weapons with a Strength minimum. */
+  strengthScore?: number;
+  /** The highest enhancement bonus that worn items give unarmed strikes and natural attacks. */
+  strikeEnhancement?: { value: number; source: string; perRound?: true };
   /** Combat view only: carried weapons, option damage, blocked reasons, ammunition and the two-weapon card. */
   combat?: {
     bab: number;
@@ -390,7 +425,7 @@ function strengthDamage(weapon: Weapon, mode: 'melee' | 'thrown' | 'ranged', gri
   if (strength <= 0) return strength;
   if (grip === 'off') return rules.doubleSlice ? strength : Math.floor(strength / 2);
   const light = weapon.category === 'light' || weapon.category === 'unarmed';
-  if (grip === 'two-handed' && (mode === 'melee' || (mode === 'thrown' && rules.thrower)) && !light) return Math.floor(strength * 3 / 2);
+  if (grip === 'two-handed' && (mode === 'melee' || (mode === 'thrown' && rules.thrower)) && !light && !weapon.oneHandedStrength) return Math.floor(strength * 3 / 2);
   return strength;
 }
 
@@ -402,7 +437,7 @@ const strengthLabel = (weapon: Weapon, mode: 'melee' | 'thrown' | 'ranged', grip
   if (grip === 'off') return rules.doubleSlice ? 'Str (Double Slice)' : 'Str ×½ (off hand)';
   const light = weapon.category === 'light' || weapon.category === 'unarmed';
   if (grip === 'two-handed' && mode === 'thrown' && rules.thrower && !light) return 'Str ×1.5 (Two-Handed Thrower)';
-  return grip === 'two-handed' && mode === 'melee' && !light ? 'Str ×1.5' : 'Str';
+  return grip === 'two-handed' && mode === 'melee' && !light && !weapon.oneHandedStrength ? 'Str ×1.5' : 'Str';
 };
 const isLight = (weapon: Weapon) => weapon.category === 'light' || weapon.category === 'unarmed';
 
@@ -502,6 +537,18 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const attackParts: BreakdownPart[] = [];
     const damageParts: BreakdownPart[] = [];
     const custom = unarmed ? undefined : weaponCustom(catalog, weapon, { ...entry, itemId: weapon.id }, input.wielder);
+    // Furious: an enhancement bonus that is higher while its state is on, up to +5.
+    const lineEnhancement = (end: 0 | 1) => {
+      const base = custom?.enhancement[end];
+      if (base === undefined) return undefined;
+      const boost = (custom?.abilities[end] ?? []).reduce((best, { weapon: property }) =>
+        property?.enhancementWhen && input.states?.has(property.enhancementWhen.state) ? Math.max(best, property.enhancementWhen.value) : best, 0);
+      return boost ? Math.min(5, base + boost) : base;
+    };
+    // Defending and Guardian: the moved enhancement leaves the lines of the end that holds the property.
+    const moved = input.transferred?.get(key.split(':')[0]!);
+    const movedAt = (end: 0 | 1) => moved && moved.end === end ? moved.value : 0;
+    const strike = (key === 'unarmed-strike' || key.startsWith('natural-')) ? input.strikeEnhancement : undefined;
     const groups = custom?.groups ?? weapon.groups;
     const special = custom?.special ?? weapon.special;
     // Enhancement and masterwork attack bonuses do not stack; the higher applies.
@@ -519,8 +566,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     const sheetParts = combat ? (mode === 'melee' ? combat.attackParts.melee : combat.attackParts.ranged) : [];
     const finesseDelta = finesse ? Math.max(strength, dexterity) - strength + (input.shield?.checkPenalty ?? 0) : 0;
     const base = (mode === 'melee' ? input.melee : input.ranged)! + finesseDelta + attackDelta;
-    const enhancementBonus = endBonus(custom?.enhancement[0] ?? 0);
-    let total = base + effectTotal(weapon, 'attack', groups) + enhancementBonus;
+    const enhancementBonus = endBonus(lineEnhancement(0) ?? 0);
+    let total = base + effectTotal(weapon, 'attack', groups) + enhancementBonus - movedAt(0) + (strike?.value ?? 0);
     if (combat) {
       const usesDex = mode !== 'melee';
       attackParts.push({ label: 'Base attack bonus', value: combat.bab });
@@ -540,6 +587,8 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       const weaponBonus = effectTotal(weapon, 'attack', groups);
       if (weaponBonus) attackParts.push({ label: 'Weapon bonus', value: weaponBonus });
       if (enhancementBonus) attackParts.push({ label: custom?.enhancement[0] ? 'Enhancement' : 'Masterwork', value: enhancementBonus });
+      if (movedAt(0)) attackParts.push({ label: moved!.label, value: -movedAt(0) });
+      if (strike) attackParts.push({ label: `Enhancement (${strike.source})`, value: strike.value });
       if (weapon.attackModifier) attackParts.push({ label: 'Weapon', value: weapon.attackModifier });
     }
     total += weapon.attackModifier ?? 0;
@@ -565,6 +614,12 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push('Wrong size (-2)');
       attackParts.push({ label: 'Wrong size', value: -2 });
     }
+    const minimum = weapon.strengthMinimum?.[entry.size];
+    if (minimum !== undefined && input.strengthScore !== undefined && input.strengthScore < minimum) {
+      total -= 2;
+      notes.push(`Strength below ${minimum}`);
+      attackParts.push({ label: `Strength below ${minimum}`, value: -2 });
+    }
     const adaptive = weapon.strength === 'composite' && custom?.adaptive;
     if (!adaptive && weapon.strength === 'composite' && (entry.strengthRating ?? 0) > strength) {
       total -= 2;
@@ -577,14 +632,20 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       notes.push(quality[0]!.toUpperCase() + quality.slice(1));
     }
     if (amentum) notes.push('Winding the amentum takes a full-round action');
-    const second = custom?.enhancement[1];
-    if (second !== undefined && endBonus(second) !== endBonus(custom!.enhancement[0])) {
-      notes.push(`Other end: ${signed(total + endBonus(second) - endBonus(custom!.enhancement[0]))}`);
+    const second = lineEnhancement(1);
+    const firstBonus = enhancementBonus - movedAt(0);
+    const otherBonus = second === undefined ? 0 : endBonus(second) - movedAt(1);
+    if (second !== undefined && otherBonus !== firstBonus) {
+      notes.push(`Other end: ${signed(total + otherBonus - firstBonus)}`);
     }
     for (const tag of custom?.tags ?? []) notes.push(tag);
     const materialDamage = custom?.materialDamage;
     if (materialDamage) notes.push(materialDamage.note);
-    notes.push(...(custom?.notes ?? []));
+    notes.push(...(custom?.notes ?? []), ...weapon.lineNotes ?? []);
+    if (strike?.perRound) {
+      const perRound = combat ? 1 + Number(combat.bab >= 6) + Number(combat.bab >= 11) + Number(combat.bab >= 16) : iterativeAttacks.length;
+      notes.push(`${strike.source}: ${perRound} attacks per round`);
+    }
     for (const text of custom?.critical ?? []) notes.push(text);
     const mountedCharge = combat?.mounted && combat.options?.charge && mode === 'melee';
     const enhancedCharge = combat?.feats.has('spirited-charge') || combat?.supremeCharge;
@@ -635,14 +696,24 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
     if (trained) damageParts.push({ label: 'Gun Training (Dexterity)', value: trainingDamage });
     const noDamage = weapon.fixed?.noDamage;
     if (noDamage) notes.push('No hit point damage');
-    const dice = noDamage ? undefined : unarmed?.damage ?? weapon.damage?.[entry.size];
-    const secondDice = weapon.secondDamage?.[entry.size];
+    // Impact: the dice of the end that holds it step up one size.
+    const larger = (die: string | undefined, end: 0 | 1, pair: Weapon['damage'] | undefined) => {
+      if (!die || !(custom?.abilities[end] ?? []).some(({ weapon: property }) => property?.sizeUp)) return die;
+      const up = oneSizeLarger({ damage: pair ?? null }, entry.size, die);
+      if (up === undefined && !notes.includes(sizeUpNote)) notes.push(sizeUpNote);
+      return up ?? die;
+    };
+    const dice = noDamage ? undefined : larger(unarmed?.damage ?? weapon.damage?.[entry.size], 0, weapon.damage);
+    const secondDice = larger(weapon.secondDamage?.[entry.size], 1, weapon.secondDamage);
     const text = (die: string, enhancement: number, extra: string[]) => {
       const bonus = flat + enhancement;
       return `${bonus ? `${die}${signed(bonus)}` : die}${extra.map((part) => ` plus ${part}`).join('')}`;
     };
-    const enhancement = custom?.enhancement[0] ?? 0;
-    if (combat && enhancement) damageParts.push({ label: 'Enhancement', value: enhancement });
+    const raised = lineEnhancement(0) ?? 0;
+    const enhancement = raised - movedAt(0) + (strike?.value ?? 0);
+    if (combat && raised) damageParts.push({ label: 'Enhancement', value: raised });
+    if (combat && movedAt(0)) damageParts.push({ label: moved!.label, value: -movedAt(0) });
+    if (combat && strike) damageParts.push({ label: `Enhancement (${strike.source})`, value: strike.value });
     const iteratives = iterativeAttacks.map((value) => total - iterativeAttacks[0]! + value);
     const extraAttacks = [
       ...(combat?.flags.has('extra-attack') ? [total] : []),
@@ -666,7 +737,7 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
         : custom ? customName(catalog, { ...entry, itemId: weapon.id }) : weapon.name,
       attacks: attackList,
       damage: dice === undefined ? '—' : secondDice
-        ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, custom?.enhancement[1] ?? 0, custom?.damage[1] ?? [])}`
+        ? `${text(dice, enhancement, custom?.damage[0] ?? [])}/${text(secondDice, (lineEnhancement(1) ?? 0) - movedAt(1), custom?.damage[1] ?? [])}`
         : text(dice, enhancement, custom?.damage[0] ?? []),
       critical: criticalText(weapon, input.criticalWeapons.has(staffWeaponType(weapon)) || Boolean(custom?.keen)
         || Boolean(mountedCharge && combat?.mightyCharge), Boolean(entry.broken)),
@@ -782,15 +853,22 @@ export function buildWeaponView(input: WeaponLineInput): WeaponView {
       const { bash } = item;
       const spikedBash = spiked && bash.spiked;
       const profile = item.id === 'klar' ? 'klar' : `${bash.category === 'light' ? 'light' : 'heavy'}${spikedBash ? '-spiked' : ''}-shield`;
+      // Bashing: the bash deals its dice one size larger and counts as at least a +1 weapon.
+      const properties = endsOf(catalog, forWielder(item, entry, input.wielder), item)[0]!.abilities.flatMap(({ weapon: property }) => property ? [property] : []);
+      const sizeUp = properties.some((property) => property.sizeUp);
+      const bashEnhancement = Math.max(0, ...properties.map((property) => property.bashEnhancement ?? 0));
+      const printed = spikedBash ? bash.spiked! : bash.damage;
+      const larger = sizeUp ? oneSizeLarger({ damage: printed }, entry.size, printed[entry.size]) : undefined;
       const weapon = stub({
         id: profile, name: spikedBash ? 'Spiked shield bash' : 'Shield bash', category: bash.category,
-        damage: spikedBash ? bash.spiked! : bash.damage, damageType: spikedBash ? 'P' : bash.damageType, groups: bash.groups,
+        damage: larger ? { ...printed, [entry.size]: larger } : printed, damageType: spikedBash ? 'P' : bash.damageType, groups: bash.groups,
       });
       // A bash with its own weapon, such as the dwarven war-shield, needs that weapon's proficiency.
       const bashProficient = bash.weapon ? isWeaponProficient(catalog, bash.weapon, input.proficiency)
         : martial || isWeaponProficient(catalog, profile, input.proficiency);
-      const enhancement = input.shieldMaster && stubGrip === 'off' ? entry.enhancement ?? 0 : 0;
+      const enhancement = Math.max(bashEnhancement, input.shieldMaster && stubGrip === 'off' ? entry.enhancement ?? 0 : 0);
       const line = make('shield-bash', weapon, { size: entry.size, strengthRating: undefined }, stubGrip, 'melee', true, {}, stubGrip, bashProficient, enhancement);
+      if (sizeUp && !larger) line.notes.push(sizeUpNote);
       for (const quality of bash.special ?? []) line.notes.push(quality[0]!.toUpperCase() + quality.slice(1));
       line.notes.push(input.improvedShieldBash ? "Keeps the shield's AC bonus (Improved Shield Bash)" : "Loses the shield's AC bonus until your next turn");
       lines.push(line);
