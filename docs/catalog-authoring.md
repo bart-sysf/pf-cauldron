@@ -186,6 +186,14 @@ combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "{di
 - **`lineNotes`** on a weapon shows notes on its lines: `lineNotes: ["+1 fire damage while lit"]`.
 - A worn item's `proficiency` effect counts on weapon lines only. It doesn't change feat prerequisites or the Proficiencies panel.
 
+## Item spell and armor numbers
+
+- **`double-slots`** doubles the base slots of one spell level for every arcane class (bard, magus, sorcerer, witch, wizard) while the item is worn: `{ kind: double-slots, level: 1 }`. Slots per day show it as an item part; the first item for a level counts.
+- **`armor-adjustment.feature`** counts the adjustment only while the character has that feature: `{ kind: armor-adjustment, maxDex: 2, feature: drow-weapon-familiarity }`.
+- **`armor-adjustment.floor`** with `checkPenalty` shrinks the armor check penalty by that amount but never lifts it above `floor` (a penalty already above it stays): `{ kind: armor-adjustment, checkPenalty: 1, floor: -1 }`.
+- **`ignore-age-penalties`** is a `flag` on a worn wondrous item that cancels the physical age penalties; the mental bonuses stay: `{ kind: flag, flag: ignore-age-penalties }`.
+- **`onUse.rounds`** may now be up to 14,400 (one day of rounds): `onUse: { condition: item-armor-ointment, rounds: 4800 }`.
+
 ## Poisons and antivenom
 
 A poison is `type: gear` with `section: poison` and a `poison` block; each needs the other. The block holds `type` (`contact`, `ingested`, `inhaled` or `injury`), the Fortitude `dc`, an optional `onset` text, `every` (the save interval as `{ count, unit }` with `round`, `minute`, `hour` or `day`; omit it for a single save), `saves` (the number of ongoing saves, or dice text such as `1d6` the player rolls; it needs `every`, and without it the poison lasts until cured), `cure` (consecutive saves to end it; omit for none), the `effect` in plain words and an optional `damage` list. Each damage entry names a `target` ability or `hp`, an `amount` (a number or dice text), `drain: true` for ability drain (not for `hp`), and `when: initial` or `when: secondary` when it applies only on the first or on later failed saves. The Shop and Inventory show the block as one line, the affliction tracker runs the saves, and failed saves ask the player for the rolled damage.
