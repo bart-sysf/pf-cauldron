@@ -119,7 +119,7 @@ describe('catalog', () => {
     [{ condition: 'missing' }, true, /onUse.condition.*unknown reference missing/],
     [{ condition: 'item-antitoxin', rounds: 0 }, true, /onUse.rounds/],
     [{ condition: 'item-antitoxin', rounds: 1.5 }, true, /onUse.rounds/],
-    [{ condition: 'item-antitoxin', rounds: 1001 }, true, /onUse.rounds/],
+    [{ condition: 'item-antitoxin', rounds: 14401 }, true, /onUse.rounds/],
     [{ condition: 'item-antitoxin' }, false, /onUse.*requires a consumable or tracked uses/],
   ] as const)('validates item on-use metadata %j', (onUse, consumable, error) => {
     const yaml = `kind: items\nentries:\n  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0${consumable ? ', consumable: true' : ''}, onUse: ${JSON.stringify(onUse)} }\n`;

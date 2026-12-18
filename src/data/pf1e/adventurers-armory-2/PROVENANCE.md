@@ -62,3 +62,5 @@ description from each entry's `source` page. Longer text was left as it was.
 Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.
 
 Weapon property and item numbers (weapon properties with effects and tags, Defending and Guardian, strike enhancement, weapon fields) follow the item notes (the audit ledger rows); no new source text was added.
+
+Item spell and armor numbers (spell-modifier effects, Ring of wizardry, armor adjustments, Armor ointment, Mantle of immortality) follow the item notes (the audit ledger rows); no new source text was added.

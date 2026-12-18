@@ -75,6 +75,8 @@ entries:
     proficiency: light-armor
     made: [cloth]
     note: "Maximum Dexterity bonus +2 higher for a wearer with the drow weapon familiarity trait."
+    effects:
+      - { kind: armor-adjustment, maxDex: 2, feature: drow-weapon-familiarity }
   - id: varisian-dancing-scarves
     name: "Varisian dancing scarves"
     type: armor

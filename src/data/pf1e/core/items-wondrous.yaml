@@ -1130,6 +1130,8 @@ entries:
     wornOnly: true
     wear: other
     note: "Release it to orbit your head for +1 caster level. Stowing it ends the benefit."
+    effects:
+      - { kind: spell-modifier, stat: caster-level, value: 1 }
   - id: ioun-stone-pale-green-prism
     name: "Ioun stone, pale green prism"
     type: gear
@@ -1771,6 +1773,25 @@ entries:
     price: 4580000
     weight: 0.5
     note: "Cast a divine spell while carrying it to learn its powers. One daily use per bead grants healing, +4 caster level for 10 minutes or an alignment-based smite (Will DC 17)."
+    activationResources:
+      karma: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: karma
+        name: "Bead of karma"
+        action: { kind: standard }
+        placement: carried
+        spend: { resource: karma, amount: 1 }
+        rules: "Once per day, +4 caster level for 10 minutes."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Bead of karma"
+                duration: { kind: rounds, rounds: 100 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: spell-modifier, stat: caster-level, value: 4 }
   - id: strand-of-prayer-beads-greater
     name: "Strand of prayer beads, greater"
     type: gear
@@ -1778,6 +1799,25 @@ entries:
     price: 9580000
     weight: 0.5
     note: "Cast a divine spell while carrying it to learn its powers. The beads heal, grant +4 caster level for 10 minutes or use wind walk each once daily, or summon an aligned outsider for 1 day once ever."
+    activationResources:
+      karma: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: karma
+        name: "Bead of karma"
+        action: { kind: standard }
+        placement: carried
+        spend: { resource: karma, amount: 1 }
+        rules: "Once per day, +4 caster level for 10 minutes."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Bead of karma"
+                duration: { kind: rounds, rounds: 100 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: spell-modifier, stat: caster-level, value: 4 }
   - id: sustaining-spoon
     name: "Sustaining spoon"
     type: gear

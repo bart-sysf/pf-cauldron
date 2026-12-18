@@ -525,6 +525,27 @@ entries:
     appliesTo: [armor]
     price: { gp: 5000 }
     note: "Its armor check penalty doesn't apply to Stealth. Once per day, add its enhancement bonus on Stealth for 1 minute."
+    effects:
+      - { kind: armor-adjustment, ignorePenalty: armor, skill: stealth }
+    activationResources:
+      sneak: { kind: uses, capacity: 1, reset: rest }
+    activations:
+      - id: sneak
+        name: "Creep"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: sneak, amount: 1 }
+        rules: "Once per day, add the armor's enhancement bonus on Stealth checks for 1 minute."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Creeping"
+                duration: { kind: rounds, rounds: 10 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: stealth, value: { enhancement: {} } }
   - id: rallying
     name: "Rallying"
     appliesTo: [armor, shield]

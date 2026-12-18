@@ -128,3 +128,5 @@ Activated powers were added on 2026-12-04 to existing records, following the wor
 Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.
 
 Weapon property and item numbers (weapon properties with effects and tags, Defending and Guardian, strike enhancement, weapon fields) follow the item notes (the audit ledger rows); no new source text was added.
+
+Item spell and armor numbers (spell-modifier effects, Ring of wizardry, armor adjustments, Armor ointment, Mantle of immortality) follow the item notes (the audit ledger rows); no new source text was added.
