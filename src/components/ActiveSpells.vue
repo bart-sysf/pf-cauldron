@@ -55,7 +55,11 @@ function defaults() {
   const level = spellLevelFor(spell, caster.id, caster.casting) ?? Math.min(...Object.values(spell.levels));
   dc.value = lastingDc(props.catalog, numbers.value.classHistory, props.combat.spellModifiers, props.combat.currentAbilities, caster.id, spell.id, level);
 }
-watch([spellId, classId, by], defaults);
+watch([spellId, classId], defaults);
+watch(by, (who) => {
+  if (who === 'self') defaults();
+  else { casterLevel.value = ''; dc.value = ''; }
+});
 
 function open() {
   adding.value = true;
