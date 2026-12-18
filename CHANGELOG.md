@@ -1,3 +1,16 @@
+# [1.77.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.76.0...v1.77.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* clear the caster level and DC when an ally casts ([4727e4f](https://github.com/bart-sysf/pf-cauldron/commit/4727e4fd812926240ed3d76a06142148c51e2222))
+
+
+### Features
+
+* show active spells on the Combat view ([ae88f04](https://github.com/bart-sysf/pf-cauldron/commit/ae88f04c4558f70b5e3a4f60cc0326a793e3d2af))
+* track lasting spells in the table session ([53ca847](https://github.com/bart-sysf/pf-cauldron/commit/53ca84796c5e0f98ac16e3515181018974f6adfd))
+
 # [1.76.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.75.0...v1.76.0) (2026-12-18)
 
 
