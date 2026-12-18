@@ -325,6 +325,9 @@ entries:
     proficiency: shields
     made: [leather]
     note: "If proficient (exotic), fighting defensively costs –2 instead of –4 and Combat Expertise's penalty improves by 1. Can't be disarmed; the hand can't hold anything else."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, when: fighting-defensively }
+      - { kind: stat-modifier, stat: attack, value: 1, when: combat-expertise }
   - id: madu-steel
     name: "Madu (steel)"
     type: shield
@@ -336,3 +339,6 @@ entries:
     proficiency: shields
     made: [metal]
     note: "If proficient (exotic), fighting defensively costs –2 instead of –4 and Combat Expertise's penalty improves by 1. Can't be disarmed; the hand can't hold anything else."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, when: fighting-defensively }
+      - { kind: stat-modifier, stat: attack, value: 1, when: combat-expertise }

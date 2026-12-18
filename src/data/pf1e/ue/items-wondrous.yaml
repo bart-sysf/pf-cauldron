@@ -344,7 +344,8 @@ entries:
     price: 300000
     weight: 1
     note: "Apply this +1 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 1, perRound: true }
   - id: bodywrap-of-mighty-strikes-2
     name: "Bodywrap of mighty strikes +2"
     type: wondrous
@@ -352,7 +353,8 @@ entries:
     price: 1200000
     weight: 1
     note: "Apply this +2 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 2, perRound: true }
   - id: bodywrap-of-mighty-strikes-3
     name: "Bodywrap of mighty strikes +3"
     type: wondrous
@@ -360,7 +362,8 @@ entries:
     price: 2700000
     weight: 1
     note: "Apply this +3 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 3, perRound: true }
   - id: bodywrap-of-mighty-strikes-4
     name: "Bodywrap of mighty strikes +4"
     type: wondrous
@@ -368,7 +371,8 @@ entries:
     price: 4800000
     weight: 1
     note: "Apply this +4 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 4, perRound: true }
   - id: bodywrap-of-mighty-strikes-5
     name: "Bodywrap of mighty strikes +5"
     type: wondrous
@@ -376,7 +380,8 @@ entries:
     price: 7500000
     weight: 1
     note: "Apply this +5 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: bodywrap-of-mighty-strikes-6
     name: "Bodywrap of mighty strikes +6"
     type: wondrous
@@ -384,7 +389,8 @@ entries:
     price: 10800000
     weight: 1
     note: "Apply this +6 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: bodywrap-of-mighty-strikes-7
     name: "Bodywrap of mighty strikes +7"
     type: wondrous
@@ -392,7 +398,8 @@ entries:
     price: 14700000
     weight: 1
     note: "Apply this +7 equivalent bonus to one unarmed or natural attack per round, plus one more at BAB +6, +11 and +16. Enhancement caps at +5, with eligible weapon abilities filling the balance."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5, perRound: true }
   - id: cassock-of-the-clergy
     name: "Cassock of the clergy"
     type: wondrous
@@ -4149,7 +4156,16 @@ entries:
     price: 3000000
     weight: 1
     note: "Wear both gauntlets to become proficient with bows, longswords, rapiers and other traditional elven weapons. If already proficient with one, gain +1 competence on its attacks and damage."
-    effects: []
+    effects:
+      - { kind: proficiency, id: longbow }
+      - { kind: proficiency, id: composite-longbow }
+      - { kind: proficiency, id: shortbow }
+      - { kind: proficiency, id: composite-shortbow }
+      - { kind: proficiency, id: longsword }
+      - { kind: proficiency, id: rapier }
+      - { kind: proficiency, id: elven-curve-blade }
+      - { kind: stat-modifier, stat: attack, value: 1, bonusType: competence, vs: "with bows, longswords, rapiers and elven weapons you were already proficient with" }
+      - { kind: stat-modifier, stat: damage, value: 1, bonusType: competence, vs: "with bows, longswords, rapiers and elven weapons you were already proficient with" }
   - id: inquisitors-bastion-vambraces
     name: "Inquisitor's bastion vambraces"
     type: wondrous
@@ -4168,6 +4184,25 @@ entries:
     weight: 1
     note: "Use a swift action up to three times daily to add 5 ft. of reach until your next turn. Weapon attacks take −4, with unarmed and arm-based natural attacks unaffected."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: reach
+        name: "Lengthen reach"
+        action: { kind: swift }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "Up to three times daily, add 5 ft. of reach until your next turn. Weapon attacks take −4; unarmed and arm-based natural attacks don't."
+        outcomes:
+          - id: on
+            effects:
+              - target: self
+                label: "Longarm bracers: +5 ft. reach"
+                duration: { kind: turn-boundary, boundary: start }
+                clock: owner-turn
+                expiry: [deactivate, lose-placement, end-encounter, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: attack, value: -4, vs: "with weapons (not unarmed or arm natural attacks)" }
   - id: merciful-vambraces
     name: "Merciful vambraces"
     type: wondrous

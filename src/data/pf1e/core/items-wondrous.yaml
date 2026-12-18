@@ -7,7 +7,8 @@ entries:
     price: 400000
     weight: 0
     note: "Grants a +1 enhancement bonus on unarmed and natural weapon attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 1 }
   - id: amulet-of-mighty-fists-2
     name: "Amulet of mighty fists +2"
     type: wondrous
@@ -15,7 +16,8 @@ entries:
     price: 1600000
     weight: 0
     note: "Grants a +2 enhancement bonus on unarmed and natural weapon attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 2 }
   - id: amulet-of-mighty-fists-3
     name: "Amulet of mighty fists +3"
     type: wondrous
@@ -23,7 +25,8 @@ entries:
     price: 3600000
     weight: 0
     note: "Grants a +3 enhancement bonus on unarmed and natural weapon attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 3 }
   - id: amulet-of-mighty-fists-4
     name: "Amulet of mighty fists +4"
     type: wondrous
@@ -31,7 +34,8 @@ entries:
     price: 6400000
     weight: 0
     note: "Grants a +4 enhancement bonus on unarmed and natural weapon attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 4 }
   - id: amulet-of-mighty-fists-5
     name: "Amulet of mighty fists +5"
     type: wondrous
@@ -39,7 +43,8 @@ entries:
     price: 10000000
     weight: 0
     note: "Grants a +5 enhancement bonus on unarmed and natural weapon attacks and damage. Eligible melee weapon abilities can use part or all of that bonus."
-    effects: []
+    effects:
+      - { kind: strike-enhancement, value: 5 }
   - id: amulet-of-the-planes
     name: "Amulet of the planes"
     type: wondrous

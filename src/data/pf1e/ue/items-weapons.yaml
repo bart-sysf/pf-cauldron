@@ -360,6 +360,10 @@ entries:
     groups: [close]
     made: [metal]
     note: "+1 shield bonus to AC, lost in a round you attack with it (also –1 attack). +10 CMD against disarm."
+    heldEffects:
+      - { kind: stat-modifier, stat: ac, value: 1, bonusType: shield }
+      - { kind: stat-modifier, stat: cmd, maneuvers: [disarm], value: 10, vs: "against disarming the scizore" }
+    lineNotes: ["Attacking with it loses its +1 shield bonus until your next turn"]
   - id: sibat
     name: "Sibat"
     type: weapon
@@ -1438,6 +1442,8 @@ entries:
     groups: [crossbows]
     made: []
     note: "–4 attack (–8 if not proficient); a hit deals damage from both bolts, precision damage to the first only. Reload one bolt as a standard action."
+    attackModifier: -4
+    lineNotes: ["A hit deals damage from both bolts; precision damage only once"]
   - id: kestros
     name: "Kestros"
     type: weapon

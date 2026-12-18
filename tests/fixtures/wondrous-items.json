@@ -11,7 +11,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 1
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-2",
@@ -25,7 +31,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 2
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-3",
@@ -39,7 +51,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 3
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-4",
@@ -53,7 +71,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 4
+   }
+  ]
  },
  {
   "id": "amulet-of-mighty-fists-5",
@@ -67,7 +91,13 @@
   "reprints": [
    "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/neck.html#amulet-of-mighty-fists"
   ],
-  "block": "Amulet of Mighty Fists"
+  "block": "Amulet of Mighty Fists",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5
+   }
+  ]
  },
  {
   "id": "amulet-of-the-planes",
@@ -5180,7 +5210,14 @@
   "price": 300000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 1,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-2",
@@ -5191,7 +5228,14 @@
   "price": 1200000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 2,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-3",
@@ -5202,7 +5246,14 @@
   "price": 2700000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 3,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-4",
@@ -5213,7 +5264,14 @@
   "price": 4800000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 4,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-5",
@@ -5224,7 +5282,14 @@
   "price": 7500000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-6",
@@ -5235,7 +5300,14 @@
   "price": 10800000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "bodywrap-of-mighty-strikes-7",
@@ -5246,7 +5318,14 @@
   "price": 14700000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/body.html#bodywrap-of-mighty-strikes",
-  "block": "Bodywrap of Mighty Strikes"
+  "block": "Bodywrap of Mighty Strikes",
+  "effects": [
+   {
+    "kind": "strike-enhancement",
+    "value": 5,
+    "perRound": true
+   }
+  ]
  },
  {
   "id": "cassock-of-the-clergy",
@@ -10955,7 +11034,51 @@
   "price": 3000000,
   "weight": 1,
   "link": "https://legacy.aonprd.com/ultimateEquipment/wondrousItems/wrists.html#gauntlets-of-skill-at-arms",
-  "block": "Gauntlets of Skill at Arms"
+  "block": "Gauntlets of Skill at Arms",
+  "effects": [
+   {
+    "kind": "proficiency",
+    "id": "longbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "composite-longbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "shortbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "composite-shortbow"
+   },
+   {
+    "kind": "proficiency",
+    "id": "longsword"
+   },
+   {
+    "kind": "proficiency",
+    "id": "rapier"
+   },
+   {
+    "kind": "proficiency",
+    "id": "elven-curve-blade"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "attack",
+    "value": 1,
+    "bonusType": "competence",
+    "vs": "with bows, longswords, rapiers and elven weapons you were already proficient with"
+   },
+   {
+    "kind": "stat-modifier",
+    "stat": "damage",
+    "value": 1,
+    "bonusType": "competence",
+    "vs": "with bows, longswords, rapiers and elven weapons you were already proficient with"
+   }
+  ]
  },
  {
   "id": "inquisitors-bastion-vambraces",

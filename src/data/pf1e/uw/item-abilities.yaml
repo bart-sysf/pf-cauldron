@@ -12,6 +12,9 @@ entries:
     appliesTo: [ranged]
     price: { bonus: 1 }
     note: "After at least 1 minute preparing a hiding place, or when sniping, gain the weapon's enhancement bonus as competence to Stealth. A hit in a surprise round or against a creature unaware of you adds 1d6 precision damage. It stacks with other precision damage and is never multiplied on a critical hit."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: { enhancement: {} }, bonusType: competence, vs: "after 1 minute preparing a hiding place, or when sniping" }
+    weapon: { tag: "+1d6 precision damage in a surprise round or against a creature unaware of you (never multiplied)" }
   - id: plummeting
     name: "Plummeting"
     appliesTo: [ranged]
