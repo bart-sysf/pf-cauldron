@@ -1,3 +1,18 @@
+# [1.76.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.75.0...v1.76.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* keep catalog YAML out of the client bundle by passing the catalog to the ability editor ([af00465](https://github.com/bart-sysf/pf-cauldron/commit/af00465496cda8e30ef092bf042421bd8cf81cfd))
+* look up item abilities in the item rows test ([354fac5](https://github.com/bart-sysf/pf-cauldron/commit/354fac5148af68c98a3d0c8e06af6809b4353468))
+* share one CMD stack between AC-to-CMD and CMD bonuses, and list every item row in the catalog test ([3b56a35](https://github.com/bart-sysf/pf-cauldron/commit/3b56a35c6821b62872da0c4f0a6906273589217a))
+* type the shop choices record for picks ([317a8cf](https://github.com/bart-sysf/pf-cauldron/commit/317a8cf1703b21f81245b9826e994b3a14b25697))
+
+
+### Features
+
+* apply the item bonuses spec (ability checks, until-dismissed, picks, inherent bonuses, item rows) ([bfff0d2](https://github.com/bart-sysf/pf-cauldron/commit/bfff0d27cbf531ebb579d72e816a984a1ed6e8ac))
+
 # [1.75.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.74.0...v1.75.0) (2026-12-17)
 
 
