@@ -5,7 +5,15 @@ import { domainSpellGrants } from './domains';
 import { isExtractCaster } from './extracts';
 import { spiritMagicSpells } from './shaman';
 
-export interface SpellSlot { level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean }
+export interface SpellSlot {
+  level: number; base: number | null; bonus: number; extra: number; atWill: boolean; accessible: boolean;
+  /** Slots an item adds, such as a Ring of wizardry's doubled base slots, and the item's name. Present only when it adds some. */
+  item?: number; itemSource?: string;
+}
+/** Every slot of a level: base, ability bonus, domain or school, and item slots. */
+export const slotTotal = (slot: Pick<SpellSlot, 'base' | 'bonus' | 'extra' | 'item'>) => (slot.base ?? 0) + slot.bonus + slot.extra + (slot.item ?? 0);
+/** The slots that are not domain or school slots. */
+export const regularSlots = (slot: Pick<SpellSlot, 'base' | 'bonus' | 'item'>) => (slot.base ?? 0) + slot.bonus + (slot.item ?? 0);
 export interface OracleSpellContext { curseLevel: number; favoredSpell?: boolean }
 type OracleGrantOrigin = 'mystery' | 'curse' | 'cure' | 'inflict';
 export type MagusSpellOrigin = 'spell-blending' | 'greater-spell-access';
@@ -163,7 +171,8 @@ function shamanSpiritMagic(catalog: Catalog, featureIds: ReadonlySet<string>, sl
 export function classCasting(catalog: Catalog, characterClass: CharacterClass, level: number, score: number | null,
   featureIds: ReadonlySet<string>, learnedIds: ReadonlySet<string>, oracle?: OracleSpellContext,
   magusOrigins?: ReadonlyMap<string, MagusSpellOrigin>, scoreBonus = 0, additions?: ReadonlyMap<string, ListAddition>,
-  featureLevel = level, shaman?: { wanderingSpirit?: string }) {
+  featureLevel = level, shaman?: { wanderingSpirit?: string },
+  doubled?: ReadonlyMap<number, string>) {
   const progression = characterClass.progression;
   const casting = progression?.casting;
   if (!casting) return undefined;
@@ -185,8 +194,12 @@ export function classCasting(catalog: Catalog, characterClass: CharacterClass, l
       if (domain.length && spellLevel <= 9) extra++;
       if (school && school !== 'universalist' && spellLevel <= 9) extra++;
     }
-    const accessible = canUseLevel && (atWill || (base ?? 0) + bonus + extra > 0);
-    slots.push({ level: spellLevel, base, bonus, extra, atWill: atWill && accessible, accessible });
+    const itemName = doubled?.get(spellLevel);
+    const item = itemName && base !== null && base > 0 ? base : 0;
+    const accessible = canUseLevel && (atWill || (base ?? 0) + bonus + extra + item > 0);
+    slots.push({
+      level: spellLevel, base, bonus, extra, atWill: atWill && accessible, accessible, ...(item ? { item, itemSource: itemName } : {}),
+    });
   }
   const grantedIds = new Set<string>();
   for (const domainId of domain) {

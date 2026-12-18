@@ -672,7 +672,8 @@ export function evaluateSheet(input: SheetInput) {
   const armorBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'armor'));
   const shieldBonus = stack(acModifiers.filter(({ bonusType }) => bonusType === 'shield'));
   // Armor adjustments change what armor does to Dexterity, checks and speed; the item's own numbers stay as they are.
-  const armorAdjustments = entries.flatMap((entry) => entry.effect.kind === 'armor-adjustment' && gear.armor
+  const hasFeature = (id: string | undefined) => id === undefined || active.some(({ feature }) => feature.id === id);
+  const armorAdjustments = entries.flatMap((entry) => entry.effect.kind === 'armor-adjustment' && gear.armor && hasFeature(entry.effect.feature)
     && (!entry.effect.categories || entry.effect.categories.includes(gear.armor.category))
     ? [{ ...entry.effect, maxDex: entry.effect.maxDex === undefined ? 0 : scaledAmount(entry.effect.maxDex, entry),
       checkPenalty: entry.effect.checkPenalty === undefined ? 0 : scaledAmount(entry.effect.checkPenalty, entry) }] : []);
@@ -683,11 +684,17 @@ export function evaluateSheet(input: SheetInput) {
   const armorPenaltyFor = (skill?: Skill) => {
     const relevant = armorAdjustments.filter((entry) => covers(entry, skill));
     if (relevant.some(({ ignorePenalty }) => ignorePenalty)) return 0;
-    return Math.min(0, (gear.armor?.checkPenalty ?? 0) + relevant.reduce((sum, { checkPenalty }) => sum + checkPenalty, 0));
+    const rest = (gear.armor?.checkPenalty ?? 0) + relevant.filter(({ floor }) => floor === undefined).reduce((sum, { checkPenalty }) => sum + checkPenalty, 0);
+    // A floored reduction never lifts the penalty above its floor; a penalty already above it stays as it is.
+    const floored = relevant.filter(({ floor }) => floor !== undefined);
+    if (!floored.length) return Math.min(0, rest);
+    const floor = Math.max(...floored.map(({ floor }) => floor!));
+    const reduction = floored.reduce((sum, { checkPenalty }) => sum + checkPenalty, 0);
+    return Math.min(0, rest >= floor ? rest : Math.min(floor, rest + reduction));
   };
   // Looked up in the entries: it also holds with a shield and no armor.
   const shieldPenaltyFor = (skill?: Skill) => entries.some(({ effect }) => effect.kind === 'armor-adjustment'
-    && effect.ignorePenalty === 'all' && covers(effect, skill)) ? 0 : gear.shield?.checkPenalty ?? 0;
+    && effect.ignorePenalty === 'all' && hasFeature(effect.feature) && covers(effect, skill)) ? 0 : gear.shield?.checkPenalty ?? 0;
   const penaltyFor = (skill?: Skill) => Math.min(armorPenaltyFor(skill) + shieldPenaltyFor(skill), loadCheckPenalty(load.category));
   const maxDexCaps = [armorMaxDex, gear.shield?.maxDex, loadMaxDex(load.category)].filter((value) => value !== undefined);
   const maxDex = maxDexCaps.length ? Math.min(...maxDexCaps) : undefined;

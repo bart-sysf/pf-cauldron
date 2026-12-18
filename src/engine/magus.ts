@@ -10,7 +10,7 @@ import { spendUse } from './session';
 import { restorePrepared } from './spell-casting';
 import { casterLevelFor, concentrationFor } from './spell-modifiers';
 import { findSpell, isPreparedCaster, prepContext, preparationLevel, spellAvailability, validPreparedInstance } from './spell-preparation';
-import { spellLevelFor } from './spell-progression';
+import { regularSlots, spellLevelFor } from './spell-progression';
 
 export const arcanePoolId = 'magus-arcane-pool';
 export const magusAbilities = ['flaming', 'frost', 'shock', 'keen', 'flaming-burst', 'icy-burst', 'shocking-burst', 'speed', 'dancing', 'vorpal'];
@@ -251,7 +251,7 @@ export function magusCandidates(catalog: Catalog, choices: CharacterChoices, she
       const slot = casting.slots.find(({ level, accessible }) => level === slotLevel && accessible);
       if (!slot) return [];
       const used = choices.session?.slotsUsed[classId]?.[slot.level] ?? 0;
-      const total = (slot.base ?? 0) + slot.bonus;
+      const total = regularSlots(slot);
       return slot.atWill || used < total ? make(spell, slot.level, total, String(used)) : [];
     });
   });

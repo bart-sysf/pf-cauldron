@@ -68,6 +68,10 @@ const armorAdjustment = z.strictObject({
   ignorePenalty: z.enum(['armor', 'all']).optional(),
   normalSpeed: z.literal(true).optional(),
   categories: z.array(z.enum(['light', 'medium', 'heavy'])).min(1).optional(),
+  /** Counts only while the character has this feature. */
+  feature: id.optional(),
+  /** The reduction never lifts the armor check penalty above this value (only with `checkPenalty`). */
+  floor: z.number().int().min(-20).max(0).optional(),
   skill: id.optional(),
   ability: z.enum(['str', 'dex']).optional(),
   minLevel: effectLevel.optional(),
@@ -75,7 +79,8 @@ const armorAdjustment = z.strictObject({
   'An armor adjustment needs maxDex, checkPenalty, ignorePenalty or normalSpeed.')
   .refine((e) => !(e.skill || e.ability) || ((e.checkPenalty !== undefined || e.ignorePenalty !== undefined)
     && e.maxDex === undefined && !e.normalSpeed),
-  { path: ['skill'], error: 'skill and ability apply to checkPenalty and ignorePenalty only.' });
+  { path: ['skill'], error: 'skill and ability apply to checkPenalty and ignorePenalty only.' })
+  .refine((e) => e.floor === undefined || e.checkPenalty !== undefined, { path: ['floor'], error: 'floor applies to checkPenalty only.' });
 const shieldBonus = z.strictObject({ kind: z.literal('shield-bonus'), value: amount, minLevel: effectLevel.optional() });
 const shieldCmd = z.strictObject({ kind: z.literal('shield-cmd'), when: id });
 const spellPerfection = z.strictObject({ kind: z.literal('spell-perfection'), spells: z.array(id).min(1) });
@@ -144,7 +149,7 @@ const defense = z.strictObject({
 const ruleFeature = z.strictObject({ kind: z.literal('rule-feature'), id });
 const languageEffect = z.strictObject({ kind: z.literal('language'), id });
 const cmbClassLevel = z.strictObject({ kind: z.literal('cmb-class-level'), classId: id });
-const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed', 'mighty-charge', 'supreme-charge', 'double-slice', 'two-handed-thrower', 'shield-master']) });
+const flag = z.strictObject({ kind: z.literal('flag'), flag: z.enum(['uncanny-dodge', 'weapon-finesse', 'steady-speed', 'mighty-charge', 'supreme-charge', 'double-slice', 'two-handed-thrower', 'shield-master', 'ignore-age-penalties']) });
 /** Changes how a combat option works while its feat or feature is owned (Greater Power Attack, Furious Focus, Devastating Strike). */
 const optionModifier = z.strictObject({
   kind: z.literal('option-modifier'),
@@ -241,6 +246,7 @@ const abilityCheck = z.strictObject({
   bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(),
 });
 
+const doubleSlots = z.strictObject({ kind: z.literal('double-slots'), level: z.number().int().min(1).max(9) });
 const strikeEnhancement = z.strictObject({
   kind: z.literal('strike-enhancement'), value: z.number().int().min(1).max(5), perRound: z.literal(true).optional(),
 });
@@ -250,7 +256,7 @@ export const characterEffect = z.discriminatedUnion('kind', [
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
   spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
-  abilityCheck, strikeEnhancement,
+  abilityCheck, strikeEnhancement, doubleSlots,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -609,7 +615,7 @@ const itemBase = {
   tradeGood: z.literal(true).optional(),
   consumable: z.literal(true).optional(),
   uses: z.strictObject({ count: z.number().int().min(1).max(100), per: z.literal('day').optional() }).optional(),
-  onUse: z.strictObject({ condition: id, rounds: z.number().int().min(1).max(1000).optional() }).optional(),
+  onUse: z.strictObject({ condition: id, rounds: z.number().int().min(1).max(14_400).optional() }).optional(),
   effects: z.array(characterEffect).optional(),
   lootOnly: z.literal(true).optional(),
   heldHands: z.union([z.literal(1), z.literal(2)]).optional(),

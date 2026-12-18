@@ -3,7 +3,7 @@ import { abilityNames, type AbilityId, type Catalog, type CharacterClass, type S
 import type { CharacterChoices, PreparedSpell, SavedPreparation } from './character';
 import { spellbookIds } from './inventory';
 import type { CharacterIssue } from './choices';
-import { castingModifier, spellLevelFor, type classCasting } from './spell-progression';
+import { castingModifier, regularSlots, spellLevelFor, type classCasting } from './spell-progression';
 import { domainSpellGrants } from './domains';
 import { isExtractCaster } from './extracts';
 
@@ -95,7 +95,7 @@ export function preparationSlots(ctx: PrepContext): LevelSlots[] {
   const school = wizardSchool(ctx);
   return ctx.casting.slots.filter((slot) => slot.accessible).map((slot) => ({
     level: slot.level,
-    regular: (slot.base ?? 0) + slot.bonus,
+    regular: regularSlots(slot),
     domain: domains && slot.level >= 1 && slot.extra > 0 ? 1 : 0,
     school: school && school !== 'universalist' && slot.level >= 1 && slot.extra > 0 ? 1 : 0,
     dc: mod === null ? null : 10 + slot.level + mod,

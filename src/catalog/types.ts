@@ -86,7 +86,7 @@ export type Effect =
   | { kind: 'ability-check'; ability: AbilityId; value: Amount; bonusType?: BonusType; vs?: string }
   | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount; atTenRanks?: number } & Qualifiers)
   | { kind: 'armor-adjustment'; maxDex?: Amount; checkPenalty?: Amount; ignorePenalty?: 'armor' | 'all'; normalSpeed?: true;
-      categories?: ('light' | 'medium' | 'heavy')[]; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
+      categories?: ('light' | 'medium' | 'heavy')[]; feature?: string; floor?: number; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
   | { kind: 'shield-bonus'; value: Amount; minLevel?: number }
   /** The equipped shield's base bonus counts for CMD while the equipment state `when` is on. */
   | { kind: 'shield-cmd'; when: string }
@@ -98,6 +98,8 @@ export type Effect =
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
   /** Unarmed strikes and natural attacks gain this enhancement bonus; `perRound` limits it to some attacks. */
+  /** Doubles the base slots of this spell level for each arcane class (a Ring of wizardry). */
+  | { kind: 'double-slots'; level: number }
   | { kind: 'strike-enhancement'; value: number; perRound?: true }
   | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
   | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
@@ -113,7 +115,7 @@ export type Effect =
   | { kind: 'language'; id: string }
   | { kind: 'cmb-class-level'; classId: string }
   | { kind: 'weapon-critical'; weapon: string }
-  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' | 'double-slice' | 'two-handed-thrower' | 'shield-master' }
+  | { kind: 'flag'; flag: 'uncanny-dodge' | 'weapon-finesse' | 'steady-speed' | 'mighty-charge' | 'supreme-charge' | 'double-slice' | 'two-handed-thrower' | 'shield-master' | 'ignore-age-penalties' }
   | { kind: 'combat-flag'; flag: CombatFlag; when?: string }
   | { kind: 'option-modifier'; option: string; twoHanded?: number; firstAttack?: 'two-handed'; dieBonus?: { value: number; max: number }; confirm?: true; note?: string }
   | { kind: 'feature-modifier'; features?: string[]; classFeatures?: string[]; uses?: Amount; dc?: Amount; value?: string; amount?: Amount; note?: string; minLevel?: number }

@@ -1,6 +1,6 @@
 /** Explains the sheet's calculated numbers. Totals come from the sheet; the parts are rebuilt from its `trace`. */
 import { abilityNames, type AbilityId, type BonusType, type Catalog, type Effect, type ManeuverId } from '../catalog/types';
-import { ageAdjustment, type CharacterChoices } from './character';
+import { ageAdjustment, ignoresAgePenalties, type CharacterChoices } from './character';
 import { characterHref, homebrewHref, levelEditHref, type CharacterView } from './character-sections';
 import { acCmdTypes, conditionalAmount, matchesSkill, panelLine, partsOf, situationalLines, vsText, type TraceModifier } from './features';
 import { maneuverLines, ownItems, type ManeuverBab } from './maneuvers';
@@ -8,7 +8,7 @@ import type { characterProgression } from './progression';
 import { scaleParts } from './scale';
 import { isExtractCaster } from './extracts';
 import { dcNotes } from './spell-modifiers';
-import { castingModifier } from './spell-progression';
+import { castingModifier, slotTotal } from './spell-progression';
 
 export type StatKey = 'hp' | 'initiative' | 'ac' | 'touch' | 'flat' | 'fort' | 'ref' | 'will' | 'bab' | 'cmb' | 'cmd' | 'melee' | 'ranged' | 'speed';
 export type ExplainKey = StatKey | `ability:${AbilityId}` | `skill:${string}` | `weapon:${string}` | `feature:${string}`
@@ -246,7 +246,8 @@ function abilitySections(input: ExplainInput, ability: AbilityId): ExplainSectio
   if (score === null || modifier === null || built.base === null || built.score === null) return undefined;
   const to = links(input);
   const increases = trace.abilityIncreases.filter((increase) => increase.ability === ability);
-  const age = ageAdjustment(choices, ability);
+  const age = ageAdjustment(choices, ability, catalog);
+  const mantle = ['str', 'dex', 'con'].includes(ability) && choices.ageCategory ? ignoresAgePenalties(catalog, choices) : undefined;
   const race = catalog.races.find(({ id }) => id === choices.raceId);
   const drain = trace.abilityDrain[ability] ?? 0;
   const damage = trace.abilityDamage[ability] ?? 0;
@@ -255,7 +256,7 @@ function abilitySections(input: ExplainInput, ability: AbilityId): ExplainSectio
     makeSection('score', 'Score', score, 'number', [
       kept('Starting score', built.base, { href: to.section('abilities') }),
       part(race?.name ?? 'Race', built.adjustment - age - increases.length, { href: to.section('information') }),
-      part('Age', age, { href: to.section('information') }),
+      mantle ? kept(`Age (${mantle})`, 0, { href: to.section('information') }) : part('Age', age, { href: to.section('information') }),
       ...increases.map(({ level }) => part(`Level ${level} increase`, 1, { href: to.level(level) })),
       part('Minimum 1', built.score - (built.base + built.adjustment)),
       ...modifierParts(trace.abilityBonuses.get(ability) ?? [], to.modifier),
@@ -384,10 +385,11 @@ function slotSections(input: ExplainInput, classId: string, level: number) {
   const ability = casting.ability;
   const sections: ExplainSection[] = [];
   if (!slot.atWill) {
-    sections.push(makeSection('slots', 'Slots per day', (slot.base ?? 0) + slot.bonus + slot.extra, 'number', [
+    sections.push(makeSection('slots', 'Slots per day', slotTotal(slot), 'number', [
       kept(`${entry.name} ${entry.level}`, slot.base ?? 0),
       part(`Bonus spells from ${abilityCaps(ability)}`, slot.bonus, { opens: `ability:${ability}` }),
       part('Domain or school slot', slot.extra),
+      ...(slot.item ? [part(slot.itemSource ?? 'Item', slot.item)] : []),
     ]));
   }
   const modifier = castingModifier(sheet.currentAbilities, casting);

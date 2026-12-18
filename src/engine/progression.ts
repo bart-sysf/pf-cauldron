@@ -1,4 +1,4 @@
-import { maneuverNames, type AbilityId, type Catalog, type CharacterClass, type ManeuverId, type Spell } from '../catalog/types';
+import { maneuverNames, type AbilityId, type Catalog, type CharacterClass, type Effect, type ManeuverId, type Spell } from '../catalog/types';
 import { turnedOffMessage } from '../catalog/character-catalog';
 import type { AdvancementEntry, CharacterChoices } from './character';
 import type { CharacterIssue, EvaluatedChoiceGroup } from './choices';
@@ -8,6 +8,7 @@ import { maneuverViews, type ManeuverBab } from './maneuvers';
 import { emptySession } from './character';
 import { activeOptions, type OptionContext } from './combat';
 import { transferredEnhancements } from './activation';
+import { arcaneClasses } from './spell-items';
 import { hasSessionEffects, sessionEffects } from './session';
 import { mutagenEffects } from './alchemist';
 import { configuredOptions, evaluateGrants, featPool, levelGrants, type LevelGrant } from './level-grants';
@@ -1138,7 +1139,8 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
         state.learned.get(entry.id) ?? new Set(), { curseLevel: effectiveCurseLevel(state.classes, state.gnomeOracleRewards) },
         id === 'magus' ? state.magusOrigins : undefined, scoreBonus(id),
         listAdditions(context.owned ?? [], id, state.listAdditions.get(id)), level,
-        id === 'shaman' ? { wanderingSpirit: shamanToday?.wanderingSpirit } : undefined),
+        id === 'shaman' ? { wanderingSpirit: shamanToday?.wanderingSpirit } : undefined,
+        arcaneClasses.includes(id) ? doubledSlots(context.owned ?? []) : undefined),
     }];
   });
   // The Combat view compares against the character with no states and no table effects at all.
@@ -1223,6 +1225,15 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
 }
 
 /** The sheet for the Combat view: carried weapons, option damage and a no-effects comparison. */
+/** Spell level → the name of the item that doubles its base slots (a Ring of wizardry); the first item for a level counts. */
+function doubledSlots(owned: readonly { effect: Effect; source: string }[]): Map<number, string> {
+  const doubled = new Map<number, string>();
+  for (const { effect, source } of owned) {
+    if (effect.kind === 'double-slots' && !doubled.has(effect.level)) doubled.set(effect.level, source);
+  }
+  return doubled;
+}
+
 export function combatSummary(catalog: Catalog, choices: CharacterChoices, progression: { state: ProgressState }) {
   return { ...summarize(catalog, choices, progression.state, true), state: progression.state };
 }

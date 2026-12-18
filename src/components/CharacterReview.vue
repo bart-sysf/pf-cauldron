@@ -202,11 +202,11 @@ function choiceEntries(group: Group) {
             <details v-if="entry.casting" class="dashboard-details">
               <summary>{{ entry.name }} spellcasting · Caster level {{ casterLevelFor(result.progression.spellModifiers, entry.id, entry.casting.casterLevel) }}</summary>
               <table class="builder-table">
-                <thead><tr><th scope="col">Spell level</th><th scope="col">Base slots</th><th scope="col">Ability bonus</th><th scope="col">Extra slots</th></tr></thead>
+                <thead><tr><th scope="col">Spell level</th><th scope="col">Base slots</th><th scope="col">Ability bonus</th><th scope="col">Extra slots</th><th v-if="entry.casting.slots.some(({ item }) => item)" scope="col">Item</th></tr></thead>
                 <tbody>
                   <tr v-for="slot in entry.casting.slots" :key="slot.level">
                     <th scope="row">{{ slot.level }}</th><td>{{ slot.atWill ? 'At will' : slot.base ?? '—' }}</td>
-                    <td>{{ slot.bonus }}</td><td>{{ slot.extra }}</td>
+                    <td>{{ slot.bonus }}</td><td>{{ slot.extra }}</td><td v-if="entry.casting.slots.some(({ item }) => item)">{{ slot.item ?? 0 }}</td>
                   </tr>
                 </tbody>
               </table>

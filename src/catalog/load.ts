@@ -498,6 +498,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
         if (effect.features) references(`${at}.features`, effect.features, featureIds);
         if (effect.classFeatures) references(`${at}.classFeatures`, effect.classFeatures, classFeatureIds);
       }
+      if (effect.kind === 'armor-adjustment' && effect.feature) references(`${at}.feature`, [effect.feature], featureIds);
       if (effect.kind === 'extra-choice') references(`${at}.grant`, [effect.grant], grantIds);
       if (effect.kind === 'option-modifier') references(`${at}.option`, [effect.option], combatOptionIds);
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
