@@ -1,0 +1,19 @@
+kind: conditions
+entries:
+  - id: item-accent-pill
+    name: "Accent pill"
+    category: buff
+    itemOnly: true
+    summary: "+15 on Disguise against listeners who can't see you, for 24 hours."
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 15, vs: "against listeners who can't see you" }
+  - id: item-candle-of-comity
+    name: "Candle of comity"
+    category: buff
+    itemOnly: true
+    summary: "+5 Diplomacy and Sense Motive, −5 Bluff and Intimidate against others in the area, while it burns."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 5 }
+      - { kind: skill-modifier, skill: sense-motive, value: 5 }
+      - { kind: skill-modifier, skill: bluff, value: -5, vs: "against others in the area" }
+      - { kind: skill-modifier, skill: intimidate, value: -5, vs: "against others in the area" }

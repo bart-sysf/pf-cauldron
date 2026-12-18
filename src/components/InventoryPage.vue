@@ -11,7 +11,8 @@ import {
 } from '../engine/inventory';
 import { customName } from '../engine/customization';
 import { carrierLoad, isCarrier } from '../engine/mounts';
-import { allowedGrips } from '../engine/inventory';
+import { allowedGrips, setPick } from '../engine/inventory';
+import { maneuverNames } from '../catalog/types';
 import EquipButton from './EquipButton.vue';
 import EquipDialog from './EquipDialog.vue';
 import { icons } from '../icons';
@@ -23,6 +24,16 @@ import type { CharacterChoices, evaluateCharacter } from '../engine/character';
 import { flash } from './useFlash';
 import { ids, slotNames, useInventory, wornLabels } from './useInventory';
 import { harvestNote, isPoison, poisonDc, poisonedText, poisonLine, preservePoison, spoiled } from '../engine/poisons';
+
+const pickDraft = reactive<Record<string, string>>({});
+const pickOptions = (item: Item) => item.pick?.kind === 'maneuver'
+  ? Object.entries(maneuverNames).map(([id, name]) => ({ id, name: name.charAt(0).toUpperCase() + name.slice(1) }))
+  : props.catalog.skills.map(({ id, name }) => ({ id, name }));
+const pickText = (item: Item, value: string) => `${item.pick?.kind === 'maneuver' ? 'Maneuver' : 'Skill'}: ${pickOptions(item).find(({ id }) => id === value)?.name ?? value}`;
+function savePick(entry: InventoryEntry) {
+  const held = props.choices.inventory;
+  if (held) state.commit(setPick(held, props.catalog, entry.key, pickDraft[entry.key] ?? ''));
+}
 
 const props = defineProps<{
   catalog: Catalog;
@@ -310,6 +321,15 @@ function applyCustom(_mode: 'buy' | 'upgrade', custom: Customization, loot?: boo
                 <span v-for="note in poisonNotes(entry, item)" :key="note" class="section-note poison-line">{{ note }}</span>
                 <span v-for="note in state.activationNotes(entry)" :key="note" class="section-note">{{ note }}</span>
                 <span v-for="note in state.abilityNotes(entry)" :key="note" class="section-note">{{ note }}</span>
+                <span v-if="item.pick && entry.choices?.pick" class="section-note">{{ pickText(item, entry.choices.pick) }}</span>
+                <span v-else-if="item.pick" class="equipment-actions">
+                  <label :for="`pick-${entry.key}`" class="section-note">{{ item.pick.kind === 'skill' ? 'Skill' : 'Maneuver' }}</label>
+                  <select :id="`pick-${entry.key}`" :value="pickDraft[entry.key] ?? ''" @change="pickDraft[entry.key] = ($event.target as HTMLSelectElement).value">
+                    <option value="">Choose…</option>
+                    <option v-for="option in pickOptions(item)" :key="option.id" :value="option.id">{{ option.name }}</option>
+                  </select>
+                  <button type="button" class="button button-secondary" :disabled="!pickDraft[entry.key]" @click="savePick(entry)">Save</button>
+                </span>
               </div>
               <div class="equipment-actions">
                 <button v-if="entry.harvested && !spoiled(entry, now())" type="button" class="button button-secondary" @click="openPreserve(entry)">Preserve</button>

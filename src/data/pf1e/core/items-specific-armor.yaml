@@ -141,6 +141,8 @@ entries:
     weight: 30
     fixed: { enhancement: 2 }
     note: +2 competence bonus on Charisma checks and to your Leadership score; allies within 360 ft. get +2 on saves against fear.
+    effects:
+      - { kind: ability-check, ability: cha, value: 2, bonusType: competence }
   - id: demon-armor
     name: Demon armor
     type: armor

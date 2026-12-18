@@ -259,6 +259,32 @@ entries:
     price: 10000
     weight: 0
     note: "Channel focus added to a shield: +1 sacred or profane bonus to AC for 24 hours or until the wearer is hit."
+    activations:
+      - id: sanctify
+        name: "Channel into the shield"
+        action: { kind: standard }
+        rules: "Channel focus added to a shield: +1 sacred or profane bonus to AC for 24 hours or until the wearer is hit."
+        outcomes:
+          - id: sacred
+            name: "Sacred"
+            effects:
+              - target: self
+                label: "Sanctified shield (surcharge): Sacred"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: 1, bonusType: sacred }
+          - id: profane
+            name: "Profane"
+            effects:
+              - target: self
+                label: "Sanctified shield (surcharge): Profane"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: stat-modifier, stat: ac, value: 1, bonusType: profane }
   - id: spear-thrower
     name: "Spear-thrower"
     type: gear
@@ -281,6 +307,9 @@ entries:
     weight: 5
     wear: feet
     note: "+10 ft. swim speed; base speed drops to 5 ft. Donning takes 5 rounds."
+    wornOnly: true
+    effects:
+      - { kind: defense, defense: movement, label: "Swim (+10 ft. from fins)", value: 10 }
   - id: teaching-staff
     name: "Teaching staff"
     type: gear

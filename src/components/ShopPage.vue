@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
-import { abilityNames, type Catalog, type Gear, type Item, type Service, type Wondrous } from '../catalog/types';
+import { abilityNames, maneuverNames, type Catalog, type Gear, type Item, type Service, type Wondrous } from '../catalog/types';
 import { formatCoins } from '../engine/coins';
 import type { Customization } from '../engine/customization';
 import { isCustomizable } from '../engine/customization';
@@ -71,6 +71,16 @@ const servicePrices = reactive<Record<string, number>>({});
 const serviceQuantityLabels = { night: 'Nights', day: 'Days', mile: 'Miles', hour: 'Hours' } as const;
 const ratings = reactive<Record<string, number>>({});
 const picks = reactive<Record<string, string[]>>({});
+/** The skill or maneuver chosen for an item with `pick`, and the refusal when it is missing. */
+const itemPicks = reactive<Record<string, string>>({});
+const pickMessages = reactive<Record<string, string>>({});
+const pickOptions = (item: Item) => item.pick?.kind === 'maneuver'
+  ? Object.entries(maneuverNames).map(([id, name]) => ({ id, name: name.charAt(0).toUpperCase() + name.slice(1) }))
+  : props.catalog.skills.map(({ id, name }) => ({ id, name }));
+function setItemPick(item: Item, value: string) {
+  itemPicks[item.id] = value;
+  delete pickMessages[item.id];
+}
 const customizer = ref<InstanceType<typeof ItemCustomizer>>();
 const shopTarget = ref<Item>();
 const spellDialog = ref<InstanceType<typeof SpellItemDialog>>();
@@ -176,9 +186,14 @@ function setPick(item: Wondrous, index: number, value: string) {
 }
 function take(item: Item, custom?: Customization, asLoot = false, withDebt = false) {
   if (!inventory.value) return;
+  if (item.pick && !itemPicks[item.id]) {
+    pickMessages[item.id] = item.pick.kind === 'skill' ? 'Choose a skill.' : 'Choose a maneuver.';
+    return;
+  }
   const free = looting.value || asLoot || item.lootOnly === true;
   const quantity = Math.floor(quantityOf(item));
-  const choices = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') } : undefined;
+  const choices: Record<string, string> | undefined = item.type === 'wondrous' && item.abilityChoice ? { abilities: pickedAbilities(item).join(',') }
+    : item.pick ? { pick: itemPicks[item.id]! } : undefined;
   const held = inventory.value;
   const outcome = acquire(withDebt ? { ...held, allowDebt: true } : held, props.catalog, {
     itemId: item.id, quantity, size: size.value, strengthRating: rated(item) ? ratingOf(item) : undefined, free,
@@ -359,6 +374,13 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
                 </select>
               </template>
             </template>
+            <template v-if="item.pick">
+              <label :for="`item-pick-${item.id}`" class="section-note">{{ item.pick.kind === 'skill' ? 'Skill' : 'Maneuver' }}</label>
+              <select :id="`item-pick-${item.id}`" :value="itemPicks[item.id] ?? ''" @change="setItemPick(item, ($event.target as HTMLSelectElement).value)">
+                <option value="">Choose…</option>
+                <option v-for="option in pickOptions(item)" :key="option.id" :value="option.id">{{ option.name }}</option>
+              </select>
+            </template>
             <button v-if="item.type === 'spell-item'" type="button" class="button button-primary" @click="spellDialog?.open(item)">{{ item.name }}…</button>
             <button v-else-if="item.type === 'gear' && item.antivenom" type="button" class="button button-primary" @click="antivenomDialog?.open(item)">{{ item.name }}…</button>
             <template v-else>
@@ -375,6 +397,7 @@ const sellRate = computed(() => sellPercent.value === 50 ? 'half the listed pric
             <button type="button" class="button button-primary" :disabled="short(item) || Boolean(pickProblem(item))" @click="take(item)">{{ looting || item.lootOnly ? 'Loot' : 'Buy' }}</button>
             </template>
            </div>
+           <p v-if="pickMessages[item.id]" class="error" role="alert">{{ pickMessages[item.id] }}</p>
            <p v-if="item.type !== 'spell-item' && !(item.type === 'gear' && item.antivenom) && short(item)" class="loot-row"><button type="button" class="link-button" @click="take(item, undefined, true)">Treat as loot</button> · <button type="button" class="link-button" @click="take(item, undefined, false, true)">Buy with debt</button></p>
           </div>
         </li>

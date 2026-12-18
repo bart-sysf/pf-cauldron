@@ -398,6 +398,8 @@ export interface CharacterChoices {
   favoriteSkills?: string[];
   /** Rule choice id → one value per slot, such as `{ "elemental-focus-energy": ["fire"] }`. An empty slot before a filled one is `''`. */
   ruleChoices?: Record<string, string[]>;
+  /** Permanent inherent bonuses from books read at the table, in reading order. Optional so older records load unchanged. */
+  inherentBonuses?: { itemId: string; ability: AbilityId; value: number }[];
   /** Source ids turned off for this character: bundled manifest ids other than `core`, or homebrew source ids. Absent means all on. */
   disabledSources?: string[];
   /** The character's own homebrew sources, in the order the player created or imported them. */

@@ -249,3 +249,51 @@ describe('power lines', () => {
     expect(odd, `unknown actions: ${odd.join('; ')}`).toEqual([]);
   });
 });
+
+describe('item bonuses (R11)', () => {
+  const item = (extra: string) => `kind: items
+entries:
+  - { id: test-item, name: Test, type: gear, section: substance, price: 1, weight: 0, ${extra} }
+`;
+  it.each([
+    ['inherent without consumable', 'inherent: { ability: int, value: 2 }', /inherent needs consumable/],
+    ['inherent value above 5', 'consumable: true, inherent: { ability: int, value: 6 }', /inherent/],
+    ['an unknown ability in an ability check', 'wornOnly: true, effects: [{ kind: ability-check, ability: luck, value: 2 }]', /ability/],
+    ['a pick whose filled effect is invalid', 'pick: { kind: skill, effects: [{ kind: stat-modifier, stat: chosen, value: 2 }] }', /pick/],
+  ])('rejects %s', (_name, fields, error) => {
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': item(fields) })).toThrow(error);
+  });
+  it('rejects until-dismissed mixed with another duration in one outcome', () => {
+    const yaml = item(`activations: [{ id: p, name: P, action: { kind: standard }, rules: x, outcomes: [{ id: o, effects: [
+      { target: self, label: A, duration: { kind: until-dismissed }, clock: owner-round, expiry: [dismiss], sheet: [{ kind: stat-modifier, stat: ac, value: 1 }] },
+      { target: self, label: B, duration: { kind: rounds, rounds: 3 }, clock: owner-round, expiry: [deactivate], sheet: [{ kind: stat-modifier, stat: ac, value: 1 }] }] }] }]`);
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).toThrow(/until-dismissed/);
+  });
+  it('accepts a valid pick, inherent bonus and ability check', () => {
+    const yaml = `kind: items
+entries:
+  - { id: test-pick, name: Pick, type: gear, section: tool, price: 1, weight: 0, pick: { kind: skill, effects: [{ kind: skill-modifier, skill: chosen, value: 2, bonusType: circumstance }] } }
+  - { id: test-tome, name: Tome, type: gear, section: substance, price: 1, weight: 0, consumable: true, inherent: { ability: wis, value: 1 } }
+  - { id: test-check, name: Check, type: gear, section: tool, price: 1, weight: 0, wornOnly: true, effects: [{ kind: ability-check, ability: cha, value: 2 }] }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-item.yaml': yaml })).not.toThrow();
+  });
+  // Every id of rows.md sections A–F, by the field the row adds.
+  const changed: Record<string, string[]> = {
+    effects: ['robe-of-the-archmagi', 'mask-of-a-thousand-tomes', 'mitre-of-the-hierophant', 'bracers-of-the-glib-entertainer', 'bolstering', 'butterfly-knife', 'war-razor', 'alkenstar-fortress-plate', 'reinforced-tunic', 'switchscythe', 'dwarven-boulder-helmet', 'icon-of-order', 'coat-pistol', 'iron-brush', 'kerambit', 'tube-arrow-shooter', 'spring-blade', 'gauntlet-magnet', 'standard-linguists-codex', 'expanded-linguists-codex', 'nautical-chart', 'silk-kimono', 'book-of-the-loremaster', 'arcane-family-workbook', 'portable-artificers-lab', 'halfling-jugglesticks', 'samsaran-life-wheel', 'softpaw-boots', 'star-charts', 'vampire-slayers-kit', 'training-whip', 'training-harness', 'locked-gauntlet', 'saddle-military', 'astrolabe', 'sextant', 'thurible', 'blackfire-clay', 'rusting-powder', 'quality-fortune-tellers-deck', 'masterwork-fortune-tellers-deck', 'parasol', 'esquire-attache-case', 'puzzle-heel-3', 'puzzle-heel-4', 'puzzle-heel-5', 'backpack-hydration', 'cushion-inserts', 'field-survival-guide', 'filter-scarf', 'goblin-fishing-lure', 'inside-pocket', 'nature-climbing-harness', 'snakebite-kit', 'tanners-kit', 'tent-cover', 'wading-boots', 'camouflage-lichen', 'half-orc-disguise-kit', 'ring-of-elemental-command-air', 'ring-of-elemental-command-earth', 'ring-of-elemental-command-fire', 'ring-of-elemental-command-water', 'breastplate-of-command', 'belt-of-dwarvenkind', 'amulet-of-courage', 'ring-of-tactical-precision', 'spiritualist-rings', 'cassock-of-the-clergy', 'resplendent-robe-of-the-thespian', 'vest-of-the-vengeful-tracker', 'lenses-of-figment-piercing', 'spectacles-of-understanding', 'burglar-boots-major', 'form-fixing-gauntlets', 'headband-of-ki-focus', 'headband-of-seduction', 'veiled-eye', 'crown-of-heaven', 'helm-of-the-mammoth-lord', 'howling-helm', 'mask-of-stony-demeanor', 'feychild-necklace', 'mummers-ruff', 'shawl-of-the-crone', 'tentacle-cloak', 'bracers-of-steadiness', 'rings-of-bondage', 'coat-of-pockets', 'monocle-of-flawlessness', 'cautionary-creance', 'concealing-pocket', 'dragonbone-divination-sticks', 'hexing-doll', 'horsemasters-saddle', 'orb-of-pure-law', 'ink-of-mimicry', 'magnificent-map', 'planar-parchment', 'inquisitors-bastion-vambraces', 'swim-fins'],
+    heldEffects: ['agile-alpenstock', 'cape-of-bravado', 'flambard', 'rope-gauntlet', 'boarding-axe', 'dueling-dagger', 'waveblade', 'dwarven-double-waraxe', 'rod-of-balance', 'rod-of-escape', 'musical-staff', 'staff-of-accompaniment', 'cestus', 'boar-spear', 'bardiche', 'bec-de-corbin', 'lucerne-hammer', 'bill', 'dan-bong', 'pata', 'sica', 'shotel', 'swordbreaker-dagger', 'tekko-kagi', 'flying-blade'],
+    onUse: ['elixir-of-hiding', 'elixir-of-swimming', 'elixir-of-tumbling', 'elixir-of-vision', 'salve-of-slipperiness', 'candle-of-invocation', 'candle-of-clean-air', 'alchemical-grease', 'chill-cream', 'bottled-yeti-fur', 'nightdrops', 'accent-pill', 'candle-of-comity', 'alchemical-resin'],
+    activations: ['ring-of-force-shield', 'ring-of-chameleon-power', 'boots-winged', 'broom-of-flying', 'carpet-of-flying-5-ft-by-5-ft', 'carpet-of-flying-5-ft-by-10-ft', 'carpet-of-flying-10-ft-by-10-ft', 'wings-of-flying', 'knights-pennon-parley', 'sanctified-shield', 'hanging-board', 'practice-straitjacket', 'hobgoblin-war-draught', 'blue-book', 'ring-of-strength-sapping', 'ring-of-foe-focus', 'belt-of-fallen-heroes', 'merform-belt', 'corset-of-the-vishkanya', 'challengers-gloves', 'laurel-of-command', 'eagle-cape', 'highwaymans-cape', 'stone-cloak-major', 'stone-cloak-minor', 'drinking-horn-of-bottomless-valor', 'naga-scale-bindi', 'bracers-of-sworn-vengeance', 'perfume-kit', 'glass-of-veils', 'mask-of-stolen-mien', 'vestments-of-false-faith', 'rootsense-boots'],
+    pick: ['masterwork-tool', 'gauntlets-of-the-skilled-maneuver'],
+    inherent: ['manual-of-gainful-exercise-1', 'manual-of-quickness-of-action-1', 'manual-of-bodily-health-1', 'tome-of-clear-thought-1', 'tome-of-understanding-1', 'tome-of-leadership-and-influence-1', 'manual-of-gainful-exercise-2', 'manual-of-quickness-of-action-2', 'manual-of-bodily-health-2', 'tome-of-clear-thought-2', 'tome-of-understanding-2', 'tome-of-leadership-and-influence-2', 'manual-of-gainful-exercise-3', 'manual-of-quickness-of-action-3', 'manual-of-bodily-health-3', 'tome-of-clear-thought-3', 'tome-of-understanding-3', 'tome-of-leadership-and-influence-3', 'manual-of-gainful-exercise-4', 'manual-of-quickness-of-action-4', 'manual-of-bodily-health-4', 'tome-of-clear-thought-4', 'tome-of-understanding-4', 'tome-of-leadership-and-influence-4', 'manual-of-gainful-exercise-5', 'manual-of-quickness-of-action-5', 'manual-of-bodily-health-5', 'tome-of-clear-thought-5', 'tome-of-understanding-5', 'tome-of-leadership-and-influence-5'],
+  };
+  it.each(Object.entries(changed).flatMap(([field, list]) => list.map((id) => [field, id] as const)))('gives %s to %s', (field, id) => {
+    const found = [...coreCatalog.items, ...coreCatalog.itemAbilities].find((entry) => entry.id === id) as unknown as Record<string, unknown> | undefined;
+    expect(found, id).toBeDefined();
+    const value = found![field];
+    expect(Boolean(value) && (!Array.isArray(value) || value.length > 0), `${id}.${field}`).toBe(true);
+  });
+  it('keeps the six tome families at five levels each', () => {
+    expect(coreCatalog.items.filter((entry) => 'inherent' in entry && entry.inherent)).toHaveLength(30);
+  });
+});

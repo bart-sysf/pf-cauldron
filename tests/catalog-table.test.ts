@@ -43,12 +43,12 @@ describe('choice catalog validation', () => {
   });
   describe('table content', () => {
     const conditions = coreOnly().conditions;
-    it('loads 16 conditions and 17 buffs', () => {
-      expect(conditions).toHaveLength(33);
+    it('loads 16 conditions and 23 buffs', () => {
+      expect(conditions).toHaveLength(39);
       expect(conditions.filter(({ category }) => category === 'condition').map(({ id }) => id)).toEqual([
         'fatigued', 'exhausted', 'shaken', 'frightened', 'sickened', 'dazzled', 'blinded', 'deafened', 'entangled', 'crushing-despair',
         'flat-footed', 'bleed', 'prone', 'grappled', 'pinned', 'stunned']);
-      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(17);
+      expect(conditions.filter(({ category }) => category === 'buff')).toHaveLength(23);
     });
     it('loads the nine combat entries with their flags, links and durations', () => {
       const byId = (id: string) => conditions.find((entry) => entry.id === id)!;

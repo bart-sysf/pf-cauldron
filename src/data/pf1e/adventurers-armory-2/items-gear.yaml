@@ -361,6 +361,10 @@ entries:
     weight: 0.5
     wear: hands
     note: "+2 CMD against disarm of a held magnetic item; +1 on disarm attempts against magnetic objects. Attaching it is a full-round action."
+    wornOnly: true
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 2, maneuvers: [disarm], vs: "of a held magnetic item" }
+      - { kind: stat-modifier, stat: cmb, value: 1, maneuvers: [disarm], vs: "against magnetic objects" }
   - id: ghost-ink
     name: "Ghost ink"
     type: gear
@@ -386,6 +390,22 @@ entries:
     price: 7500
     weight: 7
     note: "Training (1 hour, DC 18 Climb): +10 to catch yourself and +5 to catch a falling character while climbing, for 24 hours."
+    activations:
+      - id: training
+        name: "Train on the board"
+        action: { kind: minutes, text: "1 hour, DC 18 Climb" }
+        rules: "Training (1 hour, DC 18 Climb): +10 to catch yourself and +5 to catch a falling character while climbing, for 24 hours."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Hanging board"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: climb, value: 10, vs: "to catch yourself while climbing" }
+                  - { kind: skill-modifier, skill: climb, value: 5, vs: "to catch a falling character" }
   - id: headscarf
     name: "Headscarf"
     type: gear
@@ -417,6 +437,8 @@ entries:
     price: 5000
     weight: 3
     note: "If you speak three or more languages, +2 circumstance on Linguistics checks to communicate in a language you don't speak."
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: circumstance, vs: "to communicate in a language you don't speak, when you speak three or more" }
   - id: expanded-linguists-codex
     name: "Linguist's codex (expanded)"
     type: gear
@@ -424,6 +446,8 @@ entries:
     price: 20000
     weight: 5
     note: "+2 circumstance on Diplomacy checks when communicating in a language you don't speak."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: circumstance, vs: "when communicating in a language you don't speak" }
   - id: liquid-breeze
     name: "Liquid breeze"
     type: gear
@@ -457,6 +481,8 @@ entries:
     price: 2500
     weight: 0
     note: "+4 circumstance on Profession (sailor) checks to navigate the charted waters."
+    effects:
+      - { kind: skill-modifier, skill: profession-sailor, value: 4, bonusType: circumstance, vs: "to navigate the charted waters" }
   - id: pantograph
     name: "Pantograph"
     type: gear
@@ -479,6 +505,21 @@ entries:
     price: 10000
     weight: 2
     note: "Training (1 hour, DC 20 Escape Artist): +2 circumstance on Escape Artist against restraints for 24 hours."
+    activations:
+      - id: training
+        name: "Train in the jacket"
+        action: { kind: minutes, text: "1 hour, DC 20 Escape Artist" }
+        rules: "Training (1 hour, DC 20 Escape Artist): +2 circumstance on Escape Artist against restraints for 24 hours."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Practice straitjacket"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: escape-artist, value: 2, bonusType: circumstance, vs: "against restraints" }
   - id: rope-recaller
     name: "Rope recaller"
     type: gear
@@ -531,6 +572,10 @@ entries:
     weight: 5
     wear: body
     note: "Donning needs help and DC 15 Knowledge (nobility). +2 circumstance on Diplomacy and Disguise (as high-standing Minkai) with those who know its significance."
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 2, bonusType: circumstance, vs: "with those who know its significance" }
+      - { kind: skill-modifier, skill: disguise, value: 2, bonusType: circumstance, vs: "as a high-standing Minkai, with those who know its significance" }
   - id: sparring-gear
     name: "Sparring gear"
     type: gear

@@ -6,7 +6,8 @@ entries:
     slot: neck
     price: 600000
     weight: 0
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: will, value: 1, vs: "against fear, with bravery" }
     note: With bravery, +1 on Will saves against fear.
     activationResources:
       courage:

@@ -104,7 +104,9 @@ describe('catalog', () => {
     const core = coreOnly();
     const remedies = coreCatalog;
     expect(core.items.find(({ id }) => id === 'antitoxin')?.onUse).toEqual({ condition: 'item-antitoxin' });
-    expect(core.conditions.filter(({ itemOnly }) => itemOnly).map(({ id }) => id)).toEqual(['item-antitoxin']);
+    expect(core.conditions.filter(({ itemOnly }) => itemOnly).map(({ id }) => id)).toEqual([
+      'item-antitoxin', 'item-elixir-of-hiding', 'item-elixir-of-swimming', 'item-elixir-of-tumbling', 'item-elixir-of-vision',
+      'item-salve-of-slipperiness', 'item-candle-of-invocation']);
     for (const id of ['antiplague', 'meditation-tea', 'soothe-syrup', 'twitch-tonic', 'wismuth-salix']) {
       expect(remedies.items.find((item) => item.id === id)?.onUse).toEqual({ condition: `item-${id}` });
       expect(remedies.conditions.find((condition) => condition.id === `item-${id}`)).toMatchObject({

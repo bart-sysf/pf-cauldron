@@ -233,11 +233,17 @@ const abilitySubstitute = z.strictObject({
   .refine((effect) => effect.target === 'attack' || effect.target === 'damage' || (!effect.weapon && !effect.attack && !effect.oneHanded),
     { path: ['target'], error: 'weapon, attack and oneHanded apply to attack and damage targets only.' });
 
+const abilityCheck = z.strictObject({
+  kind: z.literal('ability-check'), ability, value: amount,
+  bonusType: bonusType.optional(), vs: z.string().trim().min(1).optional(),
+});
+
 export const characterEffect = z.discriminatedUnion('kind', [
   skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
   spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
+  abilityCheck,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });
@@ -537,6 +543,7 @@ const activationDuration = z.discriminatedUnion('kind', [
       { path: ['casterLevel'], message: 'caster level is required for per-level concentration' }),
   z.strictObject({ kind: z.literal('round-pool'), resource: id }),
   z.strictObject({ kind: z.literal('charges-left'), resource: id }),
+  z.strictObject({ kind: z.literal('until-dismissed') }),
 ]);
 const activationEffect = z.strictObject({
   target: z.enum(['self', 'target']),
@@ -583,6 +590,7 @@ const activationFields = {
   activations: z.array(itemActivation).min(1).optional(),
 };
 const cp = z.number().int().min(0).max(100_000_000);
+const effectTemplate = z.looseObject({ kind: z.string() });
 const itemBase = {
   ...entity,
   price: cp,
@@ -599,6 +607,8 @@ const itemBase = {
   lootOnly: z.literal(true).optional(),
   heldHands: z.union([z.literal(1), z.literal(2)]).optional(),
   heldEffects: z.array(characterEffect).optional(),
+  /** A skill or maneuver chosen per copy. `chosen` in the effects is replaced by the pick. */
+  pick: z.strictObject({ kind: z.enum(['skill', 'maneuver']), effects: z.array(effectTemplate).min(1) }).optional(),
   ...activationFields,
 };
 const diceText = z.string().regex(/^\d+(?:d\d+)?$/);
@@ -776,6 +786,8 @@ const gear = z.strictObject({
     }).optional(),
   }).optional(),
   wornOnly: z.literal(true).optional(),
+  /** A book read at the table: its inherent bonus is saved on the character. */
+  inherent: z.strictObject({ ability, value: z.number().int().min(1).max(5) }).optional(),
   kit: z.array(z.strictObject({
     item: id, quantity: z.number().int().min(1).max(100).optional(), spell: id.optional(),
     kind: z.enum(['arcane', 'divine']).optional(),
@@ -811,6 +823,8 @@ const gear = z.strictObject({
   /** Antivenom: made for one poison and priced at half of it. */
   antivenom: z.literal(true).optional(),
 }).refine(validPriceRange, priceRangeIssue).refine(
+  (gear) => !gear.inherent || gear.consumable, { path: ['inherent'], message: 'inherent needs consumable' },
+).refine(
   (gear) => !gear.kit || (!gear.container && !gear.uses && !gear.wornOnly),
   { path: ['kit'], message: 'kit cannot have container, uses or wornOnly' },
 ).refine((gear) => !gear.animal || gear.section === 'animal', { path: ['animal'], message: 'animal needs section animal' })
@@ -1078,7 +1092,6 @@ const manifest = z.strictObject({
 
 const reprintKind = z.enum(['choice-options', 'choice-grants', 'deities', 'features', 'items']);
 
-const effectTemplate = z.looseObject({ kind: z.string() });
 const rulePool = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('options'),

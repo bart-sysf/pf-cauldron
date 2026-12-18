@@ -47,3 +47,5 @@ entries:
           id: protection-from-chaos
           level: 1
           casterLevel: 9
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: sacred, vs: "against chaotic spells and effects" }

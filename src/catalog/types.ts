@@ -81,6 +81,7 @@ export type Effect =
   | { kind: 'ability-adjustment'; ability: AbilityId | 'chosen'; value: number }
   | { kind: 'extra-feat'; id: string; category: 'general' | 'combat'; count: number; trait?: string }
   | { kind: 'skill-ranks'; value: number; perLevel?: boolean; trait?: string }
+  | { kind: 'ability-check'; ability: AbilityId; value: Amount; bonusType?: BonusType; vs?: string }
   | ({ kind: 'skill-modifier'; skill: SkillTarget; value: Amount; atTenRanks?: number } & Qualifiers)
   | { kind: 'armor-adjustment'; maxDex?: Amount; checkPenalty?: Amount; ignorePenalty?: 'armor' | 'all'; normalSpeed?: true;
       categories?: ('light' | 'medium' | 'heavy')[]; skill?: string; ability?: 'str' | 'dex'; minLevel?: number }
@@ -552,7 +553,8 @@ export type ActivationDuration =
   /** Concentration with an optional cap, then an optional tail of rounds after it. */
   | { kind: 'concentration'; max?: number; tail?: number; maxPerLevel?: number; tailPerLevel?: number; casterLevel?: number }
   | { kind: 'round-pool'; resource: string }
-  | { kind: 'charges-left'; resource: string };
+  | { kind: 'charges-left'; resource: string }
+  | { kind: 'until-dismissed' };
 export type ActivationClock = 'owner-round' | 'owner-turn' | 'reported';
 export type ActivationExpiry = 'deactivate' | 'lose-placement' | 'end-encounter' | 'dismiss';
 export interface ActivationEffect {
@@ -615,6 +617,8 @@ interface ItemBase extends Entity {
   onUse?: { condition: string; rounds?: number };
   effects?: ItemEffect[];
   heldEffects?: CharacterEffect[];
+  /** A skill or maneuver chosen per copy; `chosen` in the effects is replaced by the pick. */
+  pick?: { kind: 'skill' | 'maneuver'; effects: EffectTemplate[] };
   /** Has no market price: found as loot only. */
   lootOnly?: true;
   /** Hands this held gear occupies. */
@@ -779,6 +783,8 @@ export interface Gear extends ItemBase {
   weaponForms?: WeaponForm[];
   priceRange?: PriceRange;
   wornOnly?: true;
+  /** A book read at the table: its inherent bonus is saved on the character. */
+  inherent?: { ability: AbilityId; value: number };
   kit?: KitContent[];
   spellbook?: {
     kind: 'spellbook' | 'formula-book' | 'meditation-book';

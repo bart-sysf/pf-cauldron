@@ -50,6 +50,7 @@ entries:
     weight: 0
     consumable: true
     note: "Apply to your hands as a standard action. For 1 hour, gain +2 alchemical CMD against disarm, +2 on grapple maneuvers and +2 on Climb. Works underwater."
+    onUse: { condition: item-alchemical-resin, rounds: 600 }
   - id: animal-repellant-sack
     name: "Animal-Repellant Sack"
     type: gear
@@ -74,6 +75,8 @@ entries:
     weight: 4
     container: { volume: "2 cubic feet, plus 1 gallon of liquid" }
     note: "Holds 2 cubic feet and has a separate 1-gallon bladder with drinking tubes. Drinking from it gives +2 circumstance on Constitution checks against forced-march nonlethal damage."
+    effects:
+      - { kind: ability-check, ability: con, value: 2, bonusType: circumstance, vs: "against forced-march nonlethal damage, drinking from it" }
   - id: backpack-weaponrack
     name: "Backpack (weaponrack)"
     type: gear
@@ -105,6 +108,9 @@ entries:
     weight: 0
     wear: feet
     note: "Shoe inserts grant +1 circumstance on Constitution checks to keep running or avoid nonlethal damage on a forced march."
+    wornOnly: true
+    effects:
+      - { kind: ability-check, ability: con, value: 1, bonusType: circumstance, vs: "to keep running or avoid forced-march nonlethal damage" }
   - id: duo-saw
     name: "Duo Saw"
     type: gear
@@ -126,6 +132,8 @@ entries:
     price: 2000
     weight: 1
     note: "If you have no Survival ranks, consult the guide for +4 circumstance to avoid natural hazards, track, gain severe-weather save bonuses, forecast weather or forage. The task takes twice as long. On a failure, the guide cannot help again until you reach a new area."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 4, bonusType: circumstance, vs: "with no Survival ranks, to avoid hazards, track, forecast weather or forage (twice as long)" }
   - id: filter-scarf
     name: "Filter Scarf"
     type: gear
@@ -134,6 +142,9 @@ entries:
     weight: 0
     wear: neck
     note: "Worn over the nose and mouth, grants +1 resistance on saves against inhaled poisons and other airborne effects that require breathing."
+    wornOnly: true
+    effects:
+      - { kind: stat-modifier, stat: saves, value: 1, bonusType: resistance, vs: "against inhaled poisons and airborne effects that need breathing" }
   - id: flame-retardant-outfit
     name: "Flame-Retardant Outfit"
     type: gear
@@ -149,6 +160,8 @@ entries:
     price: 500
     weight: 0
     note: "Gain +2 circumstance on Profession (fisher) checks as with a masterwork tool. Each use has a 25% chance of losing the lure, reduced by 2 percentage points per Profession (fisher) rank."
+    effects:
+      - { kind: skill-modifier, skill: profession-fisherman, value: 2, bonusType: circumstance, vs: "when fishing with the lure" }
   - id: hunters-stand
     name: "Hunter's Stand"
     type: gear
@@ -164,6 +177,8 @@ entries:
     weight: 0
     container: { volume: "1 inch deep" }
     note: "Sew this 1-inch-deep pocket into clothing. It gives +2 circumstance to Sleight of Hand to conceal an item. Finding the pocket requires at least Perception DC 15, or DC 20 when empty."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 2, bonusType: circumstance, vs: "to conceal an item in the pocket" }
   - id: insulated-flask
     name: "Insulated Flask"
     type: gear
@@ -187,6 +202,8 @@ entries:
     price: 6000
     weight: 4
     note: "Wear over clothing or light armor. Anchor on a vertical surface as a standard action to free your hands and retain Dexterity to AC without further Climb checks to stay there. You cannot move while anchored, but get +5 circumstance to Climb against falling when damaged. Release as a move action."
+    effects:
+      - { kind: skill-modifier, skill: climb, value: 5, bonusType: circumstance, vs: "against falling when damaged while anchored" }
   - id: nobles-excursion-kit
     name: "Noble's Excursion Kit"
     type: gear
@@ -231,6 +248,8 @@ entries:
     price: 2000
     weight: 0.5
     note: "As a full-round action, use the kit to gain +4 circumstance on ongoing Fortitude saves against poison from an ophidian bite. Track ten uses per kit."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 4, bonusType: circumstance, vs: "on ongoing saves against an ophidian bite's poison, after a full-round treatment" }
   - id: speed-sheath
     name: "Speed Sheath"
     type: gear
@@ -253,6 +272,9 @@ entries:
     price: 1000
     weight: 5
     note: "A fleshing knife, tanning solution, tanning board and apron. Harvest and tan a hide to gain +5 circumstance on Craft checks for its leather goods or armor. The solution treats 150 pounds of finished leather items."
+    effects:
+      - { kind: skill-modifier, skill: craft-leather, value: 5, bonusType: circumstance, vs: "with leather you harvested and tanned" }
+      - { kind: skill-modifier, skill: craft-armor, value: 5, bonusType: circumstance, vs: "with leather you harvested and tanned" }
   - id: tent-cover
     name: "Tent Cover"
     type: gear
@@ -260,6 +282,8 @@ entries:
     price: 1500
     weight: 15
     note: "Fit this waterproof cover in 1 minute. Occupants gain +5 circumstance on severe-weather saves and DR 5/— against swarms of Diminutive or smaller creatures outside. Those who take no damage avoid distraction. A swarm can enter with a full-round DC 20 Reflex save to bypass the protection on later rounds."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 5, bonusType: circumstance, vs: "against severe weather in the covered tent" }
   - id: trekking-pole
     name: "Trekking Pole"
     type: gear
@@ -275,6 +299,9 @@ entries:
     weight: 2
     wear: feet
     note: "Waterproof knee-high boots grant +1 circumstance on Profession (fisher) checks in shallow water."
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: profession-fisherman, value: 1, bonusType: circumstance, vs: "in shallow water" }
   - id: waist-pouch
     name: "Waist Pouch"
     type: gear

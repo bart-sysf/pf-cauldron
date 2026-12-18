@@ -222,6 +222,10 @@ entries:
     weight: 5
     singleUnit: true
     note: Caster level 5. Extended form grants +10 Acrobatics on jumps, +4 dodge AC when fighting defensively, immunity to being knocked prone and half falling damage.
+    heldEffects:
+      - { kind: skill-modifier, skill: acrobatics, value: 10, vs: "on jumps, in its extended form" }
+      - { kind: stat-modifier, stat: ac, value: 4, bonusType: dodge, vs: "while fighting defensively, in its extended form" }
+      - { kind: defense, defense: immunity, label: "knocked prone (extended form)" }
   - type: gear
     section: adventuring
     id: rod-of-beguiling
@@ -297,6 +301,10 @@ entries:
     weight: 5
     singleUnit: true
     note: Caster level 5. While held, gain +5 CMD against grapples and immunity to being pinned. Gain +5 Escape Artist against nonmagical restraints.
+    heldEffects:
+      - { kind: stat-modifier, stat: cmd, value: 5, maneuvers: [grapple] }
+      - { kind: skill-modifier, skill: escape-artist, value: 5, vs: "against nonmagical restraints" }
+      - { kind: defense, defense: immunity, label: pinned }
   - type: gear
     section: adventuring
     id: rod-of-ice

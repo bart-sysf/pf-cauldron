@@ -87,3 +87,5 @@ individual Archives of Nethys wondrous item entries.
 On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
 that lacked damage and rules were replaced with the Open Game Content
 description from each entry's `source` page. Longer text was left as it was.
+
+`conditions.yaml` holds item-only buffs for Ultimate Intrigue consumables, and item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.

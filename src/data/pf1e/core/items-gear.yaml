@@ -692,6 +692,10 @@ entries:
     price: 5000
     weight: 1
     note: "+2 circumstance bonus on one related skill; bonuses do not stack."
+    pick:
+      kind: skill
+      effects:
+        - { kind: skill-modifier, skill: chosen, value: 2, bonusType: circumstance }
   - id: artisans-outfit
     name: "Artisan's outfit"
     type: gear
@@ -796,6 +800,9 @@ entries:
     price: 800
     weight: 5
     note: "Locks a weapon to your hand: +10 against disarm; that hand can't cast spells."
+    wornOnly: true
+    effects:
+      - { kind: stat-modifier, stat: cmd, value: 10, maneuvers: [disarm], vs: "of the locked weapon" }
   - id: gold-dust-25
     consumable: true
     name: "Gold dust (25 gp)"

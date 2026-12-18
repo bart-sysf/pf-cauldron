@@ -34,6 +34,8 @@ entries:
     groups: [axes]
     made: [metal]
     note: "+2 circumstance on Climb checks on wood, ice and similar surfaces while wielded."
+    heldEffects:
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: circumstance, vs: "on wood, ice and similar surfaces" }
   - id: boarding-gaff
     name: "Boarding gaff"
     type: weapon
@@ -149,6 +151,8 @@ entries:
     groups: [light-blades, thrown]
     made: [metal]
     note: "+1 AC while fighting defensively or using Combat Expertise when proficient. Dagger rules apply."
+    heldEffects:
+      - { kind: stat-modifier, stat: ac, value: 1, vs: "while fighting defensively or using Combat Expertise, when proficient" }
   - id: fauchard
     name: "Fauchard"
     type: weapon
@@ -378,6 +382,9 @@ entries:
     groups: [heavy-blades]
     made: [metal, wood]
     note: "Opening is a swift action, closing a standard action. Closed, it can be hidden with Bluff or Sleight of Hand (+5 with a 1-minute disguise). Scythe rules apply."
+    effects:
+      - { kind: skill-modifier, skill: bluff, value: 5, vs: "to hide it closed, after a 1-minute disguise" }
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 5, vs: "to hide it closed, after a 1-minute disguise" }
   - id: waveblade
     name: "Waveblade"
     type: weapon
@@ -394,3 +401,5 @@ entries:
     groups: [close, monk]
     made: [metal]
     note: "+2 CMD against disarm attempts against it."
+    heldEffects:
+      - { kind: stat-modifier, stat: cmd, value: 2, maneuvers: [disarm], vs: "of this weapon" }

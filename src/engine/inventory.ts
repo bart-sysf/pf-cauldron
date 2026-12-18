@@ -1,4 +1,4 @@
-import type { Catalog, Gear, Item, PriceRange, Slot, Spell, Weapon } from '../catalog/types';
+import { maneuverNames, type Catalog, type Gear, type Item, type PriceRange, type Slot, type Spell, type Weapon } from '../catalog/types';
 import { scrollKinds, spellItemBasis, spellItemPrice, wandCharges, type SpellKind } from './spell-items';
 import type { CharacterChoices, Crafting, Inventory, InventoryEntry, InventoryTransaction } from './character';
 import { formatCoins } from './coins';
@@ -448,6 +448,20 @@ export function setUses(inventory: Inventory, key: string, left: number, total: 
   if (!Number.isInteger(total) || total < 1 || total > 100) return refuse('Total uses must be a whole number from 1 to 100.');
   if (!Number.isInteger(left) || left < 0 || left > total) return refuse(`Uses left must be a whole number from 0 to ${total}.`);
   return { ok: true, inventory: { ...inventory, entries: inventory.entries.map((candidate) => candidate === entry ? { ...entry, usesLeft: left, usesTotal: total } : candidate) } };
+}
+
+/** Saves the skill or maneuver chosen for an item with `pick` that has none yet, and merges the entry with an equal stack. */
+export function setPick(inventory: Inventory, catalog: Catalog, key: string, value: string): Outcome {
+  const entry = inventory.entries.find((candidate) => candidate.key === key);
+  if (!entry) return refuse('That item is no longer in your inventory.');
+  const item = find(catalog, entry.itemId);
+  if (!item?.pick) return refuse(`${item?.name ?? 'That item'} has nothing to choose.`);
+  const pool = item.pick.kind === 'skill' ? catalog.skills.map(({ id }) => id) : Object.keys(maneuverNames);
+  if (!pool.includes(value)) return refuse(item.pick.kind === 'skill' ? 'Choose a skill.' : 'Choose a maneuver.');
+  if (entry.choices?.pick) return refuse('The choice is already made.');
+  const updated: InventoryEntry = { ...entry, choices: { ...entry.choices, pick: value } };
+  const others = inventory.entries.filter((candidate) => candidate !== entry);
+  return { ok: true, inventory: { ...inventory, entries: merge(others, updated) } };
 }
 
 export const handsUsed = (entry: InventoryEntry, item: Item | undefined) => {

@@ -50,6 +50,8 @@ entries:
     price: 30000
     weight: 3
     note: "Spend 1d4 rounds consulting the workbook for a +2 circumstance bonus on Spellcraft, or study it for 1d4 hours for a +4 bonus instead."
+    effects:
+      - { kind: skill-modifier, skill: spellcraft, value: 2, bonusType: circumstance, vs: "after 1d4 rounds with the workbook (+4 after 1d4 hours of study)" }
   - id: portable-artificers-lab
     name: "Artificer's lab (portable)"
     type: gear
@@ -57,6 +59,8 @@ entries:
     price: 30000
     weight: 40
     note: "Four hours of work during the night count as 3 hours of crafting. Take a −5 penalty on checks to craft magic items with this lab."
+    effects:
+      - { kind: skill-modifier, skill: spellcraft, value: -5, vs: "to craft magic items with this lab" }
   - id: battle-mask
     name: "Battle mask"
     type: gear
@@ -106,6 +110,8 @@ entries:
     price: 10000
     weight: 0
     note: "The lichen sprouts on an oread after 24 hours and grants +4 on Stealth in green forests and jungles for 3 days."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 4, vs: "in green forests and jungles, for 3 days after it sprouts on an oread" }
   - id: cave-whistle
     name: "Cave whistle"
     type: gear
@@ -239,6 +245,8 @@ entries:
     price: 2500
     weight: 1
     note: "Halfling performers gain a +2 circumstance bonus on Perform (comedy) when they use the sticks."
+    effects:
+      - { kind: skill-modifier, skill: perform-comedy, value: 2, bonusType: circumstance, vs: "as a halfling using the sticks" }
   - id: half-orc-disguise-kit
     name: "Half-orc disguise kit"
     type: gear
@@ -246,6 +254,8 @@ entries:
     price: 7500
     weight: 1
     note: "Grants +3 on Disguise checks to pass as human for half-orcs, or +1 for orcs. Contains 10 uses."
+    effects:
+      - { kind: skill-modifier, skill: disguise, value: 3, vs: "to pass as human as a half-orc (+1 as an orc)" }
   - id: hobgoblin-war-draught
     name: "Hobgoblin war draught"
     type: gear
@@ -255,6 +265,22 @@ entries:
     craft: { skill: craft-alchemy, dc: 20 }
     consumable: true
     note: "A hobgoblin ignores the penalties for being fatigued or shaken for 10 minutes, then attempts a Fortitude DC 15 save to avoid being sickened for 1 hour. Other drinkers attempt the save before gaining the benefit."
+    activations:
+      - id: drink
+        name: "Drink"
+        action: { kind: standard }
+        rules: "A hobgoblin ignores the penalties for being fatigued or shaken for 10 minutes, then attempts a Fortitude DC 15 save to avoid being sickened for 1 hour. Other drinkers attempt the save before gaining the benefit."
+        outcomes:
+          - id: cast
+            consume: true
+            rules: "Afterwards, Fortitude DC 15 or be sickened for 1 hour. Non-hobgoblins save before gaining the benefit."
+            effects:
+              - target: self
+                label: "Hobgoblin war draught"
+                duration: { kind: rounds, rounds: 100 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                suspends: { conditions: [fatigued, shaken] }
   - id: hounds-blood
     name: "Hound's blood (vial)"
     type: gear
@@ -356,6 +382,8 @@ entries:
     price: 2500
     weight: 0.5
     note: "Meditate for 10 minutes to gain a +1 insight bonus on a Knowledge (history) check about a past life."
+    effects:
+      - { kind: skill-modifier, skill: knowledge-history, value: 1, bonusType: insight, vs: "on a past life, after 10 minutes of meditation" }
   - id: scentbane-incense
     name: "Scentbane incense"
     type: gear
@@ -402,6 +430,10 @@ entries:
     price: 2500
     weight: 1
     note: "A catfolk wearer gains a +1 circumstance bonus on Stealth, and the DC to track them increases by 2."
+    wear: feet
+    wornOnly: true
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 1, bonusType: circumstance, vs: "as a catfolk wearer" }
   - id: spider-sac
     name: "Spider sac"
     type: gear
@@ -418,6 +450,8 @@ entries:
     price: 20000
     weight: 0.5
     note: "On a clear night, a DC 20 Knowledge (geography) check identifies the location and month and grants a +2 circumstance bonus on Survival to avoid getting lost."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 2, bonusType: circumstance, vs: "to avoid getting lost on a clear night" }
   - id: stillgut
     name: "Stillgut (vial)"
     type: gear
@@ -497,6 +531,8 @@ entries:
     price: 50000
     weight: 8
     note: "Includes garlic, four masterwork stakes, a hammer, a silvered mirror, four doses of holy water, silversheen and a masterwork holy symbol. Display it for +2 on Charisma checks to seek vampires."
+    effects:
+      - { kind: ability-check, ability: cha, value: 2, vs: "to seek vampires, displaying the kit" }
   - id: war-spirit-pouch
     name: "War spirit pouch"
     type: gear
@@ -513,6 +549,9 @@ entries:
     price: 500
     weight: 2
     note: "Grants a +2 circumstance bonus on Handle Animal checks to push animals and Intimidate checks to demoralize animals within 10 ft."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2, bonusType: circumstance, vs: "to push animals" }
+      - { kind: skill-modifier, skill: intimidate, value: 2, bonusType: circumstance, vs: "to demoralize animals within 10 ft." }
   - id: wing-cloak
     name: "Wing cloak"
     type: gear
@@ -546,6 +585,8 @@ entries:
     price: 1000
     weight: 10
     note: "Made for one kind of animal. +2 on Handle Animal checks with an animal of that kind wearing it."
+    effects:
+      - { kind: skill-modifier, skill: handle-animal, value: 2, vs: "with an animal of its kind wearing it" }
   - id: poison-tattoo
     name: "Poison tattoo"
     type: gear

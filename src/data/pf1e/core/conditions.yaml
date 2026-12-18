@@ -297,3 +297,49 @@ entries:
     summary: "+5 alchemical on Fortitude saves against poison for 1 hour."
     effects:
       - { kind: stat-modifier, stat: fort, value: 5, bonusType: alchemical, vs: "poison" }
+  - id: item-elixir-of-hiding
+    name: "Elixir of hiding"
+    category: buff
+    itemOnly: true
+    summary: "+10 competence on Stealth for 1 hour."
+    effects:
+      - { kind: skill-modifier, skill: stealth, value: 10, bonusType: competence }
+  - id: item-elixir-of-swimming
+    name: "Elixir of swimming"
+    category: buff
+    itemOnly: true
+    summary: "+10 competence on Swim for 1 hour."
+    effects:
+      - { kind: skill-modifier, skill: swim, value: 10, bonusType: competence }
+  - id: item-elixir-of-tumbling
+    name: "Elixir of tumbling"
+    category: buff
+    itemOnly: true
+    summary: "+10 competence on Acrobatics for 1 hour."
+    effects:
+      - { kind: skill-modifier, skill: acrobatics, value: 10, bonusType: competence }
+  - id: item-elixir-of-vision
+    name: "Elixir of vision"
+    category: buff
+    itemOnly: true
+    summary: "+10 competence on Perception for 1 hour."
+    effects:
+      - { kind: skill-modifier, skill: perception, value: 10, bonusType: competence }
+  - id: item-salve-of-slipperiness
+    name: "Salve of slipperiness"
+    category: buff
+    itemOnly: true
+    summary: "Immune to webs, +20 to escape grapples and +10 CMD against them for 8 hours."
+    effects:
+      - { kind: skill-modifier, skill: escape-artist, value: 20, bonusType: competence, vs: "to escape grapples" }
+      - { kind: stat-modifier, stat: cmd, value: 10, bonusType: competence, maneuvers: [grapple] }
+      - { kind: defense, defense: immunity, label: webs }
+  - id: item-candle-of-invocation
+    name: "Candle of invocation"
+    category: buff
+    itemOnly: true
+    summary: "+2 morale on attacks, saves and skill checks within 30 ft. for creatures of its alignment, while it burns."
+    effects:
+      - { kind: stat-modifier, stat: attack, value: 2, bonusType: morale }
+      - { kind: stat-modifier, stat: saves, value: 2, bonusType: morale }
+      - { kind: skill-modifier, skill: all, value: 2, bonusType: morale }

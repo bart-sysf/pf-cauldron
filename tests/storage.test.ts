@@ -654,6 +654,36 @@ describe('versioned character roster', () => {
       });
     });
 
+    it('round-trips inherent bonuses, an until-dismissed activation record and an item pick', async () => {
+      const { make } = setup();
+      const record = {
+        key: 'k1', kind: 'active', itemId: 'ring-of-force-shield', entryKey: 'e1', power: 'force-shield', outcome: 'cast', label: 'Ring of force shield',
+        clock: 'owner-round', expiry: ['deactivate', 'lose-placement', 'dismiss'], duration: { kind: 'until-dismissed' },
+      };
+      const choices = {
+        ...draft(), inherentBonuses: [{ itemId: 'tome-of-clear-thought-2', ability: 'int', value: 2 }],
+        session: { ...session(), itemActivations: [record] },
+        inventory: { coins: 0, log: [], entries: [{ key: 'e0', itemId: 'masterwork-tool', quantity: 1, location: 'carried', size: 'medium', choices: { pick: 'climb' } }] },
+      } as unknown as CharacterChoices;
+      expect(await make().create('inherent', choices)).toMatchObject({ ok: true });
+      const loaded = await make().load('inherent');
+      expect(loaded.status === 'restored' && loaded.record.choices).toMatchObject({
+        inherentBonuses: [{ itemId: 'tome-of-clear-thought-2', ability: 'int', value: 2 }],
+        session: { itemActivations: [{ duration: { kind: 'until-dismissed' } }] },
+        inventory: { entries: [{ choices: { pick: 'climb' } }] },
+      });
+    });
+
+    it.each([
+      ['an unknown ability', [{ itemId: 'tome-of-clear-thought-2', ability: 'luck', value: 2 }]],
+      ['a value of 6', [{ itemId: 'tome-of-clear-thought-2', ability: 'int', value: 6 }]],
+      ['a bad item id', [{ itemId: 'Not An Id', ability: 'int', value: 2 }]],
+    ])('rejects inherent bonuses with %s', async (_name, inherentBonuses) => {
+      const { make } = setup();
+      const choices = { ...draft(), inherentBonuses } as unknown as CharacterChoices;
+      expect(await make().create('bad-inherent', choices)).toMatchObject({ ok: false });
+    });
+
     it('round-trips rounds, amounts, ongoing damage, reminders, an encounter, options, state rounds, house rules and castAs', async () => {
       const { make } = setup();
       const combat = {

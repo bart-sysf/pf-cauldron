@@ -273,7 +273,7 @@ function isDamageList(value: unknown): boolean {
     && typeof entry.label === 'string' && entry.label.length >= 1 && entry.label.length <= 40
     && typeof entry.amount === 'string' && damageAmount.test(entry.amount));
 }
-const activationDurations = ['rounds', 'dice', 'per-level', 'turn-boundary', 'concentration', 'round-pool', 'charges-left'];
+const activationDurations = ['rounds', 'dice', 'per-level', 'turn-boundary', 'concentration', 'round-pool', 'charges-left', 'until-dismissed'];
 const activationExpiry = ['deactivate', 'lose-placement', 'end-encounter', 'dismiss'];
 function isActivationRecord(value: unknown): boolean {
   return object(value) && activationKey(value.key) && ['active', 'pending', 'cooldown'].includes(value.kind as string)
@@ -461,6 +461,12 @@ function isSnapshots(value: unknown): value is CharacterSnapshot[] {
       && isChoices(snapshot.choices))
     && new Set(value.map(({ id }) => id)).size === value.length;
 }
+const abilityKeys = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+function isInherentBonuses(value: unknown): boolean {
+  return Array.isArray(value) && value.length <= 60 && value.every((entry) => object(entry)
+    && typeof entry.itemId === 'string' && entry.itemId.length <= 100 && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(entry.itemId)
+    && abilityKeys.includes(entry.ability as string) && whole(entry.value, 1, 5));
+}
 function isChoices(value: unknown): value is CharacterChoices {
   return isV3Choices(value) && ['gender', 'region', 'bio'].every((key) => typeof value[key] === 'string')
     && handednessOptions.some((option) => option === value.handedness)
@@ -476,6 +482,7 @@ function isChoices(value: unknown): value is CharacterChoices {
     && (value.returnComponents === undefined || typeof value.returnComponents === 'boolean')
     && (value.favoriteSkills === undefined || stringList(value.favoriteSkills))
     && (value.ruleChoices === undefined || (object(value.ruleChoices) && Object.values(value.ruleChoices).every(stringList)))
+    && (value.inherentBonuses === undefined || isInherentBonuses(value.inherentBonuses))
     && (value.spells === undefined || isSpells(value.spells))
     && (value.homebrew === undefined || homebrewSourcesSchema.safeParse(value.homebrew).success)
     && (value.disabledSources === undefined || stringList(value.disabledSources))

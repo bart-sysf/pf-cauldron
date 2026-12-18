@@ -131,7 +131,13 @@ entries:
     price: 1490000
     weight: 1
     note: "Speak Dwarven and gain +4 competence on Cha checks and skills with dwarves, +2 with gnomes or halflings, and −2 with others. Nondwarves gain darkvision 60 ft., stonecunning, +2 Con and +2 saves vs poison and spells."
-    effects: []
+    effects:
+      - { kind: language, id: dwarven }
+      - { kind: ability-check, ability: cha, value: 4, bonusType: competence, vs: "with dwarves (also Charisma-based skills)" }
+      - { kind: ability-check, ability: cha, value: 2, bonusType: competence, vs: "with gnomes or halflings (also Charisma-based skills)" }
+      - { kind: ability-check, ability: cha, value: -2, vs: "with others (also Charisma-based skills)" }
+      - { kind: defense, defense: sense, label: Darkvision, value: 60 }
+      - { kind: stat-modifier, stat: saves, value: 2, vs: "against poison, spells and spell-like abilities, as a nondwarf" }
   - id: blessed-book
     name: "Blessed book"
     type: gear
@@ -178,6 +184,25 @@ entries:
     weight: 1
     note: "On command, fly for up to 5 minutes at a time, 3 times per day, with +4 on Fly checks."
     effects: []
+    activationResources:
+      uses: { kind: uses, capacity: 3, reset: rest }
+    activations:
+      - id: fly
+        name: "Fly"
+        action: { kind: standard }
+        placement: worn
+        spend: { resource: uses, amount: 1 }
+        rules: "On command, fly for up to 5 minutes at a time, 3 times per day, with +4 on Fly checks."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Boots, winged"
+                duration: { kind: rounds, rounds: 50 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: fly, value: 4 }
   - id: bottle-of-air
     name: "Bottle of air"
     type: gear
@@ -235,6 +260,23 @@ entries:
     price: 1700000
     weight: 3
     note: "Fly at 40 ft. with up to 200 lb. or 30 ft. with up to 400 lb., for 9 hours per day at +4 on Fly checks. Send it alone to a familiar location or call it from within 300 yards."
+    activations:
+      - id: fly
+        name: "Ride the broom"
+        action: { kind: standard }
+        placement: held
+        rules: "Fly at 40 ft. with up to 200 lb. or 30 ft. with up to 400 lb., for 9 hours per day at +4 on Fly checks. Send it alone to a familiar location or call it from within 300 yards."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Broom of flying"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: Fly, value: 40 }
+                  - { kind: skill-modifier, skill: fly, value: 4 }
   - id: candle-of-invocation
     name: "Candle of invocation"
     type: gear
@@ -243,6 +285,7 @@ entries:
     weight: 0.5
     consumable: true
     note: "Burn for up to 4 hours to grant creatures of its alignment +2 morale on attacks, saves and skills within 30 ft., and matching clerics +2 levels for spell preparation. Casting gate consumes it."
+    onUse: { condition: item-candle-of-invocation }
   - id: candle-of-truth
     name: "Candle of truth"
     type: gear
@@ -266,6 +309,22 @@ entries:
     price: 2000000
     weight: 8
     note: "By command, this 5-by-5-ft. carpet flies indefinitely at 40 ft. with 200 lb. or 30 ft. with 400 lb. It hovers without a check and grants +5 on other Fly checks."
+    activations:
+      - id: fly
+        name: "Fly the carpet"
+        action: { kind: standard }
+        rules: "By command, this 5-by-5-ft. carpet flies indefinitely at 40 ft. with 200 lb. or 30 ft. with 400 lb. It hovers without a check and grants +5 on other Fly checks."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Carpet of flying, 5 ft. by 5 ft."
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: Fly, value: 40 }
+                  - { kind: skill-modifier, skill: fly, value: 5 }
   - id: carpet-of-flying-5-ft-by-10-ft
     name: "Carpet of flying, 5 ft. by 10 ft."
     type: gear
@@ -273,6 +332,22 @@ entries:
     price: 3500000
     weight: 10
     note: "By command, this 5-by-10-ft. carpet flies indefinitely at 40 ft. with 400 lb. or 30 ft. with 800 lb. It hovers without a check and grants +5 on other Fly checks."
+    activations:
+      - id: fly
+        name: "Fly the carpet"
+        action: { kind: standard }
+        rules: "By command, this 5-by-10-ft. carpet flies indefinitely at 40 ft. with 400 lb. or 30 ft. with 800 lb. It hovers without a check and grants +5 on other Fly checks."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Carpet of flying, 5 ft. by 10 ft."
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: Fly, value: 40 }
+                  - { kind: skill-modifier, skill: fly, value: 5 }
   - id: carpet-of-flying-10-ft-by-10-ft
     name: "Carpet of flying, 10 ft. by 10 ft."
     type: gear
@@ -280,6 +355,22 @@ entries:
     price: 6000000
     weight: 15
     note: "By command, this 10-by-10-ft. carpet flies indefinitely at 40 ft. with 800 lb. or 30 ft. with 1,600 lb. It hovers without a check and grants +5 on other Fly checks."
+    activations:
+      - id: fly
+        name: "Fly the carpet"
+        action: { kind: standard }
+        rules: "By command, this 10-by-10-ft. carpet flies indefinitely at 40 ft. with 800 lb. or 30 ft. with 1,600 lb. It hovers without a check and grants +5 on other Fly checks."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Carpet of flying, 10 ft. by 10 ft."
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: Fly, value: 40 }
+                  - { kind: skill-modifier, skill: fly, value: 5 }
   - id: chime-of-interruption
     name: "Chime of interruption"
     type: gear
@@ -507,6 +598,7 @@ entries:
     weight: 0
     consumable: true
     note: "Drink for a +10 competence bonus on Stealth checks for 1 hour."
+    onUse: { condition: item-elixir-of-hiding, rounds: 600 }
   - id: elixir-of-love
     name: "Elixir of love"
     type: gear
@@ -523,6 +615,7 @@ entries:
     weight: 0
     consumable: true
     note: "Drink for a +10 competence bonus on Swim checks for 1 hour."
+    onUse: { condition: item-elixir-of-swimming, rounds: 600 }
   - id: elixir-of-truth
     name: "Elixir of truth"
     type: gear
@@ -539,6 +632,7 @@ entries:
     weight: 0
     consumable: true
     note: "Drink for a +10 competence bonus on Acrobatics checks for 1 hour."
+    onUse: { condition: item-elixir-of-tumbling, rounds: 600 }
   - id: elixir-of-vision
     name: "Elixir of vision"
     type: gear
@@ -547,6 +641,7 @@ entries:
     weight: 0
     consumable: true
     note: "Drink for a +10 competence bonus on Perception checks for 1 hour."
+    onUse: { condition: item-elixir-of-vision, rounds: 600 }
   - id: eversmoking-bottle
     name: "Eversmoking bottle"
     type: gear
@@ -1114,6 +1209,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Constitution bonus. The book loses its magic after reading."
+    inherent: { ability: con, value: 1 }
   - id: manual-of-bodily-health-2
     name: "Manual of bodily health +2"
     type: gear
@@ -1122,6 +1218,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Constitution bonus. The book loses its magic after reading."
+    inherent: { ability: con, value: 2 }
   - id: manual-of-bodily-health-3
     name: "Manual of bodily health +3"
     type: gear
@@ -1130,6 +1227,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Constitution bonus. The book loses its magic after reading."
+    inherent: { ability: con, value: 3 }
   - id: manual-of-bodily-health-4
     name: "Manual of bodily health +4"
     type: gear
@@ -1138,6 +1236,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Constitution bonus. The book loses its magic after reading."
+    inherent: { ability: con, value: 4 }
   - id: manual-of-bodily-health-5
     name: "Manual of bodily health +5"
     type: gear
@@ -1146,6 +1245,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Constitution bonus. The book loses its magic after reading."
+    inherent: { ability: con, value: 5 }
   - id: manual-of-gainful-exercise-1
     name: "Manual of gainful exercise +1"
     type: gear
@@ -1154,6 +1254,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Strength bonus. The book loses its magic after reading."
+    inherent: { ability: str, value: 1 }
   - id: manual-of-gainful-exercise-2
     name: "Manual of gainful exercise +2"
     type: gear
@@ -1162,6 +1263,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Strength bonus. The book loses its magic after reading."
+    inherent: { ability: str, value: 2 }
   - id: manual-of-gainful-exercise-3
     name: "Manual of gainful exercise +3"
     type: gear
@@ -1170,6 +1272,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Strength bonus. The book loses its magic after reading."
+    inherent: { ability: str, value: 3 }
   - id: manual-of-gainful-exercise-4
     name: "Manual of gainful exercise +4"
     type: gear
@@ -1178,6 +1281,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Strength bonus. The book loses its magic after reading."
+    inherent: { ability: str, value: 4 }
   - id: manual-of-gainful-exercise-5
     name: "Manual of gainful exercise +5"
     type: gear
@@ -1186,6 +1290,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Strength bonus. The book loses its magic after reading."
+    inherent: { ability: str, value: 5 }
   - id: manual-of-quickness-of-action-1
     name: "Manual of quickness of action +1"
     type: gear
@@ -1194,6 +1299,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Dexterity bonus. The book loses its magic after reading."
+    inherent: { ability: dex, value: 1 }
   - id: manual-of-quickness-of-action-2
     name: "Manual of quickness of action +2"
     type: gear
@@ -1202,6 +1308,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Dexterity bonus. The book loses its magic after reading."
+    inherent: { ability: dex, value: 2 }
   - id: manual-of-quickness-of-action-3
     name: "Manual of quickness of action +3"
     type: gear
@@ -1210,6 +1317,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Dexterity bonus. The book loses its magic after reading."
+    inherent: { ability: dex, value: 3 }
   - id: manual-of-quickness-of-action-4
     name: "Manual of quickness of action +4"
     type: gear
@@ -1218,6 +1326,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Dexterity bonus. The book loses its magic after reading."
+    inherent: { ability: dex, value: 4 }
   - id: manual-of-quickness-of-action-5
     name: "Manual of quickness of action +5"
     type: gear
@@ -1226,6 +1335,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Dexterity bonus. The book loses its magic after reading."
+    inherent: { ability: dex, value: 5 }
   - id: marvelous-pigments
     name: "Marvelous pigments"
     type: gear
@@ -1498,7 +1608,11 @@ entries:
     price: 7500000
     weight: 1
     note: "A matching arcane caster gains +5 armor AC, SR 18, +4 resistance on saves and +2 enhancement to beat SR. Opposed good or evil causes 3 negative levels, and a mismatch with neutral causes 2."
-    effects: []
+    effects:
+      - { kind: stat-modifier, stat: ac, value: 5, bonusType: armor }
+      - { kind: defense, defense: sr, label: SR, value: 18 }
+      - { kind: stat-modifier, stat: saves, value: 4, bonusType: resistance }
+      - { kind: spell-modifier, stat: spell-resistance, value: 2, bonusType: enhancement }
   - id: robe-of-blending
     name: "Robe of blending"
     type: wondrous
@@ -1563,6 +1677,7 @@ entries:
     weight: 0
     consumable: true
     note: "Apply for 8 hours of immunity to webs and +20 competence to escape grapples and +10 CMD against them, or until removed with alcohol. On surfaces it acts like grease."
+    onUse: { condition: item-salve-of-slipperiness }
   - id: scabbard-of-keen-edges
     name: "Scabbard of keen edges"
     type: gear
@@ -1673,6 +1788,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Intelligence bonus. The book loses its magic after reading."
+    inherent: { ability: int, value: 1 }
   - id: tome-of-clear-thought-2
     name: "Tome of clear thought +2"
     type: gear
@@ -1681,6 +1797,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Intelligence bonus. The book loses its magic after reading."
+    inherent: { ability: int, value: 2 }
   - id: tome-of-clear-thought-3
     name: "Tome of clear thought +3"
     type: gear
@@ -1689,6 +1806,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Intelligence bonus. The book loses its magic after reading."
+    inherent: { ability: int, value: 3 }
   - id: tome-of-clear-thought-4
     name: "Tome of clear thought +4"
     type: gear
@@ -1697,6 +1815,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Intelligence bonus. The book loses its magic after reading."
+    inherent: { ability: int, value: 4 }
   - id: tome-of-clear-thought-5
     name: "Tome of clear thought +5"
     type: gear
@@ -1705,6 +1824,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Intelligence bonus. The book loses its magic after reading."
+    inherent: { ability: int, value: 5 }
   - id: tome-of-leadership-and-influence-1
     name: "Tome of leadership and influence +1"
     type: gear
@@ -1713,6 +1833,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Charisma bonus. The book loses its magic after reading."
+    inherent: { ability: cha, value: 1 }
   - id: tome-of-leadership-and-influence-2
     name: "Tome of leadership and influence +2"
     type: gear
@@ -1721,6 +1842,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Charisma bonus. The book loses its magic after reading."
+    inherent: { ability: cha, value: 2 }
   - id: tome-of-leadership-and-influence-3
     name: "Tome of leadership and influence +3"
     type: gear
@@ -1729,6 +1851,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Charisma bonus. The book loses its magic after reading."
+    inherent: { ability: cha, value: 3 }
   - id: tome-of-leadership-and-influence-4
     name: "Tome of leadership and influence +4"
     type: gear
@@ -1737,6 +1860,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Charisma bonus. The book loses its magic after reading."
+    inherent: { ability: cha, value: 4 }
   - id: tome-of-leadership-and-influence-5
     name: "Tome of leadership and influence +5"
     type: gear
@@ -1745,6 +1869,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Charisma bonus. The book loses its magic after reading."
+    inherent: { ability: cha, value: 5 }
   - id: tome-of-understanding-1
     name: "Tome of understanding +1"
     type: gear
@@ -1753,6 +1878,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +1 inherent Wisdom bonus. The book loses its magic after reading."
+    inherent: { ability: wis, value: 1 }
   - id: tome-of-understanding-2
     name: "Tome of understanding +2"
     type: gear
@@ -1761,6 +1887,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +2 inherent Wisdom bonus. The book loses its magic after reading."
+    inherent: { ability: wis, value: 2 }
   - id: tome-of-understanding-3
     name: "Tome of understanding +3"
     type: gear
@@ -1769,6 +1896,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +3 inherent Wisdom bonus. The book loses its magic after reading."
+    inherent: { ability: wis, value: 3 }
   - id: tome-of-understanding-4
     name: "Tome of understanding +4"
     type: gear
@@ -1777,6 +1905,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +4 inherent Wisdom bonus. The book loses its magic after reading."
+    inherent: { ability: wis, value: 4 }
   - id: tome-of-understanding-5
     name: "Tome of understanding +5"
     type: gear
@@ -1785,6 +1914,7 @@ entries:
     weight: 5
     consumable: true
     note: "Read for 48 hours across at least 6 days for a +5 inherent Wisdom bonus. The book loses its magic after reading."
+    inherent: { ability: wis, value: 5 }
   - id: unguent-of-timelessness
     name: "Unguent of timelessness"
     type: gear
@@ -1831,3 +1961,20 @@ entries:
     weight: 2
     note: "Command the cloak into wings to fly at 60 ft. with average maneuverability and +5 competence on Fly checks."
     effects: []
+    activations:
+      - id: wings
+        name: "Spread the wings"
+        action: { kind: standard }
+        placement: worn
+        rules: "Command the cloak into wings to fly at 60 ft. with average maneuverability and +5 competence on Fly checks."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Wings of flying"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: movement, label: "Fly (average)", value: 60 }
+                  - { kind: skill-modifier, skill: fly, value: 5, bonusType: competence }

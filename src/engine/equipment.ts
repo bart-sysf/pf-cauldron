@@ -2,6 +2,7 @@ import { weaponGroupNames, type AbilityId, type Amount, type Armor, type CombatO
 import type { Inventory, InventoryEntry, TableSession } from './character';
 import { activeOptions, dieBonus, firstAttackRefund, lineActions, optionDamage, twoWeaponPenalties, type OptionContext } from './combat';
 import { evaluateScale } from './scale';
+import { fillEffect } from './rule-fill';
 import type { ModifierPart } from './features';
 import { customName, effectiveGear, entryWeight, gearEffects, isBasicAmmo, modificationOf, weaponCustom, type CustomEntry, type Wielder } from './customization';
 import { stack, type TypedValue } from './modifiers';
@@ -86,6 +87,12 @@ export function wieldsTwoWeapons(inventory: Inventory | undefined, catalog: Cata
 
 export interface InventoryEffect { effect: Effect; source: string }
 
+/** The effects of an item's `pick` with the chosen skill or maneuver filled in. A copy without a pick gives none. */
+function pickEffects(item: Item, entry: InventoryEntry): Effect[] {
+  const value = entry.choices?.pick;
+  return item.pick && value ? item.pick.effects.map((template) => fillEffect(template, value, value)) : [];
+}
+
 /** Effects of gear that is carried or worn, armor and shield abilities, and worn magic items. */
 export function inventoryEffects(inventory: Inventory | undefined, catalog: Catalog, wielder?: Wielder): InventoryEffect[] {
   return (inventory?.entries ?? []).flatMap((entry): InventoryEffect[] => {
@@ -100,7 +107,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
         ? picks.filter((pick) => item.abilityChoice!.from.includes(pick as never)).map((pick) => ({
           kind: 'ability-bonus', ability: pick as never, value: item.abilityChoice!.value, bonusType: 'enhancement' }))
         : [];
-      return [...item.effects, ...chosen].map((effect) => ({ effect, source: item.name }));
+      return [...item.effects, ...chosen, ...pickEffects(item, entry)].map((effect) => ({ effect, source: item.name }));
     }
     if (item.type === 'armor' || item.type === 'shield') {
       return equipped ? gearEffects(catalog, item, entry, wielder).map((effect) => ({ effect, source: customName(catalog, entry) })) : [];
@@ -109,7 +116,7 @@ export function inventoryEffects(inventory: Inventory | undefined, catalog: Cata
       const requiredSlot = item.section === 'wondrous' ? item.wear : undefined;
       if (!equipped || !entry.worn || (requiredSlot && entry.worn !== requiredSlot)) return [];
     }
-    return [...(item.effects ?? []), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
+    return [...(item.effects ?? []), ...pickEffects(item, entry), ...(equipped && !entry.worn ? item.heldEffects ?? [] : [])].map((effect) => ({ effect: effect as Effect, source: item.name }));
   });
 }
 

@@ -63,6 +63,8 @@ entries:
     price: 1500000
     weight: 2
     note: "Up to three times daily, a bard using lore master can consult the book for +5 competence when taking 10 or taking 20 on a Knowledge check."
+    effects:
+      - { kind: skill-modifier, skill: knowledge, value: 5, bonusType: competence, vs: "when taking 10 or 20 with lore master, three times a day" }
   - id: boots-of-friendly-terrain
     name: "Boots of friendly terrain"
     type: wondrous
@@ -335,6 +337,25 @@ entries:
     price: 450000
     weight: 1
     note: "Display it on a pole when approaching a negotiation to gain +4 enhancement on Bluff, Diplomacy, Intimidate and Sense Motive for 1 hour. Starting hostilities ends the effect."
+    activations:
+      - id: parley
+        name: "Display for parley"
+        action: { kind: standard }
+        placement: held
+        rules: "Display it on a pole when approaching a negotiation to gain +4 enhancement on Bluff, Diplomacy, Intimidate and Sense Motive for 1 hour. Starting hostilities ends the effect."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Knight's pennon, parley"
+                duration: { kind: rounds, rounds: 600 }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: bluff, value: 4, bonusType: enhancement }
+                  - { kind: skill-modifier, skill: diplomacy, value: 4, bonusType: enhancement }
+                  - { kind: skill-modifier, skill: intimidate, value: 4, bonusType: enhancement }
+                  - { kind: skill-modifier, skill: sense-motive, value: 4, bonusType: enhancement }
   - id: lords-banner-crusades
     name: "Lord's banner, crusades"
     type: gear

@@ -32,6 +32,8 @@ entries:
     price: 100000
     weight: 6
     note: "Shows the night sky at its preset latitude; with a sextant, +4 on Survival to avoid getting lost."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 4, bonusType: circumstance, vs: "to avoid getting lost, with an astrolabe and a sextant" }
   - id: masterwork-backpack
     name: "Backpack, masterwork"
     type: gear
@@ -80,6 +82,23 @@ entries:
     price: 500
     weight: 1
     note: "After an hour of reading: +2 on Knowledge (local), Bluff and Diplomacy to gather or use information in its city for 24 hours."
+    activations:
+      - id: study
+        name: "Study the city"
+        action: { kind: minutes, text: "1 hour" }
+        rules: "After an hour of reading: +2 on Knowledge (local), Bluff and Diplomacy to gather or use information in its city for 24 hours."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Blue book"
+                duration: { kind: rounds, rounds: 14400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: knowledge-local, value: 2, vs: "to gather or use information in its city" }
+                  - { kind: skill-modifier, skill: bluff, value: 2, vs: "to gather or use information in its city" }
+                  - { kind: skill-modifier, skill: diplomacy, value: 2, vs: "to gather or use information in its city" }
   - id: book-of-letters
     name: "Book of letters"
     type: gear
@@ -735,6 +754,8 @@ entries:
     price: 50000
     weight: 2
     note: "With an astrolabe, +4 circumstance on Survival to avoid getting lost."
+    effects:
+      - { kind: skill-modifier, skill: survival, value: 4, bonusType: circumstance, vs: "to avoid getting lost, with an astrolabe and a sextant" }
   - id: shaving-kit
     name: "Shaving kit"
     type: gear
@@ -915,6 +936,8 @@ entries:
     price: 5000
     weight: 3
     note: "With 2 sp of coal and herbs, smoke in 30 ft. for 1 hour gives +2 circumstance on Fortitude saves against inhaled diseases."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 2, bonusType: circumstance, vs: "against inhaled diseases in its smoke" }
   - id: travelers-dictionary
     name: "Traveler's dictionary"
     type: gear
@@ -1603,6 +1626,7 @@ entries:
     consumable: true
     craft: { skill: craft-alchemy, dc: 15 }
     note: "Coat yourself: +5 alchemical bonus on Escape Artist, checks to escape a grapple and CMD against grapples for 4 hours."
+    onUse: { condition: item-alchemical-grease }
   - id: alchemists-kindness
     name: "Alchemist's kindness"
     type: gear
@@ -1788,6 +1812,8 @@ entries:
     consumable: true
     craft: { skill: craft-alchemy, dc: 20 }
     note: "Worked in the hands, +4 alchemical on saves against cold weather; five blocks make a campfire."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 4, bonusType: alchemical, vs: "against cold weather while working the clay" }
   - id: bloodblock
     name: "Bloodblock"
     type: gear
@@ -1832,6 +1858,7 @@ entries:
     consumable: true
     craft: { skill: craft-alchemy, dc: 15 }
     note: "+2 alchemical on saves against hot weather for 1 hour (+4 in bright light)."
+    onUse: { condition: item-chill-cream, rounds: 600 }
   - id: defoliant
     name: "Defoliant"
     type: gear
@@ -1958,6 +1985,8 @@ entries:
     consumable: true
     craft: { skill: craft-alchemy, dc: 30 }
     note: "+5 alchemical on Disable Device against a metal lock or trap; 75% chance to destroy the mechanism."
+    effects:
+      - { kind: skill-modifier, skill: disable-device, value: 5, bonusType: alchemical, vs: "against a metal lock or trap, using the powder" }
   - id: scent-cloak
     name: "Scent cloak"
     type: gear
@@ -3599,6 +3628,8 @@ entries:
     price: 2500
     weight: 1
     note: "A focus for augury; +1 circumstance on Profession checks to tell fortunes."
+    effects:
+      - { kind: skill-modifier, skill: profession, value: 1, bonusType: circumstance, vs: "to tell fortunes" }
   - id: masterwork-fortune-tellers-deck
     name: "Fortune-teller's deck, masterwork"
     type: gear
@@ -3606,6 +3637,8 @@ entries:
     price: 5000
     weight: 1
     note: "A focus for augury; +2 circumstance on Profession checks to tell fortunes."
+    effects:
+      - { kind: skill-modifier, skill: profession, value: 2, bonusType: circumstance, vs: "to tell fortunes" }
   - id: jugglers-kit
     name: "Juggler's kit"
     type: gear
@@ -3651,6 +3684,8 @@ entries:
     price: 100
     weight: 2
     note: "In strong sun, +1 circumstance on Fortitude saves against heat and 1 less damage from a failed save."
+    effects:
+      - { kind: stat-modifier, stat: fort, value: 1, bonusType: circumstance, vs: "against heat in strong sun" }
   - id: umbrella
     name: "Parasol (umbrella)"
     type: gear

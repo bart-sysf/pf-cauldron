@@ -122,3 +122,5 @@ Inquisitors use their level as the cleric level for domain powers ([Inquisitor](
 On 2026-12-16, short summaries (200 characters or fewer) in `texts/spells.yaml`
 that lacked damage and rules were replaced with the Open Game Content
 description from each entry's `source` page. Longer text was left as it was.
+
+Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.

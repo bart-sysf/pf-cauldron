@@ -41,3 +41,5 @@ damage through its note, so it has no damage line and no one-weapon feats.
 
 Adventurer's Armory is off for new characters. Turn it on per character in
 Sources.
+
+Item effects in this directory follow the item notes (the audit ledger rows); no new source text was added.

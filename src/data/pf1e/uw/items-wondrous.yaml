@@ -66,6 +66,25 @@ entries:
     weight: 1
     note: "On command while standing on the ground, root in your space for tremorsense 30 feet until you move or leave the ground. While rooted, gain +4 CMD against bull rush or trip and +4 circumstance on maneuvers or Escape Artist to escape grapples or bonds."
     effects: []
+    activations:
+      - id: root
+        name: "Take root"
+        action: { kind: standard }
+        placement: worn
+        rules: "On command while standing on the ground, root in your space for tremorsense 30 feet until you move or leave the ground. While rooted, gain +4 CMD against bull rush or trip and +4 circumstance on maneuvers or Escape Artist to escape grapples or bonds."
+        outcomes:
+          - id: cast
+            effects:
+              - target: self
+                label: "Rootsense Boots"
+                duration: { kind: until-dismissed }
+                clock: owner-round
+                expiry: [deactivate, lose-placement, dismiss]
+                sheet:
+                  - { kind: defense, defense: sense, label: Tremorsense, value: 30 }
+                  - { kind: stat-modifier, stat: cmd, value: 4, maneuvers: [bull-rush, trip] }
+                  - { kind: stat-modifier, stat: cmb, value: 4, bonusType: circumstance, maneuvers: [grapple], vs: "to escape" }
+                  - { kind: skill-modifier, skill: escape-artist, value: 4, bonusType: circumstance, vs: "to escape grapples or bonds" }
   - id: shrinking-berries
     name: "Shrinking Berries"
     type: gear

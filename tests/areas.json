@@ -83,7 +83,8 @@
         "tests/use-explain.test.ts",
         "tests/wrong-totals.test.ts",
         "tests/spell-modifiers.test.ts",
-        "tests/deferred.test.ts"
+        "tests/deferred.test.ts",
+        "tests/item-bonuses.test.ts"
       ]
     },
     {
@@ -103,6 +104,7 @@
         "tests/customization.test.ts",
         "tests/activated-items.test.ts",
         "tests/item-activations-1.test.ts",
+        "tests/item-bonuses.test.ts",
         "tests/specific-weapons.test.ts",
         "tests/specific-armor.test.ts",
         "tests/magic-equipment.test.ts",

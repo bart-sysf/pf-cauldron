@@ -84,6 +84,8 @@ entries:
     price: 10000
     weight: 8
     note: "Choose a nation for the case. It grants a +2 circumstance bonus when drafting that nation’s legal or diplomatic documents."
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: circumstance, vs: "when drafting legal or diplomatic documents of its nation" }
   - id: falsehood-fizz
     name: "Falsehood fizz"
     type: gear
@@ -143,6 +145,55 @@ entries:
     price: 4000
     weight: 10
     note: "Use one of its 10 applications and spend 1 minute to gain a +1 circumstance bonus on one kind of Charisma-based check for 4 hours."
+    activationResources:
+      applications: { kind: uses, capacity: 10, reset: never }
+    activations:
+      - id: apply
+        name: "Apply perfume"
+        action: { kind: minutes, text: "1 minute" }
+        spend: { resource: applications, amount: 1 }
+        rules: "Use one of its 10 applications and spend 1 minute to gain a +1 circumstance bonus on one kind of Charisma-based check for 4 hours."
+        outcomes:
+          - id: bluff
+            name: "Bluff"
+            effects:
+              - target: self
+                label: "Perfume kit: Bluff"
+                duration: { kind: rounds, rounds: 2400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: bluff, value: 1, bonusType: circumstance }
+          - id: diplomacy
+            name: "Diplomacy"
+            effects:
+              - target: self
+                label: "Perfume kit: Diplomacy"
+                duration: { kind: rounds, rounds: 2400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: diplomacy, value: 1, bonusType: circumstance }
+          - id: intimidate
+            name: "Intimidate"
+            effects:
+              - target: self
+                label: "Perfume kit: Intimidate"
+                duration: { kind: rounds, rounds: 2400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: skill-modifier, skill: intimidate, value: 1, bonusType: circumstance }
+          - id: charisma
+            name: "Charisma checks"
+            effects:
+              - target: self
+                label: "Perfume kit: Charisma checks"
+                duration: { kind: rounds, rounds: 2400 }
+                clock: owner-round
+                expiry: [deactivate, dismiss]
+                sheet:
+                  - { kind: ability-check, ability: cha, value: 1, bonusType: circumstance }
   - id: puzzle-heel-3
     name: "Puzzle heel (3-step)"
     type: gear
@@ -150,6 +201,8 @@ entries:
     price: 2000
     weight: 0
     note: "The heel conceals an object with a +4 bonus on Sleight of Hand. Opening it requires Disable Device DC 20."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 4, bonusType: circumstance, vs: "to conceal an object in a puzzle heel" }
   - id: puzzle-heel-4
     name: "Puzzle heel (4-step)"
     type: gear
@@ -157,6 +210,8 @@ entries:
     price: 4000
     weight: 0
     note: "The heel conceals an object with a +6 bonus on Sleight of Hand. Opening it requires Disable Device DC 25."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 6, bonusType: circumstance, vs: "to conceal an object in a puzzle heel" }
   - id: puzzle-heel-5
     name: "Puzzle heel (5-step)"
     type: gear
@@ -164,6 +219,8 @@ entries:
     price: 8000
     weight: 0
     note: "The heel conceals an object with a +8 bonus on Sleight of Hand. Opening it requires Disable Device DC 30."
+    effects:
+      - { kind: skill-modifier, skill: sleight-of-hand, value: 8, bonusType: circumstance, vs: "to conceal an object in a puzzle heel" }
   - id: quick-change-outfit
     name: "Quick-change outfit"
     type: gear

@@ -1066,7 +1066,10 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   const session = choices.session ?? emptySession();
   const extraGrit = state.purchasedFeats.filter(({ id }) => id === 'extra-grit').length || Number(context.feats?.has('extra-grit') ?? false);
   const ruleChoices = ruleChoiceViews(catalog, choices, context, state);
-  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state)] };
+  const inherent = (choices.inherentBonuses ?? []).map(({ itemId, ability, value }): SourcedEffect => ({
+    effect: { kind: 'ability-bonus', ability, value, bonusType: 'inherent' }, source: catalog.items.find(({ id }) => id === itemId)?.name ?? itemId,
+  }));
+  state = { ...state, effects: [...state.effects, ...favoredEffects(catalog, choices), ...ruleChoiceEffects(catalog, ruleChoices, context, state), ...inherent] };
   // Options count as gates once they are on and what they need is on: first those with no `when`, then those whose `when` holds.
   const optionContext: OptionContext = {
     catalog, bab: basis.bab, casterLevel: context.casterLevel ?? 0, classLevels: state.classes, totalLevel,

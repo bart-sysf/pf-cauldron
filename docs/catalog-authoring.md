@@ -135,6 +135,13 @@ combat: { action: "Standard", reach: "30 ft", attack: ranged-touch, effect: "{di
   - `{dice}` is the leading number or dice of the value's text (`1d6 per round` gives `1d6`). `{amount}` is the same without its sign, so write `+{amount}` for a bonus. `{text}` is the whole text. `{dc}` is the save DC.
 - Values the line doesn't use, and the DC when it doesn't use `{dc}`, show in a details line under the effect. Without a `combat` line, the summary, every value and the DC show.
 
+## Item bonuses
+
+- **`ability-check`** is a line under an ability score for bonuses on plain ability checks. It never changes a score, modifier or skill total. `vs` is optional and shows as written: `{ kind: ability-check, ability: cha, value: 2, bonusType: competence }`.
+- **`until-dismissed`** is an activation duration for at-will switches. It has no countdown, so Start my turn and ending the encounter leave it on. It ends when the player ends it, when the item leaves its placement, or at a rest. An outcome that uses it can't mix in another duration: `duration: { kind: until-dismissed }`.
+- **`pick`** is a skill or maneuver chosen per copy of an item, next to `wornOnly` on gear. `chosen` in its effects is replaced by the pick, and every skill or maneuver must give valid effects: `pick: { kind: skill, effects: [{ kind: skill-modifier, skill: chosen, value: 2, bonusType: circumstance }] }`.
+- **`inherent`** is on a consumable gear item that is read at the table: `inherent: { ability: int, value: 2 }` saves a permanent inherent bonus on the character. The highest inherent bonus to one ability counts.
+
 ## Poisons and antivenom
 
 A poison is `type: gear` with `section: poison` and a `poison` block; each needs the other. The block holds `type` (`contact`, `ingested`, `inhaled` or `injury`), the Fortitude `dc`, an optional `onset` text, `every` (the save interval as `{ count, unit }` with `round`, `minute`, `hour` or `day`; omit it for a single save), `saves` (the number of ongoing saves, or dice text such as `1d6` the player rolls; it needs `every`, and without it the poison lasts until cured), `cure` (consecutive saves to end it; omit for none), the `effect` in plain words and an optional `damage` list. Each damage entry names a `target` ability or `hp`, an `amount` (a number or dice text), `drain: true` for ability drain (not for `hp`), and `when: initial` or `when: secondary` when it applies only on the first or on later failed saves. The Shop and Inventory show the block as one line, the affliction tracker runs the saves, and failed saves ask the player for the rolled damage.

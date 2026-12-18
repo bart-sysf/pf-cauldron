@@ -6,7 +6,7 @@ import { proficiencyLabels } from './class-preview';
 import { formatCoins } from './coins';
 import { evaluateCompanion, type CompanionView } from './companion';
 import { customName, entryWeight } from './customization';
-import { conditionalAmount, vsText } from './features';
+import { conditionalAmount, targetLabels, vsText } from './features';
 import { isExtractCaster } from './extracts';
 import { ruleChoiceText } from './rule-choices';
 import { casterLevelFor, situationalSpellLines, spellNumbers, spellResistanceFor } from './spell-modifiers';
@@ -130,7 +130,7 @@ export function printSheet(catalog: Catalog, choices: CharacterChoices, options:
       skillNotes.set(skillId, [...skillNotes.get(skillId) ?? [], `${text}${condition(entry.vs)}(${entry.sources.join(', ')})`]);
       return [];
     }
-    const note = `${text}${saveTargets[entry.target] ?? entry.target} ${condition(entry.vs)}(${entry.sources.join(', ')})`;
+    const note = `${text}${saveTargets[entry.target] ?? (entry.target.startsWith('check:') ? targetLabels[entry.target] : undefined) ?? entry.target} ${condition(entry.vs)}(${entry.sources.join(', ')})`;
     (['fort', 'ref', 'will', 'saves'].includes(entry.target) ? saveNotes : combatNotes).push(note);
     return [note];
   });
