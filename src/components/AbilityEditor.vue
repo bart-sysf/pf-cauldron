@@ -3,16 +3,15 @@ import SearchableSelect from './SearchableSelect.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { icons } from '../icons';
 import { nextTick, ref, toRaw } from 'vue';
-import type { AbilityId } from '../catalog/types';
+import type { AbilityId, Catalog } from '../catalog/types';
 import {
   assignRoll, generateRolls, pointBuyCosts, requiresAbilityMethodConfirmation, resetPointBuy,
   setPointBuyBudget, setPointBuyScore, switchAbilityMethod, type AbilityMethod, type PointBuyBudget,
 } from '../engine/ability-generation';
-import { coreCatalog } from '../catalog/core';
 import { abilities, abilityNames, type CharacterChoices, type evaluateCharacter } from '../engine/character';
 
 const choices = defineModel<CharacterChoices>({ required: true });
-const { result } = defineProps<{ result: ReturnType<typeof evaluateCharacter> }>();
+const { result, catalog } = defineProps<{ result: ReturnType<typeof evaluateCharacter>; catalog: Catalog }>();
 const presets: { points: PointBuyBudget; name: string }[] = [
   { points: 10, name: 'Low Fantasy' }, { points: 15, name: 'Standard Fantasy' },
   { points: 20, name: 'High Fantasy' }, { points: 25, name: 'Epic Fantasy' },
@@ -72,7 +71,7 @@ function setScore(ability: AbilityId, event: Event) {
   choices.value.baseScores[ability] = Number.isNaN(input.valueAsNumber) ? null : input.valueAsNumber;
 }
 
-const bookName = (itemId: string) => coreCatalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
+const bookName = (itemId: string) => catalog.items.find(({ id }) => id === itemId)?.name ?? itemId;
 function removeInherent(index: number) {
   const next = (choices.value.inherentBonuses ?? []).filter((_, at) => at !== index);
   if (next.length) choices.value.inherentBonuses = next; else delete choices.value.inherentBonuses;

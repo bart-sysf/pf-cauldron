@@ -937,7 +937,7 @@ function catalogOptions(entries: { id: string; name: string }[], selected: strin
             </div>
           </section>
 
-          <AbilityEditor v-else-if="section === 'abilities'" v-model="choices" :result="current" />
+          <AbilityEditor v-else-if="section === 'abilities'" v-model="choices" :result="current" :catalog="catalog" />
 
           <section v-else-if="section === 'class'" class="form-section" aria-label="Character class">
             <div class="field class-field">
