@@ -132,6 +132,10 @@ describe('R4, R5, R6, R7: armor adjustments', () => {
     const drow = fighter([spec('spider-silk-bodysuit')], { raceId: 'drow', picks: { 'drow-adjustment': ['racial-str'] } });
     expect(maxDex(drow)).toBe(8);
   });
+  it('an agile half-plate has a penalty of only -1 on Climb', () => {
+    const choices = fighter([spec('agile-half-plate')]);
+    expect(skill(choices, 'climb') - skill(choices, 'swim')).toBe(3);
+  });
   it('armor ointment lowers the penalty by 1 but never below -1', () => {
     const used = (armor: string) => {
       const choices = fighter([spec(armor), { itemId: 'armor-ointment', quantity: 1, location: 'carried', size: 'medium' }]);
@@ -157,6 +161,14 @@ describe('R8: Mantle of immortality', () => {
     expect(score(mantle, 'str')).toBe(score(old, 'str') + 3);
     expect(score(mantle, 'int')).toBe(score(old, 'int'));
     expect(score(fighter([spec('mantle-of-immortality', { location: 'carried' })], { ageCategory: 'old' }), 'str')).toBe(score(old, 'str'));
+  });
+});
+
+describe('R8: Explain', () => {
+  it('shows the Age row at 0 under the Mantle of immortality', () => {
+    const choices = fighter([spec('mantle-of-immortality')], { ageCategory: 'old' });
+    const popup = explain({ catalog: catalogOf(choices), choices, characterId: 'c', sheet: sheet(choices).progression, combat: false }, 'ability:str')!;
+    expect(popup.sections[0]!.parts.map(({ label, value }) => [label, value])).toContainEqual(['Age (Mantle of immortality)', 0]);
   });
 });
 

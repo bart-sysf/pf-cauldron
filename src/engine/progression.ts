@@ -1224,7 +1224,6 @@ function summarize(catalog: Catalog, choices: CharacterChoices, state: ProgressS
   };
 }
 
-/** The sheet for the Combat view: carried weapons, option damage and a no-effects comparison. */
 /** Spell level → the name of the item that doubles its base slots (a Ring of wizardry); the first item for a level counts. */
 function doubledSlots(owned: readonly { effect: Effect; source: string }[]): Map<number, string> {
   const doubled = new Map<number, string>();
@@ -1234,6 +1233,7 @@ function doubledSlots(owned: readonly { effect: Effect; source: string }[]): Map
   return doubled;
 }
 
+/** The sheet for the Combat view: carried weapons, option damage and a no-effects comparison. */
 export function combatSummary(catalog: Catalog, choices: CharacterChoices, progression: { state: ProgressState }) {
   return { ...summarize(catalog, choices, progression.state, true), state: progression.state };
 }

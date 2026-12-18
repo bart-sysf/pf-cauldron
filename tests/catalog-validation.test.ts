@@ -511,6 +511,7 @@ entries:
   it('rejects a floor without a check penalty, or above 0', () => {
     expect(load('test-items.yaml', armor('{ kind: armor-adjustment, maxDex: 2, floor: -1 }'))).toThrow(/floor applies to checkPenalty only/);
     expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: 1 }'))).toThrow();
+    expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: -21 }'))).toThrow();
     expect(load('test-items.yaml', armor('{ kind: armor-adjustment, checkPenalty: 1, floor: -1 }'))).not.toThrow();
   });
   it('rejects a double-slots level outside 1 to 9', () => {

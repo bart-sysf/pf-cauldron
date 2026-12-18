@@ -97,9 +97,9 @@ export type Effect =
   | { kind: 'skill-focus'; skill: string }
   | { kind: 'grant-feat'; id: string }
   | { kind: 'proficiency'; id: string }
-  /** Unarmed strikes and natural attacks gain this enhancement bonus; `perRound` limits it to some attacks. */
   /** Doubles the base slots of this spell level for each arcane class (a Ring of wizardry). */
   | { kind: 'double-slots'; level: number }
+  /** Unarmed strikes and natural attacks gain this enhancement bonus; `perRound` limits it to some attacks. */
   | { kind: 'strike-enhancement'; value: number; perRound?: true }
   | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
   | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
