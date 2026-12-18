@@ -288,7 +288,7 @@ entries:
     inherent: ['manual-of-gainful-exercise-1', 'manual-of-quickness-of-action-1', 'manual-of-bodily-health-1', 'tome-of-clear-thought-1', 'tome-of-understanding-1', 'tome-of-leadership-and-influence-1', 'manual-of-gainful-exercise-2', 'manual-of-quickness-of-action-2', 'manual-of-bodily-health-2', 'tome-of-clear-thought-2', 'tome-of-understanding-2', 'tome-of-leadership-and-influence-2', 'manual-of-gainful-exercise-3', 'manual-of-quickness-of-action-3', 'manual-of-bodily-health-3', 'tome-of-clear-thought-3', 'tome-of-understanding-3', 'tome-of-leadership-and-influence-3', 'manual-of-gainful-exercise-4', 'manual-of-quickness-of-action-4', 'manual-of-bodily-health-4', 'tome-of-clear-thought-4', 'tome-of-understanding-4', 'tome-of-leadership-and-influence-4', 'manual-of-gainful-exercise-5', 'manual-of-quickness-of-action-5', 'manual-of-bodily-health-5', 'tome-of-clear-thought-5', 'tome-of-understanding-5', 'tome-of-leadership-and-influence-5'],
   };
   it.each(Object.entries(changed).flatMap(([field, list]) => list.map((id) => [field, id] as const)))('gives %s to %s', (field, id) => {
-    const found = coreCatalog.items.find((entry) => entry.id === id) as unknown as Record<string, unknown> | undefined;
+    const found = [...coreCatalog.items, ...coreCatalog.itemAbilities].find((entry) => entry.id === id) as unknown as Record<string, unknown> | undefined;
     expect(found, id).toBeDefined();
     const value = found![field];
     expect(Boolean(value) && (!Array.isArray(value) || value.length > 0), `${id}.${field}`).toBe(true);
