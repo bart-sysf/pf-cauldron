@@ -6,6 +6,7 @@ import { advanceMutagen } from './alchemist';
 import { healAbilityDamage } from './afflictions';
 import { activationSheet, activationSuspended, endEncounterActivations, rebaseActivations, restActivations, startTurnActivations } from './activation';
 import { subdomainRageId } from './domains';
+import { restLasting, tickLasting } from './lasting-spells';
 
 export type HpState = 'dead' | 'dying' | 'disabled' | 'unconscious' | 'staggered';
 export const hpStateNames: Record<HpState, string> = {
@@ -243,7 +244,7 @@ export function rest(catalog: Catalog, choices: CharacterChoices, healed: number
   }
   const renewed = restActivations(catalog, { ...next, inventory: choices.inventory }, restHours);
   const { itemActivations: _records, rechargedToday: _recharged, activationEvents: _events, ...remaining } = next.session!;
-  next.session = healAbilityDamage({ ...remaining, ...(renewed.session!.itemActivations ? { itemActivations: renewed.session!.itemActivations } : {}) }, abilityHeal);
+  next.session = restLasting(catalog, healAbilityDamage({ ...remaining, ...(renewed.session!.itemActivations ? { itemActivations: renewed.session!.itemActivations } : {}) }, abilityHeal), restHours);
   if (renewed.inventory) next.inventory = renewed.inventory;
   if (choices.inventory) {
     const perDay = new Set(catalog.items.filter((item) => item.uses?.per === 'day').map(({ id }) => id));
@@ -640,6 +641,10 @@ export function startTurn(catalog: Catalog, choices: CharacterChoices, ctx: Stat
       ended.push(nameOf(catalog, key));
     }
   }
+
+  const lasting = tickLasting(catalog, session);
+  session = lasting.session;
+  ended.push(...lasting.ended);
 
   // 5. Round-spending states pay one round each, or end.
   next = { ...choices, session };

@@ -1185,6 +1185,27 @@ describe('character export and import', () => {
     expect(storage.readImport(wrap(record)).ok).toBe(false);
   });
 
+  it('keeps active spells and rejects a malformed one', () => {
+    const { make } = setup();
+    const storage = make();
+    const spells = [
+      { key: 'a', spellId: 'call-lightning', casterLevel: 7, dc: 16, by: 'self', classId: 'druid', rounds: 70, charges: 7, origin: { classId: 'druid', index: 0 } },
+      { key: 'b', spellId: 'wall-of-fire', casterLevel: 9, by: 'ally', concentrating: true },
+    ];
+    const choices = {
+      ...draft(), session: { damage: 0, nonlethal: 0, temp: 0, effects: [], custom: [], spentUses: {}, slotsUsed: {}, notes: '', activeSpells: spells },
+    } as unknown as ReturnType<typeof draft>;
+    expect(storage.readImport(wrap(storage.exportRecord('abc', choices)))).toEqual({ ok: true, choices });
+    for (const change of [{ casterLevel: 41 }, { by: 'other' }, { rounds: 0 }, { dc: 100 }, { charges: 0 }, { concentrating: false }, { origin: { classId: 'druid', index: -1 } }, { key: '' }]) {
+      const record = JSON.parse(JSON.stringify(storage.exportRecord('abc', choices)));
+      Object.assign(record.choices.session.activeSpells[0], change);
+      expect(storage.readImport(wrap(record)).ok, JSON.stringify(change)).toBe(false);
+    }
+    const record = JSON.parse(JSON.stringify(storage.exportRecord('abc', choices)));
+    record.choices.session.activeSpells = Array.from({ length: 51 }, (_, index) => ({ ...spells[0], key: `k${index}` }));
+    expect(storage.readImport(wrap(record)).ok).toBe(false);
+  });
+
   it('explains each failure', () => {
     const storage = setup().make();
     expect(storage.readImport('nope')).toEqual({ ok: false, message: "This file isn't valid JSON." });

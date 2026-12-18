@@ -349,6 +349,25 @@ export type LineAction =
   | { kind: 'vital-strike'; dice: 2 | 3 | 4 }
   | { kind: 'single-attack'; attack?: Amount; damage?: Amount; strength?: number }
   | { kind: 'note' };
+/** A whole number, or one per `every` caster levels (default 1) up to `max`. */
+export type LastingAmount = number | { every?: number; max: number };
+export interface LastingLine {
+  label: string; action?: string;
+  attack?: { base: 'bab' | 'caster-level' | 'melee' | 'ranged'; ability?: AbilityId | 'casting'; bonusOnly?: true; enhancement?: number; iterative?: true; label?: string };
+  damage?: { count: LastingAmount; sides: 4 | 6 | 8 | 10 | 12; bonus?: LastingAmount; type?: string; per?: string };
+  critical?: 'deity' | { threat: 18 | 19 | 20; multiplier: number };
+  save?: { save: 'fortitude' | 'reflex' | 'will'; effect: 'negates' | 'half' | 'partial' };
+  text?: string;
+}
+/** A spell that stays on the battlefield; its id is the spell's id. */
+export interface LastingSpell {
+  id: string;
+  duration: { unit: 'round' | 'minute' | 'hour'; perLevel: number } | { rounds: number };
+  concentration?: true; dismissible?: true;
+  charges?: { count: LastingAmount; label: 'bolts' | 'stones'; button: string };
+  attackCost?: { rounds: number; button: string };
+  lines: LastingLine[];
+}
 /** A switch in the Options panel, or an action line under a weapon. */
 export interface CombatOption extends Entity {
   feats?: string[]; features?: string[]; choiceOptions?: string[];
@@ -1066,6 +1085,7 @@ export interface Catalog {
   conditions: Condition[];
   combatOptions: CombatOption[];
   companions: Companion[];
+  lastingSpells: LastingSpell[];
 }
 
 /** Whether a `feature-modifier` effect targets this feature, by id or by its class `featureId`. */

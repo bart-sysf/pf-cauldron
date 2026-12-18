@@ -279,6 +279,16 @@
         "tests/extension.test.ts",
         "tests/inner-sea-gods.test.ts"
       ]
+    },
+    {
+      "name": "lasting spells",
+      "paths": [
+        "src/engine/lasting-spells.ts",
+        "src/data/pf1e/*/lasting-spells.yaml"
+      ],
+      "tests": [
+        "tests/lasting-spells.test.ts"
+      ]
     }
   ]
 }

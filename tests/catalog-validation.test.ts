@@ -297,3 +297,51 @@ entries:
     expect(coreCatalog.items.filter((entry) => 'inherent' in entry && entry.inherent)).toHaveLength(30);
   });
 });
+
+describe('lasting spells', () => {
+  const entry = (extra: string, id = 'bless') => `kind: lasting-spells
+entries:
+  - id: ${id}
+    duration: { unit: round, perLevel: 1 }
+${extra}`;
+  const lines = '    lines:\n      - { label: Weapon, damage: { count: 1, sides: 8 } }\n';
+  const load = (yaml: string) => () => loadCatalog({ ...files(), 'test-lasting.yaml': yaml });
+  it('lists the 16 spells', () => {
+    const ids = ['spiritual-weapon', 'spiritual-ally', 'mage-s-sword', 'flaming-sphere', 'call-lightning', 'call-lightning-storm', 'flame-blade',
+      'produce-flame', 'magic-stone', 'consecrate', 'desecrate', 'blade-barrier', 'wall-of-fire', 'cloudkill', 'incendiary-cloud', 'spike-growth'];
+    const present = new Set(coreCatalog.lastingSpells.map(({ id }) => id));
+    for (const id of ids) expect(present.has(id), id).toBe(true);
+  });
+  it('rejects an id that is not a spell', () => {
+    expect(load(entry(lines, 'not-a-spell'))).toThrow(/unknown reference not-a-spell/);
+  });
+  it('rejects charges together with attackCost', () => {
+    expect(load(entry(`    charges: { count: 3, label: stones, button: Throw }\n    attackCost: { rounds: 10, button: Attack }\n${lines}`)))
+      .toThrow(/charges and attackCost/);
+  });
+  it('rejects concentration with a fixed duration', () => {
+    const yaml = `kind: lasting-spells
+entries:
+  - id: bless
+    duration: { rounds: 10 }
+    concentration: true
+${lines}`;
+    expect(load(yaml)).toThrow(/concentration needs a per-level duration/);
+  });
+  it('rejects an entry without lines', () => {
+    expect(load(entry('    lines: []\n'))).toThrow(/lines/);
+  });
+  it('rejects a deity critical without an attack', () => {
+    expect(load(entry('    lines:\n      - { label: Weapon, critical: deity }\n'))).toThrow(/critical deity needs an attack/);
+  });
+  it('rejects a second entry for one spell', () => {
+    const yaml = `kind: lasting-spells
+entries:
+  - id: spiritual-weapon
+    duration: { unit: round, perLevel: 1 }
+${lines}  - id: spiritual-weapon
+    duration: { unit: round, perLevel: 1 }
+${lines}`;
+    expect(load(yaml)).toThrow(/duplicate ID spiritual-weapon/);
+  });
+});
