@@ -481,7 +481,7 @@ export interface ChoiceGroup extends Entity {
 export type GrantOwner = { kind: 'race' | 'class'; id: string } | { kind: 'any-class' };
 
 export type ChoicePool =
-  | { kind: 'feats'; category: Feat['category'] }
+  | { kind: 'feats'; category: Feat['category']; baseIds?: string[] }
   | { kind: 'options' | 'languages' | 'ability-adjustments' };
 
 export interface ChoiceGrant extends Entity {
@@ -497,8 +497,10 @@ export interface ChoiceGrant extends Entity {
   ignorePrerequisites?: boolean;
   /** Race feature id; the grant belongs to that trait and disappears when the trait is replaced. */
   trait?: string;
-  /** Option id; the grant exists only while that option is an effective pick. */
-  requiresOption?: string;
+  /** Option ids; the grant exists only while any listed option is an effective pick. */
+  requiresOption?: string[];
+  /** Names the requirement in messages when requiresOption is unmet. */
+  requiresLabel?: string;
 }
 
 
@@ -537,6 +539,8 @@ export interface ChoiceOption extends Entity {
   replaces?: string[];
   /** Option whose features this choice also activates. */
   featuresOf?: string;
+  /** Alternate racial trait options that must be effective before this option applies. */
+  requiresTrait?: { ids: string[]; label: string };
   /** Choice that this subdomain replaces in the same domain grant. */
   subdomainOf?: string;
   subdomain?: SubdomainChoice;

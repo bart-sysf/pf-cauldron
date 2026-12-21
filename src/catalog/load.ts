@@ -94,8 +94,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     recordManifest(kind, entry.id);
     if (!sourceById.has(entry.id)) sourceById.set(entry.id, source);
   }
-  function addGrant(grant: ChoiceGrant, location: string) {
-    if (grant.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
+  function addGrant(input: Omit<ChoiceGrant, 'requiresOption'> & { requiresOption?: string | string[] }, location: string) {
+    if (input.id.startsWith('hb-')) fail(location, 'IDs starting with hb- are reserved for homebrew');
+    const { requiresOption, ...rest } = input;
+    const grant: ChoiceGrant = { ...rest };
+    if (requiresOption !== undefined) {
+      grant.requiresOption = typeof requiresOption === 'string' ? [requiresOption] : requiresOption;
+    }
     recordManifest('choice-grants', grant.id);
     register(grantLocations, grant.id, location, 'slot ID');
     catalog.choiceGrants.push(grant);
@@ -1010,7 +1015,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (!groupLocations.has(grant.groupId)) fail(location, `unknown group ${grant.groupId}`);
     if (grant.owner) checkOwner(`${location}.owner`, grant.owner);
     checkTrait(`${location}.trait`, grant.trait, grant.owner?.kind === 'race' ? grant.owner.id : undefined);
-    if (grant.requiresOption) references(`${location}.requiresOption`, [grant.requiresOption], optionIds);
+    if (grant.requiresOption) references(`${location}.requiresOption`, grant.requiresOption, optionIds);
     grant.prerequisites?.forEach((predicate, index) => checkOwner(`${location}.prerequisites.${index}`, predicate));
     if (grant.trigger?.kind === 'class-level') {
       const trigger = grant.trigger;
@@ -1025,8 +1030,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       fail(location, 'language pools require an Intelligence or skill-ranks allowance; other pools require a fixed count');
     }
     if (grant.allowance.kind === 'skill-ranks') references(`${location}.allowance.skill`, [grant.allowance.skill], skills);
-    if (grant.pool.kind === 'ability-adjustments' && (grant.allowance.kind !== 'fixed' || grant.allowance.count !== 1)) {
-      fail(location, 'an ability adjustment takes one pick');
+    if (grant.pool.kind === 'ability-adjustments' && (grant.allowance.kind !== 'fixed' || ![1, 2].includes(grant.allowance.count))) {
+      fail(location, 'an ability adjustment grant takes one or two picks');
+    }
+    if (grant.pool.kind === 'feats' && grant.pool.baseIds) {
+      for (const baseId of grant.pool.baseIds) {
+        if (!catalog.feats.some((feat) => feat.parameter?.baseId === baseId)) fail(location, `unknown feat family ${baseId}`);
+      }
     }
   }
 
@@ -1039,8 +1049,18 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     if (!targets.length) fail(`${location}.grantId`, `unknown choice grant ${option.grantId ?? 'for ' + option.groupId}`);
     if (option.featuresOf) {
       references(`${location}.featuresOf`, [option.featuresOf], optionIds);
-      if (!targets.some(({ id, owner }) => id === option.grantId && owner?.kind === 'class')) {
-        fail(location, 'featuresOf needs a class-owned grant');
+      if (!targets.some(({ id, owner }) => id === option.grantId && (owner?.kind === 'class' || owner?.kind === 'race'))) {
+        fail(location, 'featuresOf needs a class- or race-owned grant');
+      }
+    }
+    if (option.requiresTrait) {
+      references(`${location}.requiresTrait.ids`, option.requiresTrait.ids, optionIds);
+      if (option.groupId !== 'alternate-racial-traits') fail(`${location}.requiresTrait`, 'requiresTrait belongs on alternate racial trait options');
+      for (const id of option.requiresTrait.ids) {
+        const target = catalog.choiceOptions.find((candidate) => candidate.id === id);
+        if (!target || target.groupId !== option.groupId || target.grantId !== option.grantId) {
+          fail(`${location}.requiresTrait`, 'requiresTrait needs options of the same alternate trait grant');
+        }
       }
     }
     if (option.subdomainOf) {

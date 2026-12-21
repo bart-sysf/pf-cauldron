@@ -2,7 +2,7 @@
 
 Reconciliation of the alternate racial traits in the Advanced Race Guide for the 34 races beyond elf, catfolk and merfolk. Source: the Advanced Race Guide section for each race, linked in the first column. Every printed entry has one disposition: **added** (a new `arg-` option), **reprinted** (an existing Advanced Player's Guide option that the ARG also prints, kept under its APG IDs) or **deferred** (no selectable record until the listed capability exists). Elf, catfolk and merfolk are in [PROVENANCE.md](PROVENANCE.md).
 
-Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.
+Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 
 | Race | Entries | Added | Reprinted | Deferred |
 | --- | ---: | ---: | ---: | ---: |
@@ -11,7 +11,7 @@ Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.
 | half-elf | 9 | 3 | 6 | 0 |
 | half-orc | 14 | 5 | 9 | 0 |
 | halfling | 13 | 5 | 8 | 0 |
-| human | 15 | 6 | 4 | 5 |
+| human | 15 | 10 | 4 | 1 |
 | aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
 | drow | 6 | 5 | 0 | 1 |
@@ -108,10 +108,10 @@ Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.
 | halfling | [Underfoot](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-halfling-luck | reprinted | apg-halfling-underfoot, halfling-underfoot | — | — |
 | halfling | [Wanderlust](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-fearless, halfling-halfling-luck | reprinted | apg-halfling-wanderlust, halfling-wanderlust | — | — |
 | halfling | [Warslinger](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-sure-footed | reprinted | apg-halfling-warslinger, halfling-warslinger | — | — |
-| human | [Adoptive Parentage](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs editable starting language pools or Linguistics language budgets. |
-| human | [Dual Talent](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-bonus-feat, human-skilled, standard human ability choice | deferred | — | — | Needs a grant of two chosen ability increases that suppresses the standard human ability choice, Bonus Feat and Skilled. |
+| human | [Adoptive Parentage](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-bonus-feat | added | arg-human-adoptive-parentage | The adopted race's weapons count as martial weapons; apply it yourself. | — |
+| human | [Dual Talent](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-ability-score, human-bonus-feat, human-skilled | added | arg-human-dual-talent | — | — |
 | human | [Eye for Talent](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-bonus-feat | reprinted | apg-human-eye-for-talent, human-eye-for-talent | — | — |
-| human | [Focused Study](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs level 1, 8 and 16 feat grants conditional on a race option. |
+| human | [Focused Study](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-bonus-feat | added | arg-human-focused-study | — | — |
 | human | [Heart of the Fields](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | reprinted | apg-human-heart-of-the-fields, human-heart-of-the-fields | — | — |
 | human | [Heart of the Mountains](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | added | arg-human-heart-of-the-mountains | High-altitude acclimation. | — |
 | human | [Heart of the Sea](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | added | arg-human-heart-of-the-sea | Double breath-holding time and +4 concentration when casting underwater. | — |
@@ -121,7 +121,7 @@ Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.
 | human | [Heart of the Sun](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | added | arg-human-heart-of-the-sun | Hot climate is one category less severe. | — |
 | human | [Heart of the Wilderness](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | reprinted | apg-human-heart-of-the-wilderness, human-heart-of-the-wilderness | — | — |
 | human | [Heroic](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs the optional hero point subsystem and the Blood of Heroes interaction. |
-| human | [Mixed Heritage](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a second Heart trait that can coexist with the first. |
+| human | [Mixed Heritage](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-bonus-feat | added | arg-human-mixed-heritage | — | — |
 | human | [Silver Tongued](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/humans.html#alternate-racial-traits) | human-skilled | added | arg-human-silver-tongued | Attitude shifts of up to three steps. | — |
 | aasimar | [Celestial Crusader](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | aasimar-celestial-resistance, aasimar-skilled | added | arg-aasimar-celestial-crusader | Make those checks untrained. | — |
 | aasimar | [Deathless Spirit](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | aasimar-celestial-resistance | added | arg-aasimar-deathless-spirit | Negative levels do not reduce HP. | — |

@@ -48,7 +48,7 @@ entries:
     name: Human alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: human }
-    allowance: { kind: fixed, count: 2 }
+    allowance: { kind: fixed, count: 3 }
     pool: { kind: options }
     required: false
   - id: apg-gnome-academician

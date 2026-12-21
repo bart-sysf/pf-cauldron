@@ -298,6 +298,11 @@ entries:
     effects:
       - { kind: proficiency, id: sling }
   # Human
+  - id: human-ability-score
+    name: "+2 to one ability score"
+    source: { kind: race, raceId: human }
+    summary: "+2 to one ability score of your choice."
+    effects: []
   - id: human-bonus-feat
     name: Bonus feat
     source: { kind: race, raceId: human }

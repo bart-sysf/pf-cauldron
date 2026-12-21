@@ -52,13 +52,13 @@ describe('source ledger', () => {
 
   it('reconciles the 206 reviewed entries (Plagueborn is not part of it: APG-only)', () => {
     expect(rows.length).toBe(206);
-    expect(byDisposition('added')).toHaveLength(142);
+    expect(byDisposition('added')).toHaveLength(146);
     expect(byDisposition('reprinted')).toHaveLength(42);
-    expect(byDisposition('deferred')).toHaveLength(22);
+    expect(byDisposition('deferred')).toHaveLength(18);
     const perRace: Record<string, number> = {};
     for (const row of rows) perRace[row.race] = (perRace[row.race] ?? 0) + 1;
     expect(perRace).toEqual(inventoryCounts);
-    expect(text).toContain('Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.');
+    expect(text).toContain('Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.');
   });
 
   it('matches each disposition to the catalog', () => {
@@ -112,7 +112,7 @@ describe('delivery tables', () => {
       const found = coreCatalog.choiceOptions.find(({ id }) => id === child.id)!;
       expect(found.grantId).toBe(child.grantId);
       expect(found.effects).toEqual(child.effects);
-      expect(coreCatalog.choiceGrants.find(({ id }) => id === child.grantId)).toMatchObject({ requiresOption: fx.id, required: true });
+      expect(coreCatalog.choiceGrants.find(({ id }) => id === child.grantId)).toMatchObject({ requiresOption: [fx.id], required: true });
       if (child.featureEffects) expect(coreCatalog.features.find(({ id }) => id === child.id)!.effects).toEqual(child.featureEffects);
     }
   });

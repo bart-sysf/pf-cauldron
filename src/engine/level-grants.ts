@@ -56,8 +56,9 @@ const featOption = (catalog: Catalog, id: string, ignorePrerequisites = false) =
 /** Grants that give an animal companion; `companion.ts` sums their classes' levels into one companion. */
 export const animalCompanionGrants = ['druid-companion', 'ranger-companion', 'cleric-companion', 'inquisitor-companion', 'druid-domain-companion'];
 
-export function featPool(catalog: Catalog, category: 'general' | 'combat') {
-  return catalog.feats.filter((feat) => category === 'general' || feat.category === 'combat')
+export function featPool(catalog: Catalog, category: 'general' | 'combat', baseIds?: string[]) {
+  return catalog.feats.filter((feat) => (category === 'general' || feat.category === 'combat')
+    && (!baseIds || (feat.parameter?.baseId !== undefined && baseIds.includes(feat.parameter.baseId))))
     .map((feat) => featToOption(catalog, feat));
 }
 
@@ -87,7 +88,7 @@ function classRestriction(catalog: Catalog, choices: CharacterChoices, optionId:
 export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOption[] {
   if (grant.id === 'gunslinger-bonus') return catalog.feats.filter(({ category, grit }) => category === 'combat' || grit)
     .map((feat) => featToOption(catalog, feat));
-  if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category);
+  if (grant.pool.kind === 'feats') return featPool(catalog, grant.pool.category, grant.pool.baseIds);
   return catalog.choiceOptions.filter((option) => option.groupId === grant.groupId && (!option.grantId || option.grantId === grant.id))
     .filter(({ id }) => grant.id !== 'gunslinger-training' || catalog.items.some((item) => item.id === id.slice('gunslinger-training-'.length)
       && item.type === 'weapon' && item.firearm))
@@ -125,7 +126,7 @@ export function configuredOptions(catalog: Catalog, grant: ChoiceGrant): LevelOp
 }
 
 export function levelGrants(catalog: Catalog, characterClass: CharacterClass, classLevel: number, totalLevel: number,
-  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), priorFeatures?: ReadonlySet<string>): LevelGrant[] {
+  extra: ReadonlyMap<string, ExtraAllowance> = new Map(), priorFeatures?: ReadonlySet<string>, raceId?: string): LevelGrant[] {
   const core = catalog.manifest.book ?? catalog.manifest.name;
   // Animal companion levels from several classes add up into one companion, so the first companion grant wins.
   const companionPicked = (grantId: string) => priorFeatures !== undefined && catalog.choiceOptions.some((option) =>
@@ -140,6 +141,8 @@ export function levelGrants(catalog: Catalog, characterClass: CharacterClass, cl
       .some((id) => priorFeatures?.has(id))) return [];
     const trigger = grant.trigger;
     if (!trigger || (grant.owner?.kind === 'class' && grant.owner.id !== characterClass.id)) return [];
+    if (grant.owner?.kind === 'race' && grant.owner.id !== raceId) return [];
+    if (grant.requiresOption && !grant.requiresOption.some((id) => priorFeatures?.has(id))) return [];
     const subject = trigger.kind === 'class-level' ? characterClass.id : 'character';
     const level = trigger.kind === 'class-level' ? classLevel : totalLevel;
     if (!trigger.levels.includes(level) || (trigger.kind === 'class-level' && trigger.classId !== characterClass.id)) return [];
@@ -354,8 +357,14 @@ export function evaluateGrants(catalog: Catalog, choices: CharacterChoices, gran
     const grantId = id.split(':')[0];
     const reason = archetypeRemovalMessage(catalog, id);
     if (!reason) {
+      const original = catalog.choiceGrants.find((grant) => grant.id === grantId);
+      const unmet = original?.requiresOption?.some((optionId) => context.features.has(optionId)) === false;
+      const requiresReason = unmet && original?.requiresOption
+        ? `Requires ${original.requiresLabel ?? original.requiresOption
+          .map((optionId) => catalog.choiceOptions.find((option) => option.id === optionId)?.name ?? optionId).join(' or ')}. Clear this choice.`
+        : undefined;
       issues.push({ field, message: turnedOffMessage(catalog, ['choice-grants'], grantId)
-        ?? 'This grant is unavailable. Enable its source or clear the selection.' });
+        ?? requiresReason ?? 'This grant is unavailable. Enable its source or clear the selection.' });
       continue;
     }
     const original = unfilteredCatalog(catalog).choiceGrants.find((grant) => grant.id === grantId);

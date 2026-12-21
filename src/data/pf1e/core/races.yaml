@@ -9,7 +9,7 @@ entries:
     effects:
       - { kind: extra-feat, id: human-bonus, category: general, count: 1, trait: human-bonus-feat }
       - { kind: skill-ranks, value: 1, perLevel: true, trait: human-skilled }
-    features: [Bonus feat, Skilled]
+    features: ["+2 to one ability score", Bonus feat, Skilled]
     languages: [common]
     openBonusLanguages: true
     bonusLanguages: []

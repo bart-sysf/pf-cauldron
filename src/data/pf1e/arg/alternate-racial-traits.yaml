@@ -338,6 +338,39 @@ entries:
     note: "+2 racial Diplomacy and Bluff. Attitude shifts can reach up to three steps; apply that yourself."
     prerequisites: [{ kind: race, id: human }]
     effects: []
+  - id: arg-human-dual-talent
+    name: "Dual Talent"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-ability-score, human-bonus-feat, human-skilled]
+    note: "+2 to two ability scores of your choice, instead of the chosen +2, the bonus feat and Skilled."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-focused-study
+    name: "Focused Study"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-bonus-feat]
+    note: "Gain Skill Focus in a chosen skill at 1st, 8th and 16th level."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-mixed-heritage
+    name: "Mixed Heritage"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-bonus-feat]
+    requiresTrait: { ids: [apg-human-heart-of-the-fields, apg-human-heart-of-the-streets, apg-human-heart-of-the-wilderness, arg-human-heart-of-the-mountains, arg-human-heart-of-the-sea, arg-human-heart-of-the-slums, arg-human-heart-of-the-snows, arg-human-heart-of-the-sun], label: "a Heart of the … trait" }
+    note: "Choose a second Heart of the … trait while a Heart trait is effective."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
+  - id: arg-human-adoptive-parentage
+    name: "Adoptive Parentage"
+    groupId: alternate-racial-traits
+    grantId: apg-human-alternate-traits
+    replaces: [human-bonus-feat]
+    note: "Gain an adoptive race's languages and weapon familiarity, or a Skill Focus or Weapon Focus bonus feat if it has none."
+    prerequisites: [{ kind: race, id: human }]
+    effects: []
   - id: arg-aasimar-celestial-crusader
     name: "Celestial Crusader"
     groupId: alternate-racial-traits

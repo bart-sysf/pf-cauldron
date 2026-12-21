@@ -5,7 +5,7 @@
   "half-elf": 4,
   "half-orc": 4,
   "halfling": 5,
-  "human": 2,
+  "human": 3,
   "aasimar": 4,
   "dhampir": 3,
   "drow": 5,
@@ -5371,6 +5371,645 @@
    ],
    "features": [],
    "children": []
+  },
+  {
+   "id": "arg-human-dual-talent",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-ability-score",
+    "human-bonus-feat",
+    "human-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-human-dual-talent-str",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "str",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-dual-talent-dex",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "dex",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-dual-talent-con",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "con",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-dual-talent-int",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "int",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-dual-talent-wis",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "wis",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-dual-talent-cha",
+     "grantId": "arg-human-dual-talent-abilities",
+     "effects": [
+      {
+       "kind": "ability-adjustment",
+       "ability": "cha",
+       "value": 2
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-human-focused-study",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-bonus-feat"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-human-mixed-heritage",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-bonus-feat"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-fields",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-streets",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-wilderness",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-mountains",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-sea",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-slums",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-snows",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-mixed-heritage-heart-of-the-sun",
+     "grantId": "arg-human-mixed-heritage-heart",
+     "effects": [],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-human-adoptive-parentage",
+   "race": "human",
+   "grantId": "apg-human-alternate-traits",
+   "replaces": [
+    "human-bonus-feat"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-human-adoptive-parentage-dwarf",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "dwarven"
+      },
+      {
+       "kind": "proficiency",
+       "id": "battleaxe"
+      },
+      {
+       "kind": "proficiency",
+       "id": "heavy-pick"
+      },
+      {
+       "kind": "proficiency",
+       "id": "warhammer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-elf",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "elven"
+      },
+      {
+       "kind": "proficiency",
+       "id": "longbow"
+      },
+      {
+       "kind": "proficiency",
+       "id": "composite-longbow"
+      },
+      {
+       "kind": "proficiency",
+       "id": "longsword"
+      },
+      {
+       "kind": "proficiency",
+       "id": "rapier"
+      },
+      {
+       "kind": "proficiency",
+       "id": "shortbow"
+      },
+      {
+       "kind": "proficiency",
+       "id": "composite-shortbow"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-gnome",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "gnome"
+      },
+      {
+       "kind": "language",
+       "id": "sylvan"
+      },
+      {
+       "kind": "proficiency",
+       "id": "gnome-hooked-hammer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-halfling",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "halfling"
+      },
+      {
+       "kind": "proficiency",
+       "id": "sling"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-drow",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "elven"
+      },
+      {
+       "kind": "language",
+       "id": "undercommon"
+      },
+      {
+       "kind": "proficiency",
+       "id": "hand-crossbow"
+      },
+      {
+       "kind": "proficiency",
+       "id": "rapier"
+      },
+      {
+       "kind": "proficiency",
+       "id": "short-sword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-orc",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "orc"
+      },
+      {
+       "kind": "proficiency",
+       "id": "greataxe"
+      },
+      {
+       "kind": "proficiency",
+       "id": "falchion"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-grippli",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "grippli"
+      },
+      {
+       "kind": "proficiency",
+       "id": "net"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-vishkanya",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "vishkanya"
+      },
+      {
+       "kind": "proficiency",
+       "id": "blowgun"
+      },
+      {
+       "kind": "proficiency",
+       "id": "kukri"
+      },
+      {
+       "kind": "proficiency",
+       "id": "shuriken"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-catfolk",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "catfolk"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-dhampir",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-goblin",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "goblin"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-hobgoblin",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "goblin"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-kobold",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "draconic"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-ratfolk",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-tengu",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "tengu"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-changeling",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-duergar",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "dwarven"
+      },
+      {
+       "kind": "language",
+       "id": "undercommon"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-gillman",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "aboleth"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-kitsune",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "sylvan"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-merfolk",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "aquan"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-nagaji",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "draconic"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-samsaran",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "samsaran"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-strix",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "strix"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-svirfneblin",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "gnome"
+      },
+      {
+       "kind": "language",
+       "id": "undercommon"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-vanara",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "vanaran"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-human-adoptive-parentage-wayang",
+     "grantId": "arg-human-adoptive-parentage-race",
+     "effects": [
+      {
+       "kind": "language",
+       "id": "common"
+      },
+      {
+       "kind": "language",
+       "id": "wayang"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
   }
  ]
 }
