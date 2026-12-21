@@ -50,24 +50,24 @@ hold the elf, catfolk and merfolk alternate racial traits, collected on
 [elf](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/elves.html#alternate-racial-traits),
 [catfolk](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/catfolk.html#alternate-racial-traits) and
 [merfolk](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/merfolk.html#alternate-racial-traits).
-There are 13 new options: elf Arcane Focus, Darkvision, Elemental Resistance
+There are 15 new options: elf Arcane Focus, Darkvision, Elemental Resistance
 (with its element choice), Envoy, Fleet-Footed and Urbanite; catfolk Cat's
-Claws, Clever Cat, Climber, Nimble Faller and Scent; merfolk Darkvision and
-Seasinger. The seven elf options the Advanced Player's Guide also prints (Desert
+Claws, Clever Cat, Climber, Curiosity, Nimble Faller and Scent; merfolk
+Darkvision, Seasinger and Strongtail. The seven elf options the Advanced Player's Guide also prints (Desert
 Runner, Dreamspeaker, Eternal Grudge, Lightbringer, Silent Hunter, Spirit of the
 Waters and Woodcraft) are reprints that stay owned by the APG.
 Light sensitivity, the Arcane Focus concentration bonus, the Nimble Faller
 landing rule and the Seasinger spell DC bonus appear as text for the player.
 
-Deferred: catfolk Curiosity (its skill bonus depends on the class skills of
-the selected class) and merfolk Strongtail (it changes both base land speed
-and the swim profile).
+Curiosity and Strongtail are delivered: Curiosity uses the `ifClassSkill` field
+on `class-skill` for its conditional +2 racial, and Strongtail uses the
+`base-speed` effect for its land speed.
 
 The other 34 races' alternate racial traits were collected the same way and are
 reconciled entry by entry in [ALTERNATE-TRAITS.md](ALTERNATE-TRAITS.md). Of its
-206 printed entries, 135 are new options (`arg-<race>-<trait>`), 42 are
+206 printed entries, 142 are new options (`arg-<race>-<trait>`), 42 are
 Advanced Player's Guide options the ARG also prints (they keep their APG IDs and
-stay available while either book is on), and 29 are deferred with the capability
+stay available while either book is on), and 22 are deferred with the capability
 each needs. The Core races use the APG `apg-<race>-alternate-traits` slots and
 the other races use `arg-<race>-alternate-traits`. Races without a deliverable
 option (changeling, samsaran, suli) have no picker. Options that need a fixed
@@ -80,21 +80,21 @@ Coverage by race (entries, added, reprinted, deferred):
 
 | Race | Entries | Added | Reprinted | Deferred |
 | --- | ---: | ---: | ---: | ---: |
-| dwarf | 17 | 7 | 8 | 2 |
+| dwarf | 17 | 8 | 8 | 1 |
 | gnome | 12 | 5 | 7 | 0 |
 | half-elf | 9 | 3 | 6 | 0 |
 | half-orc | 14 | 5 | 9 | 0 |
-| halfling | 13 | 3 | 8 | 2 |
+| halfling | 13 | 5 | 8 | 0 |
 | human | 15 | 6 | 4 | 5 |
-| aasimar | 9 | 7 | 0 | 2 |
+| aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
 | drow | 6 | 5 | 0 | 1 |
 | fetchling | 5 | 3 | 0 | 2 |
-| goblin | 7 | 5 | 0 | 2 |
-| hobgoblin | 9 | 8 | 0 | 1 |
+| goblin | 7 | 6 | 0 | 1 |
+| hobgoblin | 9 | 9 | 0 | 0 |
 | ifrit | 8 | 8 | 0 | 0 |
 | kobold | 4 | 4 | 0 | 0 |
-| orc | 4 | 3 | 0 | 1 |
+| orc | 4 | 4 | 0 | 0 |
 | oread | 8 | 7 | 0 | 1 |
 | ratfolk | 4 | 4 | 0 | 0 |
 | sylph | 8 | 8 | 0 | 0 |

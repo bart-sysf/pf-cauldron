@@ -89,7 +89,7 @@ entries:
     effects:
       - { kind: ability-adjustment, ability: dex, value: 2 }
       - { kind: ability-adjustment, ability: con, value: 2 }
-    features: ["Darkvision", "Sneaky"]
+    features: ["Darkvision", "Normal speed", "Sneaky"]
     languages: [common, goblin]
     bonusLanguages: [draconic, dwarven, infernal, giant, orc]
   - id: ifrit

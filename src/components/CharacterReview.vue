@@ -245,7 +245,7 @@ function choiceEntries(group: Group) {
             </div>
           </details>
         </template>
-        <p v-if="section.id === 'languages'" class="section-note">{{ result.languages.automatic.length + result.languages.validChoices.length }} effective languages · {{ result.languages.bonusChoices.length }} / {{ result.languages.budget ?? '—' }} bonus languages selected<template v-if="result.languages.linguisticsRanks > 0 || result.languages.linguisticsChoices.length > 0"> · {{ result.languages.linguisticsChoices.length }} / {{ result.languages.linguisticsRanks }} Linguistics languages</template></p>
+        <p v-if="section.id === 'languages'" class="section-note">{{ result.languages.automatic.length + result.languages.validChoices.length }} effective languages · {{ result.languages.bonusChoices.length }} / {{ result.languages.budget ?? '—' }} bonus languages selected<template v-if="result.languages.linguisticsRanks > 0 || result.languages.linguisticsChoices.length > 0"> · {{ result.languages.linguisticsChoices.length }} / {{ result.languages.linguisticsBudget }} Linguistics languages</template></p>
         <ul v-if="section.id === 'feats' && grantedFeats.length" class="choice-list" aria-label="Granted feats">
           <li v-for="feat in grantedFeats" :key="feat.id" class="choice-entry">
             <p class="choice-title"><strong>{{ feat.name }}</strong></p>

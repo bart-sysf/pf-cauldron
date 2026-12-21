@@ -17,7 +17,7 @@ const raceFeatures = computed(() => props.catalog.features.filter(({ id, source 
   (source.kind === 'race' && source.raceId === props.result.race?.id && !traits.value.replaced.has(id))
   || (source.kind === 'option' && source.optionIds.some((option) => traits.value.optionIds.includes(option)))));
 const traitNames = computed(() => props.result.race ? raceTraitNames(props.catalog, props.result.race, traits.value.replaced) : []);
-const raceLanguages = computed(() => props.result.race?.languages.map(humanize) ?? []);
+const raceLanguages = computed(() => props.result.languages.automatic.map(humanize));
 const alignment = computed(() => alignmentNotes[props.choices.alignment as Alignment]);
 const classFeatures = computed(() => {
   const entry = props.result.characterClass;

@@ -229,7 +229,7 @@ function statParts(input: ExplainInput, key: StatKey, extra?: ManeuverExtra): Dr
       const race = input.catalog.races.find(({ id }) => id === input.choices.raceId);
       const information = links(input).section('information');
       return [
-        kept(race?.name ?? 'Race', trace.raceSpeed!, { href: information }),
+        kept(trace.speedSource ?? race?.name ?? 'Race', trace.raceSpeed!, { href: information }),
         part('Lame', trace.racialSpeed! - trace.raceSpeed!),
         ...mods('speed'),
         part(trace.slowSource ?? 'Load', trace.slowDelta),

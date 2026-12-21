@@ -57,6 +57,11 @@ entries:
       - { kind: proficiency, id: battleaxe }
       - { kind: proficiency, id: heavy-pick }
       - { kind: proficiency, id: warhammer }
+  - id: dwarf-languages
+    name: Languages
+    source: { kind: race, raceId: dwarf }
+    summary: "Begin play speaking Common and Dwarven; bonus languages from a high Intelligence."
+    effects: []
   # Elf
   - id: elf-low-light-vision
     name: Low-light vision
@@ -256,6 +261,11 @@ entries:
       - { kind: proficiency, id: greataxe }
       - { kind: proficiency, id: falchion }
   # Halfling
+  - id: halfling-slow-speed
+    name: Slow speed
+    source: { kind: race, raceId: halfling }
+    summary: "Base speed 20 feet."
+    effects: []
   - id: halfling-fearless
     name: Fearless
     source: { kind: race, raceId: halfling }

@@ -6,7 +6,7 @@ entries:
     name: Dwarf alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: dwarf }
-    allowance: { kind: fixed, count: 7 }
+    allowance: { kind: fixed, count: 8 }
     pool: { kind: options }
     required: false
   - id: apg-elf-alternate-traits
@@ -41,7 +41,7 @@ entries:
     name: Halfling alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: halfling }
-    allowance: { kind: fixed, count: 4 }
+    allowance: { kind: fixed, count: 5 }
     pool: { kind: options }
     required: false
   - id: apg-human-alternate-traits

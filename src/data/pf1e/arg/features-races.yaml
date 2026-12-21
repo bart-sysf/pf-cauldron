@@ -261,6 +261,11 @@ entries:
     summary: "See in the dark out to 60 feet."
     effects:
       - {"kind": "defense", "defense": "sense", "label": "Darkvision", "value": 60}
+  - id: hobgoblin-normal-speed
+    name: "Normal speed"
+    source: { kind: race, raceId: hobgoblin }
+    summary: "Base speed 30 feet."
+    effects: []
   - id: hobgoblin-sneaky
     name: "Sneaky"
     source: { kind: race, raceId: hobgoblin }
@@ -451,6 +456,7 @@ entries:
     summary: "+4 on Linguistics checks, and learn two languages for each rank in Linguistics."
     effects:
       - {"kind": "skill-modifier", "skill": "linguistics", "value": 4, "bonusType": "racial"}
+      - {"kind": "language-rules", "linguisticsPerRank": 2}
   - id: tengu-swordtrained
     name: "Swordtrained"
     source: { kind: race, raceId: tengu }
@@ -2094,3 +2100,73 @@ entries:
     summary: "Once per day, your shadow disguise works like invisibility for one round per level, up to five. You stay corporeal. Apply it yourself."
     combat: { action: "Standard", effect: "Invisible for 1 round per level, up to 5" }
     effects: []
+  - id: arg-halfling-fleet-of-foot
+    name: "Fleet of Foot"
+    source: { kind: option, optionIds: [arg-halfling-fleet-of-foot], levelOf: [] }
+    summary: "Base speed 30 feet; moves at normal speed."
+    effects:
+      - { kind: base-speed, value: 30 }
+  - id: arg-halfling-polyglot
+    name: "Polyglot"
+    source: { kind: option, optionIds: [arg-halfling-polyglot], levelOf: [] }
+    summary: "+2 racial on Linguistics, Linguistics is a class skill, and one additional language pick."
+    effects:
+      - { kind: skill-modifier, skill: linguistics, value: 2, bonusType: racial }
+      - { kind: class-skill, skill: linguistics }
+  - id: arg-goblin-cave-crawler
+    name: "Cave Crawler"
+    source: { kind: option, optionIds: [arg-goblin-cave-crawler], levelOf: [] }
+    summary: "Base speed 20 feet, Climb 10 feet, +8 racial on Climb."
+    effects:
+      - { kind: base-speed, value: 20 }
+      - { kind: defense, defense: movement, label: Climb, value: 10 }
+      - { kind: skill-modifier, skill: climb, value: 8, bonusType: racial }
+  - id: arg-hobgoblin-bandy-legged
+    name: "Bandy-Legged"
+    source: { kind: option, optionIds: [arg-hobgoblin-bandy-legged], levelOf: [] }
+    summary: "Base speed 20 feet, +2 racial on Climb and Ride, +2 racial CMD against bull rush and trip while on solid ground."
+    effects:
+      - { kind: base-speed, value: 20 }
+      - { kind: skill-modifier, skill: climb, value: 2, bonusType: racial }
+      - { kind: skill-modifier, skill: ride, value: 2, bonusType: racial }
+      - { kind: stat-modifier, stat: cmd, value: 2, bonusType: racial, maneuvers: [bull-rush, trip], vs: "while on solid ground" }
+  - id: arg-merfolk-strongtail
+    name: "Strongtail"
+    source: { kind: option, optionIds: [arg-merfolk-strongtail], levelOf: [] }
+    summary: "Base speed 15 feet, Swim 30 feet, +8 racial on Swim."
+    effects:
+      - { kind: base-speed, value: 15 }
+      - { kind: defense, defense: movement, label: Swim, value: 30 }
+      - { kind: skill-modifier, skill: swim, value: 8, bonusType: racial }
+  - id: arg-catfolk-curiosity
+    name: "Curiosity"
+    source: { kind: option, optionIds: [arg-catfolk-curiosity], levelOf: [] }
+    summary: "Knowledge (history) and Knowledge (local) are class skills; +4 on Diplomacy to gather information; +2 racial on those Knowledge skills if a class already has them."
+    effects:
+      - { kind: skill-modifier, skill: diplomacy, value: 4, vs: "to gather information" }
+      - { kind: class-skill, skill: knowledge-history, ifClassSkill: { value: 2, bonusType: racial } }
+      - { kind: class-skill, skill: knowledge-local, ifClassSkill: { value: 2, bonusType: racial } }
+  - id: arg-dwarf-xenophobic
+    name: "Xenophobic"
+    source: { kind: option, optionIds: [arg-dwarf-xenophobic], levelOf: [] }
+    summary: "Speaks only Dwarven, no bonus languages from Intelligence, 1 language per 2 Linguistics ranks; +1 on saves against mind-affecting effects other than fear."
+    effects:
+      - { kind: language-rules, automatic: [dwarven], intelligenceBonus: false, linguisticsPerRank: 0.5 }
+      - { kind: stat-modifier, stat: saves, value: 1, vs: "mind-affecting effects other than fear" }
+  - id: arg-aasimar-truespeaker
+    name: "Truespeaker"
+    source: { kind: option, optionIds: [arg-aasimar-truespeaker], levelOf: [] }
+    summary: "+2 on Linguistics and Sense Motive; 2 languages per Linguistics rank."
+    effects:
+      - { kind: language-rules, linguisticsPerRank: 2 }
+      - { kind: skill-modifier, skill: linguistics, value: 2 }
+      - { kind: skill-modifier, skill: sense-motive, value: 2 }
+  - id: arg-orc-feral
+    name: "Feral"
+    source: { kind: option, optionIds: [arg-orc-feral], levelOf: [] }
+    summary: "No automatic languages; Survival is a class skill; +1 racial on melee attack and damage while at negative hit points. A feral orc without bonus languages communicates only by grunts and gestures."
+    effects:
+      - { kind: language-rules, automatic: [] }
+      - { kind: class-skill, skill: survival }
+      - { kind: stat-modifier, stat: melee, value: 1, bonusType: racial, vs: "while at negative hit points" }
+      - { kind: stat-modifier, stat: melee-damage, value: 1, bonusType: racial, vs: "while at negative hit points" }

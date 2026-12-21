@@ -80,6 +80,45 @@ export interface CharacterIssue {
 
 type Picks = Record<string, string[]>;
 type FinalScores = Record<AbilityId, { score: number | null; modifier: number | null }>;
+
+export interface LanguageRules {
+  automatic: string[] | undefined;
+  intelligenceBonus: boolean;
+  perRank: number;
+  source?: string;
+}
+
+/** Collects the language-rules effects from the race's own features and its effective alternate trait options. */
+function languageRulesFor(catalog: Catalog, race: Race | undefined, traits: AlternateTraits | undefined): LanguageRules {
+  const result: LanguageRules = { automatic: undefined, intelligenceBonus: true, perRank: 1 };
+  if (!race) return result;
+  const features = catalog.features;
+  const optionName = (id: string) => catalog.choiceOptions.find((o) => o.id === id)?.name ?? id;
+  // Race features first, then options in optionIds order. The last automatic and linguisticsPerRank win.
+  for (const feature of features) {
+    if (feature.source.kind !== 'race' || feature.source.raceId !== race.id) continue;
+    if (traits?.replaced.has(feature.id)) continue;
+    for (const effect of feature.effects) {
+      if (effect.kind !== 'language-rules') continue;
+      if (effect.automatic !== undefined) result.automatic = effect.automatic;
+      if (effect.intelligenceBonus === false) { result.intelligenceBonus = false; result.source = feature.name; }
+      if (effect.linguisticsPerRank !== undefined) result.perRank = effect.linguisticsPerRank;
+    }
+  }
+  for (const optionId of traits?.optionIds ?? []) {
+    for (const feature of features) {
+      if (feature.source.kind !== 'option' || !feature.source.optionIds.includes(optionId)) continue;
+      for (const effect of feature.effects) {
+        if (effect.kind !== 'language-rules') continue;
+        if (effect.automatic !== undefined) result.automatic = effect.automatic;
+        if (effect.intelligenceBonus === false) { result.intelligenceBonus = false; result.source = optionName(optionId); }
+        if (effect.linguisticsPerRank !== undefined) result.perRank = effect.linguisticsPerRank;
+      }
+    }
+  }
+  return result;
+}
+
 type Identity = {
   race?: Race; characterClass?: CharacterClass; favoredAtStart?: boolean; traits?: AlternateTraits; activeStates?: readonly string[];
   /** Languages the race's own picked options grant, such as the tiefling's Abyssal or Infernal. */
@@ -88,6 +127,10 @@ type Identity = {
   skillRanks?: Readonly<Record<string, number>>;
   /** Language id to the grant id of the first language slot that picked it. */
   languagePicks?: ReadonlyMap<string, string>;
+  /** Merged language-rules from the race's features and effective alternate trait options. */
+  languageRules?: LanguageRules;
+  /** The race's automatic languages after language-rules overrides, plus raceLanguages. */
+  automaticLanguages?: ReadonlySet<string>;
 };
 type Context = Identity & { scores?: FinalScores; rules?: RuleContext };
 type Option = Omit<EvaluatedChoiceOption, 'reason'> & {
@@ -191,7 +234,31 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
       return `Use ${abilityNames[effect.ability]} instead of ${from} for ${name}${condition}${effect.mode === 'best' ? ' when it is higher' : ''}`;
     }
     case 'ability-bonus': return `${amountText(effect.value)} ${abilityNames[effect.ability]}`;
-    case 'class-skill': return `${skillName ?? effect.skill} is a class skill`;
+    case 'class-skill': {
+      if (effect.ifClassSkill) {
+        const name = skillName ?? effect.skill;
+        return `${name} is a class skill; +${effect.ifClassSkill.value} ${effect.ifClassSkill.bonusType} if a class already has it`;
+      }
+      return `${skillName ?? effect.skill} is a class skill`;
+    }
+    case 'base-speed': return `Base speed ${effect.value} ft.`;
+    case 'language-rules': {
+      const parts: string[] = [];
+      if (effect.automatic !== undefined) {
+        if (effect.automatic.length === 0) parts.push('No automatic languages');
+        else {
+          const names = effect.automatic.map((id) => catalog?.languages.find((l) => l.id === id)?.name ?? id);
+          parts.push(`Speaks only ${names.join(', ')}`);
+        }
+      }
+      if (effect.intelligenceBonus === false) parts.push('No bonus languages from Intelligence');
+      if (effect.linguisticsPerRank !== undefined) {
+        parts.push(effect.linguisticsPerRank === 0.5
+          ? '1 language per 2 Linguistics ranks'
+          : `${effect.linguisticsPerRank} languages per Linguistics rank`);
+      }
+      return parts.join('; ');
+    }
     case 'untrained-skill': return `${skillName ?? effect.skill} can be used untrained`;
     case 'skill-substitute': return `Can use this skill in place of other skills`;
     case 'defense': return effect.label;
@@ -314,13 +381,17 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
     const added = extra.get(grant.id);
     let allowance = grant.allowance.kind === 'fixed' ? grant.allowance.count : 0;
     if (grant.allowance.kind === 'skill-ranks') {
-      allowance = context.skillRanks?.[grant.allowance.skill] ?? 0;
+      const perRank = grant.allowance.skill === 'linguistics' ? (context.languageRules?.perRank ?? 1) : 1;
+      allowance = Math.floor((context.skillRanks?.[grant.allowance.skill] ?? 0) * perRank);
       const own = getPicks(picks, grant.id);
       if (!allowance && !own.length) return [];
       if (!allowance) reason ??= `Clear ${own.length} to bring this choice within its allowance.`;
-    } else if (grant.pool.kind === 'languages') {
+    } else if (grant.pool.kind === 'languages' && grant.allowance.kind === 'intelligence') {
       const intelligence = context.scores?.int.modifier;
       if (!context.race) reason ??= 'Choose a race to see its bonus languages.';
+      else if (context.languageRules && !context.languageRules.intelligenceBonus) {
+        reason ??= `${context.languageRules.source}: no bonus languages from a high Intelligence.`;
+      }
       else if (intelligence == null) reason ??= 'Enter Intelligence to determine your bonus languages.';
       else if (intelligence <= 0) reason ??= 'A positive final Intelligence modifier grants bonus languages.';
       else allowance = intelligence;
@@ -383,13 +454,17 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   }
   if (pool.kind === 'languages') {
     return catalog.languages.map((language) => {
-      const automatic = context.race?.languages.includes(language.id) || context.raceLanguages?.has(language.id);
+      const automatic = context.automaticLanguages?.has(language.id) ?? false;
       const ranked = grant.allowance.kind === 'skill-ranks';
-      const allowed = !language.secret && (ranked || context.race?.openBonusLanguages || context.race?.bonusLanguages.includes(language.id));
+      const fixed = grant.allowance.kind === 'fixed';
+      const allowed = !language.secret && (ranked || fixed || context.race?.openBonusLanguages || context.race?.bonusLanguages.includes(language.id));
       const other = context.languagePicks?.get(language.id);
       const taken = other && other !== grant.id
-        ? `Already chosen as a ${other === 'bonus-languages' ? 'bonus' : 'Linguistics'} language.` : undefined;
-      const unavailable = ranked ? (language.secret ? `${language.name} is a secret language.` : undefined)
+        ? other === 'bonus-languages' ? 'Already chosen as a bonus language.'
+          : other === 'linguistics-languages' ? 'Already chosen as a Linguistics language.'
+            : `Already chosen under ${catalog.choiceGrants.find((g) => g.id === other)?.name ?? other}.`
+        : undefined;
+      const unavailable = ranked || fixed ? (language.secret ? `${language.name} is a secret language.` : undefined)
         : context.race && !allowed ? `${context.race.name} does not grant this as a bonus language.` : undefined;
       return {
         ...language, source: catalog.sourceByKind.languages[language.id], effects: [], automatic,
@@ -491,7 +566,9 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
     const remaining = allowance - picks.length;
     const prompt = grant.pool.kind === 'feats' ? 'Choose a feat.'
       : grant.pool.kind === 'languages'
-        ? `Choose ${remaining} more bonus ${remaining === 1 ? 'language' : 'languages'}.`
+        ? grant.allowance.kind === 'fixed'
+          ? `Choose a ${grant.name}.`
+          : `Choose ${remaining} more bonus ${remaining === 1 ? 'language' : 'languages'}.`
         : `Choose ${remaining === 1 ? 'an option' : `${remaining} more options`} for ${name}.`;
     addIssue(field, prompt);
   }
@@ -556,7 +633,12 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
     if (grant.pool.kind !== 'languages') continue;
     for (const id of picks[grant.id] ?? []) if (!languagePicks.has(id)) languagePicks.set(id, grant.id);
   }
-  const identity: Identity = { ...base, raceLanguages: raceLanguages(catalog, picks, base.race), languagePicks };
+  const raceLangs = raceLanguages(catalog, picks, base.race);
+  const languageRules = languageRulesFor(catalog, base.race, base.traits);
+  const automaticLanguages = new Set([...(languageRules.automatic ?? base.race?.languages ?? []), ...raceLangs]);
+  const identity: Identity = {
+    ...base, raceLanguages: raceLangs, languagePicks, languageRules, automaticLanguages,
+  };
   const evaluate = (definition: SlotDefinition, context: Context, featSlots: SlotDefinition[] = []) =>
     evaluateSlot(catalog, definition, context, featSlots);
   const adjustments = slotDefinitions(catalog, picks, identity)
@@ -622,7 +704,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
           .filter(([id, entries]) => entries.length && !knownSlots.has(id))
           .map(([id, entries]) => unavailableSlot(catalog, id, entries)),
       ];
-      const automatic = grantedChoices(catalog, identity.race, identity.raceLanguages);
+      const automatic = grantedChoices(catalog, identity.race, identity.automaticLanguages ?? new Set());
       const choiceGroups: EvaluatedChoiceGroup[] = catalog.choiceGroups.map((group) => {
         const groupSlots = slots.filter(({ groupId }) => groupId === group.id).map(({ slot }) => slot);
         const used = groupSlots.reduce((sum, slot) => sum + slot.used, 0);
@@ -635,32 +717,38 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
         };
       });
       const languageSlots = definitions.filter(({ grant }) => grant.pool.kind === 'languages');
-      const effectiveFrom = (kind: 'intelligence' | 'skill-ranks') => {
+      const effectiveFrom = (kind: 'intelligence' | 'skill-ranks' | 'fixed') => {
         const ids = new Set(languageSlots.filter(({ grant }) => grant.allowance.kind === kind).map(({ id }) => id));
         return slots.filter(({ slot }) => ids.has(slot.id))
           .flatMap(({ slot }) => slot.selected.filter(({ effective }) => effective).map(({ id }) => id));
       };
       const bonusChoices = effectiveFrom('intelligence');
       const linguisticsChoices = effectiveFrom('skill-ranks');
+      const fixedChoices = effectiveFrom('fixed');
+      const linguisticsBudget = languageSlots
+        .filter(({ grant }) => grant.allowance.kind === 'skill-ranks' && grant.allowance.skill === 'linguistics')
+        .reduce((sum, slot) => sum + slot.allowance, 0);
       return {
         choiceGroups, issues: slots.flatMap(({ issues }) => issues),
         effects: slots.flatMap(({ effects }) => effects).filter(({ effect }) => effect.kind !== 'ability-adjustment'),
         languages: {
-          automatic: [...new Set([...identity.race?.languages ?? [], ...identity.raceLanguages ?? []])],
-          budget: identity.race && scores.int.modifier !== null
+          automatic: [...(identity.automaticLanguages ?? new Set<string>())],
+          budget: identity.race && scores.int.modifier !== null && identity.languageRules?.intelligenceBonus !== false
             ? languageSlots.filter(({ grant }) => grant.allowance.kind === 'intelligence').reduce((sum, slot) => sum + slot.allowance, 0) : null,
-          validChoices: [...bonusChoices, ...linguisticsChoices],
-          bonusChoices, linguisticsChoices, linguisticsRanks: identity.skillRanks?.linguistics ?? 0,
+          validChoices: [...bonusChoices, ...linguisticsChoices, ...fixedChoices],
+          bonusChoices, linguisticsChoices, fixedChoices,
+          linguisticsRanks: identity.skillRanks?.linguistics ?? 0,
+          linguisticsBudget,
         },
       };
     },
   };
 }
 
-function grantedChoices(catalog: Catalog, race: Race | undefined, raceLanguages: ReadonlySet<string> = new Set()): Record<string, GrantedChoice[]> {
+function grantedChoices(catalog: Catalog, race: Race | undefined, automaticLanguages: ReadonlySet<string>): Record<string, GrantedChoice[]> {
   if (!race) return {};
   return {
-    [standardGroups.languages]: [...new Set([...race.languages, ...raceLanguages])].flatMap((id) => {
+    [standardGroups.languages]: [...automaticLanguages].flatMap((id) => {
       const language = catalog.languages.find((language) => language.id === id);
       return language ? [{ ...language, owner: race.name, source: catalog.sourceByKind.languages[id], detail: [] }] : [];
     }),

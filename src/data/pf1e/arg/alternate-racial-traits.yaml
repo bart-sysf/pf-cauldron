@@ -1186,3 +1186,75 @@ entries:
     note: "Once per day, your shadow disguise works like invisibility for one round per level, up to five. You stay corporeal. Apply it yourself."
     prerequisites: [{ kind: race, id: wayang }]
     effects: []
+  - id: arg-halfling-fleet-of-foot
+    name: "Fleet of Foot"
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-slow-speed, halfling-sure-footed]
+    note: "Some halflings are surprisingly fast. These halflings move at normal speed."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: arg-halfling-polyglot
+    name: "Polyglot"
+    groupId: alternate-racial-traits
+    grantId: apg-halfling-alternate-traits
+    replaces: [halfling-keen-senses]
+    note: "Some halflings are capable linguists and can speak any language. Polyglot halflings gain a +2 racial bonus on Linguistics checks, Linguistics is always a class skill for them, and they can speak one additional language of their choice."
+    prerequisites: [{ kind: race, id: halfling }]
+    effects: []
+  - id: arg-goblin-cave-crawler
+    name: "Cave Crawler"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-fast]
+    note: "Some goblins eke out an existence deep underground, and their bodies adapt to the lightless world. Cave crawler goblins have a base speed of 20 feet, but gain a climb speed of 10 feet and a +8 racial bonus on Climb checks."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-hobgoblin-bandy-legged
+    name: "Bandy-Legged"
+    groupId: alternate-racial-traits
+    grantId: arg-hobgoblin-alternate-traits
+    replaces: [hobgoblin-normal-speed]
+    note: "Some hobgoblins are born with bowed legs that make them excellent riders. Bandy-legged hobgoblins have a base speed of 20 feet, but gain a +2 racial bonus on Climb and Ride checks, and a +2 racial bonus on CMD against bull rush and trip attempts while on solid ground."
+    prerequisites: [{ kind: race, id: hobgoblin }]
+    effects: []
+  - id: arg-merfolk-strongtail
+    name: "Strongtail"
+    groupId: alternate-racial-traits
+    grantId: arg-merfolk-alternate-traits
+    replaces: [merfolk-swim]
+    note: "Some merfolk have especially powerful tails that let them move on land. Strongtail merfolk have a land speed of 15 feet and a swim speed of 30 feet."
+    prerequisites: [{ kind: race, id: merfolk }]
+    effects: []
+  - id: arg-catfolk-curiosity
+    name: "Curiosity"
+    groupId: alternate-racial-traits
+    grantId: arg-catfolk-alternate-traits
+    replaces: [catfolk-natural-hunter]
+    note: "Catfolk are notoriously curious. Catfolk with this trait gain Knowledge (history) and Knowledge (local) as class skills, and a +4 bonus on Diplomacy checks made to gather information. If a catfolk chooses a class that has either of these Knowledge skills as class skills, she also gains a +2 racial bonus on those Knowledge checks."
+    prerequisites: [{ kind: race, id: catfolk }]
+    effects: []
+  - id: arg-dwarf-xenophobic
+    name: "Xenophobic"
+    groupId: alternate-racial-traits
+    grantId: apg-dwarf-alternate-traits
+    replaces: [dwarf-languages]
+    note: "Some dwarves are exceptionally insular. Xenophobic dwarves begin play speaking only Dwarven, and cannot gain bonus languages from a high Intelligence. They gain 1 additional language for every 2 ranks they have in Linguistics (rounded down), and a +1 bonus on saving throws against mind-affecting effects other than fear."
+    prerequisites: [{ kind: race, id: dwarf }]
+    effects: []
+  - id: arg-aasimar-truespeaker
+    name: "Truespeaker"
+    groupId: alternate-racial-traits
+    grantId: arg-aasimar-alternate-traits
+    replaces: [aasimar-skilled]
+    note: "Some aasimar have a silver tongue that cuts through lies and pretense. Truespeaker aasimar gain a +2 bonus on Linguistics and Sense Motive checks, and learn 2 additional languages each time they gain a rank in Linguistics."
+    prerequisites: [{ kind: race, id: aasimar }]
+    effects: []
+  - id: arg-orc-feral
+    name: "Feral"
+    groupId: alternate-racial-traits
+    grantId: arg-orc-alternate-traits
+    replaces: [orc-weapon-familiarity]
+    note: "Some orcs are raised with little contact with civilized society. Feral orcs do not begin play speaking any languages, though they can learn languages through Linguistics ranks or a high Intelligence. Survival is always a class skill for a feral orc, and she gains a +1 racial bonus on melee attack rolls and melee damage rolls while at negative hit points. A feral orc without bonus languages communicates only by grunts and gestures."
+    prerequisites: [{ kind: race, id: orc }]
+    effects: []
