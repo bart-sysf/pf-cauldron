@@ -104,8 +104,10 @@ export type Effect =
   | ({ kind: 'stat-modifier'; stat: StatTarget; value: Amount; /** Only for `cmb` and `cmd`: the bonus counts for these maneuvers. */ maneuvers?: ManeuverId[] } & Qualifiers)
   | { kind: 'maneuver-safe'; maneuvers: ManeuverId[] }
   | { kind: 'ability-bonus'; ability: AbilityId; value: Amount; bonusType: BonusType; when?: string; minLevel?: number; maxLevel?: number }
-  | { kind: 'class-skill'; skill: SkillTarget; minLevel?: number }
+  | { kind: 'class-skill'; skill: SkillTarget; minLevel?: number; ifClassSkill?: { value: number; bonusType: BonusType } }
   | { kind: 'untrained-skill'; skill: SkillTarget; minLevel?: number }
+  | { kind: 'base-speed'; value: number }
+  | { kind: 'language-rules'; automatic?: string[]; intelligenceBonus?: false; linguisticsPerRank?: 0.5 | 2 }
   | { kind: 'skill-unavailable'; abilities: AbilityId[]; except: string[]; when: string }
   | { kind: 'skill-substitute'; from: string; skills: string[] }
   | { kind: 'ability-substitute'; ability: AbilityId; from: AbilityId[]; target: SubstituteTarget; skill?: SkillTarget;

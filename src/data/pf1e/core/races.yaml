@@ -23,7 +23,7 @@ entries:
       - { kind: ability-adjustment, ability: con, value: 2 }
       - { kind: ability-adjustment, ability: wis, value: 2 }
       - { kind: ability-adjustment, ability: cha, value: -2 }
-    features: [Slow and steady, Darkvision, Defensive training, Greed, Hatred, Hardy, Stability, Stonecunning, Weapon familiarity]
+    features: [Slow and steady, Darkvision, Defensive training, Greed, Hatred, Hardy, Stability, Stonecunning, Weapon familiarity, Languages]
     languages: [common, dwarven]
     bonusLanguages: [giant, gnome, goblin, orc, terran, undercommon]
   - id: elf
@@ -87,6 +87,6 @@ entries:
       - { kind: ability-adjustment, ability: dex, value: 2 }
       - { kind: ability-adjustment, ability: cha, value: 2 }
       - { kind: ability-adjustment, ability: str, value: -2 }
-    features: [Small, Fearless, Halfling luck, Keen senses, Sure-footed]
+    features: [Small, Slow speed, Fearless, Halfling luck, Keen senses, Sure-footed]
     languages: [common, halfling]
     bonusLanguages: [dwarven, elven, gnome, goblin]

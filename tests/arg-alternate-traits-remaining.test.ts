@@ -52,13 +52,13 @@ describe('source ledger', () => {
 
   it('reconciles the 206 reviewed entries (Plagueborn is not part of it: APG-only)', () => {
     expect(rows.length).toBe(206);
-    expect(byDisposition('added')).toHaveLength(135);
+    expect(byDisposition('added')).toHaveLength(142);
     expect(byDisposition('reprinted')).toHaveLength(42);
-    expect(byDisposition('deferred')).toHaveLength(29);
+    expect(byDisposition('deferred')).toHaveLength(22);
     const perRace: Record<string, number> = {};
     for (const row of rows) perRace[row.race] = (perRace[row.race] ?? 0) + 1;
     expect(perRace).toEqual(inventoryCounts);
-    expect(text).toContain('Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.');
+    expect(text).toContain('Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.');
   });
 
   it('matches each disposition to the catalog', () => {

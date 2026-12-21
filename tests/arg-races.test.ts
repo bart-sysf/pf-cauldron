@@ -54,7 +54,7 @@ const races: Record<string, Fixture> = {
   hobgoblin: {
     abilities: { dex: 2, con: 2 }, type: 'humanoid', subtypes: ['goblinoid'], size: 'medium', speed: 30,
     languages: ['common', 'goblin'], bonusLanguages: ['draconic', 'dwarven', 'infernal', 'giant', 'orc'],
-    features: ['hobgoblin-darkvision', 'hobgoblin-sneaky'],
+    features: ['hobgoblin-darkvision', 'hobgoblin-normal-speed', 'hobgoblin-sneaky'],
   },
   ifrit: {
     abilities: { dex: 2, cha: 2, wis: -2 }, type: 'outsider', subtypes: ['native'], size: 'medium', speed: 30,

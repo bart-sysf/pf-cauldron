@@ -2,25 +2,25 @@
 
 Reconciliation of the alternate racial traits in the Advanced Race Guide for the 34 races beyond elf, catfolk and merfolk. Source: the Advanced Race Guide section for each race, linked in the first column. Every printed entry has one disposition: **added** (a new `arg-` option), **reprinted** (an existing Advanced Player's Guide option that the ARG also prints, kept under its APG IDs) or **deferred** (no selectable record until the listed capability exists). Elf, catfolk and merfolk are in [PROVENANCE.md](PROVENANCE.md).
 
-Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
+Totals: 206 entries, 142 added, 42 reprinted, 22 deferred.
 
 | Race | Entries | Added | Reprinted | Deferred |
 | --- | ---: | ---: | ---: | ---: |
-| dwarf | 17 | 7 | 8 | 2 |
+| dwarf | 17 | 8 | 8 | 1 |
 | gnome | 12 | 5 | 7 | 0 |
 | half-elf | 9 | 3 | 6 | 0 |
 | half-orc | 14 | 5 | 9 | 0 |
-| halfling | 13 | 3 | 8 | 2 |
+| halfling | 13 | 5 | 8 | 0 |
 | human | 15 | 6 | 4 | 5 |
-| aasimar | 9 | 7 | 0 | 2 |
+| aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
 | drow | 6 | 5 | 0 | 1 |
 | fetchling | 5 | 3 | 0 | 2 |
-| goblin | 7 | 5 | 0 | 2 |
-| hobgoblin | 9 | 8 | 0 | 1 |
+| goblin | 7 | 6 | 0 | 1 |
+| hobgoblin | 9 | 9 | 0 | 0 |
 | ifrit | 8 | 8 | 0 | 0 |
 | kobold | 4 | 4 | 0 | 0 |
-| orc | 4 | 3 | 0 | 1 |
+| orc | 4 | 4 | 0 | 0 |
 | oread | 8 | 7 | 0 | 1 |
 | ratfolk | 4 | 4 | 0 | 0 |
 | sylph | 8 | 8 | 0 | 0 |
@@ -58,7 +58,7 @@ Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
 | dwarf | [Stonesinger](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | dwarf-stonecunning | reprinted | apg-dwarf-stonesinger, dwarf-stonesinger | — | — |
 | dwarf | [Stubborn](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | dwarf-hardy | reprinted | apg-dwarf-stubborn, dwarf-stubborn | — | — |
 | dwarf | [Surface Survivalist](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | dwarf-darkvision | added | arg-dwarf-surface-survivalist, arg-dwarf-surface-survivalist-hot, arg-dwarf-surface-survivalist-cold | One-category reduction in climate severity and wind category. | — |
-| dwarf | [Xenophobic](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs editable starting language pools or Linguistics language budgets. |
+| dwarf | [Xenophobic](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | dwarf-languages | added | arg-dwarf-xenophobic | No bonus languages from a high Intelligence; 1 language per 2 Linguistics ranks (rounded down). | — |
 | dwarf | [Wyrmscourged](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/dwarves.html#alternate-racial-traits) | dwarf-defensive-training, dwarf-hatred, dwarf-stonecunning | added | arg-dwarf-wyrmscourged | Identify dragons untrained. | — |
 | gnome | [Academician](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/gnomes.html#alternate-racial-traits) | gnome-obsessive | reprinted | apg-gnome-academician, gnome-academician | — | — |
 | gnome | [Bond to the Land](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/gnomes.html#alternate-racial-traits) | gnome-defensive-training, gnome-hatred | added | arg-gnome-bond-to-the-land, arg-gnome-bond-to-the-land-cold, arg-gnome-bond-to-the-land-desert, arg-gnome-bond-to-the-land-forest, arg-gnome-bond-to-the-land-jungle, arg-gnome-bond-to-the-land-mountain, arg-gnome-bond-to-the-land-plains, arg-gnome-bond-to-the-land-planes-abaddon, arg-gnome-bond-to-the-land-planes-abyss, arg-gnome-bond-to-the-land-planes-air, arg-gnome-bond-to-the-land-planes-astral, arg-gnome-bond-to-the-land-planes-axis, arg-gnome-bond-to-the-land-planes-boneyard, arg-gnome-bond-to-the-land-planes-earth, arg-gnome-bond-to-the-land-planes-elysium, arg-gnome-bond-to-the-land-planes-ethereal, arg-gnome-bond-to-the-land-planes-fire, arg-gnome-bond-to-the-land-planes-heaven, arg-gnome-bond-to-the-land-planes-hell, arg-gnome-bond-to-the-land-planes-maelstrom, arg-gnome-bond-to-the-land-planes-negative-energy, arg-gnome-bond-to-the-land-planes-nirvana, arg-gnome-bond-to-the-land-planes-positive-energy, arg-gnome-bond-to-the-land-planes-shadow, arg-gnome-bond-to-the-land-planes-water, arg-gnome-bond-to-the-land-swamp, arg-gnome-bond-to-the-land-underground, arg-gnome-bond-to-the-land-urban, arg-gnome-bond-to-the-land-water | — | — |
@@ -97,11 +97,11 @@ Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
 | half-orc | [Toothy](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halfOrcs.html#alternate-racial-traits) | half-orc-orc-ferocity | reprinted | apg-half-orc-toothy, half-orc-toothy | — | — |
 | halfling | [Adaptable Luck](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-halfling-luck | added | arg-halfling-adaptable-luck | +2 luck before the roll or +1 after. | — |
 | halfling | [Craven](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-fearless, halfling-halfling-luck | reprinted | apg-halfling-craven, halfling-craven | — | — |
-| halfling | [Fleet of Foot](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a replaceable base land-speed field. |
+| halfling | [Fleet of Foot](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-slow-speed, halfling-sure-footed | added | arg-halfling-fleet-of-foot | — | — |
 | halfling | [Ingratiating](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-keen-senses, halfling-sure-footed | added | arg-halfling-ingratiating, arg-halfling-ingratiating-perform-act, arg-halfling-ingratiating-perform-comedy, arg-halfling-ingratiating-perform-dance, arg-halfling-ingratiating-perform-keyboard-instruments, arg-halfling-ingratiating-perform-oratory, arg-halfling-ingratiating-perform-percussion-instruments, arg-halfling-ingratiating-perform-sing, arg-halfling-ingratiating-perform-string-instruments, arg-halfling-ingratiating-perform-wind-instruments | — | — |
 | halfling | [Low Blow](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-keen-senses | reprinted | apg-halfling-low-blow, halfling-low-blow | — | — |
 | halfling | [Outrider](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-sure-footed | reprinted | apg-halfling-outrider, halfling-outrider | — | — |
-| halfling | [Polyglot](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs editable starting language pools or Linguistics language budgets. |
+| halfling | [Polyglot](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-keen-senses | added | arg-halfling-polyglot | One additional language pick (grant arg-halfling-polyglot-language). | — |
 | halfling | [Practicality](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-fearless, halfling-sure-footed | reprinted | apg-halfling-practicality, halfling-practicality | — | — |
 | halfling | [Shiftless](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-sure-footed | added | arg-halfling-shiftless | — | — |
 | halfling | [Swift as Shadows](https://legacy.aonprd.com/advancedRaceGuide/coreRaces/halflings.html#alternate-racial-traits) | halfling-sure-footed | reprinted | apg-halfling-swift-as-shadows, halfling-swift-as-shadows | — | — |
@@ -131,7 +131,7 @@ Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
 | aasimar | [Immortal Spark](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | aasimar-skilled, aasimar-daylight | added | arg-aasimar-immortal-spark | — | — |
 | aasimar | [Incorruptible](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | aasimar-daylight | added | arg-aasimar-incorruptible | Duration of one hour per level when cast on yourself. | — |
 | aasimar | [Scion of Humanity](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs effective creature type or subtype changes across the sheet and eligibility. |
-| aasimar | [Truespeaker](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs editable starting language pools or Linguistics language budgets. |
+| aasimar | [Truespeaker](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/aasimars.html#alternate-racial-traits) | aasimar-skilled | added | arg-aasimar-truespeaker | 2 languages per Linguistics rank. | — |
 | dhampir | [Dayborn](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/dhampirs.html#alternate-racial-traits) | dhampir-detect-undead, dhampir-light-sensitivity | added | arg-dhampir-dayborn | — | — |
 | dhampir | [Fangs](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/dhampirs.html#alternate-racial-traits) | dhampir-detect-undead | added | arg-dhampir-fangs | 1d3 bite in a grapple or against a helpless opponent; no ordinary bite attack. | — |
 | dhampir | [Vampiric Empathy](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/dhampirs.html#alternate-racial-traits) | dhampir-manipulative | added | arg-dhampir-vampiric-empathy | Speak with Animals-like communication with bats, rats and wolves. | — |
@@ -146,14 +146,14 @@ Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
 | fetchling | [Shadow Magic](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/fetchlings.html#alternate-racial-traits) | fetchling-skilled | added | arg-fetchling-shadow-magic | +1 DC for shadow-subschool illusion spells. | — |
 | fetchling | [Subtle Manipulator](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/fetchlings.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a partial exchange of a printed racial trait that keeps its unaffected spell-like abilities; the two modifiers must be resolved for coexistence first. |
 | fetchling | [World Walker](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/fetchlings.html#alternate-racial-traits) | fetchling-skilled | added | arg-fetchling-world-walker | — | — |
-| goblin | [Cave Crawler](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a replaceable base land-speed field. |
+| goblin | [Cave Crawler](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-fast | added | arg-goblin-cave-crawler | — | — |
 | goblin | [City Scavenger](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-city-scavenger | Urban foraging. | — |
 | goblin | [Eat Anything](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-eat-anything | — | — |
 | goblin | [Hard Head, Big Teeth](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-hard-head-big-teeth | — | — |
 | goblin | [Over-Sized Ears](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-over-sized-ears | — | — |
 | goblin | [Tree Runner](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-tree-runner | — | — |
 | goblin | [Weapon Familiarity](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs goblin weapon-category changes applied alongside two explicit weapon proficiencies. |
-| hobgoblin | [Bandy-Legged](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a replaceable base land-speed field. |
+| hobgoblin | [Bandy-Legged](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-normal-speed | added | arg-hobgoblin-bandy-legged | Replaces the speed trait the text reduces; no printed exchange. | — |
 | hobgoblin | [Battle-Hardened](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-sneaky | added | arg-hobgoblin-battle-hardened | — | — |
 | hobgoblin | [Engineer](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-sneaky | added | arg-hobgoblin-engineer | — | — |
 | hobgoblin | [Fearsome](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-sneaky | added | arg-hobgoblin-fearsome | — | — |
@@ -175,7 +175,7 @@ Totals: 206 entries, 135 added, 42 reprinted, 29 deferred.
 | kobold | [Gliding Wings](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/kobolds.html#alternate-racial-traits) | kobold-crafty | added | arg-kobold-gliding-wings | Two DC 15 Fly checks: feather-fall-like descent, then 5 ft. of glide per 20 ft. fallen. | — |
 | kobold | [Jester](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/kobolds.html#alternate-racial-traits) | kobold-crafty | added | arg-kobold-jester | — | — |
 | orc | [Dayrunner](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/orcs.html#alternate-racial-traits) | orc-light-sensitivity | added | arg-orc-dayrunner | — | — |
-| orc | [Feral](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/orcs.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs editable starting language pools or Linguistics language budgets. |
+| orc | [Feral](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/orcs.html#alternate-racial-traits) | orc-weapon-familiarity | added | arg-orc-feral | No automatic languages; a feral orc without bonus languages communicates only by grunts and gestures. | — |
 | orc | [Smeller](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/orcs.html#alternate-racial-traits) | orc-ferocity, orc-weapon-familiarity | added | arg-orc-smeller | — | — |
 | orc | [Squalid](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/orcs.html#alternate-racial-traits) | orc-ferocity | added | arg-orc-squalid | — | — |
 | oread | [Crystalline Form](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/oreads.html#alternate-racial-traits) | oread-earth-affinity | added | arg-oread-crystalline-form | One daily ray deflection. | — |

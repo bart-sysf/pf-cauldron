@@ -41,7 +41,7 @@ entries:
     name: Merfolk alternate racial traits
     groupId: alternate-racial-traits
     owner: { kind: race, id: merfolk }
-    allowance: { kind: fixed, count: 1 }
+    allowance: { kind: fixed, count: 2 }
     pool: { kind: options }
     required: false
   - id: arg-elf-elemental-resistance-element
@@ -189,14 +189,14 @@ entries:
     name: "Hobgoblin alternate racial traits"
     groupId: alternate-racial-traits
     owner: { kind: race, id: hobgoblin }
-    allowance: { kind: fixed, count: 2 }
+    allowance: { kind: fixed, count: 3 }
     pool: { kind: options }
     required: false
   - id: arg-goblin-alternate-traits
     name: "Goblin alternate racial traits"
     groupId: alternate-racial-traits
     owner: { kind: race, id: goblin }
-    allowance: { kind: fixed, count: 1 }
+    allowance: { kind: fixed, count: 2 }
     pool: { kind: options }
     required: false
   - id: arg-fetchling-alternate-traits
@@ -306,4 +306,12 @@ entries:
     requiresOption: arg-vishkanya-sensual
     allowance: { kind: fixed, count: 1 }
     pool: { kind: options }
+    required: true
+  - id: arg-halfling-polyglot-language
+    name: Polyglot language
+    groupId: bonus-languages
+    owner: { kind: race, id: halfling }
+    requiresOption: arg-halfling-polyglot
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: languages }
     required: true

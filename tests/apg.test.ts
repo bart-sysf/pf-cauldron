@@ -60,7 +60,7 @@ describe('alternate racial traits', () => {
   it('lists one optional slot per race with its allowance', () => {
     const { slot, result } = slotOf(base('dwarf', 'fighter'), dwarfTraits);
     expect(result.choiceGroups.find(({ id }) => id === 'alternate-racial-traits')?.slots.map(({ id }) => id)).toEqual([dwarfTraits]);
-    expect(slot).toMatchObject({ name: 'Dwarf alternate racial traits', allowed: 7 });
+    expect(slot).toMatchObject({ name: 'Dwarf alternate racial traits', allowed: 8 });
     expect(slot.options.every(({ id }) => /^(apg|arg)-dwarf-/.test(id))).toBe(true);
   });
 

@@ -436,6 +436,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
     }, `${entryLocation('classes', classId)}.archetype`);
   }
   const optionIds = new Set(catalog.choiceOptions.map(({ id }) => id));
+  const alternateTraitOptionIds = new Set(catalog.choiceOptions.filter(({ groupId }) => groupId === 'alternate-racial-traits').map(({ id }) => id));
   const stateLocations = new Map<string, string>();
   const stateOwners = new Map<string, { classId: string; name: string; encounter?: boolean }>();
   for (const feature of catalog.features) {
@@ -487,9 +488,12 @@ export function loadCatalog(files: Record<string, string>): Catalog {
   /** An amount, or anything nested in an effect field, that reads the property's enhancement bonus. */
   const usesEnhancement = (amount: unknown): boolean => typeof amount === 'object' && amount !== null
     && ('enhancement' in amount || Object.values(amount).some(usesEnhancement));
-  function checkEffects(location: string, effects: Effect[], property = false) {
+  function checkEffects(location: string, effects: Effect[], property = false, allowRaceOnly = false) {
     effects.forEach((effect, index) => {
       const at = `${location}.${index}`;
+      if (!allowRaceOnly && (effect.kind === 'base-speed' || effect.kind === 'language-rules')) {
+        fail(at, `${effect.kind} belongs on a race feature or an alternate racial trait`);
+      }
       for (const [field, amount] of Object.entries(effect)) {
         if (property && field === 'value') continue;
         if (usesEnhancement(amount)) fail(`${at}.${field}.enhancement`, 'enhancement needs an item property');
@@ -503,6 +507,7 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (effect.kind === 'option-modifier') references(`${at}.option`, [effect.option], combatOptionIds);
       if (effect.kind === 'grant-feat') references(`${at}.id`, [effect.id], feats);
       if (effect.kind === 'language') references(`${at}.id`, [effect.id], languages);
+      if (effect.kind === 'language-rules' && effect.automatic) references(`${at}.automatic`, effect.automatic, languages);
       if (effect.kind === 'cmb-class-level') references(`${at}.classId`, [effect.classId], classes);
       if (effect.kind === 'spell-modifier') {
         if (effect.classId) references(`${at}.classId`, [effect.classId], classes);
@@ -968,7 +973,13 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       references(`${location}.source.optionIds`, source.optionIds, optionIds);
       references(`${location}.source.levelOf`, source.levelOf, classes);
     }
-    checkEffects(`${location}.effects`, feature.effects);
+    checkEffects(`${location}.effects`, feature.effects, false, true);
+    for (const [index, effect] of feature.effects.entries()) {
+      if (effect.kind !== 'base-speed' && effect.kind !== 'language-rules') continue;
+      const allowed = source.kind === 'race'
+        || (source.kind === 'option' && source.optionIds.every((id) => alternateTraitOptionIds.has(id)));
+      if (!allowed) fail(`${location}.effects.${index}`, `${effect.kind} belongs on a race feature or an alternate racial trait`);
+    }
     if (feature.state?.spends) references(`${location}.state.spends.features`, feature.state.spends.features, featureIds);
     if (feature.state?.duration && feature.uses?.per === 'rounds') fail(`${location}.state.duration`, 'a state that spends rounds has no duration');
     if (feature.state?.duration && 'rounds' in feature.state.duration && feature.uses?.per === 'minutes') fail(`${location}.state.duration`, 'a minutes reserve needs a minutes or hours duration');
@@ -1009,7 +1020,8 @@ export function loadCatalog(files: Record<string, string>): Catalog {
       if (trigger.levels.some((level) => level > max)) fail(location, 'trigger references an unavailable class level');
     }
     const ranked = grant.allowance.kind === 'intelligence' || grant.allowance.kind === 'skill-ranks';
-    if ((grant.pool.kind === 'languages') !== ranked) {
+    const fixedLanguage = grant.pool.kind === 'languages' && grant.allowance.kind === 'fixed' && grant.requiresOption !== undefined;
+    if ((grant.pool.kind === 'languages') !== (ranked || fixedLanguage)) {
       fail(location, 'language pools require an Intelligence or skill-ranks allowance; other pools require a fixed count');
     }
     if (grant.allowance.kind === 'skill-ranks') references(`${location}.allowance.skill`, [grant.allowance.skill], skills);

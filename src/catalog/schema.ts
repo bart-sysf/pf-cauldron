@@ -132,7 +132,22 @@ const abilityBonus = z.strictObject({
   kind: z.literal('ability-bonus'), ability, value: amount, bonusType,
   when: id.optional(), minLevel: effectLevel.optional(), maxLevel: effectLevel.optional(),
 });
-const classSkill = z.strictObject({ kind: z.literal('class-skill'), skill: id, minLevel: effectLevel.optional() });
+const classSkill = z.strictObject({
+  kind: z.literal('class-skill'), skill: id, minLevel: effectLevel.optional(),
+  ifClassSkill: z.strictObject({ value: z.number().int().min(1).max(10), bonusType }).optional(),
+});
+/** Replaces the race's base speed (alternate racial traits such as Fleet of Foot). */
+const baseSpeed = z.strictObject({
+  kind: z.literal('base-speed'), value: z.number().int().min(5).max(120).multipleOf(5),
+});
+/** Changes the race's automatic languages, Intelligence bonus languages or Linguistics allowance. */
+const languageRules = z.strictObject({
+  kind: z.literal('language-rules'),
+  automatic: z.array(id).optional(),
+  intelligenceBonus: z.literal(false).optional(),
+  linguisticsPerRank: z.union([z.literal(0.5), z.literal(2)]).optional(),
+}).refine((e) => e.automatic !== undefined || e.intelligenceBonus !== undefined || e.linguisticsPerRank !== undefined,
+  'language-rules needs at least one field.');
 const untrainedSkill = z.strictObject({ kind: z.literal('untrained-skill'), skill: id, minLevel: effectLevel.optional() });
 const skillUnavailable = z.strictObject({
   kind: z.literal('skill-unavailable'), abilities: z.array(ability), except: z.array(id), when: id,
@@ -256,7 +271,7 @@ export const characterEffect = z.discriminatedUnion('kind', [
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
   spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
-  abilityCheck, strikeEnhancement, doubleSlots,
+  abilityCheck, strikeEnhancement, doubleSlots, baseSpeed, languageRules,
 ]);
 
 const raceOwner = z.strictObject({ kind: z.literal('race'), id });

@@ -557,6 +557,17 @@ export function evaluateSheet(input: SheetInput) {
   const maneuverItems: { stat: 'cmb' | 'cmd'; maneuvers: ManeuverId[]; vs?: string; item: Modifier }[] = [];
   const weaponEffects: WeaponEffect[] = [];
   for (const { effect, level, pickLevel, source, session, item: fromItem } of entries) {
+    if (effect.kind === 'class-skill' && effect.ifClassSkill) {
+      for (const skill of catalog.skills) {
+        if (!matchesSkill(effect.skill, skill.id)) continue;
+        if (!input.classSkills.has(skill.id)) continue;
+        bySkill.set(skill.id, [...bySkill.get(skill.id) ?? [], {
+          value: effect.ifClassSkill.value, bonusType: effect.ifClassSkill.bonusType, source, effect,
+          ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}),
+        }]);
+      }
+      continue;
+    }
     if (effect.kind === 'ability-check') {
       const amount = evaluateScale(effect.value, { level, pickLevel, modifiers, classLevels });
       if (amount) addConditional(`check:${effect.ability}`, effect.vs ?? 'always', { value: amount, bonusType: effect.bonusType, source, effect, ...(session ? { session } : {}), ...(fromItem ? { item: fromItem } : {}) });
@@ -716,7 +727,9 @@ export function evaluateSheet(input: SheetInput) {
     : input.hitDice.reduce((sum, die) => sum + Math.max(1, die + con), 0) + input.favoredHp + stat('hp');
   const lame = input.selected.has('oracle-curse-lame');
   const cinderDance = input.selected.has('oracle-revelation-flame-cinder-dance');
-  const racialSpeed = race ? race.speed - (lame ? race.speed >= 30 ? 10 : 5 : 0) : null;
+  const speedOverride = entries.find(({ effect }) => effect.kind === 'base-speed');
+  const startSpeed = speedOverride && speedOverride.effect.kind === 'base-speed' ? speedOverride.effect.value : race?.speed;
+  const racialSpeed = startSpeed !== undefined ? startSpeed - (lame ? startSpeed >= 30 ? 10 : 5 : 0) : null;
   const situationalSpeed = lame || cinderDance ? stat('speed') - (cinderDance ? 10 : 0) : 0;
   const baseSpeed = racialSpeed === null ? null : racialSpeed + stat('speed') - situationalSpeed;
   const steady = entries.some(({ effect }) => effect.kind === 'flag' && effect.flag === 'steady-speed');
@@ -1071,7 +1084,8 @@ export function evaluateSheet(input: SheetInput) {
     byStat, bySkill, hitDice: input.hitDice, favoredHp: input.favoredHp,
     choices: { ac: acChoice, cmd: cmdChoice, cmb: choice('str', 'cmb'), initiative: choice('dex', 'initiative'), ...saveChoices },
     dexToAc, cmdAbility, deniedDex, flatFootedKept, sizeModifier, specialSize, cmbAdjustment, attackPenalty,
-    raceSpeed: race?.speed ?? null, racialSpeed,
+    raceSpeed: startSpeed ?? null, racialSpeed,
+    speedSource: speedOverride?.source,
     slowDelta: afterSlowing === null || baseSpeed === null ? 0 : afterSlowing - baseSpeed,
     slowSource: speedInfo.slowed?.source,
     conditionals: [...conditionalGroups.values()], maneuvers: maneuverItems, safeManeuvers,
