@@ -175,10 +175,18 @@ export function activeFeatures(catalog: Catalog, input: ActivationInput): Active
   const borrowed = new Map<string, number>();
   for (const option of catalog.choiceOptions) {
     if (!option.featuresOf || !input.selected.has(option.id)) continue;
-    const owner = catalog.choiceGrants.find(({ id }) => id === option.grantId)?.owner;
-    if (owner?.kind !== 'class') continue;
-    const level = input.classLevels.get(owner.id) ?? 0;
-    borrowed.set(option.featuresOf, (borrowed.get(option.featuresOf) ?? 0) + level);
+    const grant = catalog.choiceGrants.find(({ id }) => id === option.grantId);
+    const owner = grant?.owner;
+    if (owner?.kind === 'class') {
+      const level = input.classLevels.get(owner.id) ?? 0;
+      borrowed.set(option.featuresOf, (borrowed.get(option.featuresOf) ?? 0) + level);
+      continue;
+    }
+    if (owner?.kind !== 'race' || !grant) continue;
+    // A race-owned borrow lends the character level while its grant's requirement holds and the target isn't picked directly.
+    if (input.selected.has(option.featuresOf)) continue;
+    if (grant.requiresOption && !grant.requiresOption.some((id) => input.selected.has(id))) continue;
+    borrowed.set(option.featuresOf, (borrowed.get(option.featuresOf) ?? 0) + input.totalLevel);
   }
   // ARG affinities: a race trait raises the level of its element's domain powers by its value.
   const domainBonus = new Map<string, number>();

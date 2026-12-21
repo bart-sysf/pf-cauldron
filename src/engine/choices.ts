@@ -341,6 +341,41 @@ function getPicks(picks: Picks, id: string) {
   return Object.hasOwn(picks, id) ? picks[id] : [];
 }
 
+/**
+ * Picks that count as available sub-choices for `requiresOption`: within the allowance of an options-pool grant the
+ * character's race owns, whose own requirement is met directly (one level deep), and that isn't blocked. An option
+ * whose `featuresOf` target is already an effective alternate trait is blocked ("Already covered by …").
+ * The alternate trait slot itself is excluded: its effective picks already count directly, and a conflicted pick
+ * must not meet a requirement.
+ */
+function availableSubPicks(catalog: Catalog, picks: Picks, context: Context, effectiveTraits: ReadonlySet<string>) {
+  const result = new Set<string>();
+  const metDirectly = (grant: ChoiceGrant) => !grant.requiresOption || grant.requiresOption.some((id) =>
+    context.traits?.optionIds.includes(id) || effectiveTraits.has(id));
+  for (const grant of catalog.choiceGrants) {
+    if (grant.groupId === alternateTraitGroup) continue;
+    if (grant.pool.kind !== 'options' || grant.owner?.kind !== 'race' || grant.owner.id !== context.race?.id) continue;
+    if (!metDirectly(grant)) continue;
+    const allowance = grant.allowance.kind === 'fixed' ? grant.allowance.count : 0;
+    for (const id of getPicks(picks, grant.id).slice(0, allowance)) {
+      const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
+      if (!option) continue;
+      if (option.featuresOf && context.traits?.optionIds.includes(option.featuresOf)) continue;
+      if (firstBlocked(catalog, option.prerequisites, context)) continue;
+      result.add(id);
+      // A sub-pick that lends a trait through `featuresOf` counts as having that trait for `requiresOption`.
+      if (option.featuresOf) result.add(option.featuresOf);
+    }
+  }
+  return result;
+}
+
+/** The names `requiresOption` lists in messages, or its `requiresLabel`. */
+function requiresLabel(catalog: Catalog, grant: ChoiceGrant) {
+  return grant.requiresLabel ?? (grant.requiresOption ?? [])
+    .map((id) => catalog.choiceOptions.find((option) => option.id === id)?.name ?? id).join(' or ');
+}
+
 /** Bonus feat slots that feats, items and features add with `extra-feat`; race and class ones are catalog grants. */
 function effectGrants(catalog: Catalog, owned: readonly OwnedEffect[]): ChoiceGrant[] {
   const known = new Set(catalog.choiceGrants.map(({ id }) => id));
@@ -360,6 +395,7 @@ function effectGrants(catalog: Catalog, owned: readonly OwnedEffect[]): ChoiceGr
 function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
   extra: ReadonlyMap<string, ExtraAllowance> = new Map(), owned: readonly OwnedEffect[] = [],
   effectiveTraits: ReadonlySet<string> = new Set()) {
+  const subPicks = availableSubPicks(catalog, picks, context, effectiveTraits);
   return [...catalog.choiceGrants, ...effectGrants(catalog, owned)].flatMap((grant): SlotDefinition[] => {
     if (grant.trigger) return [];
     if (foreignOwner(grant.owner, context) && !Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) {
@@ -368,9 +404,9 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
     const owner = ownerName(catalog, grant.owner, context);
     let reason = grant.owner && conditionReason(catalog, grant.owner, context);
     const replacedBy = grant.trait ? context.traits?.replaced.get(grant.trait) : undefined;
-    const needs = grant.requiresOption && !context.traits?.optionIds.includes(grant.requiresOption)
-      && !effectiveTraits.has(grant.requiresOption)
-      ? catalog.choiceOptions.find(({ id }) => id === grant.requiresOption)?.name ?? grant.requiresOption : undefined;
+    const requiresMet = !grant.requiresOption || grant.requiresOption.some((id) =>
+      context.traits?.optionIds.includes(id) || effectiveTraits.has(id) || subPicks.has(id));
+    const needs = grant.requiresOption && !requiresMet ? requiresLabel(catalog, grant) : undefined;
     if (replacedBy || needs) {
       if (!Object.keys(picks).some((id) => (id === grant.id || id.startsWith(`${grant.id}:`)) && picks[id].length)) return [];
       reason ??= replacedBy ? `Replaced by ${replacedBy}. Clear this choice.` : `Requires ${needs}. Clear this choice.`;
@@ -425,10 +461,28 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
 }
 
 function allowsFeatCategory(catalog: Catalog, grant: ChoiceGrant, feat: Feat) {
-  if (grant.pool.kind !== 'feats' || grant.pool.category !== 'combat' || feat.category === 'combat') return true;
+  if (grant.pool.kind !== 'feats') return true;
+  if (grant.pool.baseIds && !(feat.parameter?.baseId !== undefined && grant.pool.baseIds.includes(feat.parameter.baseId))) return false;
+  if (grant.pool.category !== 'combat' || feat.category === 'combat') return true;
   const owner = grant.owner;
   return owner?.kind === 'class' && catalog.classes.find(({ id }) => id === owner.id)
     ?.archetypeChanges?.bonusFeats[grant.id]?.includes(feat.id);
+}
+
+/** The family names a `baseIds` feat pool lists, from a member feat's name up to " (". */
+function featFamilyNames(catalog: Catalog, baseIds: string[]) {
+  return baseIds.map((baseId) => {
+    const member = catalog.feats.find((feat) => feat.parameter?.baseId === baseId);
+    return member ? member.name.split(' (')[0] : baseId;
+  });
+}
+
+/** Why a saved feat pick is outside its slot's `baseIds` family, if it is. */
+function offFamilyReason(catalog: Catalog, grant: ChoiceGrant, optionId: string) {
+  if (grant.pool.kind !== 'feats' || !grant.pool.baseIds) return undefined;
+  const feat = catalog.feats.find(({ id }) => id === optionId);
+  if (!feat || (feat.parameter?.baseId !== undefined && grant.pool.baseIds.includes(feat.parameter.baseId))) return undefined;
+  return `This slot requires a ${featFamilyNames(catalog, grant.pool.baseIds).join(' or ')} feat.`;
 }
 
 function candidateOptions(catalog: Catalog, definition: SlotDefinition, context: Context): Option[] {
@@ -437,7 +491,9 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
   if (pool.kind === 'feats') {
     const open = catalog.feats.filter((feat) => feat.story && context.rules?.feats?.has(feat.id)
       && !context.activeStates?.includes(`${feat.id}-goal`));
-    return catalog.feats.map((feat) => ({
+    const family = pool.baseIds ? catalog.feats.filter((feat) =>
+      feat.parameter?.baseId !== undefined && pool.baseIds!.includes(feat.parameter.baseId)) : catalog.feats;
+    return family.map((feat) => ({
       id: feat.id, name: feat.name, source: catalog.sourceByKind.feats[feat.id],
       detail: [
         ...(feat.story && open.some(({ id }) => id !== feat.id)
@@ -486,7 +542,14 @@ function candidateOptions(catalog: Catalog, definition: SlotDefinition, context:
       ? option.prerequisites.filter(({ kind }) => kind !== 'race') : option.prerequisites;
     const blocked = firstBlocked(catalog, prerequisites, context)
       ?? (holderName ? `You already have a ${list} trait: ${holderName}.` : undefined)
-      ?? (option.replaces && !picked.has(option.id) ? replacedAlready(catalog, option.replaces, context) : undefined);
+      ?? (option.requiresTrait && !picked.has(option.id)
+        && !option.requiresTrait.ids.some((id) => context.traits?.optionIds.includes(id))
+        ? `Requires ${option.requiresTrait.label}.` : undefined)
+      ?? (option.replaces && !picked.has(option.id) ? replacedAlready(catalog, option.replaces, context) : undefined)
+      ?? (option.featuresOf && catalog.choiceGrants.find((entry) => entry.id === option.grantId)?.owner?.kind === 'race'
+        && context.traits?.optionIds.includes(option.featuresOf)
+        ? `Already covered by ${catalog.choiceOptions.find((entry) => entry.id === option.featuresOf)?.name ?? option.featuresOf}.`
+        : undefined);
     // Favored class options for another race or class are left out unless they are picked.
     if (option.favored && !picked.has(option.id)
       && firstBlocked(catalog, option.prerequisites.filter(({ kind }) => kind === 'race' || kind === 'class'), context)) return [];
@@ -551,7 +614,8 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
   const byId = new Map(candidates.map((option) => [option.id, option]));
   const selected: SelectedChoice[] = picks.map((optionId, index) => {
     const option = byId.get(optionId);
-    const reason = !option ? turnedOffMessage(catalog, ['feats', 'choice-options', 'languages'], optionId) ?? 'This option is unavailable in the current catalog.'
+    const reason = !option ? turnedOffMessage(catalog, ['feats', 'choice-options', 'languages'], optionId)
+        ?? offFamilyReason(catalog, grant, optionId) ?? 'This option is unavailable in the current catalog.'
       : option.automatic ? option.blocked
         : definition.reason ?? overageReason ?? conflicts.get(optionId) ?? option.blocked ?? duplicate(optionId);
     const target = `${field}:${index}`;
@@ -575,7 +639,8 @@ function evaluateSlot(catalog: Catalog, definition: SlotDefinition, context: Con
   const fullReason = !replaceable && allowance > 0 && picks.length >= allowance
     ? 'Clear a selection to free an allowance.' : undefined;
   const rule = grant.pool.kind === 'feats'
-    ? grant.pool.category === 'combat' ? 'Combat feats only.' : 'General and combat feats are allowed.'
+    ? grant.pool.baseIds ? `${featFamilyNames(catalog, grant.pool.baseIds).join(' or ')} feats only.`
+      : grant.pool.category === 'combat' ? 'Combat feats only.' : 'General and combat feats are allowed.'
     : undefined;
   const slot: EvaluatedChoiceSlot = {
     id, name, owner, poolKind: grant.pool.kind, source: grant.source, field, used: picks.length, allowed: allowance,
@@ -613,12 +678,17 @@ function unavailableSlot(catalog: Catalog, id: string, picks: string[]) {
   };
 }
 
-/** Languages granted by options picked in grants the character's race owns. */
-function raceLanguages(catalog: Catalog, picks: Picks, race: Race | undefined) {
+/** Languages granted by options picked in grants the character's race owns, while each grant's requirement holds. */
+function raceLanguages(catalog: Catalog, picks: Picks, context: Context) {
   const granted = new Set<string>();
+  const race = context.race;
   if (!race) return granted;
+  const subPicks = availableSubPicks(catalog, picks, context, new Set());
   for (const grant of catalog.choiceGrants) {
     if (grant.owner?.kind !== 'race' || grant.owner.id !== race.id) continue;
+    const met = !grant.requiresOption || grant.requiresOption.some((id) =>
+      context.traits?.optionIds.includes(id) || subPicks.has(id));
+    if (!met) continue;
     for (const id of picks[grant.id] ?? []) {
       const option = catalog.choiceOptions.find((candidate) => candidate.id === id);
       for (const effect of option?.effects ?? []) if (effect.kind === 'language') granted.add(effect.id);
@@ -633,7 +703,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
     if (grant.pool.kind !== 'languages') continue;
     for (const id of picks[grant.id] ?? []) if (!languagePicks.has(id)) languagePicks.set(id, grant.id);
   }
-  const raceLangs = raceLanguages(catalog, picks, base.race);
+  const raceLangs = raceLanguages(catalog, picks, base);
   const languageRules = languageRulesFor(catalog, base.race, base.traits);
   const automaticLanguages = new Set([...(languageRules.automatic ?? base.race?.languages ?? []), ...raceLangs]);
   const identity: Identity = {

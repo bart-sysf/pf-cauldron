@@ -661,3 +661,262 @@ entries:
     grantId: arg-vishkanya-sensual-skill
     prerequisites: []
     effects: [{"kind":"skill-modifier","skill":"perform-wind-instruments","value":2,"bonusType":"racial"}]
+
+# Human alternate trait sub-choices (Advanced Race Guide): Dual Talent abilities,
+# Mixed Heritage second Heart and Adoptive Parentage race.
+  - id: arg-human-dual-talent-str
+    name: "Strength"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: str, value: 2 }]
+  - id: arg-human-dual-talent-dex
+    name: "Dexterity"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: dex, value: 2 }]
+  - id: arg-human-dual-talent-con
+    name: "Constitution"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: con, value: 2 }]
+  - id: arg-human-dual-talent-int
+    name: "Intelligence"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: int, value: 2 }]
+  - id: arg-human-dual-talent-wis
+    name: "Wisdom"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: wis, value: 2 }]
+  - id: arg-human-dual-talent-cha
+    name: "Charisma"
+    groupId: racial-adjustment
+    grantId: arg-human-dual-talent-abilities
+    prerequisites: []
+    effects: [{ kind: ability-adjustment, ability: cha, value: 2 }]
+  - id: arg-human-mixed-heritage-heart-of-the-fields
+    name: "Heart of the Fields"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: apg-human-heart-of-the-fields
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-streets
+    name: "Heart of the Streets"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: apg-human-heart-of-the-streets
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-wilderness
+    name: "Heart of the Wilderness"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: apg-human-heart-of-the-wilderness
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-mountains
+    name: "Heart of the Mountains"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: arg-human-heart-of-the-mountains
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-sea
+    name: "Heart of the Sea"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: arg-human-heart-of-the-sea
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-slums
+    name: "Heart of the Slums"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: arg-human-heart-of-the-slums
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-snows
+    name: "Heart of the Snows"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: arg-human-heart-of-the-snows
+    prerequisites: []
+    effects: []
+  - id: arg-human-mixed-heritage-heart-of-the-sun
+    name: "Heart of the Sun"
+    groupId: alternate-trait-choices
+    grantId: arg-human-mixed-heritage-heart
+    featuresOf: arg-human-heart-of-the-sun
+    prerequisites: []
+    effects: []
+  - id: arg-human-adoptive-parentage-dwarf
+    name: "Dwarf"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Dwarf weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: dwarven }, { kind: proficiency, id: battleaxe }, { kind: proficiency, id: heavy-pick }, { kind: proficiency, id: warhammer }]
+  - id: arg-human-adoptive-parentage-elf
+    name: "Elf"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Elf weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: elven }, { kind: proficiency, id: longbow }, { kind: proficiency, id: composite-longbow }, { kind: proficiency, id: longsword }, { kind: proficiency, id: rapier }, { kind: proficiency, id: shortbow }, { kind: proficiency, id: composite-shortbow }]
+  - id: arg-human-adoptive-parentage-gnome
+    name: "Gnome"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Gnome weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: gnome }, { kind: language, id: sylvan }, { kind: proficiency, id: gnome-hooked-hammer }]
+  - id: arg-human-adoptive-parentage-halfling
+    name: "Halfling"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Halfling weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: halfling }, { kind: proficiency, id: sling }]
+  - id: arg-human-adoptive-parentage-drow
+    name: "Drow"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Drow weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: elven }, { kind: language, id: undercommon }, { kind: proficiency, id: hand-crossbow }, { kind: proficiency, id: rapier }, { kind: proficiency, id: short-sword }]
+  - id: arg-human-adoptive-parentage-orc
+    name: "Orc"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Orc weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: orc }, { kind: proficiency, id: greataxe }, { kind: proficiency, id: falchion }]
+  - id: arg-human-adoptive-parentage-grippli
+    name: "Grippli"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Grippli weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: grippli }, { kind: proficiency, id: net }]
+  - id: arg-human-adoptive-parentage-vishkanya
+    name: "Vishkanya"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    note: "Treats Vishkanya weapons as martial weapons; apply it yourself."
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: vishkanya }, { kind: proficiency, id: blowgun }, { kind: proficiency, id: kukri }, { kind: proficiency, id: shuriken }]
+  - id: arg-human-adoptive-parentage-catfolk
+    name: "Catfolk"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: catfolk }]
+  - id: arg-human-adoptive-parentage-dhampir
+    name: "Dhampir"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }]
+  - id: arg-human-adoptive-parentage-goblin
+    name: "Goblin"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: goblin }]
+  - id: arg-human-adoptive-parentage-hobgoblin
+    name: "Hobgoblin"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: goblin }]
+  - id: arg-human-adoptive-parentage-kobold
+    name: "Kobold"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: draconic }]
+  - id: arg-human-adoptive-parentage-ratfolk
+    name: "Ratfolk"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }]
+  - id: arg-human-adoptive-parentage-tengu
+    name: "Tengu"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: tengu }]
+  - id: arg-human-adoptive-parentage-changeling
+    name: "Changeling"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }]
+  - id: arg-human-adoptive-parentage-duergar
+    name: "Duergar"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: dwarven }, { kind: language, id: undercommon }]
+  - id: arg-human-adoptive-parentage-gillman
+    name: "Gillman"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: aboleth }]
+  - id: arg-human-adoptive-parentage-kitsune
+    name: "Kitsune"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: sylvan }]
+  - id: arg-human-adoptive-parentage-merfolk
+    name: "Merfolk"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: aquan }]
+  - id: arg-human-adoptive-parentage-nagaji
+    name: "Nagaji"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: draconic }]
+  - id: arg-human-adoptive-parentage-samsaran
+    name: "Samsaran"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: samsaran }]
+  - id: arg-human-adoptive-parentage-strix
+    name: "Strix"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: strix }]
+  - id: arg-human-adoptive-parentage-svirfneblin
+    name: "Svirfneblin"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: gnome }, { kind: language, id: undercommon }]
+  - id: arg-human-adoptive-parentage-vanara
+    name: "Vanara"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: vanaran }]
+  - id: arg-human-adoptive-parentage-wayang
+    name: "Wayang"
+    groupId: alternate-trait-choices
+    grantId: arg-human-adoptive-parentage-race
+    prerequisites: []
+    effects: [{ kind: language, id: common }, { kind: language, id: wayang }]

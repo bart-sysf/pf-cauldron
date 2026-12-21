@@ -1472,6 +1472,26 @@ entries:
     source: { kind: option, optionIds: [arg-human-silver-tongued], levelOf: [] }
     summary: "+2 racial Diplomacy and Bluff. Attitude shifts can reach up to three steps; apply that yourself."
     effects: [{"kind":"skill-modifier","skill":"diplomacy","value":2,"bonusType":"racial"}, {"kind":"skill-modifier","skill":"bluff","value":2,"bonusType":"racial"}]
+  - id: arg-human-dual-talent
+    name: "Dual Talent"
+    source: { kind: option, optionIds: [arg-human-dual-talent], levelOf: [] }
+    summary: "+2 to two ability scores of your choice; pick them under Dual Talent abilities."
+    effects: []
+  - id: arg-human-focused-study
+    name: "Focused Study"
+    source: { kind: option, optionIds: [arg-human-focused-study], levelOf: [] }
+    summary: "Skill Focus in a chosen skill at 1st, 8th and 16th level."
+    effects: []
+  - id: arg-human-mixed-heritage
+    name: "Mixed Heritage"
+    source: { kind: option, optionIds: [arg-human-mixed-heritage], levelOf: [] }
+    summary: "A second Heart of the … trait while a Heart trait is effective; pick it under Second Heart trait."
+    effects: []
+  - id: arg-human-adoptive-parentage
+    name: "Adoptive Parentage"
+    source: { kind: option, optionIds: [arg-human-adoptive-parentage], levelOf: [] }
+    summary: "An adoptive race's languages and weapon familiarity, or a Skill Focus or Weapon Focus bonus feat."
+    effects: []
   - id: arg-aasimar-celestial-crusader
     name: "Celestial Crusader"
     source: { kind: option, optionIds: [arg-aasimar-celestial-crusader], levelOf: [] }

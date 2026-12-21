@@ -17,6 +17,7 @@ entries:
     name: Chosen racial adjustment
     groupId: racial-adjustment
     owner: { kind: race, id: human }
+    trait: human-ability-score
     allowance: { kind: fixed, count: 1 }
     pool: { kind: ability-adjustments }
     required: true

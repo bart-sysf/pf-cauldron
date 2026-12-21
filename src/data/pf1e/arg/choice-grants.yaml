@@ -315,3 +315,53 @@ entries:
     allowance: { kind: fixed, count: 1 }
     pool: { kind: languages }
     required: true
+  - id: arg-human-dual-talent-abilities
+    name: Dual Talent abilities
+    groupId: racial-adjustment
+    owner: { kind: race, id: human }
+    requiresOption: arg-human-dual-talent
+    allowance: { kind: fixed, count: 2 }
+    pool: { kind: ability-adjustments }
+    required: true
+  - id: arg-human-focused-study-1
+    name: Focused Study bonus feat
+    groupId: racial-bonus-feats
+    owner: { kind: race, id: human }
+    requiresOption: arg-human-focused-study
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: general, baseIds: [skill-focus] }
+    required: true
+  - id: arg-human-focused-study
+    name: Focused Study
+    groupId: racial-bonus-feats
+    owner: { kind: race, id: human }
+    requiresOption: arg-human-focused-study
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: general, baseIds: [skill-focus] }
+    required: true
+    trigger: { kind: character-level, levels: [8, 16] }
+  - id: arg-human-mixed-heritage-heart
+    name: Second Heart trait
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: human }
+    requiresOption: arg-human-mixed-heritage
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-human-adoptive-parentage-race
+    name: Adoptive race
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: human }
+    requiresOption: arg-human-adoptive-parentage
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-human-adoptive-parentage-feat
+    name: Adoptive Parentage bonus feat
+    groupId: racial-bonus-feats
+    owner: { kind: race, id: human }
+    requiresOption: [arg-human-adoptive-parentage-catfolk, arg-human-adoptive-parentage-dhampir, arg-human-adoptive-parentage-goblin, arg-human-adoptive-parentage-hobgoblin, arg-human-adoptive-parentage-kobold, arg-human-adoptive-parentage-ratfolk, arg-human-adoptive-parentage-tengu, arg-human-adoptive-parentage-changeling, arg-human-adoptive-parentage-duergar, arg-human-adoptive-parentage-gillman, arg-human-adoptive-parentage-kitsune, arg-human-adoptive-parentage-merfolk, arg-human-adoptive-parentage-nagaji, arg-human-adoptive-parentage-samsaran, arg-human-adoptive-parentage-strix, arg-human-adoptive-parentage-svirfneblin, arg-human-adoptive-parentage-vanara, arg-human-adoptive-parentage-wayang]
+    requiresLabel: "an adoptive race without weapon familiarity"
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: feats, category: general, baseIds: [skill-focus, weapon-focus] }
+    required: true

@@ -65,9 +65,9 @@ on `class-skill` for its conditional +2 racial, and Strongtail uses the
 
 The other 34 races' alternate racial traits were collected the same way and are
 reconciled entry by entry in [ALTERNATE-TRAITS.md](ALTERNATE-TRAITS.md). Of its
-206 printed entries, 142 are new options (`arg-<race>-<trait>`), 42 are
+206 printed entries, 146 are new options (`arg-<race>-<trait>`), 42 are
 Advanced Player's Guide options the ARG also prints (they keep their APG IDs and
-stay available while either book is on), and 22 are deferred with the capability
+stay available while either book is on), and 18 are deferred with the capability
 each needs. The Core races use the APG `apg-<race>-alternate-traits` slots and
 the other races use `arg-<race>-alternate-traits`. Races without a deliverable
 option (changeling, samsaran, suli) have no picker. Options that need a fixed
@@ -85,7 +85,7 @@ Coverage by race (entries, added, reprinted, deferred):
 | half-elf | 9 | 3 | 6 | 0 |
 | half-orc | 14 | 5 | 9 | 0 |
 | halfling | 13 | 5 | 8 | 0 |
-| human | 15 | 6 | 4 | 5 |
+| human | 15 | 10 | 4 | 1 |
 | aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
 | drow | 6 | 5 | 0 | 1 |

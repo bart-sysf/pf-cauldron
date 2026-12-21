@@ -334,7 +334,7 @@ const choiceGrant = z.strictObject({
     z.strictObject({ kind: z.literal('skill-ranks'), skill: id }),
   ]),
   pool: z.discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('feats'), category }),
+    z.strictObject({ kind: z.literal('feats'), category, baseIds: z.array(id).min(1).optional() }),
     z.strictObject({ kind: z.literal('options') }),
     z.strictObject({ kind: z.literal('languages') }),
     z.strictObject({ kind: z.literal('ability-adjustments') }),
@@ -346,8 +346,10 @@ const choiceGrant = z.strictObject({
   ignorePrerequisites: z.boolean().optional(),
   /** Race feature id; the grant belongs to that trait and disappears when the trait is replaced. */
   trait: id.optional(),
-  /** Option id; the grant exists only while that option is an effective pick. */
-  requiresOption: id.optional(),
+  /** Option id or ids; the grant exists only while any listed option is an effective pick. */
+  requiresOption: z.union([id, z.array(id).min(1)]).optional(),
+  /** Names the requirement in messages when requiresOption is unmet. */
+  requiresLabel: z.string().trim().min(1).optional(),
 });
 const archetypeTouch = z.strictObject({
   featureId: id,
@@ -388,6 +390,8 @@ const choiceOption = z.strictObject({
   /** Race feature ids this option replaces (alternate racial traits). */
   replaces: z.array(id).min(1).optional(),
   featuresOf: id.optional(),
+  /** Alternate racial trait options that must be effective before this option applies. */
+  requiresTrait: z.strictObject({ ids: z.array(id).min(1), label: z.string().trim().min(1) }).optional(),
   companion: id.optional(),
   /** Favored class option: its effects apply once for every `perPicks` picks. */
   favored: z.strictObject({ perPicks: z.number().int().min(1).max(6).optional(), max: z.number().int().min(1).max(20).optional() }).optional(),

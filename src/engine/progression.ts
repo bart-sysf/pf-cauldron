@@ -93,10 +93,17 @@ function rawClasses(choices: CharacterChoices) {
 
 function classFeatures(catalog: Catalog, classes: ReadonlyMap<string, number>, picked: ReadonlySet<string>) {
   const features = new Set(picked);
-  // A class talent can borrow the rule identity of a talent from another class.
+  // A class talent can borrow the rule identity of a talent from another class; a race sub-choice can borrow a race option's.
   for (const { id, grantId, featuresOf } of catalog.choiceOptions) {
     if (!featuresOf || !picked.has(id)) continue;
-    if (catalog.choiceGrants.some((grant) => grant.id === grantId && grant.owner?.kind === 'class')) features.add(featuresOf);
+    const grant = catalog.choiceGrants.find((entry) => entry.id === grantId);
+    if (grant?.owner?.kind === 'class') {
+      features.add(featuresOf);
+      continue;
+    }
+    if (grant?.owner?.kind !== 'race' || picked.has(featuresOf)) continue;
+    if (grant.requiresOption && !grant.requiresOption.some((required) => picked.has(required))) continue;
+    features.add(featuresOf);
   }
   for (const [id, level] of classes) {
     const entry = catalog.classes.find((candidate) => candidate.id === id);
@@ -477,7 +484,7 @@ function evaluateNewGrants(catalog: Catalog, choices: CharacterChoices, entry: C
   let extra = pending(context.owned ?? []);
   for (let pass = 0; ; pass++) {
     const grants = [
-      ...levelGrants(catalog, entry, classLevel, totalLevel, extra, context.features)
+      ...levelGrants(catalog, entry, classLevel, totalLevel, extra, context.features, choices.raceId)
         .filter(({ id }) => !id.startsWith('gunslinger-amateur-exchange:') || (totalLevel > 1 && context.feats?.has('amateur-gunslinger'))),
       ...kiGrants,
     ];

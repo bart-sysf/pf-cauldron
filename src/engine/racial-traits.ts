@@ -33,21 +33,35 @@ function readTraits(catalog: Catalog, raceId: string, picks: Record<string, stri
   }
   const featureName = (id: string) => catalog.features.find((feature) => feature.id === id)?.name ?? id;
   const accepted = new Map<string, string>();
+  // Options with requiresTrait read in a second round, after the options they require.
+  const rounds: { option: ChoiceOption; optionId: string }[][] = [[], []];
   for (const grant of catalog.choiceGrants) {
     if (grant.groupId !== alternateTraitGroup || grant.owner?.kind !== 'race' || grant.owner.id !== raceId) continue;
     for (const optionId of Object.hasOwn(picks, grant.id) ? picks[grant.id] : []) {
       const option = options.get(optionId);
       if (!option || (option.grantId && option.grantId !== grant.id) || !option.replaces) continue;
-      const clash = option.replaces.find((id) => result.replaced.has(id));
-      if (clash) {
-        result.conflicts.set(optionId, `${result.replaced.get(clash)} and ${option.name} both replace ${featureName(clash)}. Clear one.`);
-        continue;
-      }
-      if (accepted.has(optionId)) continue;
-      accepted.set(optionId, option.name);
-      result.optionIds.push(optionId);
-      for (const id of option.replaces) result.replaced.set(id, option.name);
+      rounds[option.requiresTrait ? 1 : 0].push({ option, optionId });
     }
+  }
+  const accept = (option: ChoiceOption, optionId: string) => {
+    const clash = option.replaces!.find((id) => result.replaced.has(id));
+    if (clash) {
+      result.conflicts.set(optionId, `${result.replaced.get(clash)} and ${option.name} both replace ${featureName(clash)}. Clear one.`);
+      return;
+    }
+    if (accepted.has(optionId)) return;
+    accepted.set(optionId, option.name);
+    result.optionIds.push(optionId);
+    for (const id of option.replaces!) result.replaced.set(id, option.name);
+  };
+  for (const { option, optionId } of rounds[0]) accept(option, optionId);
+  for (const { option, optionId } of rounds[1]) {
+    const requirement = option.requiresTrait!;
+    if (!requirement.ids.some((id) => accepted.has(id))) {
+      result.conflicts.set(optionId, `${option.name} requires ${requirement.label}. Pick one first.`);
+      continue;
+    }
+    accept(option, optionId);
   }
   return result;
 }
