@@ -315,7 +315,7 @@ describe('R5 Adoptive Parentage', () => {
 
   it('removes the first adoptive race languages and proficiencies when the race is switched', () => {
     // A wizard, so the dwarf weapon proficiencies come only from the adoptive parent.
-    const wizard = { classId: 'wizard', favoredClassIds: ['wizard'] } as const;
+    const wizard: Partial<CharacterChoices> = { classId: 'wizard', favoredClassIds: ['wizard'] };
     const choices = character({
       [grant]: ['arg-human-adoptive-parentage'],
       'arg-human-adoptive-parentage-race': ['arg-human-adoptive-parentage-dwarf'],
