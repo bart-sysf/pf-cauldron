@@ -5151,6 +5151,226 @@
    "effects": [],
    "features": [],
    "children": []
+  },
+  {
+   "id": "arg-halfling-fleet-of-foot",
+   "race": "halfling",
+   "grantId": "apg-halfling-alternate-traits",
+   "replaces": [
+    "halfling-slow-speed",
+    "halfling-sure-footed"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "base-speed",
+     "value": 30
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-halfling-polyglot",
+   "race": "halfling",
+   "grantId": "apg-halfling-alternate-traits",
+   "replaces": [
+    "halfling-keen-senses"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "skill-modifier",
+     "skill": "linguistics",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "class-skill",
+     "skill": "linguistics"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-cave-crawler",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-fast"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "base-speed",
+     "value": 20
+    },
+    {
+     "kind": "defense",
+     "defense": "movement",
+     "label": "Climb",
+     "value": 10
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 8,
+     "bonusType": "racial"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-hobgoblin-bandy-legged",
+   "race": "hobgoblin",
+   "grantId": "arg-hobgoblin-alternate-traits",
+   "replaces": [
+    "hobgoblin-normal-speed"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "base-speed",
+     "value": 20
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "climb",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "ride",
+     "value": 2,
+     "bonusType": "racial"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "cmd",
+     "value": 2,
+     "bonusType": "racial",
+     "maneuvers": [
+      "bull-rush",
+      "trip"
+     ],
+     "vs": "while on solid ground"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-dwarf-xenophobic",
+   "race": "dwarf",
+   "grantId": "apg-dwarf-alternate-traits",
+   "replaces": [
+    "dwarf-languages"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "language-rules",
+     "automatic": [
+      "dwarven"
+     ],
+     "intelligenceBonus": false,
+     "linguisticsPerRank": 0.5
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "saves",
+     "value": 1,
+     "vs": "mind-affecting effects other than fear"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-aasimar-truespeaker",
+   "race": "aasimar",
+   "grantId": "arg-aasimar-alternate-traits",
+   "replaces": [
+    "aasimar-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "language-rules",
+     "linguisticsPerRank": 2
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "linguistics",
+     "value": 2
+    },
+    {
+     "kind": "skill-modifier",
+     "skill": "sense-motive",
+     "value": 2
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-orc-feral",
+   "race": "orc",
+   "grantId": "arg-orc-alternate-traits",
+   "replaces": [
+    "orc-weapon-familiarity"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "language-rules",
+     "automatic": []
+    },
+    {
+     "kind": "class-skill",
+     "skill": "survival"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "melee",
+     "value": 1,
+     "bonusType": "racial",
+     "vs": "while at negative hit points"
+    },
+    {
+     "kind": "stat-modifier",
+     "stat": "melee-damage",
+     "value": 1,
+     "bonusType": "racial",
+     "vs": "while at negative hit points"
+    }
+   ],
+   "features": [],
+   "children": []
   }
  ]
 }

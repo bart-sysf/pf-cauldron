@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
+import { loadCatalog } from '../src/catalog/load';
 import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
 import { explain, type ExplainSheet } from '../src/engine/explain';
+import { files } from './catalog-files';
 
 const character = (raceId: string, picks: Record<string, string[]> = {}, extra: Partial<CharacterChoices> = {}): CharacterChoices => ({
   ...createCharacter(), generation: { method: 'manual' }, creationStep: null, name: 'Aster Vale', raceId, classId: 'fighter',
@@ -164,10 +166,12 @@ describe('R6: Linguistics allowance', () => {
     expect(result.languages.linguisticsBudget).toBe(2);
   });
 
-  it('tengu with Gifted Linguist and 1 rank gets 2; without it gets 1', () => {
+  it('tengu with Gifted Linguist and 1 rank gets 2', () => {
     const base = { skillRanks: { linguistics: 1 } };
     const gifted = sheet(character('tengu', {}, base));
     expect(gifted.languages.linguisticsBudget).toBe(2);
+    const plain = sheet(character('tengu', { [grantOf('tengu')]: ['arg-tengu-carrion-sense'] }, base));
+    expect(plain.languages.linguisticsBudget).toBe(1);
   });
 });
 
@@ -349,21 +353,76 @@ describe('R10: saves and sources', () => {
   });
 });
 
-describe('R11: catalog data validation', () => {
-  it('no feat carries a base-speed or language-rules effect', () => {
-    const feat = coreCatalog.feats.find((f) => f.effects.some((e) => e.kind === 'base-speed' || e.kind === 'language-rules'));
-    expect(feat).toBeUndefined();
+describe('R11: loader rejections', () => {
+  it('rejects base-speed on a feat', () => {
+    const yaml = `kind: feats
+entries:
+  - id: test-base-speed-feat
+    name: Test feat
+    category: general
+    prerequisites: []
+    effects:
+      - { kind: base-speed, value: 30 }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-feats.yaml': yaml }))
+      .toThrow(/base-speed belongs on a race feature or an alternate racial trait/);
   });
 
-  it('no item carries a base-speed or language-rules effect', () => {
-    const item = coreCatalog.items.find((i) => [...(i.effects ?? []), ...(i.heldEffects ?? [])]
-      .some((e) => e.kind === 'base-speed' || e.kind === 'language-rules'));
-    expect(item).toBeUndefined();
+  it('rejects language-rules on an item', () => {
+    const yaml = `kind: items
+entries:
+  - id: test-language-item
+    name: Test item
+    type: gear
+    section: wondrous
+    price: 100
+    weight: 1
+    effects:
+      - { kind: language-rules, automatic: [common] }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-items.yaml': yaml }))
+      .toThrow(/language-rules belongs on a race feature or an alternate racial trait/);
   });
 
-  it('every language-rules automatic id is a known language', () => {
-    const bad = coreCatalog.features.find((f) => f.effects.some((e) =>
-      e.kind === 'language-rules' && e.automatic?.some((id) => !coreCatalog.languages.some((l) => l.id === id))));
-    expect(bad).toBeUndefined();
+  it('rejects base-speed on a class feature', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-class-feature
+    name: Test feature
+    source: { kind: class, classId: fighter, level: 1 }
+    summary: A test feature.
+    effects:
+      - { kind: base-speed, value: 30 }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml }))
+      .toThrow(/base-speed belongs on a race feature or an alternate racial trait/);
+  });
+
+  it('rejects language-rules with an unknown language', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-bad-language
+    name: Test feature
+    source: { kind: race, raceId: dwarf }
+    summary: A test feature.
+    effects:
+      - { kind: language-rules, automatic: [unknown-language] }
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml }))
+      .toThrow(/unknown-language/);
+  });
+
+  it('rejects a fixed-allowance languages grant without requiresOption', () => {
+    const yaml = `kind: choice-grants
+entries:
+  - id: test-fixed-languages
+    name: Test languages
+    groupId: bonus-languages
+    allowance: { kind: fixed, count: 1 }
+    pool: { kind: languages }
+    required: false
+`;
+    expect(() => loadCatalog({ ...files(), 'test-grants.yaml': yaml }))
+      .toThrow(/language pools require an Intelligence or skill-ranks allowance/);
   });
 });

@@ -733,7 +733,7 @@ export function makeChoiceEvaluator(catalog: Catalog, picks: Picks, base: Identi
         effects: slots.flatMap(({ effects }) => effects).filter(({ effect }) => effect.kind !== 'ability-adjustment'),
         languages: {
           automatic: [...(identity.automaticLanguages ?? new Set<string>())],
-          budget: identity.race && scores.int.modifier !== null && identity.languageRules?.intelligenceBonus !== false
+          budget: identity.race && scores.int.modifier !== null
             ? languageSlots.filter(({ grant }) => grant.allowance.kind === 'intelligence').reduce((sum, slot) => sum + slot.allowance, 0) : null,
           validChoices: [...bonusChoices, ...linguisticsChoices, ...fixedChoices],
           bonusChoices, linguisticsChoices, fixedChoices,
