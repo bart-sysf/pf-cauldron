@@ -95,7 +95,8 @@ export type Effect =
   | { kind: 'spell-modifier'; stat: SpellStat; value: Amount; bonusType?: BonusType; schools?: string[]; subschools?: string[];
       descriptors?: string[]; spells?: string[]; classId?: string; arcane?: true; defensive?: true; vs?: string; when?: string; minLevel?: number }
   | { kind: 'skill-focus'; skill: string }
-  | { kind: 'grant-feat'; id: string }
+  | { kind: 'grant-feat'; id: string; minimumAbility?: { ability: AbilityId; value: number } }
+  | { kind: 'feat-equivalent'; id: string }
   | { kind: 'proficiency'; id: string }
   /** Doubles the base slots of this spell level for each arcane class (a Ring of wizardry). */
   | { kind: 'double-slots'; level: number }
@@ -488,7 +489,7 @@ export interface ChoiceGrant extends Entity {
   groupId: string;
   source: string;
   owner?: GrantOwner;
-  allowance: { kind: 'fixed'; count: number } | { kind: 'intelligence' } | { kind: 'skill-ranks'; skill: string };
+  allowance: { kind: 'fixed'; count: number } | { kind: 'intelligence' } | { kind: 'intelligence-plus'; base: number } | { kind: 'skill-ranks'; skill: string };
   pool: ChoicePool;
   required: boolean;
   trigger?: { kind: 'character-level'; levels: number[] } | { kind: 'class-level'; classId: string; levels: number[] };

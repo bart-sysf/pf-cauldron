@@ -153,11 +153,13 @@ export function prerequisiteReason(catalog: Catalog, rule: Prerequisite, context
         return `Requires ${rule.value} ${rule.value === 1 ? 'rank' : 'ranks'} in ${catalog.skills.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
       }
       break;
-    case 'feat':
-      if (!context.feats?.has(rule.id) && !grantedProficiencyFeat(catalog, rule.id, context)) {
+    case 'feat': {
+      const equivalent = context.owned?.some(({ effect }) => effect.kind === 'feat-equivalent' && effect.id === rule.id);
+      if (!context.feats?.has(rule.id) && !grantedProficiencyFeat(catalog, rule.id, context) && !equivalent) {
         return `Requires ${catalog.feats.find(({ id }) => id === rule.id)?.name ?? rule.id}.`;
       }
       break;
+    }
     case 'feat-count':
       if (rule.ids.filter((id) => context.feats?.has(id)).length < rule.count) return `Requires ${rule.count} ${rule.label}.`;
       break;

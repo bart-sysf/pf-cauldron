@@ -161,7 +161,7 @@ function build(base: Catalog, disabled: Set<string>, homebrew: HomebrewSource[],
     });
   }
   catalog.choiceOptions = catalog.choiceOptions.filter((option) => {
-    if (option.grantId !== 'wizard-sword-binder-sword') return true;
+    if (option.grantId !== 'wizard-sword-binder-sword' && option.grantId !== 'arg-tengu-exotic-weapon-training-weapons') return true;
     const weapon = option.effects.find((effect) => effect.kind === 'proficiency');
     const manifest = weapon && off('items', weapon.id);
     if (!manifest) return true;

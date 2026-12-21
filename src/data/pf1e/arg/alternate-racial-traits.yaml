@@ -491,6 +491,14 @@ entries:
     note: "Low-light vision instead of darkvision, and no light blindness. Your spell-like abilities remain."
     prerequisites: [{ kind: race, id: drow }]
     effects: []
+  - id: arg-drow-darklands-stalker
+    name: "Darklands Stalker"
+    groupId: alternate-racial-traits
+    grantId: arg-drow-alternate-traits
+    replaces: [drow-dancing-lights, drow-darkness, drow-faerie-fire]
+    note: "Move through difficult terrain underground without penalty; apply that yourself. With Dexterity 13 or higher, gain Nimble Moves as a bonus feat."
+    prerequisites: [{ kind: race, id: drow }]
+    effects: []
   - id: arg-fetchling-emissary
     name: "Emissary"
     groupId: alternate-racial-traits
@@ -553,6 +561,14 @@ entries:
     grantId: arg-goblin-alternate-traits
     replaces: [goblin-skilled]
     note: "+4 racial Acrobatics and Climb."
+    prerequisites: [{ kind: race, id: goblin }]
+    effects: []
+  - id: arg-goblin-weapon-familiarity
+    name: "Weapon Familiarity"
+    groupId: alternate-racial-traits
+    grantId: arg-goblin-alternate-traits
+    replaces: [goblin-skilled]
+    note: "Proficient with the dogslicer and horsechopper (Ultimate Equipment). Weapons with \"goblin\" in the name count as martial weapons; apply that yourself."
     prerequisites: [{ kind: race, id: goblin }]
     effects: []
   - id: arg-hobgoblin-battle-hardened
@@ -907,6 +923,22 @@ entries:
     note: "A DC 15 Fly check lets you fall as with feather fall. A second DC 15 Fly check lets you glide 5 feet horizontally per 20 feet fallen. Apply it yourself."
     prerequisites: [{ kind: race, id: tengu }]
     effects: []
+  - id: arg-tengu-claw-attack
+    name: "Claw Attack"
+    groupId: alternate-racial-traits
+    grantId: arg-tengu-alternate-traits
+    replaces: [tengu-swordtrained]
+    note: "Two primary claw attacks for 1d3. Counts as having Improved Unarmed Strike for feat prerequisites."
+    prerequisites: [{ kind: race, id: tengu }]
+    effects: []
+  - id: arg-tengu-exotic-weapon-training
+    name: "Exotic Weapon Training"
+    groupId: alternate-racial-traits
+    grantId: arg-tengu-alternate-traits
+    replaces: [tengu-swordtrained]
+    note: "Proficient with eastern weapons numbering 3 + your Intelligence bonus."
+    prerequisites: [{ kind: race, id: tengu }]
+    effects: []
   - id: arg-tiefling-beguiling-liar
     name: "Beguiling Liar"
     groupId: alternate-racial-traits
@@ -1050,6 +1082,42 @@ entries:
     replaces: [duergar-enlarge-person, duergar-invisibility]
     note: "+2 racial on caster level checks to overcome spell resistance and on dispel checks."
     prerequisites: [{ kind: race, id: duergar }]
+    effects: []
+  - id: arg-duergar-relentless
+    name: "Dwarf Traits: Relentless"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-stability]
+    note: "Dwarf Traits: Relentless in place of Stability."
+    prerequisites: [{ kind: race, id: duergar }]
+    featuresOf: apg-dwarf-relentless
+    effects: []
+  - id: arg-duergar-mountaineer
+    name: "Dwarf Traits: Mountaineer"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-stability]
+    note: "Dwarf Traits: Mountaineer in place of Stability."
+    prerequisites: [{ kind: race, id: duergar }]
+    featuresOf: arg-dwarf-mountaineer
+    effects: []
+  - id: arg-duergar-magic-resistant
+    name: "Dwarf Traits: Magic Resistant"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-immunities]
+    note: "Dwarf Traits: Magic Resistant in place of Duergar immunities."
+    prerequisites: [{ kind: race, id: duergar }]
+    featuresOf: apg-dwarf-magic-resistant
+    effects: []
+  - id: arg-duergar-stubborn
+    name: "Dwarf Traits: Stubborn"
+    groupId: alternate-racial-traits
+    grantId: arg-duergar-alternate-traits
+    replaces: [duergar-immunities]
+    note: "Dwarf Traits: Stubborn in place of Duergar immunities."
+    prerequisites: [{ kind: race, id: duergar }]
+    featuresOf: apg-dwarf-stubborn
     effects: []
   - id: arg-gillman-riverfolk
     name: "Riverfolk"

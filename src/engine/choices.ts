@@ -189,7 +189,14 @@ export function effectDescription(effect: Effect, skillName?: string, catalog?: 
     case 'double-slots': return `Double base ${ordinal(effect.level)}-level arcane slots`;
     case 'strike-enhancement': return `+${effect.value} enhancement on unarmed strikes and natural attacks${effect.perRound ? ' (attacks per round by BAB)' : ''}`;
     case 'proficiency': return `Proficiency with ${effect.id.replaceAll('-', ' ')}`;
-    case 'grant-feat': return `Grants the ${skillName ?? effect.id} feat`;
+    case 'grant-feat':
+      return effect.minimumAbility
+        ? `Grants the ${skillName ?? effect.id} feat with ${abilityNames[effect.minimumAbility.ability]} ${effect.minimumAbility.value} or higher`
+        : `Grants the ${skillName ?? effect.id} feat`;
+    case 'feat-equivalent': {
+      const featName = catalog?.feats.find(({ id }) => id === effect.id)?.name ?? effect.id;
+      return `Counts as ${featName} for feat prerequisites`;
+    }
     case 'skill-focus': return `+3 ${skillName ?? effect.skill} (+6 at 10 ranks)`;
     case 'skill-modifier': return `${amountText(effect.value)} ${skillName ?? effect.skill}${vs}`
       + (effect.atTenRanks === undefined ? '' : ` (${amountText(effect.atTenRanks)} at 10 ranks)`);
@@ -422,6 +429,10 @@ function slotDefinitions(catalog: Catalog, picks: Picks, context: Context,
       const own = getPicks(picks, grant.id);
       if (!allowance && !own.length) return [];
       if (!allowance) reason ??= `Clear ${own.length} to bring this choice within its allowance.`;
+    } else if (grant.allowance.kind === 'intelligence-plus') {
+      const intelligence = context.scores?.int.modifier ?? 0;
+      const optionsInPool = catalog.choiceOptions.filter((option) => option.grantId === grant.id).length;
+      allowance = Math.min(grant.allowance.base + Math.max(0, intelligence), optionsInPool);
     } else if (grant.pool.kind === 'languages' && grant.allowance.kind === 'intelligence') {
       const intelligence = context.scores?.int.modifier;
       if (!context.race) reason ??= 'Choose a race to see its bonus languages.';

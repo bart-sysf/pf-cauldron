@@ -613,7 +613,7 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
   }
 
   const intelligence = scores.int.modifier;
-  const rules = startingRuleContext(catalog, choices, scores);
+  const rules = startingRuleContext(catalog, choices, scores, [], new Set(traits.optionIds));
   // Feats and items can add choices; the final progression knows every owned effect, so settle over a few passes.
   let outside = rules.owned ?? [];
   let oracleFeatures: ReadonlySet<string> | undefined;
@@ -652,9 +652,11 @@ export function evaluateCharacter(catalog: Catalog, choices: CharacterChoices) {
       slot.featCategory ? slot.selected.filter(({ effective }) => effective).map(({ id }) => ({ id, grantId: slot.id })) : [],
     ));
     // Traits, their choices and the Ultimate Campaign drawback behind an extra trait take effect as selected options.
+    // Alternate racial trait picks count too, so their granted and equivalent feats meet level-1 feat prerequisites.
     const traitIds = ['character-traits', 'character-trait-choices', 'alternate-trait-choices', 'drawbacks'].flatMap((groupId) =>
       evaluated.choiceGroups.find(({ id }) => id === groupId)?.slots
         .flatMap(({ selected }) => selected.filter(({ effective }) => effective).map(({ id }) => id)) ?? []);
+    traitIds.push(...traits.optionIds);
     const starting: StartingState = { abilities: scores, effects, skillRanks: validRanks, featSlots, traitIds };
     const grants = startingLevelGrants(catalog, choices, starting, pass ? outside : []);
     const progression = characterProgression(catalog, choices, starting, grants);

@@ -920,3 +920,219 @@ entries:
     grantId: arg-human-adoptive-parentage-race
     prerequisites: []
     effects: [{ kind: language, id: common }, { kind: language, id: wayang }]
+  - id: arg-tengu-exotic-kama
+    name: "Kama"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: kama }]
+  - id: arg-tengu-exotic-nunchaku
+    name: "Nunchaku"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: nunchaku }]
+  - id: arg-tengu-exotic-sai
+    name: "Sai"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: sai }]
+  - id: arg-tengu-exotic-siangham
+    name: "Siangham"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: siangham }]
+  - id: arg-tengu-exotic-shuriken
+    name: "Shuriken"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: shuriken }]
+  - id: arg-tengu-exotic-bo-staff
+    name: "Bo staff"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: bo-staff }]
+  - id: arg-tengu-exotic-dan-bong
+    name: "Dan bong"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: dan-bong }]
+  - id: arg-tengu-exotic-double-chained-kama
+    name: "Double-chained kama"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: double-chained-kama }]
+  - id: arg-tengu-exotic-double-walking-stick-katana
+    name: "Double walking stick katana"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: double-walking-stick-katana }]
+  - id: arg-tengu-exotic-emei-piercer
+    name: "Emei piercer"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: emei-piercer }]
+  - id: arg-tengu-exotic-fighting-fan
+    name: "Fighting fan"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: fighting-fan }]
+  - id: arg-tengu-exotic-flying-blade
+    name: "Flying blade"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: flying-blade }]
+  - id: arg-tengu-exotic-katana
+    name: "Katana"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: katana }]
+  - id: arg-tengu-exotic-kusarigama
+    name: "Kusarigama"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: kusarigama }]
+  - id: arg-tengu-exotic-kyoketsu-shoge
+    name: "Kyoketsu shoge"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: kyoketsu-shoge }]
+  - id: arg-tengu-exotic-meteor-hammer
+    name: "Meteor hammer"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: meteor-hammer }]
+  - id: arg-tengu-exotic-nine-section-whip
+    name: "Nine-section whip"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: nine-section-whip }]
+  - id: arg-tengu-exotic-rope-dart
+    name: "Rope dart"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: rope-dart }]
+  - id: arg-tengu-exotic-seven-branched-sword
+    name: "Seven-branched sword"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: seven-branched-sword }]
+  - id: arg-tengu-exotic-tekko-kagi
+    name: "Tekko-kagi"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: tekko-kagi }]
+  - id: arg-tengu-exotic-tetsubo
+    name: "Tetsubo"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: tetsubo }]
+  - id: arg-tengu-exotic-wakizashi
+    name: "Wakizashi"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: wakizashi }]
+  - id: arg-tengu-exotic-butterfly-sword
+    name: "Butterfly sword"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: butterfly-sword }]
+  - id: arg-tengu-exotic-double-chicken-saber
+    name: "Double chicken saber"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: double-chicken-saber }]
+  - id: arg-tengu-exotic-jutte
+    name: "Jutte"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: jutte }]
+  - id: arg-tengu-exotic-lungchuan-tamo
+    name: "Lungchuan tamo"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: lungchuan-tamo }]
+  - id: arg-tengu-exotic-monks-spade
+    name: "Monk's spade"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: monks-spade }]
+  - id: arg-tengu-exotic-naginata
+    name: "Naginata"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: naginata }]
+  - id: arg-tengu-exotic-nine-ring-broadsword
+    name: "Nine-ring broadsword"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: nine-ring-broadsword }]
+  - id: arg-tengu-exotic-nodachi
+    name: "Nodachi"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: nodachi }]
+  - id: arg-tengu-exotic-sansetsukon
+    name: "Sansetsukon"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: sansetsukon }]
+  - id: arg-tengu-exotic-shang-gou
+    name: "Shang gou"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: shang-gou }]
+  - id: arg-tengu-exotic-tiger-fork
+    name: "Tiger fork"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: tiger-fork }]
+  - id: arg-tengu-exotic-tonfa
+    name: "Tonfa"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: tonfa }]
+  - id: arg-tengu-exotic-tri-point-double-edged-sword
+    name: "Tri-point double-edged sword"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: tri-point-double-edged-sword }]
+  - id: arg-tengu-exotic-wushu-dart
+    name: "Wushu dart"
+    groupId: alternate-trait-choices
+    grantId: arg-tengu-exotic-weapon-training-weapons
+    prerequisites: []
+    effects: [{ kind: proficiency, id: wushu-dart }]

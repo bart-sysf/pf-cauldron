@@ -106,7 +106,12 @@ const spellModifier = z.strictObject({
   .refine((e) => !e.defensive || e.stat === 'concentration', { path: ['defensive'], error: 'defensive applies to concentration only.' });
 const skillFocus = z.strictObject({ kind: z.literal('skill-focus'), skill: id });
 const proficiency = z.strictObject({ kind: z.literal('proficiency'), id });
-const grantFeat = z.strictObject({ kind: z.literal('grant-feat'), id });
+const grantFeat = z.strictObject({
+  kind: z.literal('grant-feat'), id,
+  minimumAbility: z.strictObject({ ability, value: z.number().int().min(3).max(30) }).optional(),
+});
+/** Counts as a feat for prerequisites only; grants no feat and none of its effects. */
+const featEquivalent = z.strictObject({ kind: z.literal('feat-equivalent'), id });
 const abilityAdjustment = z.strictObject({
   kind: z.literal('ability-adjustment'),
   ability: z.union([ability, z.literal('chosen')]),
@@ -267,7 +272,7 @@ const strikeEnhancement = z.strictObject({
 });
 
 export const characterEffect = z.discriminatedUnion('kind', [
-  skillRanks, skillModifier, skillFocus, grantFeat, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
+  skillRanks, skillModifier, skillFocus, grantFeat, featEquivalent, proficiency, statModifier, abilityBonus, classSkill, untrainedSkill,
   skillUnavailable, skillSubstitute, defense, ruleFeature, languageEffect, cmbClassLevel, flag, combatFlag, weaponCritical,
   extraFeat, featureModifier, extraChoice, startingWealth, naturalAttack, castingScore, domainCasterLevel, abilitySubstitute,
   spellList, spellListChoice, armorAdjustment, shieldBonus, shieldCmd, spellPerfection, spellModifier, maneuverSafe, optionModifier,
@@ -331,6 +336,7 @@ const choiceGrant = z.strictObject({
   allowance: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('fixed'), count: z.number().int().min(1).max(10) }),
     z.strictObject({ kind: z.literal('intelligence') }),
+    z.strictObject({ kind: z.literal('intelligence-plus'), base: z.number().int().min(1).max(10) }),
     z.strictObject({ kind: z.literal('skill-ranks'), skill: id }),
   ]),
   pool: z.discriminatedUnion('kind', [

@@ -8,7 +8,7 @@
   "human": 3,
   "aasimar": 4,
   "dhampir": 3,
-  "drow": 5,
+  "drow": 8,
   "fetchling": 2,
   "goblin": 2,
   "hobgoblin": 3,
@@ -18,11 +18,11 @@
   "oread": 3,
   "ratfolk": 3,
   "sylph": 3,
-  "tengu": 1,
+  "tengu": 2,
   "tiefling": 4,
   "undine": 4,
   "changeling": 0,
-  "duergar": 4,
+  "duergar": 6,
   "gillman": 2,
   "grippli": 3,
   "kitsune": 2,
@@ -6010,6 +6010,559 @@
      "featureEffects": null
     }
    ]
+  },
+  {
+   "id": "arg-drow-darklands-stalker",
+   "race": "drow",
+   "grantId": "arg-drow-alternate-traits",
+   "replaces": [
+    "drow-dancing-lights",
+    "drow-darkness",
+    "drow-faerie-fire"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "grant-feat",
+     "id": "nimble-moves",
+     "minimumAbility": {
+      "ability": "dex",
+      "value": 13
+     }
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-goblin-weapon-familiarity",
+   "race": "goblin",
+   "grantId": "arg-goblin-alternate-traits",
+   "replaces": [
+    "goblin-skilled"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "proficiency",
+     "id": "dogslicer"
+    },
+    {
+     "kind": "proficiency",
+     "id": "horsechopper"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tengu-claw-attack",
+   "race": "tengu",
+   "grantId": "arg-tengu-alternate-traits",
+   "replaces": [
+    "tengu-swordtrained"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [
+    {
+     "kind": "natural-attack",
+     "id": "claw",
+     "name": "Claws",
+     "damage": {
+      "small": "1d2",
+      "medium": "1d3"
+     },
+     "damageType": "B/S",
+     "count": 2
+    },
+    {
+     "kind": "feat-equivalent",
+     "id": "improved-unarmed-strike"
+    }
+   ],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-tengu-exotic-weapon-training",
+   "race": "tengu",
+   "grantId": "arg-tengu-alternate-traits",
+   "replaces": [
+    "tengu-swordtrained"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": [
+    {
+     "id": "arg-tengu-exotic-kama",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "kama"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-nunchaku",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "nunchaku"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-sai",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "sai"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-siangham",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "siangham"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-shuriken",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "shuriken"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-bo-staff",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "bo-staff"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-dan-bong",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "dan-bong"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-double-chained-kama",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "double-chained-kama"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-double-walking-stick-katana",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "double-walking-stick-katana"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-emei-piercer",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "emei-piercer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-fighting-fan",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "fighting-fan"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-flying-blade",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "flying-blade"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-katana",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "katana"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-kusarigama",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "kusarigama"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-kyoketsu-shoge",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "kyoketsu-shoge"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-meteor-hammer",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "meteor-hammer"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-nine-section-whip",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "nine-section-whip"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-rope-dart",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "rope-dart"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-seven-branched-sword",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "seven-branched-sword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-tekko-kagi",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "tekko-kagi"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-tetsubo",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "tetsubo"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-wakizashi",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "wakizashi"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-butterfly-sword",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "butterfly-sword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-double-chicken-saber",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "double-chicken-saber"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-jutte",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "jutte"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-lungchuan-tamo",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "lungchuan-tamo"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-monks-spade",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "monks-spade"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-naginata",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "naginata"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-nine-ring-broadsword",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "nine-ring-broadsword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-nodachi",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "nodachi"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-sansetsukon",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "sansetsukon"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-shang-gou",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "shang-gou"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-tiger-fork",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "tiger-fork"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-tonfa",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "tonfa"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-tri-point-double-edged-sword",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "tri-point-double-edged-sword"
+      }
+     ],
+     "featureEffects": null
+    },
+    {
+     "id": "arg-tengu-exotic-wushu-dart",
+     "grantId": "arg-tengu-exotic-weapon-training-weapons",
+     "effects": [
+      {
+       "kind": "proficiency",
+       "id": "wushu-dart"
+      }
+     ],
+     "featureEffects": null
+    }
+   ]
+  },
+  {
+   "id": "arg-duergar-relentless",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-stability"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-mountaineer",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-stability"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-magic-resistant",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-immunities"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
+  },
+  {
+   "id": "arg-duergar-stubborn",
+   "race": "duergar",
+   "grantId": "arg-duergar-alternate-traits",
+   "replaces": [
+    "duergar-immunities"
+   ],
+   "type": null,
+   "uses": null,
+   "dc": null,
+   "min": null,
+   "effects": [],
+   "features": [],
+   "children": []
   }
  ]
 }
