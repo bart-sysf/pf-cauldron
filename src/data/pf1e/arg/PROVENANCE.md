@@ -65,9 +65,9 @@ on `class-skill` for its conditional +2 racial, and Strongtail uses the
 
 The other 34 races' alternate racial traits were collected the same way and are
 reconciled entry by entry in [ALTERNATE-TRAITS.md](ALTERNATE-TRAITS.md). Of its
-206 printed entries, 146 are new options (`arg-<race>-<trait>`), 42 are
+206 printed entries, 151 are new options (`arg-<race>-<trait>`), 42 are
 Advanced Player's Guide options the ARG also prints (they keep their APG IDs and
-stay available while either book is on), and 18 are deferred with the capability
+stay available while either book is on), and 13 are deferred with the capability
 each needs. The Core races use the APG `apg-<race>-alternate-traits` slots and
 the other races use `arg-<race>-alternate-traits`. Races without a deliverable
 option (changeling, samsaran, suli) have no picker. Options that need a fixed
@@ -88,9 +88,9 @@ Coverage by race (entries, added, reprinted, deferred):
 | human | 15 | 10 | 4 | 1 |
 | aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
-| drow | 6 | 5 | 0 | 1 |
+| drow | 6 | 6 | 0 | 0 |
 | fetchling | 5 | 3 | 0 | 2 |
-| goblin | 7 | 6 | 0 | 1 |
+| goblin | 7 | 7 | 0 | 0 |
 | hobgoblin | 9 | 9 | 0 | 0 |
 | ifrit | 8 | 8 | 0 | 0 |
 | kobold | 4 | 4 | 0 | 0 |
@@ -98,11 +98,11 @@ Coverage by race (entries, added, reprinted, deferred):
 | oread | 8 | 7 | 0 | 1 |
 | ratfolk | 4 | 4 | 0 | 0 |
 | sylph | 8 | 8 | 0 | 0 |
-| tengu | 4 | 2 | 0 | 2 |
+| tengu | 4 | 4 | 0 | 0 |
 | tiefling | 7 | 7 | 0 | 0 |
 | undine | 9 | 8 | 0 | 1 |
 | changeling | 3 | 0 | 0 | 3 |
-| duergar | 4 | 3 | 0 | 1 |
+| duergar | 4 | 4 | 0 | 0 |
 | gillman | 3 | 2 | 0 | 1 |
 | grippli | 4 | 4 | 0 | 0 |
 | kitsune | 2 | 2 | 0 | 0 |

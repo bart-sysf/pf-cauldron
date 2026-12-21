@@ -193,7 +193,11 @@ function makeRuleContext(catalog: Catalog, choices: CharacterChoices, classes: M
     size = feats.size;
     active = activation();
     owned = ownedNow(active);
-    for (const { effect } of owned) if (effect.kind === 'grant-feat') addFeat(effect.id);
+    for (const { effect } of owned) {
+      if (effect.kind !== 'grant-feat') continue;
+      if (effect.minimumAbility && (scores[effect.minimumAbility.ability].score ?? 0) < effect.minimumAbility.value) continue;
+      addFeat(effect.id);
+    }
   }
   const proficiencies = new Set(catalog.classes.filter(({ id }) => classes.has(id)).flatMap(({ proficiencies }) => proficiencies ?? []));
   for (const [weapon, count] of oracleWeapons) if (count >= 4) proficiencies.add(weapon);

@@ -52,13 +52,13 @@ describe('source ledger', () => {
 
   it('reconciles the 206 reviewed entries (Plagueborn is not part of it: APG-only)', () => {
     expect(rows.length).toBe(206);
-    expect(byDisposition('added')).toHaveLength(146);
+    expect(byDisposition('added')).toHaveLength(151);
     expect(byDisposition('reprinted')).toHaveLength(42);
-    expect(byDisposition('deferred')).toHaveLength(18);
+    expect(byDisposition('deferred')).toHaveLength(13);
     const perRace: Record<string, number> = {};
     for (const row of rows) perRace[row.race] = (perRace[row.race] ?? 0) + 1;
     expect(perRace).toEqual(inventoryCounts);
-    expect(text).toContain('Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.');
+    expect(text).toContain('Totals: 206 entries, 151 added, 42 reprinted, 13 deferred.');
   });
 
   it('matches each disposition to the catalog', () => {
@@ -67,7 +67,12 @@ describe('source ledger', () => {
       const option = coreCatalog.choiceOptions.find(({ id }) => id === optionId);
       expect(option, optionId).toBeDefined();
       expect(coreCatalog.sourceIdByKind['choice-options'][optionId!]).toBe('arg');
-      expect(option!.replaces!.join(', ')).toBe(row.replaces);
+      // The Replaces cell is the union of the replaces of the listed options that have one, distinct and in listing order.
+      const listedReplaces = row.ids.split(', ')
+        .map((id) => coreCatalog.choiceOptions.find((entry) => entry.id === id)?.replaces)
+        .filter((replaces): replaces is string[] => replaces !== undefined)
+        .flat();
+      expect([...new Set(listedReplaces)].join(', ')).toBe(row.replaces);
       for (const id of row.ids.split(', ')) {
         const known = coreCatalog.features.some((entry) => entry.id === id) || coreCatalog.choiceOptions.some((entry) => entry.id === id);
         expect(known, id).toBe(true);

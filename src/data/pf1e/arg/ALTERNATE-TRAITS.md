@@ -2,7 +2,7 @@
 
 Reconciliation of the alternate racial traits in the Advanced Race Guide for the 34 races beyond elf, catfolk and merfolk. Source: the Advanced Race Guide section for each race, linked in the first column. Every printed entry has one disposition: **added** (a new `arg-` option), **reprinted** (an existing Advanced Player's Guide option that the ARG also prints, kept under its APG IDs) or **deferred** (no selectable record until the listed capability exists). Elf, catfolk and merfolk are in [PROVENANCE.md](PROVENANCE.md).
 
-Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
+Totals: 206 entries, 151 added, 42 reprinted, 13 deferred.
 
 | Race | Entries | Added | Reprinted | Deferred |
 | --- | ---: | ---: | ---: | ---: |
@@ -14,9 +14,9 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | human | 15 | 10 | 4 | 1 |
 | aasimar | 9 | 8 | 0 | 1 |
 | dhampir | 3 | 3 | 0 | 0 |
-| drow | 6 | 5 | 0 | 1 |
+| drow | 6 | 6 | 0 | 0 |
 | fetchling | 5 | 3 | 0 | 2 |
-| goblin | 7 | 6 | 0 | 1 |
+| goblin | 7 | 7 | 0 | 0 |
 | hobgoblin | 9 | 9 | 0 | 0 |
 | ifrit | 8 | 8 | 0 | 0 |
 | kobold | 4 | 4 | 0 | 0 |
@@ -24,11 +24,11 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | oread | 8 | 7 | 0 | 1 |
 | ratfolk | 4 | 4 | 0 | 0 |
 | sylph | 8 | 8 | 0 | 0 |
-| tengu | 4 | 2 | 0 | 2 |
+| tengu | 4 | 4 | 0 | 0 |
 | tiefling | 7 | 7 | 0 | 0 |
 | undine | 9 | 8 | 0 | 1 |
 | changeling | 3 | 0 | 0 | 3 |
-| duergar | 4 | 3 | 0 | 1 |
+| duergar | 4 | 4 | 0 | 0 |
 | gillman | 3 | 2 | 0 | 1 |
 | grippli | 4 | 4 | 0 | 0 |
 | kitsune | 2 | 2 | 0 | 0 |
@@ -138,7 +138,7 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | drow | [Ambitious Schemer](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-keen-senses | added | arg-drow-ambitious-schemer, arg-drow-ambitious-schemer-bluff, arg-drow-ambitious-schemer-diplomacy | — | — |
 | drow | [Ancestral Grudge](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-poison-use | added | arg-drow-ancestral-grudge | — | — |
 | drow | [Blasphemous Covenant](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-keen-senses, drow-poison-use | added | arg-drow-blasphemous-covenant | +2 HP per Hit Die for summoned demons; 20% lower Planar Ally bribes for demons. | — |
-| drow | [Darklands Stalker](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a bonus feat gated by current Dexterity while the rest of the option stays effective. |
+| drow | [Darklands Stalker](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-dancing-lights, drow-darkness, drow-faerie-fire | added | arg-drow-darklands-stalker | Difficult terrain underground; apply it yourself. | — |
 | drow | [Seducer](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-immunities | added | arg-drow-seducer | +1 DC for enchantment spells and spell-like abilities. | — |
 | drow | [Surface Infiltrator](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/drow.html#alternate-racial-traits) | drow-darkvision, drow-light-blindness | added | arg-drow-surface-infiltrator | — | — |
 | fetchling | [Emissary](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/fetchlings.html#alternate-racial-traits) | fetchling-shadow-blending | added | arg-fetchling-emissary | Roll Bluff or Diplomacy twice and take the better result. | — |
@@ -152,7 +152,7 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | goblin | [Hard Head, Big Teeth](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-hard-head-big-teeth | — | — |
 | goblin | [Over-Sized Ears](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-over-sized-ears | — | — |
 | goblin | [Tree Runner](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-tree-runner | — | — |
-| goblin | [Weapon Familiarity](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs goblin weapon-category changes applied alongside two explicit weapon proficiencies. |
+| goblin | [Weapon Familiarity](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/goblins.html#alternate-racial-traits) | goblin-skilled | added | arg-goblin-weapon-familiarity | Weapons with "goblin" in the name count as martial weapons; apply it yourself. | — |
 | hobgoblin | [Bandy-Legged](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-normal-speed | added | arg-hobgoblin-bandy-legged | Replaces the speed trait the text reduces; no printed exchange. | — |
 | hobgoblin | [Battle-Hardened](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-sneaky | added | arg-hobgoblin-battle-hardened | — | — |
 | hobgoblin | [Engineer](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/hobgoblins.html#alternate-racial-traits) | hobgoblin-sneaky | added | arg-hobgoblin-engineer | — | — |
@@ -199,8 +199,8 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | sylph | [Weather Savvy](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/sylphs.html#alternate-racial-traits) | sylph-feather-fall | added | arg-sylph-weather-savvy | Full-round weather prediction for 24 hours. | — |
 | sylph | [Whispering Wind](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/sylphs.html#alternate-racial-traits) | sylph-feather-fall | added | arg-sylph-whispering-wind | — | — |
 | tengu | [Carrion Sense](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | tengu-gifted-linguist | added | arg-tengu-carrion-sense | — | — |
-| tengu | [Claw Attack](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a feat prerequisite equivalence without granting the feat's other effects. |
-| tengu | [Exotic Weapon Training](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a selectable weapon pool whose count is 3 + Intelligence bonus. |
+| tengu | [Claw Attack](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | tengu-swordtrained | added | arg-tengu-claw-attack | — | — |
+| tengu | [Exotic Weapon Training](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | tengu-swordtrained | added | arg-tengu-exotic-weapon-training, arg-tengu-exotic-kama, arg-tengu-exotic-nunchaku, arg-tengu-exotic-sai, arg-tengu-exotic-siangham, arg-tengu-exotic-shuriken, arg-tengu-exotic-bo-staff, arg-tengu-exotic-dan-bong, arg-tengu-exotic-double-chained-kama, arg-tengu-exotic-double-walking-stick-katana, arg-tengu-exotic-emei-piercer, arg-tengu-exotic-fighting-fan, arg-tengu-exotic-flying-blade, arg-tengu-exotic-katana, arg-tengu-exotic-kusarigama, arg-tengu-exotic-kyoketsu-shoge, arg-tengu-exotic-meteor-hammer, arg-tengu-exotic-nine-section-whip, arg-tengu-exotic-rope-dart, arg-tengu-exotic-seven-branched-sword, arg-tengu-exotic-tekko-kagi, arg-tengu-exotic-tetsubo, arg-tengu-exotic-wakizashi, arg-tengu-exotic-butterfly-sword, arg-tengu-exotic-double-chicken-saber, arg-tengu-exotic-jutte, arg-tengu-exotic-lungchuan-tamo, arg-tengu-exotic-monks-spade, arg-tengu-exotic-naginata, arg-tengu-exotic-nine-ring-broadsword, arg-tengu-exotic-nodachi, arg-tengu-exotic-sansetsukon, arg-tengu-exotic-shang-gou, arg-tengu-exotic-tiger-fork, arg-tengu-exotic-tonfa, arg-tengu-exotic-tri-point-double-edged-sword, arg-tengu-exotic-wushu-dart | — | — |
 | tengu | [Glide](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tengus.html#alternate-racial-traits) | tengu-gifted-linguist | added | arg-tengu-glide | Two DC 15 Fly checks: feather-fall-like descent, then 5 ft. of glide per 20 ft. fallen. | — |
 | tiefling | [Beguiling Liar](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tieflings.html#alternate-racial-traits) | tiefling-skilled | added | arg-tiefling-beguiling-liar | — | — |
 | tiefling | [Fiendish Sprinter](https://legacy.aonprd.com/advancedRaceGuide/featuredRaces/tieflings.html#alternate-racial-traits) | tiefling-skilled | added | arg-tiefling-fiendish-sprinter | — | — |
@@ -224,7 +224,7 @@ Totals: 206 entries, 146 added, 42 reprinted, 18 deferred.
 | duergar | [Blood Enmity](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/duergar.html#alternate-racial-traits) | duergar-invisibility | added | arg-duergar-blood-enmity | — | — |
 | duergar | [Daysighted](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/duergar.html#alternate-racial-traits) | duergar-darkvision, duergar-light-sensitivity | added | arg-duergar-daysighted | — | — |
 | duergar | [Deep Magic](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/duergar.html#alternate-racial-traits) | duergar-enlarge-person, duergar-invisibility | added | arg-duergar-deep-magic | +2 racial on caster level checks to overcome SR and on dispel checks. | — |
-| duergar | [Dwarf Traits](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/duergar.html#alternate-racial-traits) | not recorded in the reviewed inventory | deferred | — | — | Needs a cross-race trait pool with remapped exchanges. |
+| duergar | [Dwarf Traits](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/duergar.html#alternate-racial-traits) | duergar-stability, duergar-immunities | added | arg-duergar-relentless, arg-duergar-mountaineer, arg-duergar-magic-resistant, arg-duergar-stubborn | — | — |
 | gillman | [Riverfolk](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/gillmen.html#alternate-racial-traits) | gillman-water-dependent | added | arg-gillman-riverfolk | Fire vulnerability; no immersion requirement. | — |
 | gillman | [Slimehunter](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/gillmen.html#alternate-racial-traits) | gillman-enchantment-resistance | added | arg-gillman-slimehunter | — | — |
 | gillman | [Throwback](https://legacy.aonprd.com/advancedRaceGuide/uncommonRaces/gillmen.html#alternate-racial-traits) | gillman-amphibious, gillman-swim, gillman-water-dependent | deferred | — | — | Needs effective creature type or subtype changes across the sheet and eligibility. |

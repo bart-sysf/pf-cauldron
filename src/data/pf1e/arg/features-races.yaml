@@ -2190,3 +2190,48 @@ entries:
       - { kind: class-skill, skill: survival }
       - { kind: stat-modifier, stat: melee, value: 1, bonusType: racial, vs: "while at negative hit points" }
       - { kind: stat-modifier, stat: melee-damage, value: 1, bonusType: racial, vs: "while at negative hit points" }
+  - id: arg-drow-darklands-stalker
+    name: "Darklands Stalker"
+    source: { kind: option, optionIds: [arg-drow-darklands-stalker], levelOf: [] }
+    summary: "Move through difficult terrain underground without penalty; apply that yourself. With Dexterity 13 or higher, gain Nimble Moves as a bonus feat."
+    effects:
+      - { kind: grant-feat, id: nimble-moves, minimumAbility: { ability: dex, value: 13 } }
+  - id: arg-goblin-weapon-familiarity
+    name: "Weapon Familiarity"
+    source: { kind: option, optionIds: [arg-goblin-weapon-familiarity], levelOf: [] }
+    summary: "Proficient with the dogslicer and horsechopper (Ultimate Equipment). Weapons with \"goblin\" in the name count as martial weapons; apply that yourself."
+    effects:
+      - { kind: proficiency, id: dogslicer }
+      - { kind: proficiency, id: horsechopper }
+  - id: arg-tengu-claw-attack
+    name: "Claw Attack"
+    source: { kind: option, optionIds: [arg-tengu-claw-attack], levelOf: [] }
+    summary: "Two primary claw attacks for 1d3. Counts as having Improved Unarmed Strike for feat prerequisites."
+    effects:
+      - { kind: natural-attack, id: claw, name: Claws, damage: { small: "1d2", medium: "1d3" }, damageType: "B/S", count: 2 }
+      - { kind: feat-equivalent, id: improved-unarmed-strike }
+  - id: arg-tengu-exotic-weapon-training
+    name: "Exotic Weapon Training"
+    source: { kind: option, optionIds: [arg-tengu-exotic-weapon-training], levelOf: [] }
+    summary: "Proficient with eastern weapons numbering 3 + your Intelligence bonus."
+    effects: []
+  - id: arg-duergar-relentless
+    name: "Dwarf Traits: Relentless"
+    source: { kind: option, optionIds: [arg-duergar-relentless], levelOf: [] }
+    summary: "Dwarf Traits: Relentless in place of Stability."
+    effects: []
+  - id: arg-duergar-mountaineer
+    name: "Dwarf Traits: Mountaineer"
+    source: { kind: option, optionIds: [arg-duergar-mountaineer], levelOf: [] }
+    summary: "Dwarf Traits: Mountaineer in place of Stability."
+    effects: []
+  - id: arg-duergar-magic-resistant
+    name: "Dwarf Traits: Magic Resistant"
+    source: { kind: option, optionIds: [arg-duergar-magic-resistant], levelOf: [] }
+    summary: "Dwarf Traits: Magic Resistant in place of Duergar immunities."
+    effects: []
+  - id: arg-duergar-stubborn
+    name: "Dwarf Traits: Stubborn"
+    source: { kind: option, optionIds: [arg-duergar-stubborn], levelOf: [] }
+    summary: "Dwarf Traits: Stubborn in place of Duergar immunities."
+    effects: []

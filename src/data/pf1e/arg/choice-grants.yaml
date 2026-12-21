@@ -119,7 +119,7 @@ entries:
     name: "Duergar alternate racial traits"
     groupId: alternate-racial-traits
     owner: { kind: race, id: duergar }
-    allowance: { kind: fixed, count: 4 }
+    allowance: { kind: fixed, count: 6 }
     pool: { kind: options }
     required: false
   - id: arg-undine-alternate-traits
@@ -140,7 +140,7 @@ entries:
     name: "Tengu alternate racial traits"
     groupId: alternate-racial-traits
     owner: { kind: race, id: tengu }
-    allowance: { kind: fixed, count: 1 }
+    allowance: { kind: fixed, count: 2 }
     pool: { kind: options }
     required: false
   - id: arg-sylph-alternate-traits
@@ -210,7 +210,7 @@ entries:
     name: "Drow alternate racial traits"
     groupId: alternate-racial-traits
     owner: { kind: race, id: drow }
-    allowance: { kind: fixed, count: 5 }
+    allowance: { kind: fixed, count: 8 }
     pool: { kind: options }
     required: false
   - id: arg-dhampir-alternate-traits
@@ -305,6 +305,14 @@ entries:
     owner: { kind: race, id: vishkanya }
     requiresOption: arg-vishkanya-sensual
     allowance: { kind: fixed, count: 1 }
+    pool: { kind: options }
+    required: true
+  - id: arg-tengu-exotic-weapon-training-weapons
+    name: "Eastern weapons"
+    groupId: alternate-trait-choices
+    owner: { kind: race, id: tengu }
+    requiresOption: arg-tengu-exotic-weapon-training
+    allowance: { kind: intelligence-plus, base: 3 }
     pool: { kind: options }
     required: true
   - id: arg-halfling-polyglot-language
