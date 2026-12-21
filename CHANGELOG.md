@@ -1,3 +1,10 @@
+# [1.80.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.79.0...v1.80.0) (2026-12-21)
+
+
+### Features
+
+* add ARG alternate racial traits with feats and weapons ([b269bb1](https://github.com/bart-sysf/pf-cauldron/commit/b269bb185ff17f3bbdb325452ff1c087664584a1))
+
 # [1.79.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.78.0...v1.79.0) (2026-12-21)
 
 
