@@ -1,3 +1,19 @@
+# [1.79.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.78.0...v1.79.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* address review findings for racial speeds and languages ([33e7369](https://github.com/bart-sysf/pf-cauldron/commit/33e73694bf134174ebd7cc3f2a4220482d9ea159))
+* cover borrowed Heart picks and adoptive race switches in tests ([925010f](https://github.com/bart-sysf/pf-cauldron/commit/925010f2d2e1415ce6951a0055d8a684660012c7))
+* type the wizard override in the adoptive race switch test ([e0af8c1](https://github.com/bart-sysf/pf-cauldron/commit/e0af8c1ce5605cde60547c4b59dfdbe28eb60ffe))
+* update dwarf alternate traits allowance in apg.test.ts ([c4932da](https://github.com/bart-sysf/pf-cauldron/commit/c4932da7fd4a826ff558dd4daaae320986564d05))
+
+
+### Features
+
+* add ARG alternate racial traits for speeds and languages ([aa114cb](https://github.com/bart-sysf/pf-cauldron/commit/aa114cb1d8be125c1721a07dfd324cc0f3cd6807))
+* add ARG human alternate racial trait picks ([79443f3](https://github.com/bart-sysf/pf-cauldron/commit/79443f345a071437bc2f78dff70cfaaa542b4231))
+
 # [1.78.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.77.0...v1.78.0) (2026-12-18)
 
 
