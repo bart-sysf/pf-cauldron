@@ -162,6 +162,11 @@ describe('R3 Focused Study', () => {
       field: 'choice:arg-human-focused-study:character:8',
       message: expect.stringContaining('Requires Focused Study. Clear this choice.'),
     }));
+    const leveled16 = character({}, { advancement: levelPicks(16, { 'arg-human-focused-study:character:16': ['skill-focus-perception'] }) });
+    expect(sheet(leveled16).issues).toContainEqual(expect.objectContaining({
+      field: 'choice:arg-human-focused-study:character:16',
+      message: expect.stringContaining('Requires Focused Study. Clear this choice.'),
+    }));
   });
 
   it('keeps an off-family creation pick listed with a family reason and grants nothing', () => {
@@ -242,6 +247,21 @@ describe('R4 Mixed Heritage', () => {
     expect(slotOf(choices, 'apg-human-heart-of-the-fields')).toBeDefined();
     expect(ids(choices)).toContain('human-heart-of-the-fields');
   });
+
+  it('applies a Craft pick made in the borrowed Heart of the Fields slot', () => {
+    const picks = {
+      [grant]: ['arg-human-heart-of-the-sea', 'arg-human-mixed-heritage'],
+      'arg-human-mixed-heritage-heart': ['arg-human-mixed-heritage-heart-of-the-fields'],
+    };
+    const picked = character({ ...picks, 'apg-human-heart-of-the-fields': ['apg-human-heart-of-the-fields-craft-alchemy'] },
+      { advancement: levels(3) });
+    const slot = slotOf(picked, 'apg-human-heart-of-the-fields')!;
+    expect(slot.selected[0]).toMatchObject({ id: 'apg-human-heart-of-the-fields-craft-alchemy', effective: true });
+    const skill = (result: ReturnType<typeof sheet>) => result.skills.find((entry) => entry.id === 'craft-alchemy')!.total;
+    const without = character(picks, { advancement: levels(3) });
+    // Level 4 with the half-level Craft bonus is +2 over the same character without the pick.
+    expect(skill(sheet(picked))! - skill(sheet(without))!).toBe(2);
+  });
 });
 
 describe('R5 Adoptive Parentage', () => {
@@ -291,6 +311,27 @@ describe('R5 Adoptive Parentage', () => {
     expect(slotOf(choices, 'arg-human-adoptive-parentage-feat')!.selected[0]!.reason)
       .toBe('Requires an adoptive race without weapon familiarity. Clear this choice.');
     expect(sheet(choices).progression.ownedFeatIds.has('skill-focus-perception')).toBe(false);
+  });
+
+  it('removes the first adoptive race languages and proficiencies when the race is switched', () => {
+    // A wizard, so the dwarf weapon proficiencies come only from the adoptive parent.
+    const wizard = { classId: 'wizard', favoredClassIds: ['wizard'] } as const;
+    const choices = character({
+      [grant]: ['arg-human-adoptive-parentage'],
+      'arg-human-adoptive-parentage-race': ['arg-human-adoptive-parentage-dwarf'],
+    }, wizard);
+    const dwarf = sheet(choices);
+    expect(dwarf.proficiencies.has('battleaxe')).toBe(true);
+    expect(dwarf.languages.automatic).toContain('dwarven');
+    const switched = sheet({
+      ...choices,
+      picks: { ...choices.picks, 'arg-human-adoptive-parentage-race': ['arg-human-adoptive-parentage-catfolk'] },
+    });
+    expect(switched.proficiencies.has('battleaxe')).toBe(false);
+    expect(switched.proficiencies.has('heavy-pick')).toBe(false);
+    expect(switched.proficiencies.has('warhammer')).toBe(false);
+    expect(switched.languages.automatic).not.toContain('dwarven');
+    expect(switched.languages.automatic).toContain('catfolk');
   });
 
   it('matches the catalog races, their languages and their weapon familiarity', () => {
