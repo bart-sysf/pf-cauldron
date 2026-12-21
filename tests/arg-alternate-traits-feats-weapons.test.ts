@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { characterCatalog } from '../src/catalog/character-catalog';
 import { coreCatalog } from '../src/catalog/core';
-import { createCharacter, evaluateCharacter, type CharacterChoices } from '../src/engine/character';
+import { loadCatalog } from '../src/catalog/load';
+import { createCharacter, evaluateCharacter, emptySession, type AdvancementEntry, type CharacterChoices } from '../src/engine/character';
+import { files } from './catalog-files';
 
 const character = (raceId: string, picks: Record<string, string[]> = {}, extra: Partial<CharacterChoices> = {}): CharacterChoices => ({
   ...createCharacter(), generation: { method: 'manual' }, creationStep: null, name: 'Aster Vale', raceId, classId: 'fighter',
@@ -15,7 +17,10 @@ const ids = (choices: CharacterChoices) => sheet(choices).features.map(({ id }) 
 const slotOf = (choices: CharacterChoices, id: string) => sheet(choices).choiceGroups.flatMap(({ slots }) => slots).find((entry) => entry.id === id);
 const feature = (result: ReturnType<typeof sheet>, id: string) => result.features.find((entry) => entry.id === id);
 const grantOf = (race: string) => ['dwarf', 'gnome', 'half-elf', 'half-orc', 'halfling', 'human'].includes(race) ? `apg-${race}-alternate-traits` : `arg-${race}-alternate-traits`;
-const levels = (count: number) => Array.from({ length: count }, () => ({ classId: 'fighter', hitDieResult: 1, skillRanks: {}, picks: {}, replacements: [] }));
+const levels = (count: number, overrides: Partial<AdvancementEntry> = {}): AdvancementEntry[] =>
+  Array.from({ length: count }, () => ({
+    classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [], favoredBenefit: 'hp', ...overrides,
+  }));
 
 const drowGrant = grantOf('drow');
 const goblinGrant = grantOf('goblin');
@@ -96,6 +101,33 @@ describe('R2: Darklands Stalker', () => {
     expect(feature(sheet(dex12), 'drow-dancing-lights')).toBeUndefined();
   });
 
+  it('grants Nimble Moves after a level-4 Dexterity increase raises the permanent score to 13', () => {
+    const choices = character('drow', { [drowGrant]: ['arg-drow-darklands-stalker'] }, {
+      baseScores: { str: 14, dex: 10, con: 12, int: 10, wis: 10, cha: 10 },
+    });
+    // Level 1: final Dex 12 (base 10 + 2 racial), no Nimble Moves.
+    expect(sheet(choices).progression.ownedFeatIds.has('nimble-moves')).toBe(false);
+    // Levels 2-4: at level 4, +1 Dex → permanent Dex 13.
+    choices.advancement = [
+      ...levels(2),
+      { classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [], favoredBenefit: 'hp', abilityIncrease: 'dex' },
+    ];
+    const leveled = sheet(choices);
+    expect(leveled.totalLevel).toBe(4);
+    expect(leveled.progression.ownedFeatIds.has('nimble-moves')).toBe(true);
+  });
+
+  it('a temporary Dexterity buff does not grant Nimble Moves', () => {
+    const choices = character('drow', { [drowGrant]: ['arg-drow-darklands-stalker'] }, {
+      baseScores: { str: 14, dex: 10, con: 12, int: 10, wis: 10, cha: 10 },
+    });
+    // Cat's grace gives +4 enhancement to Dexterity as a temporary condition.
+    choices.session = { ...emptySession(), effects: ['cats-grace'] };
+    const result = sheet(choices);
+    // The permanent score is still 12, so the gate does not pass.
+    expect(result.progression.ownedFeatIds.has('nimble-moves')).toBe(false);
+  });
+
   it('a level-1 drow rogue with final Dex 15 and Darklands Stalker meets Acrobatic Steps', () => {
     const choices = character('drow', { [drowGrant]: ['arg-drow-darklands-stalker'] }, {
       classId: 'rogue',
@@ -114,8 +146,13 @@ describe('R3: Goblin Weapon Familiarity', () => {
     const result = sheet(character('goblin', { [goblinGrant]: ['arg-goblin-weapon-familiarity'] }));
     expect(feature(result, 'goblin-skilled')).toBeUndefined();
     expect(feature(result, 'arg-goblin-weapon-familiarity')?.summary).toContain('dogslicer');
+    // The dogslicer and horsechopper proficiencies are actually granted.
+    expect(result.progression.proficiencies.has('dogslicer')).toBe(true);
+    expect(result.progression.proficiencies.has('horsechopper')).toBe(true);
     const plain = sheet(character('goblin'));
     expect(feature(plain, 'goblin-skilled')).toBeDefined();
+    expect(plain.progression.proficiencies.has('dogslicer')).toBe(false);
+    expect(plain.progression.proficiencies.has('horsechopper')).toBe(false);
   });
 });
 
@@ -124,7 +161,8 @@ describe('R4: Claw Attack', () => {
     const result = sheet(character('tengu', { [tenguGrant]: ['arg-tengu-claw-attack'] }));
     expect(feature(result, 'tengu-swordtrained')).toBeUndefined();
     const claws = result.equipment.weapons.find(({ key }) => key === 'natural-claw');
-    expect(claws).toMatchObject({ name: 'Claws' });
+    expect(claws).toMatchObject({ name: 'Claws', dice: '1d3' });
+    expect(claws?.attacks).toHaveLength(2);
     const bite = result.equipment.weapons.find(({ key }) => key === 'natural-bite');
     expect(bite).toMatchObject({ name: 'Bite' });
   });
@@ -167,6 +205,22 @@ describe('R5: Exotic Weapon Training', () => {
     expect(slotOf(int16, exoticWeaponsGrant)!.allowed).toBe(5);
   });
 
+  it('keeps the allowance at the level-1 Intelligence modifier after a level-4 increase', () => {
+    const choices = character('tengu', { [tenguGrant]: ['arg-tengu-exotic-weapon-training'] }, {
+      baseScores: { str: 14, dex: 10, con: 10, int: 15, wis: 10, cha: 10 },
+    });
+    // Level 1: Int 15 → modifier +2 → allowance 5.
+    expect(slotOf(choices, exoticWeaponsGrant)!.allowed).toBe(5);
+    // Level 4: +1 Int → 16, but the allowance reads level-1 context scores (no level increases).
+    choices.advancement = [
+      ...levels(2),
+      { classId: 'fighter', hitDieResult: 5, skillRanks: {}, picks: {}, replacements: [], favoredBenefit: 'hp', abilityIncrease: 'int' },
+    ];
+    const leveled = sheet(choices);
+    expect(leveled.totalLevel).toBe(4);
+    expect(slotOf(choices, exoticWeaponsGrant)!.allowed).toBe(5); // Still 5, not 6.
+  });
+
   it('each pick grants proficiency with that weapon', () => {
     const choices = character('tengu', {
       [tenguGrant]: ['arg-tengu-exotic-weapon-training'],
@@ -175,6 +229,9 @@ describe('R5: Exotic Weapon Training', () => {
     const slot = slotOf(choices, exoticWeaponsGrant)!;
     expect(slot.selected[0]!.effective).toBe(true);
     expect(slot.selected[0]!.reason).toBeUndefined();
+    // The katana proficiency appears on the sheet.
+    const result = sheet(choices);
+    expect(result.progression.proficiencies.has('katana')).toBe(true);
   });
 
   it('a saved pick of a turned-off-source weapon shows the message and grants nothing', () => {
@@ -236,11 +293,14 @@ describe('R5: Exotic Weapon Training', () => {
 });
 
 describe('R6: Dwarf Traits', () => {
-  it('Stubborn removes Duergar immunities and adds the borrowed feature', () => {
+  it('Stubborn removes Duergar immunities and adds the borrowed feature with its +2 Will', () => {
     const result = sheet(character('duergar', { [duergarGrant]: ['arg-duergar-stubborn'] }));
     expect(feature(result, 'duergar-immunities')).toBeUndefined();
     expect(feature(result, 'dwarf-stubborn')).toBeDefined();
     expect(feature(result, 'arg-duergar-stubborn')).toBeDefined();
+    // The borrowed Stubborn feature grants +2 Will vs charm and compulsion.
+    const stubborn = feature(result, 'dwarf-stubborn');
+    expect(stubborn?.summary).toContain('charm and compulsion');
   });
 
   it('Magic Resistant gives spell resistance 5 + character level', () => {
@@ -249,6 +309,7 @@ describe('R6: Dwarf Traits', () => {
     expect(feature(result, 'dwarf-magic-resistant')).toBeDefined();
     const sr = result.defenses.find(({ kind }) => kind === 'sr');
     expect(sr).toBeDefined();
+    expect(sr?.label).toBe('SR 6'); // 5 + level 1
   });
 
   it('Relentless replaces Stability', () => {
@@ -322,5 +383,61 @@ describe('R8: loader rules', () => {
     expect(grant).toBeDefined();
     expect(grant!.allowance).toEqual({ kind: 'intelligence-plus', base: 3 });
     expect(grant!.pool.kind).toBe('options');
+  });
+
+  it('rejects feat-equivalent with an unknown feat id', () => {
+    const yaml = `kind: features
+entries:
+  - id: test-feat-equivalent
+    name: Test feat equivalent
+    source: { kind: race, raceId: human }
+    summary: A test feature.
+    effects: [{ kind: feat-equivalent, id: missing-feat }]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-features.yaml': yaml }))
+      .toThrow(/unknown reference missing-feat/);
+  });
+
+  it('rejects feat-equivalent outside features', () => {
+    const yaml = `kind: feats
+entries:
+  - id: test-feat
+    name: Test feat
+    category: general
+    note: A test feat.
+    prerequisites: []
+    effects: [{ kind: feat-equivalent, id: improved-unarmed-strike }]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-feats.yaml': yaml }))
+      .toThrow(/feat-equivalent belongs on a feature/);
+  });
+
+  it('rejects minimumAbility on grant-feat outside features', () => {
+    const yaml = `kind: feats
+entries:
+  - id: test-feat
+    name: Test feat
+    category: general
+    note: A test feat.
+    prerequisites: []
+    effects: [{ kind: grant-feat, id: nimble-moves, minimumAbility: { ability: dex, value: 13 } }]
+`;
+    expect(() => loadCatalog({ ...files(), 'test-feats.yaml': yaml }))
+      .toThrow(/minimumAbility belongs on a feature's grant-feat/);
+  });
+
+  it('rejects intelligence-plus on a non-options pool', () => {
+    const yaml = `kind: choice-grants
+entries:
+  - id: test-grant
+    name: Test grant
+    groupId: level-feat
+    owner: { kind: race, id: human }
+    allowance: { kind: intelligence-plus, base: 3 }
+    pool: { kind: feats, category: general }
+    required: true
+`;
+    expect(() => loadCatalog({ ...files(), 'test-grants.yaml': yaml }))
+      .toThrow(/an intelligence-plus allowance needs an options pool/);
   });
 });
