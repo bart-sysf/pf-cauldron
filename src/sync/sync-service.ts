@@ -1,12 +1,14 @@
 import type { CharacterRecord, SyncLink, createCharacterStorage } from '../storage/character-storage';
 import { newWriteSecret, readTokenFor } from './tokens';
-import type { SyncClient, SyncResponse } from './sync-client';
+import { busyMessage, type SyncClient, type SyncResponse } from './sync-client';
 
 type Storage = ReturnType<typeof createCharacterStorage>;
 export type SyncStatus = 'synced' | 'syncing' | 'offline' | 'conflict' | 'unavailable';
 export interface RemoteVersion { revision: number; updatedAt: string; record: CharacterRecord }
 export interface SyncConflict { local: CharacterRecord; localSavedAt: string | null; remote: RemoteVersion }
 export type PullResult = 'unchanged' | 'replaced' | 'conflict' | 'removed' | 'failed';
+/** What opening an edit link would do with the character on this device. */
+export type LinkTarget = { kind: 'new' } | { kind: 'unlinked'; name: string } | { kind: 'linked' } | { kind: 'unreadable' };
 
 export const newerVersionMessage = 'The synced copy was saved by a newer version of Cauldron. Reload to update.';
 export const removedMessage = 'Sync stopped: the synced copy was removed. This device keeps its copy.';
@@ -134,6 +136,7 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
       const response = await client.put(id, writeSecret, 0, local.record);
       if (response.kind === 'offline') return { ok: false, message: "You're offline. Connect to turn on sync." };
       if (response.kind === 'http' && response.status === 503) return { ok: false, message: "Sync isn't available on this server." };
+      if (response.kind === 'http' && response.status === 429) return { ok: false, message: busyMessage };
       if (response.kind !== 'ok') return { ok: false, message: 'Sync failed. Try again.' };
       const link: SyncLink = {
         id, writeSecret, readToken: await readTokenFor(writeSecret),
@@ -198,15 +201,25 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
         await dropLink(id);
       } else {
         status.set(id, 'conflict');
-        noticeHandler(response.kind === 'offline' ? "You're offline. Connect and try again." : 'Sync failed. Try again.');
+        noticeHandler(response.kind === 'offline' ? "You're offline. Connect and try again." : response.status === 429 ? busyMessage : 'Sync failed. Try again.');
       }
     },
 
-    async attach(id: string, secret: string, remote: { revision: number; updatedAt?: string; record: CharacterRecord }): Promise<'created' | 'linked' | 'conflict'> {
+    async inspect(id: string): Promise<LinkTarget> {
+      const loaded = await storage.load(id);
+      if (loaded.status === 'missing') return { kind: 'new' };
+      if (loaded.status !== 'restored') return { kind: 'unreadable' };
+      if (await storage.getSync(id)) return { kind: 'linked' };
+      return { kind: 'unlinked', name: loaded.record.choices.name };
+    },
+
+    /** Adds or connects a character only when `confirmed` says that the person agreed to exactly that. */
+    async attach(id: string, secret: string, remote: { revision: number; updatedAt?: string; record: CharacterRecord }, confirmed?: 'new' | 'unlinked'): Promise<'created' | 'linked' | 'conflict' | 'unconfirmed'> {
       const readToken = await readTokenFor(secret);
       const loaded = await storage.load(id);
       const version: RemoteVersion = { revision: remote.revision, updatedAt: remote.updatedAt ?? '', record: remote.record };
       if (loaded.status === 'missing') {
+        if (confirmed !== 'new') return 'unconfirmed';
         suppressed.add(id);
         try {
           const result = await storage.replaceFromSync(id, remote.record);
@@ -220,6 +233,7 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
       }
       if (loaded.status !== 'restored') throw new Error('The local copy of this character cannot be read.');
       if (await storage.getSync(id)) return (await service.pull(id)) === 'conflict' ? 'conflict' : 'linked';
+      if (confirmed !== 'unlinked') return 'unconfirmed';
       const equal = JSON.stringify(loaded.record.choices) === JSON.stringify(remote.record.choices);
       const link: SyncLink = {
         id, writeSecret: secret, readToken,
@@ -239,7 +253,7 @@ export function createSyncService({ storage, client, now = () => new Date(), deb
       if (!link) return { ok: true };
       const response = await client.remove(id, link.writeSecret);
       if (response.kind === 'ok') return { ok: true };
-      return { ok: false, message: response.kind === 'offline' ? "You're offline. Connect and try again." : 'Sync failed. Try again.' };
+      return { ok: false, message: response.kind === 'offline' ? "You're offline. Connect and try again." : response.status === 429 ? busyMessage : 'Sync failed. Try again.' };
     },
 
     async stop(id: string): Promise<{ ok: true } | { ok: false; message: string }> {
