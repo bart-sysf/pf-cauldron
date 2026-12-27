@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import node from '@astrojs/node';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
+import { scriptPolicy } from './scripts/script-policy.mjs';
 
 // CI passes the release version; a local build is `<VERSION>-dev`.
 const appVersion = process.env.APP_VERSION || `${readFileSync(new URL('./VERSION', import.meta.url), 'utf8').trim()}-dev`;
@@ -32,7 +33,9 @@ export default defineConfig({
   output: 'server',
   // Only the sync API reads bodies, and it caps them at 256 KiB itself; this guards every other route.
   adapter: node({ mode: 'standalone', bodySizeLimit: 1_048_576 }),
-  integrations: [vue(), bundleServer, AstroPWAIntegration({
+  image: { endpoint: { route: '/_image', entrypoint: './src/server/no-images.ts' } },
+  // The script policy stands before the PWA, which records a hash of every finished page.
+  integrations: [vue(), bundleServer, scriptPolicy(), AstroPWAIntegration({
     registerType: 'prompt',
     injectRegister: false,
     manifest: false,
