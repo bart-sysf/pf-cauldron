@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import type { HomebrewSource } from '../engine/homebrew';
 
+// The page's script policy allows no generated code, so Zod must not try it in the browser.
+if (typeof window !== 'undefined') z.config({ jitless: true });
+
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const hbId = z.string().regex(/^hb-[a-z0-9]{10}$/);
 const ability = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);

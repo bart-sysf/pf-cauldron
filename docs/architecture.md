@@ -43,6 +43,9 @@ Sync is optional and stores one character per object.
 - Every write carries the revision it is based on. A stale revision returns 409 with the current record.
 - Bodies are capped at 256 KB (262,144 bytes) and read with a streaming limit.
 - The store is S3 (or an S3-compatible endpoint) when `AWS_BUCKET` is set. In `pnpm dev` an in-memory store is used. Without either, the API answers 503.
+- The app limits requests and new characters per address in memory (`src/server/rate-limit.ts`), and answers 429 with `Retry-After` above the limit.
+- A link adds or connects a character only after a question on `/link/`, and `attach` refuses without that answer.
+- `scripts/script-policy.mjs` gives every built page a `script-src` policy with the hashes of its inline scripts.
 
 ## Offline
 
@@ -51,7 +54,7 @@ A service worker precaches the app shell, assets and `data/**/*.json`. It is reg
 ## Build checks
 
 - `pnpm run check:offline` (`scripts/offline-check.mjs`) fails when a `data/**/*.json` file is not precached, when `index.html` exceeds 200,000 bytes, or when an `_astro/*.js` chunk contains catalog YAML.
-- `pnpm run check:server` (`scripts/server-smoke.mjs`) starts the built server and checks its routes and data files.
+- `pnpm run check:server` (`scripts/server-smoke.mjs`) starts the built server and checks its routes, data files, script policy and limits.
 - `tests/prerender.test.ts` checks that pages and API routes carry the right `prerender` flag.
 
 ## Icons

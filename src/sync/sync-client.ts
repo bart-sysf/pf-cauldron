@@ -3,6 +3,8 @@ export type SyncResponse =
   | { kind: 'http'; status: number; body: any }
   | { kind: 'offline' };
 
+export const busyMessage = 'Too many requests from this network. Try again in a few minutes.';
+
 export function createSyncClient(fetchImpl: typeof fetch = (...args) => fetch(...args)) {
   async function send(url: string, init: RequestInit): Promise<SyncResponse> {
     let response: Response;

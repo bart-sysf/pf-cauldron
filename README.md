@@ -74,7 +74,7 @@ Without `AWS_BUCKET` the sync API answers 503 and the app works fully offline. S
 | `AWS_ENDPOINT` | Optional S3-compatible endpoint (path-style addressing). |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials from the AWS SDK default chain. |
 
-Each character is one object, `characters/<id>-<readToken>.json`, where the read token is the base64url SHA-256 of the write secret. Objects are capped at 256 KB. Put a rate limit in front of `/api/` when you host it publicly.
+Each character is one object, `characters/<id>-<readToken>.json`, where the read token is the base64url SHA-256 of the write secret. Objects are capped at 256 KB. The server limits requests and new characters per address, and takes the address from the last value of X-Forwarded-For. Put it behind one proxy that sets that header, and run one copy of it.
 
 ## Icons
 

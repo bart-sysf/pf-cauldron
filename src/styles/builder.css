@@ -117,7 +117,7 @@ p, li { text-wrap: pretty; }
 .entry:has(> .entry-roster) { width: 100%; }
 .entry-guide-below { margin-block: 1.5rem 0; }
 .entry-intro { font-size: 1.125rem; margin-block: 1rem 1.25rem; color: var(--muted); max-width: 32rem; }
-.entry > p, .entry-card > p:not(.entry-intro) { margin-block-start: .75rem; }
+.entry > p, .entry-card > p:not(.entry-intro) { margin-block-start: .75rem; overflow-wrap: anywhere; }
 
 .editor:not(.editor-sheet) { padding-block-start: 2.75rem; }
 .editor-sheet > .editor-heading { margin-block-start: 1.75rem; }

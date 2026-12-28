@@ -9,6 +9,12 @@ function json(status: number, body?: unknown): Response {
 }
 const failure = (status: number, error: string) => json(status, { error });
 
+/** The answer for a limit that is reached, or null when there is nothing to wait for. */
+export function tooMany(seconds: number): Response | null {
+  if (!seconds) return null;
+  return new Response(JSON.stringify({ error: 'too-many-requests' }), { status: 429, headers: { ...headers, 'Retry-After': String(seconds) } });
+}
+
 interface Stored { revision: number; updatedAt: string; record: unknown }
 
 function parseStored(body: string): Stored {
@@ -62,7 +68,7 @@ function conflict(stored: Stored): Response {
   return json(409, { error: 'conflict', revision: stored.revision, updatedAt: stored.updatedAt, record: stored.record });
 }
 
-export async function handleSync(request: Request, id: string, store: ObjectStore | null, now: () => Date): Promise<Response> {
+export async function handleSync(request: Request, id: string, store: ObjectStore | null, now: () => Date, takeCreation: () => number = () => 0): Promise<Response> {
   if (!['GET', 'PUT', 'DELETE'].includes(request.method)) return failure(405, 'method-not-allowed');
   if (!idPattern.test(id)) return failure(400, 'bad-request');
   const secret = bearer(request);
@@ -80,13 +86,13 @@ export async function handleSync(request: Request, id: string, store: ObjectStor
       const { revision, updatedAt, record } = parseStored(found.body);
       return json(200, { revision, updatedAt, record });
     }
-    return await put(request, id, key, store, now);
+    return await put(request, id, key, store, now, takeCreation);
   } catch {
     return failure(502, 'storage');
   }
 }
 
-async function put(request: Request, id: string, key: string, store: ObjectStore, now: () => Date): Promise<Response> {
+async function put(request: Request, id: string, key: string, store: ObjectStore, now: () => Date, takeCreation: () => number): Promise<Response> {
   const declared = Number(request.headers.get('Content-Length'));
   if (declared > maxBytes) return failure(413, 'too-large');
   const text = await readLimited(request, maxBytes);
@@ -103,6 +109,10 @@ async function put(request: Request, id: string, key: string, store: ObjectStore
 
   const existing = await store.get(key);
   if (!existing && baseRevision > 0) return failure(404, 'not-found');
+  if (!existing) {
+    const refused = tooMany(takeCreation());
+    if (refused) return refused;
+  }
   const current = existing ? parseStored(existing.body) : null;
   if (current && current.revision !== baseRevision) return conflict(current);
 

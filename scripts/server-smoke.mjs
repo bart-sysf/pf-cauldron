@@ -5,7 +5,9 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { createContext, runInContext } from 'node:vm';
+import { htmlFiles, inlineScriptHashes } from './script-policy.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -19,6 +21,9 @@ function freePort() {
     });
   });
 }
+
+const runAt = process.argv.indexOf('--run');
+const command = runAt < 0 ? undefined : process.argv[runAt + 1];
 
 const problems = [];
 const check = (condition, message) => { if (!condition) problems.push(message); };
@@ -106,6 +111,40 @@ try {
       } catch (error) {
         problems.push(`sw.js failed to initialize: ${error.message}`);
       }
+    }
+
+    const client = join(directory, 'dist/client');
+    for (const file of htmlFiles(client)) {
+      const html = readFileSync(file, 'utf8');
+      const policy = /<meta http-equiv="content-security-policy" content="([^"]*)">/.exec(html)?.[1];
+      check(policy === ['script-src', "'self'", ...inlineScriptHashes(html)].join(' '), `${file.slice(client.length)} has a wrong or missing script policy`);
+    }
+    const revision = /url:["'`]\/["'`],revision:["'`]([0-9a-f]{32})["'`]/.exec(readFileSync(join(client, 'sw.js'), 'utf8'))?.[1];
+    check(revision === createHash('md5').update(readFileSync(join(client, 'index.html'))).digest('hex'), 'sw.js does not record the final index.html');
+    for (const path of ['/_image', '/_image?href=/favicon.svg&f=webp']) {
+      const response = await fetch(`${base}${path}`);
+      check(response.status === 404, `GET ${path} is ${response.status}, expected 404`);
+    }
+
+    const ask = (address, turn = 0) => turn % 2
+      ? fetch(`${base}/api/share/abc/${'a'.repeat(43)}`, { headers: { 'X-Forwarded-For': address } })
+      : fetch(`${base}/api/sync/abc`, { headers: { 'X-Forwarded-For': address, Authorization: `Bearer ${'a'.repeat(43)}` } });
+    let answered = 0;
+    let limited;
+    for (let turn = 0; turn < 400 && !limited; turn++) {
+      const response = await ask('203.0.113.7', turn);
+      if (response.status === 429) limited = response;
+      else if (response.status === 503) answered++;
+      else { problems.push(`limited route gave ${response.status}, expected 503 or 429`); break; }
+    }
+    check(Boolean(limited) && answered >= 120, `expected 429 after at least 120 requests, got ${answered} answers`);
+    check(!limited || Number(limited.headers.get('Retry-After')) >= 1, '429 has no Retry-After');
+    check((await ask('203.0.113.8')).status === 503, 'another address is limited too');
+
+    if (command) {
+      const child = spawn('sh', ['-c', command], { stdio: 'inherit', env: { ...process.env, BASE_URL: base } });
+      const code = await new Promise((resolve) => child.once('exit', resolve));
+      check(code === 0, `--run command exited with ${code}`);
     }
   }
 } finally {

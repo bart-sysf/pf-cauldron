@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createMemoryStore, type ObjectStore } from '../src/server/object-store';
-import { handleShare, handleSync } from '../src/server/sync-api';
+import { handleShare, handleSync, tooMany } from '../src/server/sync-api';
 import { newWriteSecret, objectKey, readTokenFor } from '../src/sync/tokens';
 
 const id = '0123456789abcdef0123456789abcdef';
@@ -190,5 +190,31 @@ describe('sync api', () => {
     const response = await call(broken, 'GET', newWriteSecret());
     expect(response.status).toBe(502);
     expect(await response.json()).toEqual({ error: 'storage' });
+  });
+
+  it('answers 429 with Retry-After only when there is a wait', async () => {
+    expect(tooMany(0)).toBeNull();
+    const response = tooMany(5)!;
+    expect(response.status).toBe(429);
+    expect(response.headers.get('Retry-After')).toBe('5');
+    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(await response.json()).toEqual({ error: 'too-many-requests' });
+  });
+
+  it('counts only new characters, and stores nothing when refused', async () => {
+    const store = createMemoryStore();
+    const secret = newWriteSecret();
+    let taken = 0;
+    const put = (baseRevision: number, wait: number) => handleSync(new Request(`http://x/api/sync/${id}`, {
+      method: 'PUT', headers: { Authorization: `Bearer ${secret}` }, body: JSON.stringify({ baseRevision, record: record() }),
+    }), id, store, now, () => { taken++; return wait; });
+    const refused = await put(0, 360);
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get('Retry-After')).toBe('360');
+    expect((await call(store, 'GET', secret)).status).toBe(404);
+    expect((await put(0, 0)).status).toBe(201);
+    expect(taken).toBe(2);
+    expect((await put(1, 360)).status).toBe(200);
+    expect(taken).toBe(2);
   });
 });

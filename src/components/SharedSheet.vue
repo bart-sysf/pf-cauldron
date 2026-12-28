@@ -9,7 +9,7 @@ import { icons } from '../icons';
 import type { CharacterRecord } from '../storage/character-storage';
 import { createAppStorage } from '../sync/app-storage';
 import { relativeTime } from '../sync/relative-time';
-import { createSyncClient } from '../sync/sync-client';
+import { busyMessage, createSyncClient } from '../sync/sync-client';
 import { parseLinkFragment } from '../sync/tokens';
 import CharacterReview from './CharacterReview.vue';
 import DashboardStats from './DashboardStats.vue';
@@ -51,7 +51,7 @@ async function load() {
     if (!record.value) error.value = "You're offline. Connect and reload this page.";
   } else if (response.kind === 'http') {
     if (response.status === 404) { record.value = undefined; error.value = "This sheet isn't shared anymore."; }
-    else if (!record.value) error.value = response.status === 503 ? "Sync isn't available on this server." : 'This sheet could not be loaded. Reload to try again.';
+    else if (!record.value) error.value = response.status === 503 ? "Sync isn't available on this server." : response.status === 429 ? busyMessage : 'This sheet could not be loaded. Reload to try again.';
   } else {
     const read = storage.readRecord(response.body?.record);
     if (!read || read.id !== link.id) error.value = 'This character was saved by a newer version of Cauldron. Reload to update.';
