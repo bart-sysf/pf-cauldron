@@ -1,3 +1,14 @@
+## [1.80.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.80.0...v1.80.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* ask before a link adds or connects a character ([f76b7bf](https://github.com/bart-sysf/pf-cauldron/commit/f76b7bf24395f424a1bc4ef7815db04792976b5b))
+* describe the sync limits and the question before a link connects ([c454e2f](https://github.com/bart-sysf/pf-cauldron/commit/c454e2fa360b692db4a6af01fc5d3d7de7b8d4ab))
+* end a script at an end tag with spaces or attributes ([bbc4c12](https://github.com/bart-sysf/pf-cauldron/commit/bbc4c1212d390cfd5458aecbafb2035e5629a1b3))
+* give every page a script policy and turn off the image service ([1b4beef](https://github.com/bart-sysf/pf-cauldron/commit/1b4beef2011f808453fa1d44e79d13ed59b0e147))
+* limit requests and new characters per address ([fd45f5f](https://github.com/bart-sysf/pf-cauldron/commit/fd45f5f8b027bc28da3c8263c8639283b2ce5e76))
+
 # [1.80.0](https://github.com/bart-sysf/pf-cauldron/compare/v1.79.0...v1.80.0) (2026-12-21)
 
 
