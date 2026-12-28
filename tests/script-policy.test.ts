@@ -12,6 +12,11 @@ describe('script policy', () => {
     expect(addScriptPolicy(html)).toBe(html.replace('<meta charset="utf-8">', policy('one()', 'two();\n')));
   });
 
+  it('ends a script at an end tag with spaces or attributes, as a browser does', () => {
+    const html = page('<script>one()</script ><script>two()</SCRIPT\n data-x><script>three()</script>');
+    expect(addScriptPolicy(html)).toBe(html.replace('<meta charset="utf-8">', policy('one()', 'two()', 'three()')));
+  });
+
   it('names the same script once', () => {
     const html = page('<script>one()</script><script>one()</script>');
     expect(addScriptPolicy(html)).toBe(html.replace('<meta charset="utf-8">', policy('one()')));

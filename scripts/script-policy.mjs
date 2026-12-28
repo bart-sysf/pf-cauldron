@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const charset = '<meta charset="utf-8">';
 
 export function inlineScriptHashes(html) {
-  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)]
     .filter(([, attributes]) => !/\ssrc\s*=/i.test(attributes));
   return [...new Set(scripts.map(([, , source]) => `'sha256-${createHash('sha256').update(source).digest('base64')}'`))];
 }
