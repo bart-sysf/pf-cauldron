@@ -92,7 +92,7 @@ The image runs `node dist/server/entry.mjs` as the `node` user. `pnpm run check:
 
 Open [the local image](http://localhost:4387/). The same image serves the roster, dashboard, section URLs, guide, rules sources and generated assets. To check the character flow in an isolated headless Firefox profile, run `node scripts/acceptance.mjs http://localhost:4387/`.
 
-Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-cauldron:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The release makes the Git tag and no commit. Release notes are on GitHub's Releases page. A Trivy scan reports fixable high and critical findings after the image publishes.
+Pull requests check types, tests, the built output, the server smoke test and HTTP responses from the image. A qualifying merge into `main` publishes a GitHub release and the image `ghcr.io/bart-sysf/pf-cauldron:<version>`. Semantic-release selects the version. `breaking:` requests a major bump, `feat:` a minor bump, and `fix:` or `chore:` a patch bump. The release makes the Git tag and no commit. Release notes are on GitHub's Releases page. Before the release, a Trivy scan reports fixable high and critical findings; it warns and does not stop the release.
 
 ```sh
 gh release view --repo bart-sysf/pf-cauldron v<version>

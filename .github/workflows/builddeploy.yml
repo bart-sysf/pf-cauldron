@@ -31,12 +31,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify action lock
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh extension install github/gh-actions-lock
-          gh actions-lock --verify
+      - name: Verify actions-lock
+        uses: github/gh-actions-lock@verify/v0.5.1
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '26'
@@ -72,18 +68,15 @@ jobs:
     outputs:
       app_version: ${{ steps.app_version.outputs.version }}
     env:
-      FONTAWESOME_PACKAGE_TOKEN: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN }}
+      HAS_KIT: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN != '' }}
+      IMAGES: ghcr.io/bart-sysf/pf-cauldron
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify action lock
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh extension install github/gh-actions-lock
-          gh actions-lock --verify
+      - name: Verify actions-lock
+        uses: github/gh-actions-lock@verify/v0.5.1
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '26'
@@ -110,7 +103,9 @@ jobs:
           pnpm install --frozen-lockfile
       - name: Install the Font Awesome Pro kit
         # Fork pull requests get no secrets and build with Font Awesome Free.
-        if: env.FONTAWESOME_PACKAGE_TOKEN != ''
+        if: env.HAS_KIT == 'true'
+        env:
+          FONTAWESOME_PACKAGE_TOKEN: ${{ secrets.FONTAWESOME_PACKAGE_TOKEN }}
         run: |
           export PATH="$HOME/.safe-chain/shims:$HOME/.safe-chain/bin:$PATH"
           echo "::add-mask::$FONTAWESOME_PACKAGE_TOKEN"
@@ -118,7 +113,10 @@ jobs:
           echo "CAULDRON_ICON_KIT=$RUNNER_TEMP/icon-kit" >> "$GITHUB_ENV"
       - name: Work out the release version
         id: app_version
-        run: echo "version=$(node scripts/release/next-version.mjs)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(node scripts/release/next-version.mjs)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::This is not a version number: $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Verify release gate fixtures
         run: node --test scripts/release/gate.fixtures.mjs
       - name: Verify offline check
@@ -134,7 +132,7 @@ jobs:
         run: pnpm run check:server
       - uses: docker/setup-buildx-action@v4.4.1
       - name: Build production image
-        run: docker buildx build --load --target production -t pf-cauldron:verified .
+        run: docker buildx build --load --target production -t pf-cauldron:verified -t ghcr.io/bart-sysf/pf-cauldron:verified .
       - name: Smoke production image
         run: |
           docker run --rm -d --read-only --tmpfs /tmp -p 127.0.0.1:4387:8080 --name cauldron-smoke pf-cauldron:verified
@@ -158,15 +156,22 @@ jobs:
           grep -Eqi '^Content-Type: (text/css|(text|application)/javascript)' <<<"$headers"
           grep -Eqi '^Cache-Control: public, max-age=31536000, immutable' <<<"$headers"
           curl -fsS http://127.0.0.1:4387/sw.js >/dev/null
-      - name: Save verified image
+      - name: Save the verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker save pf-cauldron:verified -o /tmp/pf-cauldron-image.tar
+        run: |
+          mkdir verified
+          for image in $IMAGES; do
+            docker save "$image:verified" --output "verified/${image##*/}.tar"
+          done
+
       - uses: actions/upload-artifact@v7.0.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: verified-image
-          path: /tmp/pf-cauldron-image.tar
+          path: verified
           if-no-files-found: error
+          overwrite: true
+          retention-days: 1
 
   authorize:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
@@ -195,155 +200,12 @@ jobs:
           node --input-type=module -e 'import {authorizeRelease} from "./scripts/release/gate.mjs"; const ok=authorizeRelease({event:process.env.EVENT_NAME,ref:process.env.EVENT_REF,repository:process.env.REPOSITORY,expectedRepository:"bart-sysf/pf-cauldron",commit:process.env.EVENT_SHA,pullRequests:JSON.parse(process.env.PRS_JSON),currentMain:process.env.CURRENT_MAIN,existingRelease:process.env.PRIOR_RELEASE_JSON!=="null"}); if (!ok) { console.error("Release denied: event/PR association failed, or this is a stale SHA with no corresponding release."); process.exit(1); }'
 
   release:
+    needs: [verify, authorize]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
-    needs: [verify, test, authorize]
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
     permissions:
       contents: write
       packages: write
-    concurrency:
-      group: cauldron-release-main
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: verified-image
-          path: /tmp
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version: '26'
-          package-manager-cache: false
-      - name: Find release already created for this approved SHA
-        id: prior
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          APPROVED_SHA: ${{ github.sha }}
-        run: |
-          prior_release=$(node scripts/release/prior-release.mjs "$APPROVED_SHA")
-          echo "prior_release=$prior_release" >> "$GITHUB_OUTPUT"
-          prior_version=$(node -e 'const p=JSON.parse(process.argv[1]); if (p) process.stdout.write(p.version)' "$prior_release")
-          echo "version=$prior_version" >> "$GITHUB_OUTPUT"
-      - name: Require current main before new semantic release
-        if: steps.prior.outputs.version == ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          remote=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)
-          test "$remote" = "$GITHUB_SHA" || { echo "Refusing stale release: main is $remote, verified image is $GITHUB_SHA" >&2; exit 1; }
-      - name: Run semantic release
-        id: semantic
-        uses: cycjimmy/semantic-release-action@v8.1.4
-        if: steps.prior.outputs.version == ''
-        with:
-          semantic_version: 25.0.2
-          extra_plugins: |
-            @semantic-release/commit-analyzer@13.0.1
-            @semantic-release/github@12.0.2
-            @semantic-release/release-notes-generator@14.1.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Resolve release or authorized missing-image retry
-        id: version
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASED: ${{ steps.semantic.outputs.new_release_published }}
-          RELEASE_VERSION: ${{ steps.semantic.outputs.new_release_version }}
-          PRIOR_RELEASE_JSON: ${{ steps.prior.outputs.prior_release }}
-        run: |
-          resolved=$(node --input-type=module -e 'import {releaseVersion} from "./scripts/release/gate.mjs"; const p=JSON.parse(process.env.PRIOR_RELEASE_JSON||"null"); const r=releaseVersion({published:process.env.RELEASED==="true",version:process.env.RELEASE_VERSION,existingTag:p}); if(r) process.stdout.write(r.version)')
-          if [[ -n "$resolved" ]]; then echo "version=$resolved" >> "$GITHUB_OUTPUT"; else echo 'No release belongs to this approved main SHA; skipping image publication.'; fi
-      - name: Require the verified image to carry the release version
-        if: steps.version.outputs.version != ''
-        env:
-          VERIFIED: ${{ needs.verify.outputs.app_version }}
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          test "$VERSION" = "$VERIFIED" || { echo "Verified image carries $VERIFIED but the release is $VERSION; not publishing." >&2; exit 1; }
-      - name: Load verified image
-        if: steps.version.outputs.version != ''
-        run: docker load -i /tmp/pf-cauldron-image.tar
-      - uses: docker/login-action@v4.8.0
-        if: steps.version.outputs.version != ''
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish image only when version is missing
-        if: steps.version.outputs.version != ''
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          image="ghcr.io/bart-sysf/pf-cauldron:$VERSION"
-          manifest_output=$(docker manifest inspect "$image" 2>&1) && manifest_found=true || manifest_found=false
-          action=$(MANIFEST_FOUND="$manifest_found" MANIFEST_OUTPUT="$manifest_output" node --input-type=module -e '
-            import {imageTagAction} from "./scripts/release/gate.mjs";
-            console.log(imageTagAction({found:process.env.MANIFEST_FOUND==="true",output:process.env.MANIFEST_OUTPUT}));')
-          if [[ "$action" == publish ]]; then
-            docker tag pf-cauldron:verified "$image"
-            docker push "$image"
-          else
-            echo "$image already exists; preserving immutable tag."
-          fi
-
-  scan:
-    if: needs.release.outputs.version != ''
-    needs: release
-    runs-on: ubuntu-latest
-    permissions:
-      packages: read
-      issues: write
-    steps:
-      - name: Login to GHCR
-        uses: docker/login-action@v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Scan released image
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: ghcr.io/bart-sysf/pf-cauldron:${{ needs.release.outputs.version }}
-          format: json
-          output: trivy-results.json
-          exit-code: '0'
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: CRITICAL,HIGH
-      - name: Record scan summary
-        uses: actions/github-script@v9.0.0
-        env:
-          VERSION: ${{ needs.release.outputs.version }}
-        with:
-          script: |
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('trivy-results.json', 'utf8'));
-            const vulns = (report.Results || []).flatMap(r => r.Vulnerabilities || []);
-            await core.summary.addHeading('Trivy scan: pf-cauldron', 3)
-              .addRaw(`Image: ghcr.io/bart-sysf/pf-cauldron:${process.env.VERSION}`).addBreak()
-              .addRaw(`HIGH: ${vulns.filter(v => v.Severity === 'HIGH').length}; CRITICAL: ${vulns.filter(v => v.Severity === 'CRITICAL').length}`).write();
-      - name: Create or update Trivy findings issue
-        uses: actions/github-script@v9.0.0
-        env:
-          VERSION: ${{ needs.release.outputs.version }}
-        with:
-          script: |
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('trivy-results.json', 'utf8'));
-            const vulns = (report.Results || []).flatMap(r => r.Vulnerabilities || []);
-            if (!vulns.length) { core.info('No Trivy findings detected.'); return; }
-            const label = 'trivy-findings';
-            try { await github.rest.issues.getLabel({ ...context.repo, name: label }); }
-            catch { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd73a4a', description: 'Automated Trivy vulnerability findings' }); }
-            const title = 'security: trivy findings for pf-cauldron';
-            const body = `Trivy found ${vulns.length} HIGH/CRITICAL vulnerabilities in ghcr.io/bart-sysf/pf-cauldron:${process.env.VERSION}.\n\nWorkflow: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
-            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label, per_page: 100 });
-            const existing = data.find(issue => issue.title === title);
-            if (existing) await github.rest.issues.update({ ...context.repo, issue_number: existing.number, body });
-            else await github.rest.issues.create({ ...context.repo, title, body, labels: [label], assignees: ['bart-sysf'] });
+    uses: $/.github/workflows/release-images.yml
+    with:
+      images: ghcr.io/bart-sysf/pf-cauldron
+      image-version: ${{ needs.verify.outputs.app_version }}

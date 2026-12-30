@@ -7,12 +7,6 @@ export function authorizeRelease({ event, ref, repository, expectedRepository, c
   return mergedPR && (existingRelease || currentMain === commit);
 }
 
-export function releaseVersion({ published, version, existingTag }) {
-  if (existingTag?.version) return { version: existingTag.version, retry: true };
-  if (published === true && version) return { version, retry: false };
-  return null;
-}
-
 export function resolvePriorRelease(approvedSha, candidates) {
   return candidates.find(candidate => candidate.commit === approvedSha
     && /^v\d+\.\d+\.\d+$/.test(candidate.tag)
@@ -23,12 +17,6 @@ export function classifyReleaseLookup({ status, stderr = '' }) {
   if (status === 0) return true;
   if (/HTTP 404|release not found/i.test(stderr)) return false;
   throw new Error(`Could not verify GitHub release: ${stderr || 'unknown gh error'}`);
-}
-
-export function imageTagAction({ found, output }) {
-  if (found) return 'preserve';
-  if (/no such manifest|manifest unknown|name unknown|: not found(?:\s|$)/i.test(output)) return 'publish';
-  throw new Error(`Could not verify whether the image tag exists: ${output}`);
 }
 
 const bumpOrder = ['none', 'patch', 'minor', 'major'];

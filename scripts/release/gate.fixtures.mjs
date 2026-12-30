@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { authorizeRelease, classifyReleaseLookup, imageTagAction, nextVersion, releaseVersion, resolvePriorRelease } from './gate.mjs';
+import { authorizeRelease, classifyReleaseLookup, nextVersion, resolvePriorRelease } from './gate.mjs';
 
 const good = { base: { ref: 'main', repo: { full_name: 'bart-sysf/pf-cauldron' } }, merged_at: '2026-11-22T00:00:00Z', merge_commit_sha: 'abc' };
 
@@ -46,13 +46,7 @@ test('configured release rules map breaking, feat, fix, chore, and default tags'
   assert.equal(analyzer.preset, 'angular');
 });
 
-test('an existing release wins over a new semantic version; otherwise no release means no image', () => {
-  assert.deepEqual(releaseVersion({ published: true, version: '1.2.3' }), { version: '1.2.3', retry: false });
-  assert.deepEqual(releaseVersion({ published: false, existingTag: { version: '1.2.3' } }), { version: '1.2.3', retry: true });
-  assert.equal(releaseVersion({ published: false }), null);
-});
-
-test('an original run can recover its own Git tag after main advances and publish only a missing image', () => {
+test('an original run can recover its own Git tag after main advances', () => {
   const repo = mkdtempSync(join(tmpdir(), 'featforge-release-'));
   try {
     const git = (...args) => execFileSync('git', ['-c', 'commit.gpgsign=false',
@@ -72,9 +66,6 @@ test('an original run can recover its own Git tag after main advances and publis
       { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PATH: repo + delimiter + process.env.PATH } }));
     assert.equal(lookup(approved)?.version, '1.10.0');
     assert.equal(lookup(git('rev-parse', 'HEAD')), null);
-    assert.equal(imageTagAction({ found: false, output: 'no such manifest: ghcr.io/test/featforge:1.0.0' }), 'publish');
-    assert.equal(imageTagAction({ found: true, output: '{}' }), 'preserve');
-    assert.throws(() => imageTagAction({ found: false, output: 'denied' }), /Could not verify/);
   } finally {
     rmSync(repo, { recursive: true, force: true });
   }
