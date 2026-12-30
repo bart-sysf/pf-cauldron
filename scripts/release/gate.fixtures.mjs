@@ -21,12 +21,12 @@ test('release gate accepts only a merged PR whose merge SHA is this main push', 
   assert.equal(authorizeRelease({ ...common, currentMain: 'newer', existingRelease: true, pullRequests: [good] }), true);
 });
 
-test('retry identity requires a release tag on the approved SHA bookkeeping child', () => {
-  const valid = { tag: 'v1.2.3', version: '1.2.3', parent: 'abc', message: 'chore: release 1.2.3 [skip ci]', releaseExists: true };
+test('retry identity requires a released version tag on the approved commit itself', () => {
+  const valid = { tag: 'v1.2.3', version: '1.2.3', commit: 'abc', releaseExists: true };
   assert.deepEqual(resolvePriorRelease('abc', [valid]), valid);
-  assert.equal(resolvePriorRelease('abc', [{ ...valid, parent: 'unrelated' }]), null);
-  assert.equal(resolvePriorRelease('abc', [{ ...valid, message: 'chore: release 9.9.9 [skip ci]' }]), null);
+  assert.equal(resolvePriorRelease('abc', [{ ...valid, commit: 'unrelated' }]), null);
   assert.equal(resolvePriorRelease('abc', [{ ...valid, releaseExists: false }]), null);
+  assert.equal(resolvePriorRelease('abc', [{ ...valid, tag: 'v1.2.3-beta', version: '1.2.3-beta' }]), null);
   assert.equal(resolvePriorRelease('abc', []), null);
 });
 
@@ -61,17 +61,16 @@ test('an original run can recover its own Git tag after main advances and publis
     git('init', '--initial-branch=main');
     git('commit', '--allow-empty', '-m', 'feat: approved merge');
     const approved = git('rev-parse', 'HEAD');
-    git('tag', 'v0.0.1');
-    git('commit', '--allow-empty', '-m', 'chore: release 1.0.0 [skip ci]');
-    git('tag', 'v1.0.0');
+    // Two released tags, one tag without a release and a pre-release tag, all on the approved commit.
+    for (const tag of ['v1.9.0', 'v1.10.0', 'v1.11.0', 'v2.0.0-beta']) git('tag', tag);
     git('commit', '--allow-empty', '-m', 'docs: later main');
     const gh = join(repo, 'gh');
-    writeFileSync(gh, '#!/bin/sh\ntest "$1 $2 $3" = "release view v1.0.0"\n');
+    writeFileSync(gh, '#!/bin/sh\ncase "$3" in v1.9.0|v1.10.0|v2.0.0-beta) exit 0 ;; esac\necho "release not found" >&2\nexit 1\n');
     chmodSync(gh, 0o755);
     const lookup = (sha) => JSON.parse(execFileSync(process.execPath,
       [fileURLToPath(new URL('./prior-release.mjs', import.meta.url)), sha],
       { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PATH: repo + delimiter + process.env.PATH } }));
-    assert.equal(lookup(approved)?.version, '1.0.0');
+    assert.equal(lookup(approved)?.version, '1.10.0');
     assert.equal(lookup(git('rev-parse', 'HEAD')), null);
     assert.equal(imageTagAction({ found: false, output: 'no such manifest: ghcr.io/test/featforge:1.0.0' }), 'publish');
     assert.equal(imageTagAction({ found: true, output: '{}' }), 'preserve');

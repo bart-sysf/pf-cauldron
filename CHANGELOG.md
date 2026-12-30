@@ -1,3 +1,5 @@
+Newer releases are on [GitHub](https://github.com/bart-sysf/pf-cauldron/releases). This file ends at version 1.80.1.
+
 ## [1.80.1](https://github.com/bart-sysf/pf-cauldron/compare/v1.80.0...v1.80.1) (2026-12-28)
 
 
