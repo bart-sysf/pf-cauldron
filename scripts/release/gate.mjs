@@ -14,8 +14,8 @@ export function releaseVersion({ published, version, existingTag }) {
 }
 
 export function resolvePriorRelease(approvedSha, candidates) {
-  return candidates.find(candidate => candidate.parent === approvedSha
-    && candidate.message?.trim() === `chore: release ${candidate.version} [skip ci]`
+  return candidates.find(candidate => candidate.commit === approvedSha
+    && /^v\d+\.\d+\.\d+$/.test(candidate.tag)
     && candidate.releaseExists) ?? null;
 }
 

@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -8,8 +8,8 @@ import node from '@astrojs/node';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { scriptPolicy } from './scripts/script-policy.mjs';
 
-// CI passes the release version; a local build is `<VERSION>-dev`.
-const appVersion = process.env.APP_VERSION || `${readFileSync(new URL('./VERSION', import.meta.url), 'utf8').trim()}-dev`;
+// CI passes the release version; a local build is `dev`.
+const appVersion = process.env.APP_VERSION || 'dev';
 // Font Awesome Free unless CAULDRON_ICON_KIT names a directory prepared by scripts/icon-kit.sh.
 const iconKit = process.env.CAULDRON_ICON_KIT ? resolve(process.env.CAULDRON_ICON_KIT) : undefined;
 const iconSet = iconKit ? join(iconKit, 'kit.mjs') : fileURLToPath(new URL('./src/icons/free.ts', import.meta.url));
